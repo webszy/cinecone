@@ -1,0 +1,6612 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CineCoin 接口文档 v1.14 · 预览</title>
+<style>
+:root{--fg:#1f2328;--muted:#59636e;--line:#d8dee4;--bg:#fff;--soft:#f6f8fa;--brand:#0f766e;--brand-soft:#e8f5f3;--warn:#9a6700;--warn-soft:#fff8e5;}
+@media (prefers-color-scheme: dark){:root{--fg:#e6edf3;--muted:#9198a1;--line:#30363d;--bg:#0d1117;--soft:#161b22;--brand:#4fd1c5;--brand-soft:#12312e;--warn:#d29922;--warn-soft:#2a2113;}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;}
+.layout{display:flex;max-width:1440px;margin:0 auto;align-items:flex-start}
+nav.side{position:sticky;top:0;flex:0 0 248px;height:100vh;overflow-y:auto;padding:28px 12px 40px 20px;border-right:1px solid var(--line);font-size:13px}
+nav.side .t{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 12px 8px}
+nav.side a{display:block;padding:5px 10px;margin:1px 0;color:var(--muted);text-decoration:none;border-radius:6px;border-left:2px solid transparent;line-height:1.45}
+nav.side a:hover{background:var(--soft);color:var(--fg)}
+nav.side a.on{color:var(--brand);border-left-color:var(--brand);background:var(--brand-soft);font-weight:600}
+main{flex:1 1 auto;min-width:0;padding:36px 52px 120px;max-width:1080px}
+h1{font-size:27px;margin:0 0 6px;letter-spacing:-.2px}
+h2{font-size:21px;margin:52px 0 14px;padding-top:18px;border-top:1px solid var(--line);scroll-margin-top:12px}
+h3{font-size:17px;margin:34px 0 10px;scroll-margin-top:12px}
+h4{font-size:15px;margin:22px 0 8px}
+p{margin:10px 0}
+a{color:var(--brand)}
+hr{display:none}
+blockquote{margin:14px 0;padding:12px 16px;background:var(--brand-soft);border-left:3px solid var(--brand);border-radius:0 6px 6px 0;font-size:14px}
+blockquote p{margin:3px 0}
+blockquote a{font-size:12px;color:var(--muted);text-decoration:none}
+blockquote a:hover{color:var(--brand)}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:12.8px;table-layout:auto}
+table th,table td{white-space:normal;word-break:break-word}
+table td:first-child,table th:first-child{min-width:7em}
+table td:first-child,table th:first-child{min-width:7em}
+thead th{position:sticky;top:0;background:var(--soft);text-align:left;font-weight:650;border-bottom:2px solid var(--line);padding:8px 10px;z-index:1}
+tbody td{border-bottom:1px solid var(--line);padding:7px 10px;vertical-align:top}
+tbody tr:hover{background:var(--soft)}
+code{background:var(--soft);padding:1.5px 5px;border-radius:4px;font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--soft);padding:14px 16px;border-radius:8px;overflow-x:auto;max-width:100%;border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}
+pre code{background:none;padding:0;font-size:12.5px;line-height:1.6}
+h2:target,h3:target{animation:hl 1.6s ease}
+@keyframes hl{0%{background:var(--warn-soft)}100%{background:transparent}}
+@media(max-width:1080px){nav.side{display:none}main{padding:24px 20px 80px}}
+</style></head>
+<body><div class="layout">
+<nav class="side"><p class="t">接口文档 v1.14</p><a href="#ch-0">0. 接口总览（用户侧全清单）</a>
+<a href="#ch-1">1. 全局约定</a>
+<a href="#ch-2">2. 接口分层与调用关系</a>
+<a href="#ch-3">3. 内容接口（第三方短剧 API）</a>
+<a href="#ch-4">4. 配置下发接口</a>
+<a href="#ch-5">5. 登录与用户信息接口</a>
+<a href="#ch-6">6. 观看与计币接口</a>
+<a href="#ch-8">8. 金币、钱包与提现接口</a>
+<a href="#ch-9">9. 邀请接口</a>
+<a href="#ch-11">11. 任务、签到与转盘接口</a>
+<a href="#ch-15">15. 数据模型与唯一约束</a>
+<a href="#ch-16">16. 可配置参数总表</a>
+<a href="#ch-17">17. 错误码与降级矩阵</a>
+<a href="#ch-18">18. 验收用例（接口级）</a>
+<a href="#ch-19">19. 待确认项</a></nav>
+<main><h1>CineCoin 接口文档 v1.21</h1>
+<blockquote>
+<p>汇总三份来源，形成一份可直接交给工程与 AI Coding Agent 的接口基线：<br>
+① <strong>产品</strong>：<code>CineCoin-PRD-v2.4-两大模块.html</code><br>
+② <strong>可配置参数</strong>：<code>拆解/09-策略平台PRD-v1.0-整理版.md</code>（策略决策、弹窗模板、奖励 fixed/multiplier/bonus、频控、AB Test）<br>
+③ <strong>短剧数据接口</strong>：<code>短剧 App 接口接入说明.md</code> + 实测 <code>api.salesmarto.com/app-api/drama</code>（101 部剧 / 31 条 feed）</p>
+<p>文档状态：<strong>接口基线 v1.21，可据此生成 OpenAPI</strong>。标 <code>OPEN-xx</code> 的字段沿用 PRD 待决编号，未定前按本文默认实现。<br>
+版本规则：小幅修文字 / 补字段 → 次版本第三位 +1（v1.11.1）；<strong>增删接口、改字段语义、改金额口径 → 次版本号 +1（v1.11）</strong>；每次改动都必须同步改日期。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>版本</td>
+<td>v1.21</td>
+</tr>
+<tr>
+<td>日期</td>
+<td>2026-11-17</td>
+</tr>
+<tr>
+<td>客户端</td>
+<td>Android 单端，Kotlin，min 26 / target 35</td>
+</tr>
+<tr>
+<td>首期区域</td>
+<td>BR（BRL，pt-BR），多区域靠 <code>region_config</code> 包切换</td>
+</tr>
+<tr>
+<td>金额口径</td>
+<td>账本以 <strong>moedas（integer，金币）</strong> 结算；<code>COIN_RATE = 10.000 moedas = R$ 1,00</code> 为<strong>发布常量</strong>，不可远程改；<code>fx = 5,00</code> 仅用于提现页 US$ 折算（50.000 moedas = US$ 1,00）</td>
+</tr>
+<tr>
+<td>时间口径</td>
+<td>接口时间统一 UTC 毫秒时间戳；业务日 = <code>America/Sao_Paulo</code>（UTC−3）00:00</td>
+</tr>
+<tr>
+<td>命名</td>
+<td>第三方内容接口为 <code>camelCase</code>（不可改）；自研 <code>/v1/*</code> 统一 <code>snake_case</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>配套合同文件</strong>：<code>拆解/api/openapi-v1.json</code>（OpenAPI 3.0.3，v1.21 覆盖 <strong>27 个 path / 11 个 schema</strong>，可直接导入 Postman / Apifox / Swagger UI）。字段语义以本文为准，两者不一致时以本文为准并同步修改合同。</p>
+<blockquote>
+<p>文件名说明：本文件与合同文件路径中的 <code>v1.0</code> 为<strong>首版定名</strong>，被 <code>README</code>、历史日志与工程引用；<strong>内部版本号以本表「版本」为准（当前 v1.21）</strong>，不因升版改名。</p>
+</blockquote>
+<hr>
+<h2>目录</h2>
+<ul>
+<li><a href="#ch-0">0. 接口总览（用户侧全清单）</a></li>
+<li><a href="#ch-1">1. 全局约定</a></li>
+<li><a href="#ch-2">2. 接口分层与调用关系</a></li>
+<li><a href="#ch-3">3. 内容接口（第三方短剧 API）</a></li>
+<li><a href="#ch-4">4. 配置下发接口</a></li>
+<li><a href="#ch-5">5. 登录与用户信息接口</a></li>
+<li><a href="#ch-6">6. 观看与计币接口</a></li>
+<li><a href="#ch-8">8. 金币、钱包与提现接口</a></li>
+<li><a href="#ch-9">9. 邀请接口</a></li>
+<li><a href="#ch-11">11. 任务、签到与转盘接口</a></li>
+<li><a href="#ch-15">15. 数据模型与唯一约束</a></li>
+<li><a href="#ch-16">16. 可配置参数总表</a></li>
+<li><a href="#ch-17">17. 错误码与降级矩阵</a></li>
+<li><a href="#ch-18">18. 验收用例（接口级）</a></li>
+<li><a href="#ch-19">19. 待确认项</a></li>
+</ul>
+<hr>
+<h2 id="ch-0">0. 接口总览（用户侧全清单）</h2>
+<blockquote>
+<p><strong>怎么用这张表</strong>：点「详情」列直接跳到该接口小节；每个小节开头都有「<strong>作用</strong> / <strong>何时调</strong> / <strong>缺了会怎样</strong>」三段，先看作用再看字段。排序与正文一致（3 → 11），不按上线批次排。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>接口</th>
+<th>调用方</th>
+<th>作用（一句话）</th>
+<th>详情</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>GET /home</code> 等 6 个</td>
+<td>App</td>
+<td>上游内容接口的 BFF 代理：首页 / 分类 / 剧集 / 详情 / 播放源，客户端不直连第三方</td>
+<td><a href="#api-3-1">3.1</a></td>
+<td>已有</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>GET /v1/config?parts=</code></td>
+<td>App</td>
+<td><strong>四分区唯一配置入口</strong>：<code>params</code>（14 个可调 key）/ <code>region</code> / <code>popup_set</code> / <code>withdraw_page</code></td>
+<td><a href="#api-4-1">4.1</a></td>
+<td>合并</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>GET /v1/bootstrap</code></td>
+<td>App</td>
+<td>冷启 7 合 1 + ETag 304；<code>etag</code> 为四分区 version 拼接</td>
+<td><a href="#api-4-2">4.2</a></td>
+<td>新增</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>POST /v1/auth/anonymous</code></td>
+<td>App</td>
+<td>游客身份落库换 token，不登录也能看剧攒币；同设备幂等返回同一 <code>user_id</code></td>
+<td><a href="#api-5-1">5.1</a></td>
+<td>加厚</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>POST /v1/auth/google</code></td>
+<td>App</td>
+<td>Google 登录 / 绑定，并把游客账本 <strong>MERGE</strong> 进正式账号；验的是 ID Token 不是 access_token</td>
+<td><a href="#api-5-2">5.2</a></td>
+<td>加厚</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>POST /v1/auth/refresh</code></td>
+<td>App</td>
+<td>access token 静默续期；refresh 轮换，旧的立即失效</td>
+<td><a href="#api-5-3">5.3</a></td>
+<td>新增</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>GET /v1/me</code></td>
+<td>App</td>
+<td>身份 / 邀请码 / KYC / 分层 / 今日计数；<strong>不含余额</strong>（余额只走 8.1）</td>
+<td><a href="#api-5-4">5.4</a></td>
+<td>加厚</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>POST /v1/auth/logout</code></td>
+<td>App</td>
+<td>撤销 token 回游客态，<strong>不删账本</strong></td>
+<td><a href="#api-5-5">5.5</a></td>
+<td>新增</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>DELETE /v1/account</code></td>
+<td>App</td>
+<td>注销账号（LGPD 删除权 + Play 审核必备），7 天冷静期</td>
+<td><a href="#api-5-6">5.6</a></td>
+<td><strong>新增</strong></td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>POST /v1/watch/heartbeat</code></td>
+<td>App</td>
+<td><strong>看剧产出的唯一通道</strong>：每 15s 上报进度，服务端算有效时长，达标才写 1 条 <code>EPISODE +100</code></td>
+<td><a href="#api-6-1">6.1</a></td>
+<td>已有</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>GET /v1/wallet</code></td>
+<td>App</td>
+<td>余额 / 四档门槛 / 下一档差额与差集数 / 今日产出计数</td>
+<td><a href="#api-8-1">8.1</a></td>
+<td>修正</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>GET /v1/coins/list</code></td>
+<td>App</td>
+<td><strong>用户唯一金币明细入口</strong>：游标分页 + 按日分组 + 今日/本周汇总，服务端出文案</td>
+<td><a href="#api-8-2">8.2</a></td>
+<td>加厚</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>POST /v1/withdraw</code></td>
+<td>App</td>
+<td>提交提现，写 <code>WITHDRAW_HOLD</code> 冻结币数；校验顺序：登录→档位→KYC→频控→风控→冻结</td>
+<td><a href="#api-8-3">8.3</a></td>
+<td>修正</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>GET /v1/withdraw/list</code></td>
+<td>App</td>
+<td>提现记录：在途 / 已到账 / 被拒三态 + 原因码 + 申诉入口</td>
+<td><a href="#api-8-4">8.4</a></td>
+<td>新增</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>GET /v1/withdraw/{id}</code></td>
+<td>App</td>
+<td>单笔详情：状态机时间线 + R01–R05 原因码 + 该档基础 SLA</td>
+<td><a href="#api-8-5">8.5</a></td>
+<td>已有</td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>GET /v1/withdraw/{id}/progress</code></td>
+<td>App</td>
+<td>提现进度：工作日 ETA + 邀请/新人加速（≤12 天）+ 超期出口</td>
+<td><a href="#api-8-6">8.6</a></td>
+<td>修正</td>
+</tr>
+<tr>
+<td>17</td>
+<td><code>GET /v1/withdraw/options</code></td>
+<td>App</td>
+<td>档位与通道，服务端权威，客户端不写死</td>
+<td><a href="#api-8-7">8.7</a></td>
+<td>修正</td>
+</tr>
+<tr>
+<td>18</td>
+<td><code>GET /v1/gift/newbie</code> + <code>/claim</code></td>
+<td>App</td>
+<td>新人礼包：50.000 入账即冻结 → 首部剧解冻（不可翻倍）</td>
+<td><a href="#api-8-8">8.8</a></td>
+<td><strong>新增</strong></td>
+</tr>
+<tr>
+<td>19</td>
+<td><code>GET /v1/invite/info</code></td>
+<td>App</td>
+<td>邀请中心页头：6 位码 / 短链 / 统计 / 规则文案 / 本月 20 名额</td>
+<td><a href="#api-9-1">9.1</a></td>
+<td>新增</td>
+</tr>
+<tr>
+<td>20</td>
+<td><code>GET /v1/invite/list</code></td>
+<td>App</td>
+<td>邀请记录，被邀请人脱敏；<code>PENDING</code> 的 <code>coins</code> 恒为 0</td>
+<td><a href="#api-9-2">9.2</a></td>
+<td>新增</td>
+</tr>
+<tr>
+<td>21</td>
+<td><code>POST /v1/invite/bind</code></td>
+<td>App</td>
+<td>绑定邀请码：6 位 / 24h 窗口 / 不可换绑 / 同设备不计</td>
+<td><a href="#api-9-3">9.3</a></td>
+<td>新增</td>
+</tr>
+<tr>
+<td>22</td>
+<td><code>GET /v1/tasks</code></td>
+<td>App</td>
+<td>任务清单 + 进度（服务端算）+ 签到 7 天阶梯（合计 2.200）</td>
+<td><a href="#api-11-1">11.1</a></td>
+<td>修正</td>
+</tr>
+<tr>
+<td>23</td>
+<td><code>POST /v1/task/claim</code></td>
+<td>App</td>
+<td>领取已完成任务 / 签到奖励；幂等键 <code>task:{id}:{user}:{date}</code></td>
+<td><a href="#api-11-2">11.2</a></td>
+<td>已有</td>
+</tr>
+<tr>
+<td>24</td>
+<td><code>POST /v1/wheel/spin</code></td>
+<td>App</td>
+<td>转盘：扣 20 币抽一次，结果由服务端定，<code>spin_id</code> 幂等</td>
+<td><a href="#api-11-3">11.3</a></td>
+<td>新增</td>
+</tr>
+</tbody>
+</table>
+<p><strong>状态含义</strong>：<strong>新增</strong> = v1.1 起首次定义；<strong>加厚</strong> = 原有但字段/分支不全；<strong>修正</strong> = 接口在但口径错；<strong>已有</strong> = 上游或早期已定；<strong>合并</strong> = 四个配置分区统一收在 4.1 一个 path 下。</p>
+<p><strong>调用方</strong>：全部为 <code>App</code>（客户端直连）；打款终态由服务端内部对接渠道落定，<strong>无对公网接口</strong>（多传的任何 path 一律 404）。</p>
+<p><strong>金币明细只有 8.2 一个客户端入口</strong>；账本 <code>ledger</code> 是内部表，不对客户端开接口（字段与 <code>type</code> / <code>status</code> 字典见 8.0.8 与 15 章）。</p>
+<h2 id="ch-1">1. 全局约定</h2>
+<h3 id="api-1-1">1.1 基础地址</h3>
+<table>
+<thead>
+<tr>
+<th>域</th>
+<th>地址</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>内容（第三方）</td>
+<td><code>https://api.salesmarto.com/app-api/drama</code></td>
+<td>6 个 GET，无鉴权</td>
+</tr>
+<tr>
+<td>自研业务</td>
+<td><code>https://api.cinecoin.app/v1</code></td>
+<td>全部需 Bearer token（游客为匿名 token）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="api-1-2">1.2 统一响应包</h3>
+<pre><code class="language-json">{ &quot;code&quot;: 0, &quot;message&quot;: &quot;ok&quot;, &quot;data&quot;: {}, &quot;request_id&quot;: &quot;req_01HQ...&quot; }
+</code></pre>
+<ul>
+<li><code>code = 0</code> 成功；非 0 见 <a href="#ch-17">17. 错误码</a>。</li>
+<li>第三方内容接口是 <code>{"code":200,"msg":"操作成功","data":{}}</code>，<strong>两套包不同，适配层必须转换</strong>，不要把 <code>200</code> 直接当业务码混用。</li>
+<li>所有响应带 <code>request_id</code>，客户端日志与后台审计用它串链路。</li>
+</ul>
+<h3 id="api-1-3">1.3 鉴权</h3>
+<pre><code>Authorization: Bearer &lt;token&gt;
+X-Device-Id: &lt;device_id&gt;        // 安装级 UUID，卸载重装变更
+X-App-Version: 1.0.3 (103)
+X-Region: BR                    // 客户端上报，服务端以 SIM/GeoIP 为准，不一致时以服务端为准
+</code></pre>
+<ul>
+<li>游客态：冷启后 <code>POST /v1/auth/anonymous</code> 换匿名 token（TTL 30 天，静默续期）。</li>
+<li>登录后换发正式 token，账本按 <code>MERGE</code> 类型并入余额（<code>ref_id = session_id</code>）。</li>
+<li>幂等键作用域见 <code>OPEN-12</code>：游客与登录账号合并期的 <code>episode+user</code> 幂等键是否跨端生效，未定前按「合并后取并集，任一已计币则不再计」。</li>
+</ul>
+<h3 id="api-1-4">1.4 幂等、重试、超时</h3>
+<table>
+<thead>
+<tr>
+<th>接口</th>
+<th>幂等键</th>
+<th>超时</th>
+<th>失败降级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST /v1/watch/heartbeat</code></td>
+<td><code>play_id + seq</code></td>
+<td>2s</td>
+<td>本地排队（&lt;3 条）恢复后补发</td>
+</tr>
+<tr>
+<td><code>GET /v1/wallet</code></td>
+<td>—</td>
+<td>2s</td>
+<td>上次缓存 + 「更新中」角标</td>
+</tr>
+<tr>
+<td><code>POST /v1/withdraw</code></td>
+<td><code>withdraw_id</code></td>
+<td>5s</td>
+<td><strong>不自动重试</strong>（防重复扣款），提示「已提交」</td>
+</tr>
+<tr>
+<td><code>GET /v1/withdraw/{id}</code></td>
+<td>—</td>
+<td>3s</td>
+<td>最后已知状态 + 时间戳</td>
+</tr>
+<tr>
+<td><code>POST /v1/task/claim</code></td>
+<td><code>task_id + date</code></td>
+<td>2s</td>
+<td>按钮回弹，提示重试</td>
+</tr>
+</tbody>
+</table>
+<p><strong>写接口一律不自动重试</strong>，只允许用户手动重试；重试必须复用同一幂等键。</p>
+<h3 id="api-1-5">1.5 金额与币值</h3>
+<ul>
+<li>账本字段 <code>delta</code> / <code>balance</code> 全部为 <strong>integer 币</strong>，永远不用浮点。</li>
+<li>展示金额由服务端计算下发：<code>display = { coins, amount: "R$ 0,50", currency: "BRL" }</code>。<strong>客户端不得自行做币→现金换算</strong>（汇率是发布常量，但仍然只允许服务端算，避免两处口径）。</li>
+<li>折算公式：<code>amount_brl = coins / 10000</code>（10.000 moedas = R$ 1,00）；<code>amount_usd = coins / 50000</code>（fx 5,00）。</li>
+<li>四档提现：50.000 / 100.000 / 300.000 / 500.000 moedas = R$ 5 / 10 / 30 / 50，SLA 15 / ~18 / ~24 / ~30 个工作日。</li>
+</ul>
+<h3 id="api-1-6">1.6 分页</h3>
+<p><code>page</code>（1 起）+ <code>size</code>（默认 20，上限 50），返回：</p>
+<pre><code class="language-json">{ &quot;items&quot;: [], &quot;page&quot;: 1, &quot;size&quot;: 20, &quot;total&quot;: 101, &quot;has_more&quot;: true }
+</code></pre>
+<hr>
+<h2 id="ch-2">2. 接口分层与调用关系</h2>
+<pre><code>┌─ 内容层（第三方，只读）───────────────────────────────┐
+│ /home /categories /dramas /dramas/{id} /episodes /home-feed │
+└──────────────┬──────────────────────────────────────┘
+               │ 直连 or BFF 适配（见 3.6）
+┌──────────────▼──────────────────────────────────────┐
+│ 客户端（ConfigModule / WalletModule 互不 import）      │
+│  ConfigCache · StrategyManager · PopupManager · EventTracker │
+└──────────────┬──────────────────────────────────────┘
+               │ /v1/*
+┌──────────────▼──────────────────────────────────────┐
+│ 业务层：Strategy · UserState · Frequency · Experiment │
+│         Reward · Wallet/Ledger · Event                │
+└──────────────┬──────────────────────────────────────┘
+               │ 打款渠道对接 / 定时对账（服务端内部，无对公接口）
+</code></pre>
+<p>三条不可跨越的边界（PRD 5.11）：</p>
+<ol>
+<li>内容产出 → Ledger → 提现，<strong>箭头只能向右</strong>；提现域不读业务流水表、任务域不同步调提现接口。</li>
+<li>频控中心是<strong>唯一裁决者</strong>，客户端不许本地计数后自行展示。</li>
+<li>客户端上报的是<strong>播放器状态</strong>，不是「已观看时长」；计币只认服务端计时。</li>
+</ol>
+<hr>
+<h2 id="ch-3">3. 内容接口（第三方短剧 API）</h2>
+<h3 id="api-3-1">3.1 接口清单</h3>
+<blockquote>
+<p><strong>作用</strong>｜上游六个内容接口的替代入口：一次拿到首页、分类、剧集、播放源等可直接渲染的数据，客户端不直连第三方。</p>
+<p><strong>何时调</strong>｜进首页、切分类、下拉刷新、进详情页。</p>
+<p><strong>缺了会怎样</strong>｜客户端直连上游会撞上无 CORS、字段 camelCase、播放源缺失三个坑，见 3.3。</p>
+<p><a href="#ch-0">↑ 回到总览</a></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>方法</th>
+<th>路径</th>
+<th>返回 <code>data</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>首页内容</td>
+<td>GET</td>
+<td><code>/home</code></td>
+<td><code>{featured, categories[], trending[], newDramas[]}</code></td>
+</tr>
+<tr>
+<td>分类列表</td>
+<td>GET</td>
+<td><code>/categories</code></td>
+<td><code>Category[]</code></td>
+</tr>
+<tr>
+<td>剧目列表与搜索</td>
+<td>GET</td>
+<td><code>/dramas</code></td>
+<td><code>Drama[]</code></td>
+</tr>
+<tr>
+<td>剧目详情</td>
+<td>GET</td>
+<td><code>/dramas/{dramaId}</code></td>
+<td><code>Drama</code></td>
+</tr>
+<tr>
+<td>分集列表</td>
+<td>GET</td>
+<td><code>/dramas/{dramaId}/episodes</code></td>
+<td><code>Episode[]</code></td>
+</tr>
+<tr>
+<td>首页视频流</td>
+<td>GET</td>
+<td><code>/home-feed</code></td>
+<td><code>{configured, items[], fallback}</code></td>
+</tr>
+</tbody>
+</table>
+<p>通用查询参数：<code>countryCode</code>（默认 BR）、<code>locale</code>（默认 pt-BR）。<code>/dramas</code> 另支持 <code>categoryCode</code>、<code>keyword</code>（两者都需 URL 编码）。</p>
+<h3 id="api-3-2">3.2 数据结构</h3>
+<p><strong>Category</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>integer</td>
+<td>分类 ID</td>
+</tr>
+<tr>
+<td>code</td>
+<td>string</td>
+<td>分类代码，用作 <code>/dramas?categoryCode=</code> 的取值</td>
+</tr>
+<tr>
+<td>name</td>
+<td>string</td>
+<td>显示名</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Drama</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>integer</td>
+<td>剧目 ID（= 路径参数 <code>dramaId</code>）</td>
+</tr>
+<tr>
+<td>title</td>
+<td>string</td>
+<td>剧名。<strong>实测存在 <code>(Dublagem)</code> / <code>(Dublado)</code> / <code>(Legendado)</code> 前缀</strong>，展示层需剥离，原名保留</td>
+</tr>
+<tr>
+<td>description</td>
+<td>string</td>
+<td>简介</td>
+</tr>
+<tr>
+<td>coverUrl</td>
+<td>string</td>
+<td>封面（3:4），直接渲染，禁止按 ID 拼地址</td>
+</tr>
+<tr>
+<td>categoryCodes</td>
+<td>string</td>
+<td>分类代码，<strong>逗号分隔的单个字符串</strong>，不是数组</td>
+</tr>
+<tr>
+<td>totalEpisodes</td>
+<td>integer</td>
+<td>总集数</td>
+</tr>
+<tr>
+<td>freeEpisodeCount</td>
+<td>integer</td>
+<td>免费集数</td>
+</tr>
+<tr>
+<td>heatScore</td>
+<td>integer</td>
+<td>热度原始值</td>
+</tr>
+<tr>
+<td>heatText</td>
+<td>string</td>
+<td>热度展示文本（如 <code>12,3 mil</code>）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Episode</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>integer</td>
+<td>分集 ID</td>
+</tr>
+<tr>
+<td>dramaId</td>
+<td>integer</td>
+<td>所属剧目</td>
+</tr>
+<tr>
+<td>episodeNo</td>
+<td>integer</td>
+<td>集号（<strong>顺序即播放顺序，客户端不得重排</strong>）</td>
+</tr>
+<tr>
+<td>title</td>
+<td>string</td>
+<td>分集标题</td>
+</tr>
+<tr>
+<td>coverUrl</td>
+<td>string</td>
+<td>分集封面</td>
+</tr>
+<tr>
+<td>durationSeconds</td>
+<td>integer</td>
+<td>时长（秒）</td>
+</tr>
+<tr>
+<td>free</td>
+<td>boolean</td>
+<td>是否免费</td>
+</tr>
+<tr>
+<td>unlocked</td>
+<td>boolean</td>
+<td>上游「VIP 可看」标记；本项目<strong>剧集全开放，BFF 忽略此字段</strong></td>
+</tr>
+<tr>
+<td>locked</td>
+<td>boolean</td>
+<td>公共锁定标记</td>
+</tr>
+<tr>
+<td>unlockAction</td>
+<td>string / null</td>
+<td>上游解锁提示；本项目不使用，BFF 忽略</td>
+</tr>
+</tbody>
+</table>
+<p><strong>FeedItem</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>drama</td>
+<td>Drama</td>
+<td>剧目对象</td>
+</tr>
+<tr>
+<td>episode</td>
+<td>Episode</td>
+<td>分集对象</td>
+</tr>
+<tr>
+<td>videoUrl</td>
+<td>string</td>
+<td><strong>完整播放地址</strong>（实测为 <code>play_720p.mp4</code> 直链）</td>
+</tr>
+<tr>
+<td>fallback</td>
+<td>boolean</td>
+<td>是否后备条目</td>
+</tr>
+</tbody>
+</table>
+<h3 id="api-3-3">3.3 三条实测结论（实现必须按这个来）</h3>
+<ol>
+<li><strong>分集接口不返回播放地址</strong>。<code>videoUrl</code> 只出现在 <code>/home-feed</code> 的条目里，且实测 31 条只覆盖 12/101 部剧。<br>
+   → 取源必须三级回退，并如实标注来源级别：
+   <code>videoFor(dramaId, epNo) →
+     exact  本剧该集有源（items 里 drama.id 与 episode.episodeNo 同时命中）
+     drama  本剧任意集有源 → 复用该集视频（只用于演示，不参与计币）
+     demo   全局首条视频（仅用于 UI 走查）
+     none   无源 → 展示封面 + 「Conteúdo indisponível」，绝不假装在播</code>
+   <strong>只有 <code>exact</code> 才允许提交 <code>watch/heartbeat</code> 计币</strong>，<code>drama</code> / <code>demo</code> 的播放进度不上报计币（否则等于给不存在的集发钱）。</li>
+<li><strong>响应不带 CORS 头</strong>（无 <code>Access-Control-Allow-Origin</code>）。浏览器原型无法直连；原生客户端不受 CORS 限制，但<strong>仍需 BFF 代理</strong>（见 3.6），原因有三：鉴权与签名、授权字段过滤（<code>license_region</code> / <code>license_expire</code>）、播放地址防盗链。</li>
+<li><strong><code>/play</code> 路径实测 404，可用的是 <code>play_720p.mp4</code></strong>。任何「按 ID 拼 URL」的写法都会失败，只能读接口返回值。</li>
+</ol>
+<h3 id="api-3-4">3.4 与 PRD 5.15 契约的差异（必须登记）</h3>
+<p>PRD 5.15 写的是 <code>/v1/series</code>、<code>/v1/series/{id}/episodes</code>、<code>/v1/play/{episode_id}</code>（返回 m3u8 + token + 30min 过期）。上游实际提供的是 6 个只读 GET + mp4 直链。差异清单：</p>
+<table>
+<thead>
+<tr>
+<th>差异项</th>
+<th>PRD 期望</th>
+<th>上游实际</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>播放格式</td>
+<td>m3u8 + token</td>
+<td>mp4 直链</td>
+<td>v1 用 mp4；BFF 保留 <code>play</code> 接口形状，返回 <code>url</code> + <code>expires_at</code>，内部实现换 CDN 签名</td>
+</tr>
+<tr>
+<td>播放授权</td>
+<td><code>token</code> + <code>expires_at</code> ≤30min</td>
+<td>无 token，地址长期有效</td>
+<td>BFF 加签名并设 30min 过期，为后续防盗链留位</td>
+</tr>
+<tr>
+<td>授权过滤</td>
+<td><code>license_region</code> / <code>license_expire</code> 缺则过滤</td>
+<td>字段不存在</td>
+<td>暂不过滤，<strong>登记为合规待确认项（OPEN-16）</strong>：无授权字段即无法证明分发权，BFF 需补白名单</td>
+</tr>
+<tr>
+<td>缓存时长</td>
+<td>series 24h / detail 6h / episodes 6h</td>
+<td>接口无 cache header</td>
+<td>BFF 侧按 PRD 时长缓存</td>
+</tr>
+<tr>
+<td>计数字段</td>
+<td><code>ep_count</code></td>
+<td><code>totalEpisodes</code></td>
+<td>BFF 映射</td>
+</tr>
+</tbody>
+</table>
+<h3 id="api-3-5">3.5 字段映射（上游 → 客户端内部）</h3>
+<table>
+<thead>
+<tr>
+<th>上游</th>
+<th>内部</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>api_id</code>（+ 展示用 <code>id = "r"+id</code>）</td>
+<td>数字与字符串都要能用</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td><code>title</code> / <code>raw_title</code></td>
+<td>剥离 <code>(Dublagem)</code> 类前缀，原名留 <code>raw_title</code></td>
+</tr>
+<tr>
+<td><code>categoryCodes</code></td>
+<td><code>genres[]</code></td>
+<td><code>split(',')</code> + trim + 去空</td>
+</tr>
+<tr>
+<td><code>totalEpisodes</code></td>
+<td><code>ep_count</code></td>
+<td>≤0 时兜底 1</td>
+</tr>
+<tr>
+<td><code>freeEpisodeCount</code></td>
+<td><code>free_count</code></td>
+<td>缺省 0</td>
+</tr>
+<tr>
+<td><code>heatText</code></td>
+<td><code>heat_label</code></td>
+<td>空则回落 <code>heatScore</code></td>
+</tr>
+<tr>
+<td><code>coverUrl</code></td>
+<td><code>cover</code></td>
+<td><code>&lt;img&gt;</code> 必须带 <code>onerror</code> 隐藏，露出底层剪影，不许出现破图</td>
+</tr>
+</tbody>
+</table>
+<h3 id="api-3-6">3.6 BFF 适配层（推荐方案）</h3>
+<pre><code>GET /v1/series?region=BR&amp;page=1&amp;size=20&amp;genre=&amp;keyword=
+GET /v1/series/{id}
+GET /v1/series/{id}/episodes
+GET /v1/play/{episode_id}
+</code></pre>
+<ul>
+<li>内部转调上游 6 个接口，对外输出 PRD 5.15 的字段形状（<code>id/title/cover_3x4/genres[]/ep_count</code>）。</li>
+<li>鉴权：<code>Authorization: Bearer &lt;session&gt;</code> + <code>X-Sign = HMAC-SHA256(app_key + ts + nonce)</code>，<code>ts</code> 偏差 &gt;300s 拒绝。</li>
+<li>缓存：series 24h、detail 6h、episodes 6h、play 不缓存。</li>
+<li>降级：上游 5xx/超时 → 本地缓存库（可播可计币）→ 缓存也没有 → 空态 <code>Conteúdo indisponível</code> + 重试，<strong>不进空白 Feed</strong>。</li>
+<li>原型阶段已实现「构建期快照 + 运行时探测」：<code>tools/snapshot.py</code> 抓取 → <code>data/snapshot.json</code>（115KB）→ 内嵌 <code>#cc-snap</code> → <code>CCData.reload()</code> 成功才切实时。这是无 CORS 环境下唯一可行的取数方式，可平移到 App 的首次启动兜底。</li>
+</ul>
+<h2 id="ch-4">4. 配置下发接口</h2>
+<p>配置是「运营可改」的那一半；决策是「运行时算」的那一半。两者都用<strong>单调递增 version</strong>，客户端只按 version 覆盖缓存，不回落到旧版。</p>
+<h3 id="api-4-1">4.1 <code>GET /v1/config?parts=params,region,popup_set,withdraw_page</code>（唯一配置入口）</h3>
+<blockquote>
+<p><strong>作用</strong>｜一次拿齐四个分区的配置（参数门限 / 区域包 / 弹窗集 / 提现页 A/B）。客户端所有门限数值都从这里读。</p>
+<p><strong>何时调</strong>｜冷启首帧前、切回前台超过 30 分钟、收到配置变更推送。</p>
+<p><strong>缺了会怎样</strong>｜门限只能写死在代码里，运营调一次次数就要发一次版。</p>
+<p><a href="#ch-0">↑ 回到总览</a></p>
+<p>本接口一次下发 <strong>4 个分区（part）</strong>：<code>params</code> / <code>region</code> / <code>popup_set</code> / <code>withdraw_page</code>。四个分区各有自己的 <code>version</code>，但<strong>只有这一个 path</strong>——分区的字段定义见 4.1.1–4.1.4，它们不是独立接口，也没有独立错误码（失败落在 <code>errors.&lt;分区名&gt;</code>）。</p>
+</blockquote>
+<pre><code>GET /v1/config?parts=params,region,popup_set,withdraw_page&amp;app_version=1.0.3
+</code></pre>
+<p><strong>请求参数</strong>（query）</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>必填</th>
+<th>默认</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>parts</code></td>
+<td>string</td>
+<td>否</td>
+<td>全部</td>
+<td>逗号分隔，枚举 <code>params</code> / <code>region</code> / <code>popup_set</code> / <code>withdraw_page</code>；顺序无关，传未知分区名返回 400</td>
+</tr>
+<tr>
+<td><code>v_params</code></td>
+<td>int</td>
+<td>否</td>
+<td>空</td>
+<td>客户端本地 params 版本号；命中则回 <code>unchanged:true</code>，body 极小</td>
+</tr>
+<tr>
+<td><code>v_region</code></td>
+<td>int</td>
+<td>否</td>
+<td>空</td>
+<td>同上（region）</td>
+</tr>
+<tr>
+<td><code>v_popup_set</code></td>
+<td>int</td>
+<td>否</td>
+<td>空</td>
+<td>同上（popup_set）</td>
+</tr>
+<tr>
+<td><code>v_withdraw_page</code></td>
+<td>int</td>
+<td>否</td>
+<td>空</td>
+<td>同上（withdraw_page）</td>
+</tr>
+<tr>
+<td><code>app_version</code></td>
+<td>string</td>
+<td>否</td>
+<td>空</td>
+<td>参与下发层级匹配（国家 / 版本 / 渠道 / 用户分层）</td>
+</tr>
+<tr>
+<td><code>device_id</code></td>
+<td>string</td>
+<td>条件</td>
+<td>空</td>
+<td><strong>请求含 <code>withdraw_page</code> 时必填</strong>——bucket 按设备算，缺它无法分桶</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-json">{
+  &quot;code&quot;: 0,
+  &quot;data&quot;: {
+    &quot;fetched_at&quot;: 1762905600000,
+    &quot;parts&quot;: {
+      &quot;params&quot;: { &quot;version&quot;: 43, &quot;effective_at&quot;: 1762905600000, &quot;key_count&quot;: 14,
+        &quot;values&quot;: { &quot;watch.heartbeat_sec&quot;: 15, &quot;watch.min_valid_ms&quot;: 90000,
+                    &quot;watch.cover_ratio_min&quot;: 0.6, &quot;watch.bg_break_sec&quot;: 5,
+                    &quot;watch.max_speed&quot;: 1.5, &quot;watch.daily_credit_episodes&quot;: 40,
+                    &quot;checkin.makeup_per_week&quot;: 1,
+                    &quot;gift.newbie.unlock_episodes&quot;: 3, &quot;gift.newbie.claim_window_days&quot;: 7,
+                    &quot;invite.bind_window_hours&quot;: 24, &quot;invite.monthly_cap&quot;: 20,
+                    &quot;invite.settle_max&quot;: 50, &quot;invite.accel_max_users&quot;: 6,
+                                        &quot;withdraw.poll_after_sec&quot;: 30 } },
+      &quot;region&quot;: { &quot;version&quot;: 12, &quot;region_code&quot;: &quot;BR&quot;, &quot;currency&quot;: &quot;BRL&quot;, &quot;fx&quot;: 5.00,
+        &quot;content_source_id&quot;: &quot;src_br_01&quot;, &quot;popup_set&quot;: &quot;br_default&quot;,
+        &quot;withdraw_page_set&quot;: [&quot;wp_br_a&quot;, &quot;wp_br_b&quot;], &quot;copy_pack&quot;: &quot;br_pt&quot;,
+        &quot;channels&quot;: [&quot;pix&quot;, &quot;paypal&quot;], &quot;min_payout_coins&quot;: 50000 },
+      &quot;popup_set&quot;: { &quot;version&quot;: 7, &quot;set_id&quot;: &quot;br_default&quot;, &quot;items&quot;: [ /* 见 4.1.3 */ ] },
+      &quot;withdraw_page&quot;: { &quot;version&quot;: 3, &quot;bucket&quot;: 78, &quot;page_id&quot;: &quot;wp_br_b&quot;, &quot;expires_at&quot;: 1765497600000 }
+    },
+    &quot;errors&quot;: {}
+  }
+}
+</code></pre>
+<p><strong>响应 <code>data</code> 字段</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必返</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fetched_at</code></td>
+<td>long</td>
+<td>是</td>
+<td>本次下发时间（UTC ms）</td>
+</tr>
+<tr>
+<td><code>parts</code></td>
+<td>object</td>
+<td>是</td>
+<td>只包含请求里 <code>parts</code> 指定的分区；未请求的分区不出现</td>
+</tr>
+<tr>
+<td><code>parts.params.version</code></td>
+<td>int</td>
+<td>是</td>
+<td>该分区版本号，用于下次 <code>v_params</code></td>
+</tr>
+<tr>
+<td><code>parts.params.effective_at</code></td>
+<td>long</td>
+<td>是</td>
+<td>该版本生效时间</td>
+</tr>
+<tr>
+<td><code>parts.params.key_count</code></td>
+<td>int</td>
+<td>是</td>
+<td>本次下发的 key 数量；<strong>客户端应断言等于本地 key 数</strong>（不等说明有新增/下线）</td>
+</tr>
+<tr>
+<td><code>parts.params.values</code></td>
+<td>object</td>
+<td>是</td>
+<td>14 个 key 的键值，见 4.1.1；缺失 key 由客户端 <code>ConfigDefaults</code> 兜底</td>
+</tr>
+<tr>
+<td><code>parts.region.version</code></td>
+<td>int</td>
+<td>是</td>
+<td>区域包版本</td>
+</tr>
+<tr>
+<td><code>parts.region.region_code</code></td>
+<td>string</td>
+<td>是</td>
+<td><code>BR</code></td>
+</tr>
+<tr>
+<td><code>parts.region.currency</code></td>
+<td>string</td>
+<td>是</td>
+<td><code>BRL</code></td>
+</tr>
+<tr>
+<td><code>parts.region.fx</code></td>
+<td>float</td>
+<td>是</td>
+<td>US$ 折算汇率（5.00）</td>
+</tr>
+<tr>
+<td><code>parts.region.content_source_id</code></td>
+<td>string</td>
+<td>是</td>
+<td>内容源 ID</td>
+</tr>
+<tr>
+<td><code>parts.region.popup_set</code></td>
+<td>string</td>
+<td>是</td>
+<td>默认弹窗集 ID</td>
+</tr>
+<tr>
+<td><code>parts.region.withdraw_page_set</code></td>
+<td>string[]</td>
+<td>是</td>
+<td>该区域启用的提现页版本集合（A/B）</td>
+</tr>
+<tr>
+<td><code>parts.region.copy_pack</code></td>
+<td>string</td>
+<td>是</td>
+<td>文案包 ID</td>
+</tr>
+<tr>
+<td><code>parts.region.channels</code></td>
+<td>string[]</td>
+<td>是</td>
+<td>可用提现渠道</td>
+</tr>
+<tr>
+<td><code>parts.region.min_payout_coins</code></td>
+<td>long</td>
+<td>是</td>
+<td>区域首档门槛（50.000）</td>
+</tr>
+<tr>
+<td><code>parts.popup_set.version</code></td>
+<td>int</td>
+<td>是</td>
+<td>弹窗集版本</td>
+</tr>
+<tr>
+<td><code>parts.popup_set.set_id</code></td>
+<td>string</td>
+<td>是</td>
+<td>弹窗集 ID</td>
+</tr>
+<tr>
+<td><code>parts.popup_set.items[]</code></td>
+<td>array</td>
+<td>是</td>
+<td>弹窗条目，字段见 4.1.3</td>
+</tr>
+<tr>
+<td><code>parts.withdraw_page.version</code></td>
+<td>int</td>
+<td>是</td>
+<td>提现页分区版本</td>
+</tr>
+<tr>
+<td><code>parts.withdraw_page.bucket</code></td>
+<td>int</td>
+<td>是</td>
+<td>该设备的稳定分桶号（0–99，按 <code>device_id</code> 哈希）</td>
+</tr>
+<tr>
+<td><code>parts.withdraw_page.page_id</code></td>
+<td>string</td>
+<td>是</td>
+<td>命中的页面版本（<code>wp_br_a</code> / <code>wp_br_b</code>）</td>
+</tr>
+<tr>
+<td><code>parts.withdraw_page.expires_at</code></td>
+<td>long</td>
+<td>是</td>
+<td>分桶过期时间，到期重新分</td>
+</tr>
+</tbody>
+</table>
+<p>| <code>errors</code> | object | 是 | 分区级错误码，如 <code>{"popup_set":"42200"}</code>；全成功为空对象 |</p>
+<p>分区未变更时只回一个小对象，不重复下发内容：</p>
+<pre><code class="language-json">{ &quot;code&quot;: 0, &quot;data&quot;: { &quot;parts&quot;: { &quot;popup_set&quot;: { &quot;version&quot;: 7, &quot;unchanged&quot;: true } }, &quot;errors&quot;: {} } }
+</code></pre>
+<h4>合并后必须守住的三条</h4>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>规则</th>
+<th>为什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>分区各自一个 version，不设整包 version</strong></td>
+<td>弹窗运营一天改十次、参数一周一次、提现 A/B 一个实验周期才动。共用一个 version → 改一条弹窗就逼客户端重拉参数和区域包</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>分区级原子校验，不跨分区拒</strong></td>
+<td>原 4.1「坏一条拒全包」在合并后会连坐：弹窗配置写错导致提现页分区也拿不到，用户进提现页白屏。现在坏哪个分区只回退哪个</td>
+</tr>
+<tr>
+<td>3</td>
+<td>含 <code>withdraw_page</code> 分区的响应必须 <code>Cache-Control: private, no-store</code></td>
+<td>bucket 按 <code>device_id</code> 算，走 CDN 公共缓存会把 A 的 <code>page_id</code> 发给 B，两人看到同一面、AB 实验数据全废</td>
+</tr>
+</tbody>
+</table>
+<p>分区校验矩阵（<strong>分区内部仍整包原子</strong>）：</p>
+<table>
+<thead>
+<tr>
+<th>分区</th>
+<th>校验</th>
+<th>失败回落</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>params</code></td>
+<td>类型匹配、key 在合法区间；<strong>未知 key 忽略不拒</strong></td>
+<td>上一版 → 内置 <code>ConfigDefaults</code>（14 个 key，见 4.1.1）</td>
+</tr>
+<tr>
+<td><code>region</code></td>
+<td><code>fx</code> / <code>min_payout_coins</code> <strong>只读</strong>，不接受下发修改</td>
+<td>上一版 → 内置 BR 常量</td>
+</tr>
+<tr>
+<td><code>popup_set</code></td>
+<td><code>priority</code> 0–100；<code>group</code> 白名单；<code>trigger.type</code> 6 种；<code>per_session ≤5</code>；<code>template</code> 必须客户端已内置</td>
+<td>上一版 → 内置 3 条兜底（<code>onb_promise</code> / <code>wheel</code> / <code>withdraw_gap</code>）</td>
+</tr>
+<tr>
+<td><code>withdraw_page</code></td>
+<td><code>page_id</code> 必须属于该区域 <code>withdraw_page_set</code></td>
+<td>默认面 <code>wp_br_a</code>，<strong>不允许空白</strong></td>
+</tr>
+</tbody>
+</table>
+<p><code>errors</code> 按分区给码（如 <code>{"popup_set":"50001"}</code>）；一个分区失败不影响其他分区正常返回。客户端兜底顺序统一为：<strong>分区接口值 → 分区磁盘缓存 → 内置默认</strong>，默认值集中在 <code>ConfigDefaults</code>，禁止散落在业务分支。</p>
+<p>生效与清零：日计数类（<code>watch.daily_credit_episodes</code> 等）<strong>次日 00:00 BRT 生效</strong>；邀请名额立即生效。</p>
+<h4>4.1.1 <code>params</code> 分区：key 全清单（<strong>唯一真值</strong>，共 14 个）</h4>
+<blockquote>
+<p>第 16 章只做运营视角汇总与红线，<strong>key 的定义只在这里</strong>。任何业务代码里出现的「3 集 / 200 部 / 90 秒 / 40 集」都必须是从这里读的，不允许写死。</p>
+</blockquote>
+<p>命名与边界：</p>
+<table>
+<thead>
+<tr>
+<th>规则</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>命名</td>
+<td><code>域.功能.字段</code>，全小写 + 下划线；客户端按 key 取值，不依赖顺序</td>
+</tr>
+<tr>
+<td><strong>只放「约束」，不放「钱」</strong></td>
+<td>次数 / 时长 / 比例 / 条数 / 上限 / 开关<strong>可配</strong>；币数 / 汇率 / 档位 / SLA / KYC 强度 / 加速上限<strong>一律不配</strong>（见 16 章红线）</td>
+</tr>
+<tr>
+<td>为什么这么切</td>
+<td>params 是运营随时拧的旋钮；钱一旦能远端改，等于在后台放了一个「改用户余额」的按钮，且要同时对齐触达文案、账本口径、提现承诺三处，改一次错一处就是资损/客诉</td>
+</tr>
+<tr>
+<td>兼容</td>
+<td>老客户端<strong>忽略</strong>不认识的 key；出现未知 key <strong>不拒整包</strong>（拒了就等于新 key 上线瞬间让老版本全部参数回落默认）</td>
+</tr>
+<tr>
+<td>缺失</td>
+<td>客户端 <code>ConfigDefaults</code> 必须与下表逐一对应；缺 key 用默认值，<strong>严禁当 0 处理</strong>（<code>watch.min_valid_ms</code> 缺失读成 0 = 每次心跳都达标，计币爆炸）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A. 观看与计币</strong>（6.1 是唯一计币算法，参数只在这里调）</p>
+<table>
+<thead>
+<tr>
+<th>key</th>
+<th>含义</th>
+<th>类型</th>
+<th>默认</th>
+<th>区间</th>
+<th>生效</th>
+<th>落地</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>watch.heartbeat_sec</code></td>
+<td>心跳间隔</td>
+<td>int</td>
+<td>15</td>
+<td>10–30</td>
+<td>立即</td>
+<td>6.1</td>
+</tr>
+<tr>
+<td><code>watch.min_valid_ms</code></td>
+<td>单集最小有效时长</td>
+<td>int</td>
+<td>90000</td>
+<td>60000–180000</td>
+<td>立即</td>
+<td>6.1</td>
+</tr>
+<tr>
+<td><code>watch.cover_ratio_min</code></td>
+<td>最小有效覆盖率</td>
+<td>number</td>
+<td>0.60</td>
+<td>0.50–0.90</td>
+<td>立即</td>
+<td>6.1</td>
+</tr>
+<tr>
+<td><code>watch.bg_break_sec</code></td>
+<td>切后台中断判定</td>
+<td>int</td>
+<td>5</td>
+<td>3–10</td>
+<td>立即</td>
+<td>6.1</td>
+</tr>
+<tr>
+<td><code>watch.max_speed</code></td>
+<td>计币倍速上限</td>
+<td>number</td>
+<td>1.5</td>
+<td>1.2–2.0</td>
+<td>立即</td>
+<td>6.1</td>
+</tr>
+<tr>
+<td><code>watch.daily_credit_episodes</code></td>
+<td>每日计币集数</td>
+<td>int</td>
+<td>40</td>
+<td>20–60</td>
+<td>次日</td>
+<td>6.1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>B. 任务、签到、转盘</strong></p>
+<table>
+<thead>
+<tr>
+<th>key</th>
+<th>含义</th>
+<th>类型</th>
+<th>默认</th>
+<th>区间</th>
+<th>生效</th>
+<th>落地</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>checkin.makeup_per_week</code></td>
+<td>每周补签次数</td>
+<td>int</td>
+<td>1</td>
+<td>0–2</td>
+<td>立即</td>
+<td>11.2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>C. 新人礼包</strong>（8.8；解冻集数不再等拍板，改为配置项）</p>
+<table>
+<thead>
+<tr>
+<th>key</th>
+<th>含义</th>
+<th>类型</th>
+<th>默认</th>
+<th>区间</th>
+<th>生效</th>
+<th>落地</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gift.newbie.unlock_episodes</code></td>
+<td>解冻所需有效观看集数</td>
+<td>int</td>
+<td>3</td>
+<td>1–10</td>
+<td>立即</td>
+<td>8.8</td>
+</tr>
+<tr>
+<td><code>gift.newbie.claim_window_days</code></td>
+<td>领取有效期</td>
+<td>int</td>
+<td>7</td>
+<td>3–14</td>
+<td>立即</td>
+<td>8.8</td>
+</tr>
+</tbody>
+</table>
+<p><strong>D. 邀请</strong></p>
+<table>
+<thead>
+<tr>
+<th>key</th>
+<th>含义</th>
+<th>类型</th>
+<th>默认</th>
+<th>区间</th>
+<th>生效</th>
+<th>落地</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>invite.bind_window_hours</code></td>
+<td>注册后绑定窗口</td>
+<td>int</td>
+<td>24</td>
+<td>0–72</td>
+<td>立即</td>
+<td>9.3</td>
+</tr>
+<tr>
+<td><code>invite.monthly_cap</code></td>
+<td>每月可邀请人次</td>
+<td>int</td>
+<td>20</td>
+<td>0–50</td>
+<td>立即</td>
+<td>9.1</td>
+</tr>
+<tr>
+<td><code>invite.settle_max</code></td>
+<td>可结算提现邀请人数</td>
+<td>int</td>
+<td>50</td>
+<td>0–200</td>
+<td>立即</td>
+<td>9.1</td>
+</tr>
+<tr>
+<td><code>invite.accel_max_users</code></td>
+<td>加速可用邀请人数</td>
+<td>int</td>
+<td>6</td>
+<td>0–20</td>
+<td>立即</td>
+<td>8.6</td>
+</tr>
+</tbody>
+</table>
+<p><strong>F. 提现进度</strong></p>
+<table>
+<thead>
+<tr>
+<th>key</th>
+<th>含义</th>
+<th>类型</th>
+<th>默认</th>
+<th>区间</th>
+<th>生效</th>
+<th>落地</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>withdraw.poll_after_sec</code></td>
+<td>客户端轮询间隔</td>
+<td>int</td>
+<td>30</td>
+<td>10–60</td>
+<td>立即</td>
+<td>8.6</td>
+</tr>
+</tbody>
+</table>
+<p>加速上限 <code>invite.accel_max_users</code>（默认 6）可调；<code>accel.max_business_days = 12</code> 与 SLA 15/18/24/30 锁死在代码里，不进 params。</p>
+<p><strong>校验（<code>params</code> 分区内部仍整包原子）</strong></p>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>规则</th>
+<th>违反</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>类型</td>
+<td>必须与上表 <code>类型</code> 一致，<code>int</code> 不收 <code>"15"</code></td>
+<td>整分区拒</td>
+</tr>
+<tr>
+<td>区间</td>
+<td>超区间整分区拒（不是截断到边界，截断会让运营以为生效了）</td>
+<td>整分区拒</td>
+</tr>
+<tr>
+<td>未知 key</td>
+<td>忽略 + 打告警指标</td>
+<td><strong>不拒</strong>（新 key 灰度必经）</td>
+</tr>
+<tr>
+<td>缺失 key</td>
+<td>客户端回默认值</td>
+<td>不拒</td>
+</tr>
+<tr>
+<td>发布粒度</td>
+<td>单次变更 ≤20 个 key，超过需二次确认并生成 diff 快照</td>
+<td>后台拦截</td>
+</tr>
+<tr>
+<td>生效时序</td>
+<td>响应里 <code>effective_at</code> 是<strong>整分区一个时刻</strong>；客户端到点才切，收到就切会让「明日生效」变成「立刻生效」</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一条容易踩的规则：门槛类参数按「授予时快照」判定，不按当前配置</strong></p>
+<p><code>gift.newbie.unlock_episodes</code>、<code>invite.accel_max_users</code> 这两个如果按实时配置判定，运营把礼包从 3 集调到 5 集，已经领了礼包、只差 1 集解冻的用户就会<strong>凭空多要 2 集</strong>——用户侧看到的是「昨天说 3 集，今天变 5 集」。正确做法：用户领取礼包时把当时的 <code>unlock_episodes</code> 写进 <code>newbie_gifts.unlock_episodes_snapshot</code>，之后只按快照判；新配置只对<strong>领取之后</strong>的新用户生效。次数/时长/上限类（<code>watch.*</code>）可以实时生效，因为它们不改已承诺的条件。</p>
+<p>客户端唯一正确读法（漏了 <code>ConfigDefaults</code> 里的一条就是线上 0 值）：</p>
+<pre><code class="language-kotlin">object ConfigDefaults {   // 必须与 4.1.1 表格逐条对齐，单测断言 key 数量 = 14
+    const val WATCH_MIN_VALID_MS = 90_000L
+    const val GIFT_UNLOCK_EPISODES = 3
+    const val FAVORITE_LIMIT = 200
+    const val SEARCH_MIN_CHARS = 2
+    const val WITHDRAW_POLL_AFTER_SEC = 30
+    // ... 其余 16 个
+}
+
+val minValidMs = cfg.int(&quot;watch.min_valid_ms&quot;, ConfigDefaults.WATCH_MIN_VALID_MS)
+</code></pre>
+<p>三条禁用写法：① <code>if (state.wheelFree == 3)</code> 当默认值用；② 在业务分支里写 <code>limit = 200</code>；③ 把 <code>params</code> 整个对象当 <code>Map&lt;String, Any&gt;</code> 直接塞进 UI 层（类型丢失，<code>"2"</code> 和 <code>2</code> 会炸）。</p>
+<p><a id="api-4-1-2"></a></p>
+<h4>4.1.2 <code>region</code> 分区（币种 / 汇率 / 渠道 / 首档门槛）</h4>
+<blockquote>
+<p><strong>作用</strong>｜<code>region</code> 分区的字段真值：币种、汇率、内容源、可用渠道、首档门槛。校验失败只影响本分区（<code>errors.region</code>），不连坐其他分区。</p>
+<p><strong>何时调</strong>｜随 4.1 带 <code>parts=region</code> 下发，没有独立请求。</p>
+<p><strong>缺了会怎样</strong>｜区域差异只能靠多包，多区域上线时无法切。</p>
+<p><a href="#ch-0">↑ 回到总览</a></p>
+</blockquote>
+<p><code>parts.region</code> 的完整字段：</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: 0,
+  &quot;data&quot;: {
+    &quot;region_code&quot;: &quot;BR&quot;,
+    &quot;currency&quot;: &quot;BRL&quot;,
+    &quot;fx&quot;: 5.00,
+    &quot;content_source_id&quot;: &quot;src_br_01&quot;,
+    &quot;withdraw_page_set&quot;: [&quot;wp_br_a&quot;, &quot;wp_br_b&quot;],
+    &quot;popup_set&quot;: &quot;br_default&quot;,
+    &quot;copy_pack&quot;: &quot;br_pt&quot;,
+    &quot;channels&quot;: [&quot;pix&quot;, &quot;paypal&quot;],
+    &quot;min_payout_coins&quot;: 50000,
+    &quot;version&quot;: 12
+  }
+}
+</code></pre>
+<ul>
+<li><code>fx</code> 是<strong>发布常量</strong>：接口里有这个字段只为透传给展示层，后台<strong>不提供修改入口</strong>。</li>
+<li><code>min_payout_coins</code> 与账本口径一致，<strong>不允许在此包内改</strong>（本节只读）。</li>
+<li>国家判定：SIM 的 MCC（免权限）→ 服务端 GeoIP → 系统 Locale → <code>default_region</code>，逐级回落，任一步命中即停。</li>
+<li>检出 VPN：<strong>不切区域，只打标</strong> <code>region.vpn=1</code> 随首报送风控，提现走加强 KYC。</li>
+</ul>
+<p><a id="api-4-1-3"></a></p>
+<h4>4.1.3 <code>popup_set</code> 分区（弹窗集）</h4>
+<blockquote>
+<p><strong>作用</strong>｜<code>popup_set</code> 分区的字段真值：哪一批弹窗、各自什么条件、什么模板。校验失败只影响本分区（<code>errors.popup_set</code>）。</p>
+<p><strong>何时调</strong>｜随 4.1 带 <code>parts=popup_set</code> 下发，没有独立请求。</p>
+<p><strong>缺了会怎样</strong>｜弹窗条件改不了，只能靠发版。</p>
+<p><a href="#ch-0">↑ 回到总览</a></p>
+</blockquote>
+<p><code>items</code> 直接放在 <code>parts.popup_set.items</code>；<code>version</code> 独立于 <code>params</code>，改弹窗不影响参数分区。</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: 0,
+  &quot;data&quot;: {
+    &quot;popup_set&quot;: &quot;br_default&quot;,
+    &quot;version&quot;: 41,
+    &quot;items&quot;: [
+      {
+        &quot;id&quot;: &quot;wheel&quot;,
+        &quot;enabled&quot;: true,
+        &quot;trigger&quot;: { &quot;type&quot;: &quot;timer&quot;, &quot;sec&quot;: 30 },
+        &quot;priority&quot;: 70,
+        &quot;group&quot;: &quot;engage&quot;,
+        &quot;conditions&quot;: { &quot;region&quot;: [&quot;BR&quot;], &quot;min_session_sec&quot;: 30, &quot;no_overlay&quot;: true },
+        &quot;limits&quot;: { &quot;per_session&quot;: 3, &quot;per_day&quot;: 5, &quot;cooldown_sec&quot;: 180 },
+        &quot;template&quot;: &quot;wheel_v2&quot;,
+        &quot;copy_pack&quot;: &quot;br_pt&quot;
+      }
+    ]
+  }
+}
+</code></pre>
+<p>校验（整包）：<code>priority</code> 0–100；<code>group</code> 白名单；<code>trigger.type</code> 限 6 种（<code>timer</code> / <code>app_open</code> / <code>wallet_enter</code> / <code>withdraw_fail</code> / <code>episode_completed</code> / <code>click</code>）；<code>limits.per_session ≤5</code>；<code>template</code> 必须是<strong>客户端已内置</strong>的模板 id（不下发任意布局，防配置错=白屏）。</p>
+<p>客户端内置 3 条兜底：<code>onb_promise</code> / <code>wheel</code> / <code>withdraw_gap</code>，配置拉不到时仍能弹。</p>
+<p><strong>6 个弹窗真值表（服务端唯一来源，改动即配置）</strong></p>
+<table>
+<thead>
+<tr>
+<th>popup_id</th>
+<th>触发器</th>
+<th>优先级</th>
+<th>互斥组</th>
+<th>默认频控</th>
+<th>需求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>onb_promise</td>
+<td>app_open</td>
+<td>100</td>
+<td>onboarding</td>
+<td>max_lifetime=1</td>
+<td>BF-01-08</td>
+</tr>
+<tr>
+<td>retain</td>
+<td>shortcut / 设置页</td>
+<td>96</td>
+<td>—</td>
+<td>cooldown=7d（点过卸载后）</td>
+<td>BF-09-07</td>
+</tr>
+<tr>
+<td>withdraw_gap</td>
+<td>withdraw_fail</td>
+<td>95</td>
+<td>wallet</td>
+<td>cooldown=10s，日 ≤3</td>
+<td>BF-06-13</td>
+</tr>
+<tr>
+<td>wallet_intro</td>
+<td>wallet_enter</td>
+<td>90</td>
+<td>wallet</td>
+<td>max_lifetime=1</td>
+<td>BF-06-11</td>
+</tr>
+<tr>
+<td>wheel</td>
+<td>timer(30)</td>
+<td>70</td>
+<td>engage</td>
+<td>per_session=3 · cooldown=180s</td>
+<td>MZ-11-01</td>
+</tr>
+<tr>
+<td>checkin_nudge</td>
+<td>app_open</td>
+<td>40</td>
+<td>engage</td>
+<td>per_day=1，20:00 后</td>
+<td>BF-07-01</td>
+</tr>
+</tbody>
+</table>
+<p><strong>调度规则（客户端本地执行，原 <code>/popup/decision</code> 口径并入）：</strong>触发点命中时（<code>trigger.type</code> 6 种，条件字段 <code>conditions</code> 与运行时状态取交集）按 <code>priority</code> 取最高的一条立即展示；其余入队（队列上限 3，超出丢最低优先级，只写本地日志不外报）；同互斥组同刻只出一个；<code>no_overlay=true</code> 的弹窗在已有浮层时降级延后；频控（<code>limits.per_session</code> / <code>per_day</code> / <code>cooldown_sec</code>）全部由客户端按配置执行，服务端不参与单次决策。</p>
+<p><a id="api-4-1-4"></a></p>
+<h4>4.1.4 <code>withdraw_page</code> 分区（提现页 A/B）</h4>
+<blockquote>
+<p><strong>作用</strong>｜<code>withdraw_page</code> 分区的字段真值：提现页 A/B 的页面版本与分桶。校验失败只影响本分区（<code>errors.withdraw_page</code>）。</p>
+<p><strong>何时调</strong>｜随 4.1 带 <code>parts=withdraw_page</code> 下发（必须带 <code>device_id</code>），没有独立请求。</p>
+<p><strong>缺了会怎样</strong>｜提现页无法做 A/B，转化优化只能拍脑袋。</p>
+<p><a href="#ch-0">↑ 回到总览</a></p>
+</blockquote>
+<pre><code class="language-json">{ &quot;code&quot;: 0, &quot;data&quot;: { &quot;page_id&quot;: &quot;wp_br_b&quot;, &quot;bucket&quot;: 78, &quot;expires_at&quot;: 1765497600000 } }
+</code></pre>
+<ul>
+<li><code>bucket = hash(device_id + exp_id) % 100</code>，<strong>服务端算并下发 <code>page_id</code></strong>；客户端不本地随机（否则同一用户会看到两套金额解释不了的页）。</li>
+<li>同一设备 30 天内不换桶；实验结束自动回落默认面。</li>
+<li><strong>分配时机</strong>：首次进提现页时用 <code>GET /v1/config?parts=withdraw_page</code> 拿 <code>page_id</code> 并落盘 30 天。冷启 <code>bootstrap</code> 里也带一份，但<strong>每次打开提现页仍要按 <code>expires_at</code> 做一次分区刷新</strong>——过期或实验下线时服务端会返回新面。</li>
+<li><strong>实验下线后必须接受覆盖</strong>：区域只留一个 <code>page_id</code> 时，分区照常下发，客户端不许拿旧 bucket 继续渲染，否则实验结束后还有一半用户在旧页面。</li>
+<li>两面<strong>只差呈现</strong>，金额/门槛/汇率/SLA/拒绝原因码/KYC 要素必须<strong>逐字一致</strong>（自测按字符串 diff=0 校验）。</li>
+</ul>
+<hr>
+<h3 id="api-4-2">4.2 <code>GET /v1/bootstrap</code>（冷启聚合，推荐）</h3>
+<blockquote>
+<p><strong>作用</strong>｜冷启把配置 / 用户 / 钱包 / 任务 / 未读压成<strong>一个</strong>请求，弱网首屏不用逐个等。</p>
+<p><strong>何时调</strong>｜冷启第一条请求；已有缓存时带 <code>If-None-Match</code>，未变更回 304。</p>
+<p><strong>缺了会怎样</strong>｜冷启要发 7 个请求，首屏白屏时间成倍增加。</p>
+<p><a href="#ch-0">↑ 回到总览</a></p>
+</blockquote>
+<p>冷启如果按 4.1 的四个分区 + <code>/me</code> + <code>/wallet</code> + <code>/tasks</code> 逐个发，是 <strong>7 个请求</strong>，弱网下首屏会明显变慢。4.1 把三个配置接口并进来后已经压到 4 个，再套本聚合接口就是 <strong>1 个</strong>：</p>
+<p><strong>请求参数</strong></p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>位置</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>app_version</code></td>
+<td>query</td>
+<td>string</td>
+<td>否</td>
+<td>参与配置层级匹配</td>
+</tr>
+<tr>
+<td><code>parts</code></td>
+<td>query</td>
+<td>string</td>
+<td>否</td>
+<td><code>all</code>（默认）或逗号分隔的分区名</td>
+</tr>
+<tr>
+<td><code>device_id</code></td>
+<td>query</td>
+<td>string</td>
+<td>条件</td>
+<td>含 <code>withdraw_page</code> 时必填</td>
+</tr>
+<tr>
+<td><code>If-None-Match</code></td>
+<td>header</td>
+<td>string</td>
+<td>否</td>
+<td>上次的 <code>etag</code>；未变更返回 <strong>304</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>响应 <code>data</code> 字段</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必返</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>etag</code></td>
+<td>string</td>
+<td>是</td>
+<td><code>b_{params}_{region}_{popup}_{wp}</code>，四分区 version 拼接；任一分区变更即变</td>
+</tr>
+<tr>
+<td><code>server_time</code></td>
+<td>long</td>
+<td>是</td>
+<td>服务端时间（UTC ms）</td>
+</tr>
+<tr>
+<td><code>config.parts</code></td>
+<td>object</td>
+<td>是</td>
+<td>与 4.1 的分区结构<strong>逐字段一致</strong>，客户端复用同一解析器</td>
+</tr>
+<tr>
+<td><code>config.errors</code></td>
+<td>object</td>
+<td>是</td>
+<td>分区级错误码，如 <code>{"popup_set":"42200"}</code>；成功为空对象</td>
+</tr>
+<tr>
+<td><code>me</code></td>
+<td>object</td>
+<td>否</td>
+<td>5.4 的<strong>精简子集</strong>（<code>user_id</code> / <code>is_guest</code> / <code>segments</code>）；失败为 <code>null</code></td>
+</tr>
+<tr>
+<td><code>wallet</code></td>
+<td>object</td>
+<td>否</td>
+<td>8.1 的精简子集（<code>available_balance</code> / <code>display</code> / <code>stale</code>）；失败为 <code>null</code></td>
+</tr>
+<tr>
+<td><code>wallet.stale</code></td>
+<td>boolean</td>
+<td>否</td>
+<td><code>true</code> = 缓存值，<strong>提现页必须重拉 8.1 实时值</strong></td>
+</tr>
+<tr>
+<td><code>tasks</code></td>
+<td>object</td>
+<td>否</td>
+<td><code>checkin.streak</code> / <code>checkin.today_claimed</code> / <code>claimable</code>（可领任务数）</td>
+</tr>
+<tr>
+<td><code>unread</code></td>
+<td>object</td>
+<td>否</td>
+<td><code>withdraw_in_progress</code>（在途单数）/ <code>gift_pending</code>（待领礼包）</td>
+</tr>
+<tr>
+<td><code>errors</code></td>
+<td>object</td>
+<td>是</td>
+<td>顶层子块错误，如 <code>{"config":"50001"}</code>；某块失败不影响其他块</td>
+</tr>
+</tbody>
+</table>
+<pre><code>GET /v1/bootstrap?app_version=1.0.3&amp;parts=all
+If-None-Match: &quot;b_42_1762900000&quot;
+</code></pre>
+<pre><code class="language-json">{ &quot;code&quot;: 0, &quot;data&quot;: {
+  &quot;etag&quot;: &quot;b_43_12_7_3&quot;,
+  &quot;server_time&quot;: 1762905600000,
+  &quot;config&quot;: { &quot;parts&quot;: {
+    &quot;params&quot;: { &quot;version&quot;: 43, &quot;values&quot;: { &quot;watch.min_valid_ms&quot;: 90000, &quot;invite.settle_max&quot;: 50 } },
+    &quot;region&quot;: { &quot;version&quot;: 12, &quot;region_code&quot;: &quot;BR&quot;, &quot;currency&quot;: &quot;BRL&quot;, &quot;fx&quot;: 5.00, &quot;min_payout_coins&quot;: 50000 },
+    &quot;popup_set&quot;: { &quot;version&quot;: 7, &quot;set_id&quot;: &quot;br_default&quot;, &quot;items&quot;: [] },
+    &quot;withdraw_page&quot;: { &quot;version&quot;: 3, &quot;bucket&quot;: 78, &quot;page_id&quot;: &quot;wp_br_b&quot; }
+  }, &quot;errors&quot;: {} },
+  &quot;me&quot;: { &quot;user_id&quot;: 1000123, &quot;is_guest&quot;: true, &quot;segments&quot;: [&quot;new_user&quot;] },
+  &quot;wallet&quot;: { &quot;available_balance&quot;: 42000, &quot;display&quot;: { &quot;available&quot;: &quot;R$ 4,20&quot; } },
+  &quot;tasks&quot;: { &quot;checkin&quot;: { &quot;streak&quot;: 3, &quot;today_claimed&quot;: false }, &quot;claimable&quot;: 1 },
+  &quot;unread&quot;: { &quot;withdraw_in_progress&quot;: 0, &quot;gift_pending&quot;: 0 }
+} }
+</code></pre>
+<p>规则：</p>
+<ul>
+<li><strong>一次请求拿到首屏需要的全部状态</strong>；<code>config.parts</code> 可按需裁剪，非冷启的局部刷新直接调 <code>GET /v1/config?parts=popup_set&amp;v_popup_set=7</code>，不必走 bootstrap。</li>
+<li>支持 <code>ETag</code> + <code>If-None-Match</code>，未变更返回 <strong>304</strong>（body 为空），省流量也省电量。<code>etag</code> 由各分区 version 拼成（<code>b_{params}_{region}_{popup}_{wp}</code>），任一分区变更即整体失效。</li>
+<li><code>config.parts</code> 各分区与 <code>GET /v1/config</code> 的返回<strong>逐字段一致</strong>，客户端复用同一套解析器；聚合接口不能有私有字段。</li>
+<li>任一子块失败<strong>不影响其他子块</strong>：失败块返回 <code>null</code> 并在顶层 <code>errors</code> 给 <code>{ "config": "50001" }</code>；<code>config</code> 内部再按分区给码（<code>config.errors.popup_set</code>）。客户端对失败块走本地缓存兜底，不整包失败。</li>
+<li><code>/wallet</code> 允许在 <code>bootstrap</code> 里带缓存值（<code>stale: true</code>），但<strong>提现页必须重新拉 8.1 的实时值</strong>，不能用冷启快照做资金操作。</li>
+</ul>
+<hr>
+<h2 id="ch-5">5. 登录与用户信息接口</h2>
+<p>登录只有两条入口：<strong>先游客、后可选 Google 绑定</strong>。<strong>不做手机号、不做邮箱密码</strong>——BR 短信单价约 R$0,03–0,05/条，日活上万后是一笔持续成本，且与「看剧攒币」场景不匹配；也没有 Apple 登录（只做 Android 单端）。</p>
+<pre><code>冷启 ──▶ POST /v1/auth/anonymous（必有，换匿名 token）
+              │
+              ├─ 用户不登录 ──▶ 全功能可用，但**不可提现**（40301）
+              │
+              └─ 用户点「Entrar com Google」──▶ POST /v1/auth/google
+                        │
+                        ├─ 新账号 ──▶ 换正式 token，游客余额 MERGE 并入
+                        └─ 已存在 ──▶ 换正式 token，两账本按规则合并
+</code></pre>
+<p><strong>为什么先游客</strong>：安装即用、零门槛进内容，是这类 App 的核心转化设计；把登录墙放在提现前，符合「先给价值再要身份」。</p>
+<h3 id="api-5-1">5.1 <code>POST /v1/auth/anonymous</code>（游客登录）</h3>
+<blockquote>
+<p><strong>作用</strong>｜游客身份落库并换 token，让用户不登录也能看剧、攒币。</p>
+<p><strong>何时调</strong>｜安装后首次冷启；token 丢失且 refresh 也失效时。</p>
+<p><strong>缺了会怎样</strong>｜用户必须先登录才有内容，转化断在第一步。</p>
+<p><a href="#ch-0">↑ 回到总览</a></p>
+</blockquote>
+<p>冷启第一次请求，<strong>不需要任何已有 token</strong>。</p>
+<p><strong>请求参数</strong>（<code>application/json</code>）</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>device_id</code></td>
+<td>string</td>
+<td>是</td>
+<td>安装级 UUID，卸载重装会变；服务端按它做设备维度频控与防刷</td>
+</tr>
+<tr>
+<td><code>app_id</code></td>
+<td>string</td>
+<td>是</td>
+<td><code>cinecoin_br</code>（多 APP 预留，不写死）</td>
+</tr>
+<tr>
+<td><code>app_version</code></td>
+<td>string</td>
+<td>是</td>
+<td><code>1.0.3 (103)</code></td>
+</tr>
+<tr>
+<td><code>os</code> / <code>os_version</code></td>
+<td>string</td>
+<td>是</td>
+<td><code>android</code> / <code>16</code></td>
+</tr>
+<tr>
+<td><code>region</code></td>
+<td>string</td>
+<td>否</td>
+<td>客户端上报；服务端以 SIM + GeoIP 为准，冲突时用服务端值并在响应回传</td>
+</tr>
+<tr>
+<td><code>media_source</code></td>
+<td>string</td>
+<td>否</td>
+<td>归因来源（<code>organic</code> / <code>facebook</code> / <code>googleadwords</code>…），首启由 MMP SDK 给</td>
+</tr>
+<tr>
+<td><code>install_id</code></td>
+<td>string</td>
+<td>否</td>
+<td>归因归因 ID，与 <code>device_id</code> 分开，便于卸载重装重归因</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-json">// req
+{ &quot;device_id&quot;: &quot;9f2c41a7-...&quot;, &quot;app_id&quot;: &quot;cinecoin_br&quot;, &quot;app_version&quot;: &quot;1.0.3 (103)&quot;,
+  &quot;os&quot;: &quot;android&quot;, &quot;os_version&quot;: &quot;16&quot;, &quot;region&quot;: &quot;BR&quot;, &quot;media_source&quot;: &quot;organic&quot; }
+
+// resp
+{ &quot;code&quot;: 0, &quot;data&quot;: {
+  &quot;user_id&quot;: 1000123,
+  &quot;token&quot;: &quot;eyJhbGciOi...&quot;,
+  &quot;expires_at&quot;: 1765497600000,
+  &quot;refresh_token&quot;: &quot;rt_7f3c...&quot;,
+  &quot;is_guest&quot;: true,
+  &quot;region&quot;: &quot;BR&quot;,
+  &quot;server_time&quot;: 1762905000000,
+  &quot;new_user&quot;: true
+} }
+</code></pre>
+<p><strong>响应 <code>data</code> 字段</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必返</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>user_id</code></td>
+<td>long</td>
+<td>是</td>
+<td>账号主键，后续所有请求由 token 解析，<strong>客户端不需要回传</strong></td>
+</tr>
+<tr>
+<td><code>token</code></td>
+<td>string</td>
+<td>是</td>
+<td>Bearer token，<strong>TTL 30 天</strong>，到期前 7 天客户端静默续期（5.3）</td>
+</tr>
+<tr>
+<td><code>refresh_token</code></td>
+<td>string</td>
+<td>是</td>
+<td>换 token 用，TTL 90 天，只存 Keystore，不进日志</td>
+</tr>
+<tr>
+<td><code>expires_at</code></td>
+<td>long</td>
+<td>是</td>
+<td><code>token</code> 过期的 UTC 毫秒时间戳</td>
+</tr>
+<tr>
+<td><code>is_guest</code></td>
+<td>boolean</td>
+<td>是</td>
+<td><code>true</code> = 游客，提现被拦</td>
+</tr>
+<tr>
+<td><code>region</code></td>
+<td>string</td>
+<td>是</td>
+<td>服务端最终判定的区域（与请求冲突时以此为准）</td>
+</tr>
+<tr>
+<td><code>new_user</code></td>
+<td>boolean</td>
+<td>是</td>
+<td><code>true</code> 表示本次是新建，客户端据此走新人礼包 / 首开承诺链</td>
+</tr>
+<tr>
+<td><code>server_time</code></td>
+<td>long</td>
+<td>是</td>
+<td>服务端 UTC 毫秒，客户端用它校正本地时钟（提现倒计时、签到日界都依赖）</td>
+</tr>
+</tbody>
+</table>
+<p>规则：</p>
+<ul>
+<li><strong>同一 <code>device_id</code> 重复调用返回同一个 <code>user_id</code></strong>（幂等），不新建账号、不重置进度；只有 token 会刷新。</li>
+<li><code>device_id</code> 已绑定 Google 账号时，仍返回该账号的 <code>user_id</code> 且 <code>is_guest=false</code>，客户端直接进已登录态（不需要重新点 Google）。</li>
+<li>服务端以 <code>device_id</code> 做<strong>单设备单账号</strong>约束（BF-08-01：1 设备 1 账号），同设备换号登录视为新账号，不与旧账号共享余额与邀请关系。</li>
+<li>失败不阻塞启动：拿不到 token 时客户端进「受限模式」——可播缓存内容、不计数。</li>
+</ul>
+<h3 id="api-5-2">5.2 <code>POST /v1/auth/google</code>（Google 登录 / 绑定）</h3>
+<blockquote>
+<p><strong>作用</strong>｜Google 登录 / 绑定，并把游客账本 <strong>MERGE</strong> 进正式账号（游客攒的币不丢）。</p>
+<p><strong>何时调</strong>｜用户点「Entrar com Google」。</p>
+<p><strong>缺了会怎样</strong>｜游客币永远提不出来（提现要求正式账号），等于白干。</p>
+<p><a href="#ch-0">↑ 回到总览</a></p>
+</blockquote>
+<pre><code class="language-json">// req
+{ &quot;id_token&quot;: &quot;eyJhbGciOi...&quot;, &quot;device_id&quot;: &quot;9f2c41a7-...&quot;, &quot;nonce&quot;: &quot;n_8f21c&quot; }
+</code></pre>
+<p><strong>请求参数</strong>（<code>application/json</code>）</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id_token</code></td>
+<td>string</td>
+<td>是</td>
+<td>Google Sign-In 返回的 <strong>ID Token（JWT）</strong>，不是 access_token；Android 端用 <code>GoogleSignIn</code> + <code>requestIdToken(webClientId)</code> 取。长度约 800–1200 字符，禁止截断</td>
+</tr>
+<tr>
+<td><code>device_id</code></td>
+<td>string</td>
+<td>是</td>
+<td>必须与游客 token 的 <code>device_id</code> 一致，服务端据此找到待合并的游客账本</td>
+</tr>
+<tr>
+<td><code>nonce</code></td>
+<td>string</td>
+<td>是</td>
+<td>客户端生成、参与 Google 签名的 nonce，服务端校验防重放（Redis 5min 去重）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>服务端校验顺序（一条不过就拒，不回部分成功）</strong></p>
+<ol>
+<li>用 Google 公钥验签（JWKS，缓存 24h）；</li>
+<li><code>aud</code> 必须等于本项目 Web Client ID，<code>iss ∈ {accounts.google.com, https://accounts.google.com}</code>；</li>
+<li><code>exp</code> 未过期、<code>iat</code> 与服务端时间差 ≤300s；</li>
+<li><code>nonce</code> 与本次会话一致且未被使用过（Redis 5min 去重）；</li>
+<li>取 <code>sub</code> 作为 Google 账号主键（<strong>不用 email</strong>，email 可变）。</li>
+</ol>
+<pre><code class="language-json">// resp（新账号 / 首次绑定）
+{ &quot;code&quot;: 0, &quot;data&quot;: {
+  &quot;user_id&quot;: 1000123, &quot;token&quot;: &quot;eyJ...&quot;, &quot;refresh_token&quot;: &quot;rt_...&quot;,
+  &quot;expires_at&quot;: 1765497600000, &quot;is_guest&quot;: false,
+  &quot;merged&quot;: true,
+  &quot;merge&quot;: { &quot;guest_balance&quot;: 42000, &quot;merged_coins&quot;: 42000, &quot;skipped&quot;: false },
+  &quot;account&quot;: { &quot;nickname&quot;: &quot;Maria S.&quot;, &quot;email_masked&quot;: &quot;m***@gmail.com&quot;, &quot;avatar_url&quot;: &quot;https://...&quot; }
+} }
+</code></pre>
+<p><strong>响应 <code>data</code> 字段</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必返</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>user_id</code></td>
+<td>long</td>
+<td>是</td>
+<td>正式账号主键（游客账本已并入此 ID）</td>
+</tr>
+<tr>
+<td><code>token</code></td>
+<td>string</td>
+<td>是</td>
+<td>新 token，同 5.1</td>
+</tr>
+<tr>
+<td><code>refresh_token</code></td>
+<td>string</td>
+<td>是</td>
+<td>新 refresh token</td>
+</tr>
+<tr>
+<td><code>expires_at</code></td>
+<td>long</td>
+<td>是</td>
+<td>过期时间（UTC ms）</td>
+</tr>
+<tr>
+<td><code>is_guest</code></td>
+<td>boolean</td>
+<td>是</td>
+<td>恒为 <code>false</code></td>
+</tr>
+<tr>
+<td><code>merged</code></td>
+<td>boolean</td>
+<td>是</td>
+<td>本次是否发生了游客账本合并</td>
+</tr>
+<tr>
+<td><code>merge.guest_balance</code></td>
+<td>long</td>
+<td>否</td>
+<td>合并前游客 <code>SETTLED</code> 余额；<code>merged=false</code> 时为 <code>null</code></td>
+</tr>
+<tr>
+<td><code>merge.merged_coins</code></td>
+<td>long</td>
+<td>否</td>
+<td>实际并入的币数（= <code>guest_balance</code>，<code>MERGE</code> 流水 <code>delta</code>）</td>
+</tr>
+<tr>
+<td><code>merge.skipped</code></td>
+<td>boolean</td>
+<td>是</td>
+<td><code>true</code> = 该设备已合并过，本次跳过（幂等命中，不重复加币）</td>
+</tr>
+<tr>
+<td><code>account.nickname</code></td>
+<td>string</td>
+<td>否</td>
+<td>Google 显示名，可能为 <code>null</code></td>
+</tr>
+<tr>
+<td><code>account.email_masked</code></td>
+<td>string</td>
+<td>否</td>
+<td>脱敏邮箱，<strong>服务端只下发掩码，不下发明文</strong></td>
+</tr>
+<tr>
+<td><code>account.avatar_url</code></td>
+<td>string</td>
+<td>否</td>
+<td>头像直链，可能为 <code>null</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>分支行为</strong></p>
+<table>
+<thead>
+<tr>
+<th>分支</th>
+<th>返回</th>
+<th>客户端动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>游客首次绑定（常见）</td>
+<td><code>merged=true</code>，<code>merge_*</code> 有值</td>
+<td>提示「Saldo transferido」，刷新 <code>/wallet</code></td>
+</tr>
+<tr>
+<td>已有账号、本次设备无游客余额</td>
+<td><code>merged=false</code></td>
+<td>直接进已登录态</td>
+</tr>
+<tr>
+<td>已有账号、本设备也有游客余额</td>
+<td><code>merged=true</code>，两账本合并</td>
+<td>同首绑</td>
+</tr>
+<tr>
+<td><code>id_token</code> 无效/过期/<code>aud</code> 不符</td>
+<td><code>40110 GOOGLE_TOKEN_INVALID</code></td>
+<td>留在游客态，提示重试，<strong>不清本地数据</strong></td>
+</tr>
+<tr>
+<td>Google <code>sub</code> 已绑到别的 <code>device_id</code> 且该设备仍活跃</td>
+<td><code>40911 ACCOUNT_BOUND_OTHER_DEVICE</code></td>
+<td>提示「Conta já vinculada a outro aparelho」，给客服入口</td>
+</tr>
+<tr>
+<td>用户取消 Google 授权</td>
+<td>客户端不发请求</td>
+<td>静默留在游客态，下次可再点</td>
+</tr>
+</tbody>
+</table>
+<p><strong>账本合并规则（合并只做一次，写 <code>MERGE</code> 流水）</strong></p>
+<ul>
+<li><code>delta = guest_balance</code>，<code>ref_id = session_id</code>，<code>idempotency_key = merge:{user_id}:{device_id}</code> —— 同一设备重复登录不重复合并。</li>
+<li>只合并 <code>SETTLED</code> 余额；游客态下的 <code>PENDING</code>（首开承诺 200.000 未转正）<strong>随之迁移但保留原到期条件</strong>，不因登录提前转正。</li>
+<li>邀请关系<strong>不合并</strong>：游客态绑定过的邀请码随账号保留，但同一 <code>device_id</code> 上的第二个账号不得再绑（BF-08-01 反刷）。</li>
+</ul>
+<h3 id="api-5-3">5.3 <code>POST /v1/auth/refresh</code></h3>
+<blockquote>
+<p><strong>作用</strong>｜access token 快到期时换新的，静默续期，不打断用户操作。</p>
+<p><strong>何时调</strong>｜收到 401，或距过期不足 7 天。</p>
+<p><strong>缺了会怎样</strong>｜用户每 30 天被踢回游客态，账本上下文全丢。</p>
+<p><a href="#ch-0">↑ 回到总览</a></p>
+</blockquote>
+<p><strong>请求参数</strong>（<code>application/json</code>）</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>refresh_token</code></td>
+<td>string</td>
+<td>是</td>
+<td>5.1 / 5.2 返回的 refresh token；<strong>每次刷新后旧的立即失效</strong></td>
+</tr>
+<tr>
+<td><code>device_id</code></td>
+<td>string</td>
+<td>是</td>
+<td>与签发时一致；不一致直接 <code>40101</code>（防 token 被拷到别的设备用）</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-json">// req
+{ &quot;refresh_token&quot;: &quot;rt_7f3c...&quot;, &quot;device_id&quot;: &quot;9f2c41a7-...&quot; }
+// resp
+{ &quot;code&quot;: 0, &quot;data&quot;: { &quot;token&quot;: &quot;eyJ...&quot;, &quot;expires_at&quot;: 1768089600000, &quot;refresh_token&quot;: &quot;rt_9a11...&quot; } }
+</code></pre>
+<p><strong>响应 <code>data</code> 字段</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必返</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>token</code></td>
+<td>string</td>
+<td>是</td>
+<td>新的 access token，TTL 30 天</td>
+</tr>
+<tr>
+<td><code>refresh_token</code></td>
+<td>string</td>
+<td>是</td>
+<td><strong>新的</strong> refresh token（旧的已作废，客户端必须覆盖存）</td>
+</tr>
+<tr>
+<td><code>expires_at</code></td>
+<td>long</td>
+<td>是</td>
+<td>新 access token 过期时间（UTC ms）</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>refresh_token</code> <strong>轮换</strong>：每次刷新返回新值，旧的立即失效（防截获重放）。</li>
+<li><code>40101</code> token 失效时客户端先走这里；刷新也失败 → 重新 anonymous（游客）/ 引导重新 Google 登录（已登录）。</li>
+<li>已登录账号刷新失败<strong>不得静默降级为游客</strong>，否则余额会「消失」，必须明确提示重新登录。</li>
+</ul>
+<h3 id="api-5-4">5.4 <code>GET /v1/me</code>（获取用户信息）</h3>
+<blockquote>
+<p><strong>作用</strong>｜取当前用户的身份、邀请码、KYC、分层、今日计数。Perfil 页与提现前置判断都靠它。</p>
+<p><strong>何时调</strong>｜进 Perfil 页、进提现页前、需要判断 KYC / 分层时。</p>
+<p><strong>缺了会怎样</strong>｜客户端只能拿本地缓存猜 KYC 状态，提现按钮会误置灰或误可点。</p>
+<p><a href="#ch-0">↑ 回到总览</a></p>
+</blockquote>
+<pre><code class="language-json">{ &quot;code&quot;: 0, &quot;data&quot;: {
+  &quot;user_id&quot;: 1000123,
+  &quot;is_guest&quot;: true,
+  &quot;login_type&quot;: &quot;guest&quot;,
+  &quot;nickname&quot;: &quot;Convidado&quot;,
+  &quot;avatar_url&quot;: null,
+  &quot;email_masked&quot;: null,
+  &quot;invite_code&quot;: &quot;K7F2Q9&quot;,
+  &quot;language&quot;: &quot;pt-BR&quot;,
+  &quot;region&quot;: &quot;BR&quot;,
+  &quot;segments&quot;: [&quot;new_user&quot;, &quot;not_withdrawn&quot;],
+  &quot;registered_at&quot;: 1762819200000,
+  &quot;active_days_7d&quot;: 3,
+  &quot;episodes_watched_total&quot;: 27,
+  &quot;episodes_watched_today&quot;: 6,
+
+  &quot;has_withdrawn&quot;: false,
+  &quot;kyc&quot;: { &quot;level&quot;: 1, &quot;pix_bound&quot;: true, &quot;cpf_last4&quot;: &quot;4471&quot; },
+  &quot;notification&quot;: { &quot;opt_in&quot;: false, &quot;asked_at&quot;: null },
+  &quot;risk_flag&quot;: { &quot;level&quot;: 0, &quot;vpn&quot;: 0 }
+} }
+</code></pre>
+<p><strong>请求参数</strong>：无（仅 <code>Authorization</code> 头）。</p>
+<p><strong>响应 <code>data</code> 字段</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必返</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>user_id</code></td>
+<td>long</td>
+<td>是</td>
+<td>账号主键</td>
+</tr>
+<tr>
+<td><code>is_guest</code></td>
+<td>boolean</td>
+<td>是</td>
+<td>是否游客</td>
+</tr>
+<tr>
+<td><code>login_type</code></td>
+<td>enum</td>
+<td>是</td>
+<td><code>guest</code> / <code>google</code>。决定 Perfil 页显示「Entrar」还是账号卡</td>
+</tr>
+<tr>
+<td><code>nickname</code></td>
+<td>string</td>
+<td>是</td>
+<td>游客恒为 <code>Convidado</code>；Google 账号取 displayName，可能为空串</td>
+</tr>
+<tr>
+<td><code>avatar_url</code></td>
+<td>string（可空）</td>
+<td>否</td>
+<td>头像直链，游客为 <code>null</code></td>
+</tr>
+<tr>
+<td><code>email_masked</code></td>
+<td>string（可空）</td>
+<td>否</td>
+<td>脱敏邮箱（<code>m***@gmail.com</code>），游客为 <code>null</code></td>
+</tr>
+<tr>
+<td><code>invite_code</code></td>
+<td>string</td>
+<td>是</td>
+<td><strong>6 位</strong>邀请码（BF-08-01）；服务端生成、终身不变；<code>/v1/invite/info</code> 会再返回一次带分享文案的版本</td>
+</tr>
+<tr>
+<td><code>language</code></td>
+<td>string</td>
+<td>是</td>
+<td>当前界面语言（<code>pt-BR</code> / <code>zh-CN</code>），只影响文案，不影响币种</td>
+</tr>
+<tr>
+<td><code>region</code></td>
+<td>string</td>
+<td>是</td>
+<td>账号区域（<code>BR</code>）</td>
+</tr>
+<tr>
+<td><code>segments</code></td>
+<td>string[]</td>
+<td>是</td>
+<td>服务端算好的分层，如 <code>["new_user","not_withdrawn"]</code>。客户端只读不传，禁止用本地规则覆盖</td>
+</tr>
+<tr>
+<td><code>registered_at</code></td>
+<td>long</td>
+<td>是</td>
+<td>注册时间（UTC ms）</td>
+</tr>
+<tr>
+<td><code>active_days_7d</code></td>
+<td>int</td>
+<td>是</td>
+<td>近 7 天活跃天数，用于「连续使用」类弹窗条件</td>
+</tr>
+<tr>
+<td><code>episodes_watched_total</code></td>
+<td>int</td>
+<td>是</td>
+<td>累计有效观看集数（<strong>只算计币的集</strong>，不是播放次数）</td>
+</tr>
+<tr>
+<td><code>episodes_watched_today</code></td>
+<td>int</td>
+<td>是</td>
+<td>今日有效集数，与 <code>watch.daily_credit_episodes</code>（40）配合判断是否已达上限</td>
+</tr>
+<tr>
+<td><code>has_withdrawn</code></td>
+<td>boolean</td>
+<td>是</td>
+<td>是否成功提现过（首次提现要走 KYC 补全流程）</td>
+</tr>
+<tr>
+<td><code>kyc.level</code></td>
+<td>int</td>
+<td>是</td>
+<td><code>0</code> 未认证 / <code>1</code> PIX 已绑 / <code>2</code> 完整 KYC</td>
+</tr>
+<tr>
+<td><code>kyc.pix_bound</code></td>
+<td>boolean</td>
+<td>是</td>
+<td><code>false</code> 时提现按钮置灰（BF-06-03）</td>
+</tr>
+<tr>
+<td><code>kyc.cpf_last4</code></td>
+<td>string（可空）</td>
+<td>否</td>
+<td>CPF 后 4 位，仅用于展示</td>
+</tr>
+<tr>
+<td><code>risk_flag.level</code></td>
+<td>int</td>
+<td>是</td>
+<td>风控等级，<code>&gt;0</code> 时提现进人工审核。<strong>客户端不得据此改动 UI 之外的逻辑</strong></td>
+</tr>
+<tr>
+<td><code>risk_flag.vpn</code></td>
+<td>int</td>
+<td>是</td>
+<td>是否检测到 VPN（0/1），仅用于风控，不提示用户</td>
+</tr>
+</tbody>
+</table>
+<p><strong>余额绝不出现在这里</strong> —— <code>/v1/me</code> 只放身份与行为状态，钱只从 <code>/v1/wallet</code>（8.1）读。这是防止「两处余额不一致」的硬约束。</p>
+<h3 id="api-5-5">5.5 <code>POST /v1/auth/logout</code></h3>
+<blockquote>
+<p><strong>作用</strong>｜撤销当前 token，回到游客态。<strong>不删账本</strong>。</p>
+<p><strong>何时调</strong>｜用户点「Sair」。</p>
+<p><strong>缺了会怎样</strong>｜换账号时旧 token 仍有效，共用设备上等于隐身登录。</p>
+<p><a href="#ch-0">↑ 回到总览</a></p>
+</blockquote>
+<p><strong>请求参数</strong>：无 body。仅需 <code>Authorization: Bearer {token}</code>。</p>
+<p><strong>响应 <code>data</code> 字段</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必返</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>logged_out</code></td>
+<td>boolean</td>
+<td>是</td>
+<td>恒为 <code>true</code>；<code>false</code> 只在 token 已失效且无需撤销时出现（客户端按成功处理）</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-json">{ &quot;code&quot;: 0, &quot;data&quot;: { &quot;logged_out&quot;: true } }
+</code></pre>
+<ul>
+<li>撤销当前 <code>refresh_token</code>，清服务端会话；客户端清 token 后<strong>立即重新 anonymous</strong>，回到游客态进内容。</li>
+<li>退出登录<strong>不删除</strong>账本与解锁记录（重登回到原账号）。</li>
+<li>游客退出 = 清本地 token，下次冷启生成新 <code>user_id</code>（余额随之清空，需二次确认弹窗，<code>OPEN-21</code>）。</li>
+</ul>
+<h3 id="api-5-6">5.6 <code>DELETE /v1/account</code>（注销账号，BF-03-05）</h3>
+<blockquote>
+<p><strong>作用</strong>｜注销账号（LGPD 删除权），进 7 天冷静期，到期清账本。</p>
+<p><strong>何时调</strong>｜设置页「Excluir conta」二次确认（输入 <code>EXCLUIR</code>）后。</p>
+<p><strong>缺了会怎样</strong>｜Play 上架审核直接卡住——商店要求应用内可注销。</p>
+<p><a href="#ch-0">↑ 回到总览</a></p>
+</blockquote>
+<p>LGPD（巴西）要求「删除权」，Play 商店也要求应用内提供注销入口。这条<strong>不是可选项</strong>，没有它上架审核会卡。</p>
+<p><strong>请求参数</strong>（<code>application/json</code>）</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>reason</code></td>
+<td>enum</td>
+<td>否</td>
+<td><code>nao_uso</code> / <code>muitos_anuncios</code> / <code>pouco_ganho</code> / <code>outro</code>；仅用于统计，不回显</td>
+</tr>
+<tr>
+<td><code>confirm</code></td>
+<td>string</td>
+<td>是</td>
+<td><strong>必须字面量 <code>EXCLUIR</code>（全大写）</strong>，少一个字母即 <code>42203</code>，防误触</td>
+</tr>
+</tbody>
+</table>
+<p><strong>响应 <code>data</code> 字段</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必返</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>deleted</code></td>
+<td>boolean</td>
+<td>是</td>
+<td><code>true</code> = 已进入 7 天冷静期（<strong>不是立即删完</strong>）</td>
+</tr>
+<tr>
+<td><code>grace_until</code></td>
+<td>long</td>
+<td>是</td>
+<td>冷静期结束时间（UTC ms），客户端据此显示「Conta será excluída em X dias」</td>
+</tr>
+<tr>
+<td><code>ledger_cleared</code></td>
+<td>boolean</td>
+<td>是</td>
+<td>恒为 <code>false</code>（冷静期内不动账本，到期才清零）；保留字段供前端判断是否需要额外提示</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-json">DELETE /v1/account   { &quot;reason&quot;: &quot;nao_uso&quot;, &quot;confirm&quot;: &quot;EXCLUIR&quot; }
+→ { &quot;code&quot;: 0, &quot;data&quot;: { &quot;deleted&quot;: true, &quot;grace_until&quot;: 1763510400000, &quot;ledger_cleared&quot;: false } }
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>规则</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>前置</td>
+<td>必须正式账号（游客无数据可删，返回 <code>40301</code>）；有在途提现单 → <code>40910</code>（先等单结束）</td>
+</tr>
+<tr>
+<td>二次确认</td>
+<td>必须带 <code>confirm="EXCLUIR"</code>（大写原样），少一个字母就拒绝，防误触</td>
+</tr>
+<tr>
+<td>冷静期</td>
+<td><strong>7 天</strong>，期间登录即撤销注销；<code>grace_until</code> 给客户端展示</td>
+</tr>
+<tr>
+<td>数据处置</td>
+<td>到期：账本清零（<code>available=0</code>）、表记录脱敏（<code>device_id</code> 保留哈希用于反刷、PII 置空）（<code>messages</code> 已随 v1.17 下线）</td>
+</tr>
+<tr>
+<td>不删的</td>
+<td>提现记录按当地财税要求保留 5 年，但已脱敏不可反查</td>
+</tr>
+<tr>
+<td>幂等</td>
+<td>同账号重复调用返回首条，不重复写</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>备注：BF-03-05 还要求「数据导出」，本期不做（P2），但接口预留 <code>POST /v1/account/export</code>（异步生成 JSON 邮件，与 <code>/v1/coins/export</code> 同一套任务队列）。</p>
+</blockquote>
+<hr>
+<h2 id="ch-6">6. 观看与计币接口</h2>
+<h3 id="api-6-1">6.1 <code>POST /v1/watch/heartbeat</code></h3>
+<blockquote>
+<p><strong>作用</strong>｜上报播放进度，服务端据此累计有效时长与覆盖率，<strong>达标才发币</strong>。客户端没有任何发币能力。</p>
+<p><strong>何时调</strong>｜播放中每 <code>watch.heartbeat_sec</code>=15 秒一次；暂停/切后台/换集立刻补一次。</p>
+<p><strong>缺了会怎样</strong>｜看剧一分钱不发，进度也不记；这是全产品最主要的产出通道，缺了整个产品不成立。</p>
+<p><a href="#ch-0">↑ 回到总览</a></p>
+</blockquote>
+<p><strong>请求参数</strong>（<code>application/json</code>，每 <code>watch.heartbeat_sec</code>=15s 一次）</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>play_id</code></td>
+<td>string</td>
+<td>是</td>
+<td>本次播放会话 ID，<strong>进入播放页时生成、退出即作废</strong>（切集要不要换由客户端定，换 = 新 segment）</td>
+</tr>
+<tr>
+<td><code>episode_id</code></td>
+<td>long</td>
+<td>是</td>
+<td>当前集 ID（来自 3.x 的 <code>episode.id</code>）</td>
+</tr>
+<tr>
+<td><code>series_id</code></td>
+<td>string</td>
+<td>是</td>
+<td>所属剧 ID；用于 <code>NEW_EPISODE</code>（新剧首集 +300）判定</td>
+</tr>
+<tr>
+<td><code>position_ms</code></td>
+<td>long</td>
+<td>是</td>
+<td>播放器<strong>当前进度</strong>（毫秒）。服务端只取相邻差算增量，<strong>不接受客户端上报「已看时长」</strong></td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td>enum</td>
+<td>是</td>
+<td><code>PLAYING</code> / <code>PAUSED</code> / <code>BUFFERING</code> / <code>ENDED</code>。<code>PAUSED</code>/<code>BUFFERING</code> 期间不计入有效时长</td>
+</tr>
+<tr>
+<td><code>speed</code></td>
+<td>float</td>
+<td>是</td>
+<td>播放倍速（1.0 / 1.25 / 1.5 / 2.0）。&gt; <code>watch.max_speed</code>（1.5）不计币</td>
+</tr>
+<tr>
+<td><code>seq</code></td>
+<td>int</td>
+<td>是</td>
+<td>同一 <code>play_id</code> 内自增序号，从 1 开始。服务端用它<strong>丢重复/乱序包</strong>，<code>seq ≤ 已处理值</code> 直接返回上次结果</td>
+</tr>
+<tr>
+<td><code>client_ts</code></td>
+<td>long</td>
+<td>否</td>
+<td>客户端事件时间，<strong>只用于调试与排障，绝不参与计币</strong></td>
+</tr>
+<tr>
+<td><code>is_foreground</code></td>
+<td>boolean</td>
+<td>否</td>
+<td>是否前台；缺省按 <code>true</code>。<code>false</code> 且持续 &gt; <code>watch.bg_break_sec</code>（5s）则本段作废</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-json">{ &quot;play_id&quot;: &quot;p_7f21&quot;, &quot;episode_id&quot;: 2001, &quot;series_id&quot;: 1001, &quot;position_ms&quot;: 45000, &quot;state&quot;: &quot;PLAYING&quot;, &quot;speed&quot;: 1.0, &quot;seq&quot;: 3 }
+</code></pre>
+<p>服务端算法（唯一计币依据）：</p>
+<pre><code>segment = (play_id, 连续心跳窗口)
+Δt = 相邻心跳的服务端接收时间差        // 客户端时间戳不可信
+Δp = position 增量（异常跳变 → 本段计 0 并重建基线）
+有效时长 += min(Δt, Δp / speed)
+有效覆盖 = 合理播放区间的去重并集长度
+发币条件：有效时长 ≥ watch.min_valid_ms（默认 90s）且 有效覆盖/总时长 ≥ watch.cover_ratio_min（默认 0.60），同 episode 终身 1 次
+// 上面 5 个参数全部来自 /v1/config?parts=params（见 4.1.1），代码里不写数字
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>取值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>心跳间隔</td>
+<td><code>watch.heartbeat_sec</code> = 15s</td>
+<td>前台播放才上报；间隔由服务端下发，客户端不自己定</td>
+</tr>
+<tr>
+<td>状态变化补报</td>
+<td>立即</td>
+<td>暂停 / 退出 / 切集发末次位置</td>
+</tr>
+<tr>
+<td>最小有效时长</td>
+<td><code>watch.min_valid_ms</code> = 90s</td>
+<td>短于该值的剧按实际时长 ×100% 计，覆盖比仍按 <code>watch.cover_ratio_min</code></td>
+</tr>
+<tr>
+<td>中断判定</td>
+<td>切后台 &gt; <code>watch.bg_break_sec</code>（5s）</td>
+<td>本段作废，从 0 计时（不累加）</td>
+</tr>
+<tr>
+<td>倍速</td>
+<td>&gt; <code>watch.max_speed</code>（1.5×）不计</td>
+<td>1.0–1.5× 正常</td>
+</tr>
+<tr>
+<td>静音</td>
+<td>仍计</td>
+<td>但必须前台且画面在播</td>
+</tr>
+<tr>
+<td>单集计币</td>
+<td>1 次</td>
+<td>终身</td>
+</tr>
+<tr>
+<td>每日计币集数</td>
+<td><code>watch.daily_credit_episodes</code> = 40 集</td>
+<td>超出仍可看，不再计币并提示</td>
+</tr>
+<tr>
+<td>发放值</td>
+<td><strong>100 moedas/集</strong>（PRD 4.x 口径）；新剧首集 300（BF-04-05，每剧 1 次）</td>
+<td>写死，不可配</td>
+</tr>
+</tbody>
+</table>
+<p>响应：</p>
+<p><strong>响应 <code>data</code> 字段</strong>（<strong>每一次</strong>心跳都要正常返回，客户端靠它驱动进度与飘字）</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必返</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>credited</code></td>
+<td>boolean</td>
+<td>是</td>
+<td>本次心跳是否触发了入账。<strong>99% 的心跳都是 <code>false</code></strong>，只有达标那一瞬间为 <code>true</code>（机制见 8.0.9）</td>
+</tr>
+<tr>
+<td><code>coins</code></td>
+<td>int</td>
+<td>是</td>
+<td>本次入账币数；<code>credited=false</code> 时恒为 <code>0</code></td>
+</tr>
+<tr>
+<td><code>balance</code></td>
+<td>long</td>
+<td>是</td>
+<td>入账后的 <code>available</code> 余额；<code>credited=false</code> 时返回当前余额（供客户端校正，不用它累加）</td>
+</tr>
+<tr>
+<td><code>balance_version</code></td>
+<td>long</td>
+<td>是</td>
+<td>钱包版本号，见 8.0.5；小于本地值直接丢弃响应</td>
+</tr>
+<tr>
+<td><code>segment_ms</code></td>
+<td>long</td>
+<td>是</td>
+<td>当前 segment 的<strong>有效时长</strong>（已服务端裁剪），用于客户端画「本轮还剩 X 秒」</td>
+</tr>
+<tr>
+<td><code>covered_ratio</code></td>
+<td>float</td>
+<td>是</td>
+<td>当前 segment 的覆盖率 0–1，用于「完成 62%」提示</td>
+</tr>
+<tr>
+<td><code>ledger_id</code></td>
+<td>string（可空）</td>
+<td>否</td>
+<td><code>credited=true</code> 时返回流水号，<code>false</code> 为 <code>null</code></td>
+</tr>
+<tr>
+<td><code>segment_reset</code></td>
+<td>boolean</td>
+<td>是</td>
+<td><code>true</code> = 服务端已丢弃本段（位置跳变 / 切后台超时 / 换集），客户端需<strong>重建基线</strong>，不要继续用旧 <code>position_ms</code> 差值</td>
+</tr>
+<tr>
+<td><code>reason</code></td>
+<td>enum（可空）</td>
+<td>否</td>
+<td>未入账原因：<code>min_not_reached</code> / <code>cover_not_reached</code> / <code>already_credited</code> / <code>daily_limit</code> / <code>speed_exceeded</code> / <code>not_foreground</code>。<strong>客户端只用于调试展示，不逐条弹 toast</strong></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-json">{ &quot;code&quot;: 0, &quot;data&quot;: { &quot;credited&quot;: true, &quot;coins&quot;: 100, &quot;balance&quot;: 42100, &quot;balance_version&quot;: 9871, &quot;segment_ms&quot;: 91000, &quot;covered_ratio&quot;: 0.62, &quot;ledger_id&quot;: &quot;A7F2&quot;, &quot;segment_reset&quot;: false, &quot;reason&quot;: null } }
+</code></pre>
+<p><strong>错误码</strong></p>
+<table>
+<thead>
+<tr>
+<th>code</th>
+<th>HTTP</th>
+<th>触发</th>
+<th>客户端动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>40101</code></td>
+<td>401</td>
+<td>token 失效</td>
+<td>走 5.3 刷新；失败则回游客态</td>
+</tr>
+<tr>
+<td><code>40902</code></td>
+<td>409</td>
+<td>该 <code>(user_id, episode_id)</code> 已计过币</td>
+<td>按成功处理，UI 显示「已领取」，<code>credited=false</code></td>
+</tr>
+<tr>
+<td><code>42201</code></td>
+<td>422</td>
+<td><code>episode_id</code> 不存在或不属于该 <code>series_id</code></td>
+<td>不重试，切下一集</td>
+</tr>
+<tr>
+<td><code>42901</code></td>
+<td>429</td>
+<td>心跳过快（同一 <code>play_id</code> 10s 内 &gt;3 次）</td>
+<td>按 <code>retry_after_ms</code> 退避，<strong>不得</strong>在本地补攒后一次性补发</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>客户端<strong>不得</strong>上报「已观看时长」，只报播放器状态；服务端自己算。这一条决定了「一次请求伪造 90 秒」不可能成功。</p>
+</blockquote>
+<h2 id="ch-8">8. 金币、钱包与提现接口</h2>
+<h3 id="api-8-0">8.0 记账引擎（先读：客户端无权改金币）</h3>
+<blockquote>
+<p><strong>作用</strong>｜定义「一笔币在什么时候、由谁写进账本」。所有金币接口（8.1–8.8、11.x）都受这三条铁律约束。
+<strong>何时读</strong>｜写任何一个涉及金币的接口前，先读本节；改客户端时对照 8.0.9 的流水表。</p>
+<p><strong>缺了会怎样</strong>｜每个接口各算各的余额，两套口径必然分叉，对账永远配不平（见铁律三）。</p>
+<p><a href="#ch-0">↑ 回到总览</a></p>
+</blockquote>
+<p>金币是<strong>服务端唯一真值</strong>。客户端对余额只有三种权力：<strong>上报「发生了什么」的事实</strong>、<strong>请求「我要领」</strong>、<strong>展示服务端返回的余额</strong>；<strong>永远不传金额</strong>。</p>
+<h4>三条铁律</h4>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>铁律</th>
+<th>落地检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>客户端请求体<strong>禁止出现金额字段</strong></td>
+<td>唯一例外是 <code>/v1/withdraw</code> 的 <code>coins</code>（用户选档位），服务端必须校验它等于 <code>tiers</code> 中某一档，不接受任意值</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>余额不是存储字段</strong>，是账本 <code>SETTLED</code> 的物化视图</td>
+<td><code>wallet.available</code> 只能被 8.0.3 的记账事务改写；任何 <code>UPDATE ... SET balance = ?</code> 一票否决</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>一次业务动作 = 一次记账 + 一个幂等键</strong></td>
+<td>幂等键落 <code>UNIQUE</code> 索引，冲突即返回首笔，<strong>不靠 Redis 锁</strong></td>
+</tr>
+</tbody>
+</table>
+<p>反面接口（<strong>禁止出现</strong>）：<code>POST /v1/coins/add { "delta": 100 }</code>。一旦存在，等于把印钞机发给客户端。</p>
+<h4>8.0.1 加币：4 条通道，每条一个语义接口</h4>
+<p>没有「通用加币接口」，加币只发生在对应业务的写接口里：</p>
+<table>
+<thead>
+<tr>
+<th>通道</th>
+<th>客户端调用</th>
+<th>金额谁定</th>
+<th>服务端校验</th>
+<th>幂等键</th>
+<th>频控</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>看剧</td>
+<td><code>POST /v1/watch/heartbeat</code>（6.1）</td>
+<td>服务端按 <code>min(Δt, Δp/speed)</code> 算</td>
+<td>服务端接收时间 + 位置增量 + 覆盖率 ≥60%</td>
+<td><code>ep:{user_id}:{episode_id}</code></td>
+<td>40 集/日；单集终身 1 次</td>
+</tr>
+<tr>
+<td>签到 / 任务</td>
+<td><code>POST /v1/task/claim</code>（11.2）</td>
+<td>服务端按 <code>task_id</code> 表定</td>
+<td>进度服务端算，客户端只传 <code>task_id + date</code></td>
+<td><code>task:{task_id}:{user_id}:{bizdate}</code></td>
+<td>1 次/日</td>
+</tr>
+<tr>
+<td>邀请</td>
+<td>客户端不调用；被邀请人首集有效观看后<strong>服务端异步结算</strong></td>
+<td>服务端常量 +2.000</td>
+<td>绑定关系 + 设备反作弊（结算时点 OPEN-18）</td>
+<td><code>inv:{invitee_id}</code></td>
+<td>20 人/月</td>
+</tr>
+<tr>
+<td>转盘</td>
+<td><code>POST /v1/wheel/spin</code>（11.3）</td>
+<td>服务端按奖池权重抽</td>
+<td>余额够，<strong>先扣后抽同一事务</strong></td>
+<td><code>wheel:{spin_id}</code></td>
+<td>付费 20/次</td>
+</tr>
+<tr>
+<td>新人礼包</td>
+<td><code>POST /v1/gift/newbie/claim</code>（8.8）</td>
+<td>服务端常量 50.000</td>
+<td>仅一次、快照解冻条件</td>
+<td><code>gift:newbie:{user_id}</code></td>
+<td>终身 1 次</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>看剧是唯一的大产出通道，其余都是一次性/低频发放</strong>。没有「客户端自己加币」这种事——任何加币都发生在服务端校验通过后的写接口里。</p>
+</blockquote>
+<h4>8.0.2 扣币：3 条通道，必须与业务结果同事务</h4>
+<table>
+<thead>
+<tr>
+<th>通道</th>
+<th>接口</th>
+<th>事务内必须一起完成</th>
+<th>失败处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>转盘抽奖</td>
+<td><code>POST /v1/wheel/spin</code>（11.3）</td>
+<td>扣 20 → 抽奖 → 写中奖流水</td>
+<td>任一失败整体回滚，不允许「扣了没奖」/「有奖没扣」</td>
+</tr>
+<tr>
+<td>提现冻结</td>
+<td><code>POST /v1/withdraw</code>（8.3）</td>
+<td>写 <code>WITHDRAW_HOLD(−N)</code>，<code>available → pending</code></td>
+<td>被拒/失败写 <code>WITHDRAW_REFUND(+N)</code>，<strong>不直接改余额</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>扣币通道只有这 2 条——<strong>产品没有实物兑换、没有广告，金币只有「看剧产出 → 提现/转盘消耗」两条流向</strong>。任何新增扣币场景都必须先加进本表，否则一定会绕过 <code>ledger.post()</code> 直接改余额。</p>
+</blockquote>
+<p>人工调账<strong>不暴露任何公网 path</strong>（含后台接口），只走内部运维通道；必须带 <code>ticket_id</code> + 双人复核 + 操作人 <code>staff_id</code> 留痕，<code>type=ADJUST</code>。</p>
+<h4>8.0.3 记账事务（服务端唯一写入口）</h4>
+<p>所有加/扣币最终调用同一个内部方法 <code>ledger.post()</code>，业务代码不允许直接写 <code>ledger</code> / <code>wallet</code> 表：</p>
+<pre><code>ledger.post({ user_id, type, delta, idem_key, ref_id, meta })
+
+BEGIN
+  1. SELECT available, version FROM wallet WHERE user_id = ? FOR UPDATE     -- 按用户串行
+  2. INSERT INTO ledger(user_id, type, delta, idem_key, ref_id, status='SETTLED')
+       ON CONFLICT (idem_key) DO NOTHING
+     IF 影响行数 = 0 → COMMIT; 返回首笔（幂等命中，不新记账）
+  3. IF delta &lt; 0 AND available + delta &lt; 0 → ROLLBACK; 返回 40901 余额不足
+  4. UPDATE wallet SET available = available + delta, version = version + 1
+     UPDATE ledger SET balance_after = 新 available        -- 同一事务内回填
+COMMIT
+
+  5. 提交后发 MQ 事件 coin.changed（只用于运营看板，不参与记账）
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>关键点</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>锁在<strong>用户钱包行</strong>上</td>
+<td>同一用户串行、不同用户并行，避免全表锁</td>
+</tr>
+<tr>
+<td>步骤 2 在步骤 3 之前</td>
+<td>先判幂等再判余额，重试请求不会因「余额已不够」被误拒</td>
+</tr>
+<tr>
+<td><code>balance_after</code> 事务内回填</td>
+<td>客服举证与对账要能按时间轴复算</td>
+</tr>
+<tr>
+<td>冲正不改不删</td>
+<td>新增 <code>REVERSAL</code> 反向流水 + <code>UNIQUE(reverses_ledger_id)</code> 防重复冲正，<code>SUM(delta)</code> 仍自洽</td>
+</tr>
+<tr>
+<td>MQ 不参与记账</td>
+<td>消息丢了不能导致账错；记账必须在同步事务内完成</td>
+</tr>
+</tbody>
+</table>
+<h4>8.0.4 幂等键规范（全表）</h4>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>幂等键</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>看剧</td>
+<td><code>ep:{user_id}:{episode_id}</code></td>
+<td>终身一次，天然去重</td>
+</tr>
+<tr>
+<td>签到</td>
+<td><code>sign:{user_id}:{bizdate}</code></td>
+<td><code>bizdate</code> = <code>America/Sao_Paulo</code> 日期</td>
+</tr>
+<tr>
+<td>任务</td>
+<td><code>task:{task_id}:{user_id}:{bizdate}</code></td>
+<td>与 11.2 一致</td>
+</tr>
+<tr>
+<td>邀请</td>
+<td><code>inv:{invitee_id}</code></td>
+<td>一人只结算一次</td>
+</tr>
+<tr>
+<td>转盘消耗 / 中奖</td>
+<td><code>wheel:spend:{spin_id}</code> / <code>wheel:prize:{spin_id}</code></td>
+<td>一次抽奖两笔，必须拆键，否则第二笔被幂等吃掉</td>
+</tr>
+<tr>
+<td>提现冻结</td>
+<td><code>wdhold:{withdraw_id}</code></td>
+<td>与提现单一一对应</td>
+</tr>
+<tr>
+<td>提现退回</td>
+<td><code>wdrefund:{withdraw_id}</code></td>
+<td>只可能有一条</td>
+</tr>
+<tr>
+<td>人工调账</td>
+<td><code>adj:{ticket_id}</code></td>
+<td>工单级去重</td>
+</tr>
+</tbody>
+</table>
+<h4>8.0.5 客户端怎么拿余额（防乱序覆盖）</h4>
+<ul>
+<li><strong>每个写接口响应必带 <code>balance</code> + <code>balance_version</code></strong>（用户维度单调递增，等于记账事务里的 <code>wallet.version</code>）。</li>
+<li>客户端只在 <code>resp.balance_version &gt; local.version</code> 时覆盖本地余额；旧响应直接丢弃——解决「心跳响应比转盘响应后到，把余额改回去」的真实问题。</li>
+<li>乐观 UI 可以先飘字（<code>+100</code>），但<strong>账以响应为准</strong>：失败回滚 + toast，不允许本地累加后不回滚。</li>
+<li>冷启 / 回前台用 <code>GET /v1/wallet</code> 或 <code>/v1/bootstrap</code> 校正一次。</li>
+<li>离线期间的操作<strong>不排队补记</strong>（会与频控冲突），恢复后只做查询，不做补发。</li>
+</ul>
+<h4>8.0.6 防刷（客户端上报一律不可信）</h4>
+<table>
+<thead>
+<tr>
+<th>攻击</th>
+<th>防线</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>伪造「看完了」</td>
+<td>金额服务端算，客户端只报播放器状态；服务端时间 + 位置增量 + 倍速交叉校验</td>
+</tr>
+<tr>
+<td>重复提交</td>
+<td>幂等键唯一索引（不是 Redis）</td>
+</tr>
+<tr>
+<td>高频刷接口</td>
+<td>单用户写账限速（默认 5 次/s），超限 429 且不落账</td>
+</tr>
+<tr>
+<td>多账号套利</td>
+<td><code>device_id</code> 指纹 + 风控 <code>risk_level</code> 查重</td>
+</tr>
+<tr>
+<td>疑似作弊但证据不足</td>
+<td>记账但 <code>status=RISK_HOLD</code>（不进 <code>available</code>），<strong>不直接拒付</strong>——已承诺奖励不得无理由取消</td>
+</tr>
+</tbody>
+</table>
+<h4>8.0.7 两层对账（每小时跑，差异挂账不自动改）</h4>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>校验</th>
+<th>差异处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>内部自洽</td>
+<td><code>SUM(ledger.delta WHERE status='SETTLED') == wallet.available</code></td>
+<td>立即告警，冻结该用户提现</td>
+</tr>
+<tr>
+<td>账本 ↔ 业务表</td>
+<td><code>EPISODE</code> 流水条数 == 有效观看集数；<code>WITHDRAW_HOLD</code> 合计 == 提现单 <code>coins</code> 合计</td>
+<td>补记或冲正，必须留 <code>ADJUST</code> 原因</td>
+</tr>
+</tbody>
+</table>
+<h4>8.0.8 账本 <code>type</code> / <code>status</code> 数据字典（唯一真值，<strong>不对外开查询接口</strong>）</h4>
+<blockquote>
+<p>账本是<strong>内部表，不是接口</strong>：客服举证走内部工具直连只读副本，对账走每小时定时 SQL，两件事都不经过公网 HTTP。下面两张表是它的字段契约，<strong>8.2 的 <code>type</code> 过滤值必须与这里严格对齐</strong>。</p>
+</blockquote>
+<p><code>type</code> 全集：</p>
+<table>
+<thead>
+<tr>
+<th><code>type</code></th>
+<th>方向</th>
+<th>来源</th>
+<th>幂等键</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GIFT_WELCOME</code></td>
+<td>+（<code>PENDING</code>）</td>
+<td>新人礼包 8.8</td>
+<td><code>gift:newbie:{user_id}</code></td>
+</tr>
+<tr>
+<td><code>NEW_EPISODE</code></td>
+<td>+300</td>
+<td>新剧首集 BF-04-05</td>
+<td><code>newep:{user_id}:{series_id}</code></td>
+</tr>
+<tr>
+<td><code>EPISODE</code></td>
+<td>+100</td>
+<td>看剧 6.1</td>
+<td><code>ep:{user_id}:{episode_id}</code></td>
+</tr>
+<tr>
+<td><code>TASK</code></td>
+<td>+300~2.000</td>
+<td>任务 11.2</td>
+<td><code>task:{task_id}:{user_id}:{bizdate}</code></td>
+</tr>
+<tr>
+<td><code>SIGN_IN</code></td>
+<td>+100~800</td>
+<td>签到 11.2</td>
+<td><code>sign:{user_id}:{bizdate}</code></td>
+</tr>
+<tr>
+<td><code>INVITE</code></td>
+<td>+2.000</td>
+<td>邀请 9.x</td>
+<td><code>inv:{invitee_id}</code></td>
+</tr>
+<tr>
+<td><code>WHEEL_PRIZE</code></td>
+<td>+5~100</td>
+<td>转盘中奖 11.3</td>
+<td><code>wheel:prize:{spin_id}</code></td>
+</tr>
+<tr>
+<td><code>WHEEL_SPEND</code></td>
+<td>−20</td>
+<td>转盘消耗 11.3</td>
+<td><code>wheel:spend:{spin_id}</code></td>
+</tr>
+<tr>
+<td><code>WITHDRAW_HOLD</code></td>
+<td>−</td>
+<td>提现冻结 8.3</td>
+<td><code>wdhold:{withdraw_id}</code></td>
+</tr>
+<tr>
+<td><code>WITHDRAW_REFUND</code></td>
+<td>+</td>
+<td>提现被拒/失败（后台落终态）</td>
+<td><code>wdrefund:{withdraw_id}</code></td>
+</tr>
+<tr>
+<td><code>MERGE</code></td>
+<td>+</td>
+<td>游客账本并入 5.2</td>
+<td><code>merge:{user_id}:{device_id}</code></td>
+</tr>
+<tr>
+<td><code>ADJUST</code></td>
+<td>±</td>
+<td>后台人工调账</td>
+<td><code>adj:{ticket_id}</code></td>
+</tr>
+<tr>
+<td><code>REVERSAL</code></td>
+<td>反向</td>
+<td>冲正</td>
+<td><code>rev:{原 ledger_id}</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>转盘一次抽奖产生<strong>两笔</strong>（<code>WHEEL_SPEND −20</code> + <code>WHEEL_PRIZE +n</code>），所以幂等键必须拆成 <code>wheel:spend:{spin_id}</code> / <code>wheel:prize:{spin_id}</code>。用一个键会让第二笔被当重复请求吃掉，用户看到「扣了没奖」。</p>
+</blockquote>
+<p>同一 <code>idempotency_key</code> 重复请求返回首笔，不新记账。</p>
+<p><code>status</code> 全集（<strong>3 个，没有第四个</strong>）：</p>
+<table>
+<thead>
+<tr>
+<th><code>status</code></th>
+<th>计入 <code>available</code></th>
+<th>谁写</th>
+<th>用户可见（8.2）</th>
+<th>场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SETTLED</code></td>
+<td>✅ 是</td>
+<td>记账事务正常提交</td>
+<td>✅</td>
+<td>绝大多数流水</td>
+</tr>
+<tr>
+<td><code>PENDING</code></td>
+<td>❌ 否</td>
+<td>8.8 礼包入账</td>
+<td>✅ 置灰「em análise」</td>
+<td>礼包冻结 50.000，解冻后<strong>新增一条 <code>SETTLED</code> 结转</strong>（不改原行状态）</td>
+</tr>
+<tr>
+<td><code>RISK_HOLD</code></td>
+<td>❌ 否</td>
+<td>风控判定「疑似作弊但证据不足」</td>
+<td>❌</td>
+<td><strong>不直接拒付</strong>——已承诺的奖励不得无理由取消；补证后转 <code>SETTLED</code>（原行不动，见 8.0.7 下方冲正说明）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>对账只有一个口径</strong>：<code>wallet.available == SUM(ledger.delta WHERE status='SETTLED')</code>。<code>PENDING</code> / <code>RISK_HOLD</code> 天生不进这个和，所以不需要额外的 <code>WHERE type != ...</code> 例外——<strong>任何需要「排除某几类」才能配平的写法，都说明记账写错了</strong>。</p>
+<p>冲正（<code>REVERSAL</code>）不改原行、不删原行：原流水保持 <code>SETTLED</code>，新增一条 <code>delta</code> 相反的 <code>SETTLED</code> 流水并带 <code>reverses_ledger_id</code>（<code>UNIQUE</code> 防重复冲正）。这样 <code>SUM</code> 自动自洽，客服也看得到「加过又冲回」的完整链条。</p>
+<p><strong>客服怎么查（不通过 HTTP）</strong>：客服后台直连<strong>只读副本</strong>（同一套表结构），按 <code>user_id + created_at</code> 倒序分页；每次查询必须带 <code>staff_id</code> 并落审计日志，禁止跨用户批量导出。后台自建查询页时，上面两张表就是字段契约。</p>
+<p><strong>客户端永远没有这个能力</strong>——用户侧的金币明细只有 8.2 一个入口。</p>
+<h4>8.0.9 一笔币是怎么记下来的（<strong>共 8 条来源，每条什么时候写、写几条</strong>）</h4>
+<p>这一节回答「看剧也能领币，服务器怎么记」——<strong>看剧和任务、签到的记录方式完全不同</strong>，混在一起理解必然做错。</p>
+<p>先立一条总规则：<strong>流水只在「币真的变成余额」的那一刻写一次，不在用户操作过程中反复写</strong>。所以：</p>
+<ul>
+<li>心跳是<strong>多次上报</strong>（每 15s 一次），但<strong>不写流水</strong>，只累加服务端的有效时长；</li>
+<li>只有达标那一瞬间，才写<strong>一条</strong> <code>EPISODE</code> 流水；</li>
+<li>同一集终身只写一条（幂等键 <code>ep:{user_id}:{episode_id}</code> 落 UNIQUE 索引，重复达标直接被数据库挡掉）。</li>
+</ul>
+<h5>7 条来源 × 写流水的时机</h5>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>来源</th>
+<th>用户动作</th>
+<th>流水何时写</th>
+<th>写几条</th>
+<th><code>type</code></th>
+<th><code>delta</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>看剧</strong>（普通集）</td>
+<td>播完一集</td>
+<td>该集<strong>首次</strong>同时满足「有效时长 ≥ <code>watch.min_valid_ms</code>」与「覆盖率 ≥ <code>watch.cover_ratio_min</code>」的那次心跳响应里</td>
+<td><strong>1 条</strong></td>
+<td><code>EPISODE</code></td>
+<td>+100</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>看剧</strong>（新剧首集）</td>
+<td>首次看某部剧的第 1 集</td>
+<td>与 #1 <strong>同一事务</strong>，额外追加</td>
+<td><strong>+1 条</strong></td>
+<td><code>NEW_EPISODE</code></td>
+<td>+300</td>
+</tr>
+<tr>
+<td>3</td>
+<td>签到</td>
+<td>点「Check-in」</td>
+<td><code>POST /v1/task/claim</code> 事务内</td>
+<td>1 条</td>
+<td><code>SIGN_IN</code></td>
+<td>+100~800</td>
+</tr>
+<tr>
+<td>4</td>
+<td>日任务</td>
+<td>点「领取」</td>
+<td>同上</td>
+<td>1 条</td>
+<td><code>TASK</code></td>
+<td>+300~2.000</td>
+</tr>
+<tr>
+<td>5</td>
+<td>邀请</td>
+<td>无需点击</td>
+<td>被邀请人首集有效观看后（OPEN-18）服务端异步结算</td>
+<td>1 条</td>
+<td><code>INVITE</code></td>
+<td>+2.000</td>
+</tr>
+<tr>
+<td>6</td>
+<td>新人礼包</td>
+<td>点「领取」</td>
+<td>领取时写 1 条 <code>PENDING</code>；完成首部剧后再写 1 条 <code>SETTLED</code> 结转</td>
+<td>2 条</td>
+<td><code>GIFT_WELCOME</code></td>
+<td>+50.000</td>
+</tr>
+<tr>
+<td>7</td>
+<td>转盘（净额可为负）</td>
+<td>点「GIRAR」</td>
+<td>扣币与中奖同一事务</td>
+<td><strong>2 条</strong></td>
+<td><code>WHEEL_SPEND</code> / <code>WHEEL_PRIZE</code></td>
+<td>−20 / +5~100</td>
+</tr>
+</tbody>
+</table>
+<p>扣币侧另有 2 条：<code>WITHDRAW_HOLD</code>（提现冻结）、<code>WITHDRAW_REFUND</code>（提现被拒退回）。</p>
+<h5>看剧为什么不是「每次心跳都加一点」</h5>
+<p>如果做成「每 15 秒心跳 +2 币」，会立刻出现三个问题：① 用户刷新一次网络就多一条流水，列表刷屏；② 断网重连时客户端补报几十条心跳，服务端无法分辨真伪；③ 一旦某次加错，无法判断是哪个 segment 的错。所以设计成<strong>累计式</strong>：</p>
+<pre><code>每次心跳：只更新 segment 状态（有效时长、覆盖区间、是否中断），balance 不变、ledger 不写
+达标那次：整个 segment 结算为 1 条 EPISODE，返回 credited=true + coins + ledger_id
+未达标   ：credited=false，coins=0，返回当前 segment_ms / covered_ratio（用于客户端 UI 的进度提示）
+</code></pre>
+<p><strong>同一集第二次看</strong>：<code>credited=false</code> + <code>reason="already_credited"</code>，不再写流水（这也是用户看到「这集我已经领过了」的来源）。</p>
+<h5>流水 → 用户在 <code>/coins/list</code> 里看到的文案</h5>
+<p>账本 <code>type</code> 是大写下划线，<code>/coins/list</code> 的 <code>type</code> 取值是小写，两者是<strong>同一份数据的两套命名</strong>，必须一一对应（下表的 <code>type</code> 值就是 8.2 的过滤入参）：</p>
+<table>
+<thead>
+<tr>
+<th>账本 <code>type</code></th>
+<th><code>/coins/list</code> 的 <code>type</code></th>
+<th>用户看到的标题（pt-BR 模板）</th>
+<th>副标题</th>
+<th>可点击跳转</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EPISODE</code></td>
+<td><code>episode</code></td>
+<td><code>+{d} moedas</code></td>
+<td><code>Assistiu EP {n} · {título}</code></td>
+<td>去该剧播放页</td>
+</tr>
+<tr>
+<td><code>NEW_EPISODE</code></td>
+<td><code>new_episode</code></td>
+<td><code>+{d} moedas</code></td>
+<td><code>Bônus: novo série {título}</code></td>
+<td>去该剧播放页</td>
+</tr>
+<tr>
+<td><code>TASK</code></td>
+<td><code>task</code></td>
+<td><code>+{d} moedas</code></td>
+<td><code>Missão: {task_title}</code></td>
+<td>去 Ganhar 任务中心</td>
+</tr>
+<tr>
+<td><code>SIGN_IN</code></td>
+<td><code>sign_in</code></td>
+<td><code>+{d} moedas</code></td>
+<td><code>Check-in diário · dia {n}</code></td>
+<td>去签到页</td>
+</tr>
+<tr>
+<td><code>INVITE</code></td>
+<td><code>invite</code></td>
+<td><code>+{d} moedas</code></td>
+<td><code>Convite aceito · {apelido}</code></td>
+<td>去邀请页</td>
+</tr>
+<tr>
+<td><code>GIFT_WELCOME</code></td>
+<td><code>gift_welcome</code></td>
+<td><code>+{d} moedas</code></td>
+<td><code>Presente de boas-vindas</code> / <code>Liberado</code></td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>WHEEL_SPEND</code> + <code>WHEEL_PRIZE</code></td>
+<td><code>wheel</code></td>
+<td><code>{±d} moedas</code>（净额）</td>
+<td><code>Roleta · {n} giros</code></td>
+<td>去转盘</td>
+</tr>
+<tr>
+<td><code>WITHDRAW_HOLD</code></td>
+<td><code>withdraw</code></td>
+<td><code>−{d} moedas</code></td>
+<td><code>Saque solicitado · {status}</code></td>
+<td>去提现详情</td>
+</tr>
+<tr>
+<td><code>WITHDRAW_REFUND</code></td>
+<td><code>withdraw_refund</code></td>
+<td><code>+{d} moedas</code></td>
+<td><code>Saque devolvido · {R0x}</code></td>
+<td>去提现详情</td>
+</tr>
+<tr>
+<td><code>MERGE</code> / <code>ADJUST</code> / <code>REVERSAL</code> / <code>RISK_HOLD</code></td>
+<td><strong>不返回</strong></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><code>MERGE</code> 不返回的原因：游客账本并入时，用户看到的应该是<strong>原来那些明细还在</strong>，而不是凭空多一条「合并 +42.000」。若返回，用户当天就会看到「+42.000」却找不到来源，直接变成客诉。<code>ADJUST</code> / <code>REVERSAL</code> 同理——<strong>技术账不进用户视野</strong>（8.2 已定死）。</p>
+</blockquote>
+<h5>一条业务动作 = 几条流水（对账时按这个数）</h5>
+<table>
+<thead>
+<tr>
+<th>动作</th>
+<th>流水条数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>看普通集</td>
+<td>1</td>
+<td><code>EPISODE</code></td>
+</tr>
+<tr>
+<td>看新剧第 1 集</td>
+<td><strong>2</strong></td>
+<td><code>NEW_EPISODE</code> + <code>EPISODE</code>，同事务</td>
+</tr>
+<tr>
+<td>领签到 / 任务</td>
+<td>1</td>
+<td><code>SIGN_IN</code> / <code>TASK</code></td>
+</tr>
+<tr>
+<td>抽一次转盘</td>
+<td><strong>2</strong></td>
+<td><code>WHEEL_SPEND</code> + <code>WHEEL_PRIZE</code>，同事务</td>
+</tr>
+<tr>
+<td>领新人礼包</td>
+<td><strong>2</strong></td>
+<td>领取时 <code>PENDING</code> + 解冻时 <code>SETTLED</code> 结转</td>
+</tr>
+<tr>
+<td>提现一次</td>
+<td>1（成功）/ 2（被拒）</td>
+<td><code>WITHDRAW_HOLD</code>，被拒再补 <code>WITHDRAW_REFUND</code></td>
+</tr>
+</tbody>
+</table>
+<p>对账时若发现「一次看剧出现 2 条 <code>EPISODE</code>」，那就是幂等键没生效，按 P0 处理。</p>
+<h3 id="api-8-1">8.1 <code>GET /v1/wallet</code></h3>
+<blockquote>
+<p><strong>作用</strong>｜余额、四档门槛、下一档还差多少币/多少集、今日产出计数。所有金额展示的唯一数据源。</p>
+<p><strong>何时调</strong>｜Ganhar 页、提现页、首页金币球；提现成功后重新拉一次。</p>
+<p><strong>缺了会怎样</strong>｜金额只能客户端自己算，两套口径必然分叉（详见 8.0 铁律三）。</p>
+<p><a href="#ch-0">↑ 回到总览</a></p>
+</blockquote>
+<pre><code class="language-json">{
+  &quot;code&quot;: 0,
+  &quot;data&quot;: {
+    &quot;available_balance&quot;: 42000,
+    &quot;pending_balance&quot;: 20000,
+    &quot;display&quot;: { &quot;available&quot;: &quot;R$ 4,20&quot;, &quot;pending&quot;: &quot;R$ 2,00&quot;, &quot;currency&quot;: &quot;BRL&quot;, &quot;usd_hint&quot;: &quot;≈ US$ 0,84&quot; },
+    &quot;fx&quot;: 5.00,
+    &quot;min_payout_coins&quot;: 50000,
+    &quot;tiers&quot;: [50000, 100000, 300000, 500000],
+    &quot;tier_display&quot;: [&quot;R$ 5,00&quot;, &quot;R$ 10,00&quot;, &quot;R$ 30,00&quot;, &quot;R$ 50,00&quot;],
+    &quot;next_tier&quot;: { &quot;coins&quot;: 50000, &quot;gap_coins&quot;: 8000, &quot;gap_display&quot;: &quot;R$ 0,80&quot;, &quot;gap_episodes&quot;: 80 },
+    &quot;today&quot;: { &quot;episodes_credited&quot;: 6 }
+  }
+}
+</code></pre>
+<p><strong>请求参数</strong>：无（仅 <code>Authorization</code> 头）。</p>
+<p><strong>响应 <code>data</code> 字段</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必返</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>available_balance</code></td>
+<td>long</td>
+<td>是</td>
+<td>可提现余额 = 账本 <code>SETTLED</code> 求和；<strong><code>PENDING</code> 不计入</strong></td>
+</tr>
+<tr>
+<td><code>pending_balance</code></td>
+<td>long</td>
+<td>是</td>
+<td>冻结中余额（当前只有新人礼包 <code>PENDING</code>），用户可见、不可提</td>
+</tr>
+<tr>
+<td><code>display.available</code></td>
+<td>string</td>
+<td>是</td>
+<td><code>R$ 4,20</code>，服务端按 <code>COIN_RATE</code> 格式化（pt-BR 逗号小数）</td>
+</tr>
+<tr>
+<td><code>display.pending</code></td>
+<td>string</td>
+<td>是</td>
+<td><code>R$ 2,00</code></td>
+</tr>
+<tr>
+<td><code>display.currency</code></td>
+<td>string</td>
+<td>是</td>
+<td><code>BRL</code></td>
+</tr>
+<tr>
+<td><code>display.usd_hint</code></td>
+<td>string</td>
+<td>是</td>
+<td><code>≈ US$ 0,84</code>，按 <code>fx=5.00</code> 折算，<strong>仅展示用</strong></td>
+</tr>
+<tr>
+<td><code>fx</code></td>
+<td>float</td>
+<td>是</td>
+<td>当前 US$ 折算汇率（5.00），不是 <code>COIN_RATE</code></td>
+</tr>
+<tr>
+<td><code>min_payout_coins</code></td>
+<td>long</td>
+<td>是</td>
+<td>首档门槛（50.000），与 <code>tiers[0]</code> 恒等</td>
+</tr>
+<tr>
+<td><code>tiers</code></td>
+<td>long[]</td>
+<td>是</td>
+<td>四档门槛 <code>[50000,100000,300000,500000]</code>；<strong>客户端不得写死</strong>，一律读这里</td>
+</tr>
+<tr>
+<td><code>tier_display</code></td>
+<td>string[]</td>
+<td>是</td>
+<td>四档的 R$ 文案，与 <code>tiers</code> 一一对应</td>
+</tr>
+<tr>
+<td><code>next_tier.coins</code></td>
+<td>long</td>
+<td>是</td>
+<td>下一个可达档位币数；已达最高档时等于 <code>tiers[3]</code></td>
+</tr>
+<tr>
+<td><code>next_tier.gap_coins</code></td>
+<td>long</td>
+<td>是</td>
+<td><code>next_tier.coins − available_balance</code>；≥0</td>
+</tr>
+<tr>
+<td><code>next_tier.gap_display</code></td>
+<td>string</td>
+<td>是</td>
+<td><code>R$ 0,80</code>，差额的 R$ 文案</td>
+</tr>
+<tr>
+<td><code>next_tier.gap_episodes</code></td>
+<td>int</td>
+<td>是</td>
+<td>还差多少集（<strong>服务端算</strong>，客户端算会出现两套口径）。<code>gap_coins</code> 不是 100 的整数倍时向上取整</td>
+</tr>
+<tr>
+<td><code>today.episodes_credited</code></td>
+<td>int</td>
+<td>是</td>
+<td>今日已计币集数（上限 <code>watch.daily_credit_episodes</code>=40）</td>
+</tr>
+</tbody>
+</table>
+<p><code>available_balance</code> 只由账本 <code>SETTLED</code> 求和得出，<strong>PENDING 不计入</strong>。<code>next_tier.gap_episodes</code> 由服务端算（客户端算会出现两套「还差多少集」）。</p>
+<blockquote>
+<p>数值自洽校验：<code>42.000 + 8.000 = 50.000</code>（首档）；<code>8.000 ÷ 100 = 80</code> 集（单集 100）；<code>42.000 ÷ 10.000 = R$ 4,20</code>；<code>42.000 ÷ 50.000 = US$ 0,84</code>。<strong>任何示例改动后必须过这四条算式</strong>，v1.2 之后曾出现档位仍写 5.000 但展示 R$ 5,00 的 10 倍错位。</p>
+</blockquote>
+<h3 id="api-8-2">8.2 <code>GET /v1/coins/list</code>（金币列表 / 明细）</h3>
+<blockquote>
+<p><strong>作用</strong>｜金币明细：按日分组、游标分页、服务端出文案。<strong>用户侧唯一的流水入口</strong>。</p>
+<p><strong>何时调</strong>｜进「Minhas moedas」；下拉加载更多。</p>
+<p><strong>缺了会怎样</strong>｜用户不知道币是怎么来的、怎么没的，客服量爆炸。</p>
+<p><a href="#ch-0">↑ 回到总览</a></p>
+</blockquote>
+<p>这是 <strong>Ganhar 页与「Minhas moedas」列表页的主接口</strong>（PRD BF-05-02 全量流水）。它回答的是用户唯一关心的那个问题：<strong>「我这 42.000 币是怎么来的、怎么没的」</strong>。</p>
+<p>它和账本表（8.0.8）的关系是<strong>聚合视图 vs 原始凭证</strong>。为什么不把账本原样开放给客户端：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>/v1/coins/list</code>（用户看）</th>
+<th>账本表（内部，无公网接口）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>读者</td>
+<td>用户本人，手机上看</td>
+<td>客服工具、对账 SQL</td>
+</tr>
+<tr>
+<td>面向</td>
+<td>「我这些币怎么来的」</td>
+<td>逐笔举证、<code>balance_after</code> 回溯、冲正关系</td>
+</tr>
+<tr>
+<td>内容</td>
+<td>按来源聚合 + 明细，带剧名/任务名文案</td>
+<td>原始流水，16 种 <code>type</code> 全量</td>
+</tr>
+<tr>
+<td>过滤</td>
+<td>只给用户能看懂的业务类型</td>
+<td>全量，<strong>含 <code>MERGE</code> / <code>ADJUST</code> / <code>REVERSAL</code></strong></td>
+</tr>
+<tr>
+<td>汇总</td>
+<td>有（今日/本周/累计）</td>
+<td>无</td>
+</tr>
+<tr>
+<td>读取方式</td>
+<td><strong>游标分页</strong>，可无限往下翻</td>
+<td>库内按 <code>user_id + created_at</code> 查询</td>
+</tr>
+</tbody>
+</table>
+<p><strong>不能把账本原样给客户端的三条理由</strong>：</p>
+<ol>
+<li><strong>文案与跳转</strong>：列表要显示「EP 07 · A Noiva do Ceo」「Assista 3 episódios」，还要点了能跳详情页。账本只有 <code>ref_id</code>，客户端拿到 <code>r1108</code> 还得再拉一次剧集接口才知道叫什么——列表 20 条就是 20 次请求。</li>
+<li><strong>不该看见的账不能出现</strong>：<code>ADJUST</code>（后台人工调账）、<code>REVERSAL</code>（冲正）、<code>MERGE</code>（游客并入）如果直接暴露给用户，就是「凭什么给我加了 500 又减了 500」。这些只能在服务端过滤掉，只留在账本里。</li>
+<li><strong>汇总算不出来</strong>：「今日 +1.100 / 本周 +21.000」需要按 <code>America/Sao_Paulo</code> 日界聚合。让客户端按本地时区算，巴西跨越 3 个时区、还有夏令时，算出来和提现页对不上就是客诉。</li>
+</ol>
+<pre><code>GET /v1/coins/list?tab=all&amp;type=episode&amp;size=20&amp;cursor=eyJ0IjoxNzYyOTA1MDAwMDAwLCJlIjoiQzhBMiJ9
+</code></pre>
+<p><strong>请求参数</strong>（query）</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>必填</th>
+<th>默认</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tab</code></td>
+<td>enum</td>
+<td>否</td>
+<td><code>all</code></td>
+<td><code>all</code> / <code>in</code>（只进）/ <code>out</code>（只出）</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>string</td>
+<td>否</td>
+<td>空</td>
+<td>逗号分隔，取值只能来自下表 12 个小写 <code>type</code>；传未知值返回 <code>422</code>，<strong>不静默返回空</strong></td>
+</tr>
+<tr>
+<td><code>from</code></td>
+<td>long</td>
+<td>否</td>
+<td>空</td>
+<td>起始时间 UTC 毫秒；不传为全部历史（PRD 要求保留全量，不做 7 天截断）</td>
+</tr>
+<tr>
+<td><code>to</code></td>
+<td>long</td>
+<td>否</td>
+<td>空</td>
+<td>结束时间 UTC 毫秒</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td>int</td>
+<td>否</td>
+<td>20</td>
+<td>上限 50（按<strong>条</strong>计，不按组计）</td>
+</tr>
+<tr>
+<td><code>cursor</code></td>
+<td>string</td>
+<td>否</td>
+<td>空</td>
+<td><strong>游标分页</strong>，取上一页的 <code>next_cursor</code>；首页不传。服务端封装 <code>(created_at, entry_id)</code> 做 keyset，<strong>不用 <code>page</code> 偏移</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>分页为什么必须是游标而不是页码</strong>（这是本节最容易做错的地方）：</p>
+<p>列表按日分组渲染，但「分页单元」是<strong>条</strong>。第 1 页最后一条和第 2 页第一条很可能属于<strong>同一天</strong>——如果用 <code>page=2</code> 偏移，用户在这天新产生一条流水，整个偏移就错位，同一条会被翻两次或漏掉。所以：</p>
+<ul>
+<li>服务端按 <code>created_at DESC, entry_id DESC</code> 做 keyset，返回 <code>next_cursor</code>；<code>next_cursor=null</code> 表示到底。</li>
+<li>同一天跨两页时，<strong>两页都会带这个 <code>date</code> 的分组</strong>，客户端按 <code>date</code> <strong>合并到一个分组头</strong>下渲染，不要出现两个「14/11」。</li>
+<li>每组带 <code>group_id</code>（= <code>date</code>），客户端用它做 merge 的 key 和列表 diff 的稳定 ID。</li>
+</ul>
+<pre><code class="language-json">{ &quot;code&quot;: 0, &quot;data&quot;: {
+  &quot;summary&quot;: {
+    &quot;balance&quot;: 42000,
+    &quot;today_in&quot;: 1100, &quot;week_in&quot;: 21000, &quot;total_in&quot;: 125000, &quot;total_out&quot;: 83000,
+    &quot;display&quot;: { &quot;balance&quot;: &quot;R$ 4,20&quot;, &quot;today_in&quot;: &quot;R$ 0,11&quot; }
+  },
+  &quot;groups&quot;: [
+    { &quot;group_id&quot;: &quot;2026-11-14&quot;, &quot;date&quot;: &quot;2026-11-14&quot;, &quot;in&quot;: 1100, &quot;out&quot;: 0, &quot;items&quot;: [
+      { &quot;entry_id&quot;: &quot;C8A1&quot;, &quot;type&quot;: &quot;episode&quot;, &quot;title&quot;: &quot;EP 07 · A Noiva do Ceo&quot;,
+        &quot;delta&quot;: 100, &quot;status&quot;: &quot;SETTLED&quot;, &quot;created_at&quot;: 1762905000000,
+        &quot;ref&quot;: { &quot;series_id&quot;: &quot;r1108&quot;, &quot;episode_no&quot;: 7 } },
+      { &quot;entry_id&quot;: &quot;C8A0&quot;, &quot;type&quot;: &quot;task&quot;, &quot;title&quot;: &quot;Missão cumprida&quot;,
+        &quot;delta&quot;: 50, &quot;status&quot;: &quot;SETTLED&quot;, &quot;created_at&quot;: 1762904600000, &quot;ref&quot;: { &quot;trans_id&quot;: &quot;tr_9f2&quot; } },
+      { &quot;entry_id&quot;: &quot;C89F&quot;, &quot;type&quot;: &quot;task&quot;, &quot;title&quot;: &quot;Assista 3 episódios&quot;,
+        &quot;delta&quot;: 300, &quot;status&quot;: &quot;SETTLED&quot;, &quot;created_at&quot;: 1762904000000, &quot;ref&quot;: { &quot;task_id&quot;: &quot;T_EP3&quot; } }
+    ] }
+  ],
+  &quot;size&quot;: 20, &quot;next_cursor&quot;: &quot;eyJ0IjoxNzYyOTAzOTAwMDAwLCJlIjoiQzg5RiJ9&quot;, &quot;has_more&quot;: true
+} }
+</code></pre>
+<blockquote>
+<p><code>summary</code> 是<strong>全天/全周期汇总</strong>，<code>groups[].items</code> 只返回当前页，两者不必逐条相加相等（示例中今日 1.100 = 6 集 ×100 + 1 个任务 500，页面只挂了 3 条代表）。但 <code>total_in − total_out == balance</code> 必须成立：<code>125.000 − 83.000 = 42.000</code>。</p>
+</blockquote>
+<p><strong>响应 <code>data</code> 字段</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必返</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>summary.balance</code></td>
+<td>long</td>
+<td>是</td>
+<td>当前可提现余额（与 8.1 <code>available_balance</code> 恒等）</td>
+</tr>
+<tr>
+<td><code>summary.today_in</code></td>
+<td>long</td>
+<td>是</td>
+<td>今日进账合计（<code>America/Sao_Paulo</code> 日界）</td>
+</tr>
+<tr>
+<td><code>summary.week_in</code></td>
+<td>long</td>
+<td>是</td>
+<td>本周进账合计</td>
+</tr>
+<tr>
+<td><code>summary.total_in</code></td>
+<td>long</td>
+<td>是</td>
+<td>累计进账</td>
+</tr>
+<tr>
+<td><code>summary.total_out</code></td>
+<td>long</td>
+<td>是</td>
+<td>累计出账；<strong><code>total_in − total_out == balance</code> 必须成立</strong></td>
+</tr>
+<tr>
+<td><code>summary.display.balance</code></td>
+<td>string</td>
+<td>是</td>
+<td><code>R$ 4,20</code>，服务端格式化</td>
+</tr>
+<tr>
+<td><code>summary.display.today_in</code></td>
+<td>string</td>
+<td>是</td>
+<td><code>R$ 0,11</code></td>
+</tr>
+<tr>
+<td><code>groups[].group_id</code></td>
+<td>string</td>
+<td>是</td>
+<td>= <code>date</code>，客户端用它做跨页 merge 与列表 diff 的稳定 ID</td>
+</tr>
+<tr>
+<td><code>groups[].date</code></td>
+<td>string</td>
+<td>是</td>
+<td><code>America/Sao_Paulo</code> 日界（<code>2026-11-14</code>）</td>
+</tr>
+<tr>
+<td><code>groups[].in</code></td>
+<td>long</td>
+<td>是</td>
+<td>该日<strong>全部</strong>流水的进账合计（按原始流水算，与 <code>items</code> 是否分页无关）</td>
+</tr>
+<tr>
+<td><code>groups[].out</code></td>
+<td>long</td>
+<td>是</td>
+<td>该日出账合计（同口径）</td>
+</tr>
+<tr>
+<td><code>groups[].items[].entry_id</code></td>
+<td>string</td>
+<td>是</td>
+<td>流水号，列表 diff 的 key；<strong>也是客服举证的唯一凭据</strong></td>
+</tr>
+<tr>
+<td><code>groups[].items[].type</code></td>
+<td>enum</td>
+<td>是</td>
+<td>8.0.8 账本 <code>type</code> 的<strong>小写别名子集</strong>（见 8.0.9 映射表）；<code>wheel</code> = <code>WHEEL_SPEND</code> + <code>WHEEL_PRIZE</code> <strong>合并成一条</strong></td>
+</tr>
+<tr>
+<td><code>groups[].items[].title</code></td>
+<td>string</td>
+<td>是</td>
+<td><strong>服务端出文案</strong>（pt-BR），客户端不拼字符串，避免多语言与金额两处口径</td>
+</tr>
+<tr>
+<td><code>groups[].items[].delta</code></td>
+<td>long</td>
+<td>是</td>
+<td>有符号整数，正为进、负为出；<code>type=wheel</code> 时是<strong>净额</strong>（<code>prize − 20</code>，可能是 +5、−15、−19）</td>
+</tr>
+<tr>
+<td><code>groups[].items[].status</code></td>
+<td>enum</td>
+<td>是</td>
+<td>用户可见只有 <code>SETTLED</code> / <code>PENDING</code>。<strong><code>RISK_HOLD</code> / <code>REVERSAL</code> 不返回</strong>——风控挂起、后台冲正都属于「不该让用户看见的技术账」。当前 <code>PENDING</code> 只有 <code>GIFT_WELCOME</code>（8.8 礼包冻结）一种来源</td>
+</tr>
+<tr>
+<td><code>groups[].items[].created_at</code></td>
+<td>long</td>
+<td>是</td>
+<td>流水时间（UTC ms）；<strong>列表展示用 <code>date</code> 分组，不用它自己切日</strong></td>
+</tr>
+<tr>
+<td><code>groups[].items[].ref</code></td>
+<td>object</td>
+<td>否</td>
+<td>跳转参数，按 <code>type</code> 不同：<code>{series_id, episode_no}</code> / <code>{task_id}</code> / <code>{withdraw_id}</code>。客户端按 <code>type</code> 取对应字段，<strong>不要假设字段恒存在</strong></td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td>int</td>
+<td>是</td>
+<td>回显每页条数</td>
+</tr>
+<tr>
+<td><code>next_cursor</code></td>
+<td>string（可空）</td>
+<td>否</td>
+<td>下一页游标；<code>null</code> = 到底</td>
+</tr>
+<tr>
+<td><code>has_more</code></td>
+<td>boolean</td>
+<td>是</td>
+<td>是否还有下一页</td>
+</tr>
+</tbody>
+</table>
+<p><strong>转盘合并展示的连带后果</strong>（必须写进验收，否则前端一定对不上）：</p>
+<p><code>type=wheel</code> 的 <code>delta</code> 是净额，而 <code>groups[].in/out</code> 是原始两笔。所以<strong>某日只有转盘时</strong>：转了 4 次（4 × −20 = −80），中奖 +5 +5 +20 +5 = +35，则 <code>in=35</code>、<code>out=80</code>、<code>items</code> 里 <code>wheel</code> 那条 <code>delta=−45</code>。<code>items.delta</code> 求和（−45）≠ <code>in − out</code>（−45）——这两个刚好相等，但<strong>分页后必然不等</strong>（本页只挂了 3 条）。因此：</p>
+<blockquote>
+<p>客户端<strong>只允许</strong>用 <code>groups[].in/out</code> 渲染「当日进/出」小字，用 <code>items[].delta</code> 渲染单条；<strong>禁止</strong>把 <code>items</code> 求和去覆盖 <code>in/out</code>，也禁止用 <code>items</code> 求和算「本周总计」——总计只认 <code>summary</code>。</p>
+</blockquote>
+<p>规则：</p>
+<ul>
+<li><strong>不做「清空流水」</strong>，也不允许前端截断历史（竞品只留 7 天是投诉重灾区）。</li>
+<li>按日分组由服务端返回，客户端不按本地时区重新切日；分组日界为 <code>America/Sao_Paulo</code>。</li>
+<li>导出对账单（P2，BF-05-04）走 <code>GET /v1/coins/export</code>，异步生成 CSV 后邮件，不在本期实现。</li>
+</ul>
+<h3 id="api-8-3">8.3 <code>POST /v1/withdraw</code></h3>
+<blockquote>
+<p><strong>作用</strong>｜提交提现：校验档位与 KYC，写 <code>WITHDRAW_HOLD</code> 冻结对应币数，生成单号。</p>
+<p><strong>何时调</strong>｜提现页选档位后点确认。</p>
+<p><strong>缺了会怎样</strong>｜产品唯一的真钱出口没了，整个网赚逻辑不成立。</p>
+<p><a href="#ch-0">↑ 回到总览</a></p>
+</blockquote>
+<p><strong>请求参数</strong>（<code>application/json</code>）</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>coins</code></td>
+<td>long</td>
+<td>是</td>
+<td><strong>用户选中的档位币数</strong>。全文档唯一允许客户端传金额的字段；服务端必须校验它 <code>∈ tiers</code>，任意值一律 <code>42201</code></td>
+</tr>
+<tr>
+<td><code>channel</code></td>
+<td>enum</td>
+<td>是</td>
+<td>本期只有 <code>pix</code>（其余渠道未开，传其他值 422）</td>
+</tr>
+<tr>
+<td><code>account.holder</code></td>
+<td>string</td>
+<td>是</td>
+<td>收款人姓名，须与 KYC 一致</td>
+</tr>
+<tr>
+<td><code>account.cpf_last4</code></td>
+<td>string</td>
+<td>是</td>
+<td>CPF 后 4 位，用于二次核对（完整 CPF 不落客户端日志）</td>
+</tr>
+<tr>
+<td><code>account.pix_key_type</code></td>
+<td>enum</td>
+<td>是</td>
+<td><code>cpf</code> / <code>phone</code> / <code>email</code> / <code>random</code></td>
+</tr>
+<tr>
+<td><code>idempotency_key</code></td>
+<td>string</td>
+<td>否</td>
+<td>客户端生成的 UUID；<strong>建议带</strong>，60s 内重复提交按它返回同一单</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>请求体里<strong>没有</strong> <code>amount</code>（R$ 金额）、没有 <code>balance</code>、没有 <code>fee</code>——这些都服务端算。客户端传金额是资损入口。</p>
+</blockquote>
+<pre><code class="language-json">{ &quot;coins&quot;: 50000, &quot;channel&quot;: &quot;pix&quot;, &quot;idempotency_key&quot;: &quot;8f2c...&quot;, &quot;account&quot;: { &quot;holder&quot;: &quot;***&quot;, &quot;cpf_last4&quot;: &quot;4471&quot;, &quot;pix_key_type&quot;: &quot;cpf&quot; } }
+</code></pre>
+<p>校验顺序：登录态（游客不允许提现）→ 余额 ≥ 档位 → KYC/收款信息完整 → 频控（同账号 &gt;1 单/日 或 &gt;$10/日 命中 R05）→ 风控快照 → 冻结。</p>
+<p><strong>响应 <code>data</code> 字段</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必返</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>withdraw_id</code></td>
+<td>string</td>
+<td>是</td>
+<td>提现单号，后续 8.5 / 8.6 都用它</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>enum</td>
+<td>是</td>
+<td>创建后恒为 <code>CREATED</code>；后续由后台推进（见 8.5 状态机）</td>
+</tr>
+<tr>
+<td><code>coins</code></td>
+<td>long</td>
+<td>是</td>
+<td>回显冻结币数</td>
+</tr>
+<tr>
+<td><code>amount</code></td>
+<td>string</td>
+<td>是</td>
+<td><code>R$ 5,00</code>，服务端按 <code>COIN_RATE</code> 算好</td>
+</tr>
+<tr>
+<td><code>amount_usd_hint</code></td>
+<td>string</td>
+<td>是</td>
+<td><code>≈ US$ 1,00</code>，按 <code>fx</code> 折算，仅展示</td>
+</tr>
+<tr>
+<td><code>eta_text</code></td>
+<td>string</td>
+<td>是</td>
+<td><code>até 15 dias úteis</code>（首档 SLA）</td>
+</tr>
+<tr>
+<td><code>eta_date</code></td>
+<td>string</td>
+<td>是</td>
+<td>预计到账日（<code>YYYY-MM-DD</code>，已跳工作日）</td>
+</tr>
+<tr>
+<td><code>balance_after</code></td>
+<td>long</td>
+<td>是</td>
+<td>冻结后 <code>available</code> 余额（已扣掉本单）</td>
+</tr>
+<tr>
+<td><code>balance_version</code></td>
+<td>long</td>
+<td>是</td>
+<td>钱包版本号，客户端据此丢弃旧响应</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-json">{ &quot;code&quot;: 0, &quot;data&quot;: { &quot;withdraw_id&quot;: &quot;wd_01H...&quot;, &quot;status&quot;: &quot;CREATED&quot;, &quot;coins&quot;: 50000, &quot;amount&quot;: &quot;R$ 5,00&quot;, &quot;amount_usd_hint&quot;: &quot;≈ US$ 1,00&quot;, &quot;eta_text&quot;: &quot;até 15 dias úteis&quot;, &quot;eta_date&quot;: &quot;2026-12-04&quot;, &quot;balance_after&quot;: 12000, &quot;balance_version&quot;: 9874 } }
+</code></pre>
+<p><strong>错误码</strong></p>
+<table>
+<thead>
+<tr>
+<th>code</th>
+<th>HTTP</th>
+<th>触发</th>
+<th>客户端动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>40301</code></td>
+<td>403</td>
+<td>游客调用</td>
+<td>引导 Google 登录，不产生订单</td>
+</tr>
+<tr>
+<td><code>42201</code></td>
+<td>422</td>
+<td>余额不足 / <code>coins</code> 不在 <code>tiers</code> 内</td>
+<td>走「差额拦截」弹窗（BF-06-13），提示还差多少</td>
+</tr>
+<tr>
+<td><code>42203</code></td>
+<td>422</td>
+<td><code>account</code> 信息不完整或与 KYC 不一致</td>
+<td>拉起资料补全页</td>
+</tr>
+<tr>
+<td><code>42901</code></td>
+<td>429</td>
+<td>频控命中（R05：&gt;1 单/日 或 &gt;$10/日）</td>
+<td>提示次日再提，<strong>不重试</strong></td>
+</tr>
+<tr>
+<td><code>40910</code></td>
+<td>409</td>
+<td>已有同额在途单（60s 内幂等窗口外）</td>
+<td>跳转该单详情，不新建</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>幂等：<code>withdraw_id</code> 同用户 60s 内重复提交返回<strong>同一单</strong>；进入 <code>CREATED</code> 即写 <code>WITHDRAW_HOLD(−amount)</code>。</li>
+<li><strong>不自动重试</strong>；超时只提示「已提交」，由 <code>GET /v1/withdraw/{id}</code> 轮询。</li>
+</ul>
+<h3 id="api-8-4">8.4 <code>GET /v1/withdraw/list</code>（提现记录）</h3>
+<blockquote>
+<p><strong>作用</strong>｜提现记录：在途 / 已到账 / 被拒三态，带原因码与申诉入口。</p>
+<p><strong>何时调</strong>｜进「Meus saques」列表、下拉刷新。</p>
+<p><strong>缺了会怎样</strong>｜用户看不到历史单，会重复提交，制造大量在途垃圾单。</p>
+<p><a href="#ch-0">↑ 回到总览</a></p>
+</blockquote>
+<p>PRD BF-05-03：「每笔显示金额、渠道、提交时间、当前状态、预计到账时间、拒绝原因、申诉入口」。</p>
+<pre><code>GET /v1/withdraw/list?status=all&amp;page=1&amp;size=20
+</code></pre>
+<p><strong>请求参数</strong>（query）</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>必填</th>
+<th>默认</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>status</code></td>
+<td>enum</td>
+<td>否</td>
+<td><code>all</code></td>
+<td><code>all</code> / <code>in_progress</code>（CREATED+REVIEWING+PROCESSING）/ <code>done</code>（PAID）/ <code>failed</code>（REJECTED+FAILED）</td>
+</tr>
+<tr>
+<td><code>page</code></td>
+<td>int</td>
+<td>否</td>
+<td>1</td>
+<td>页码</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td>int</td>
+<td>否</td>
+<td>20</td>
+<td>每页条数，上限 50；按 <code>created_at</code> 倒序</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-json">{ &quot;code&quot;: 0, &quot;data&quot;: {
+  &quot;summary&quot;: { &quot;total_paid&quot;: &quot;R$ 10,00&quot;, &quot;total_paid_coins&quot;: 100000, &quot;count&quot;: 3,
+               &quot;in_progress&quot;: 1, &quot;failed&quot;: 1 },
+  &quot;items&quot;: [
+    { &quot;withdraw_id&quot;: &quot;wd_01H9X&quot;, &quot;status&quot;: &quot;REVIEWING&quot;, &quot;status_text&quot;: &quot;Em análise&quot;,
+      &quot;coins&quot;: 50000, &quot;amount&quot;: &quot;R$ 5,00&quot;, &quot;channel&quot;: &quot;pix&quot;, &quot;channel_label&quot;: &quot;PIX&quot;,
+      &quot;created_at&quot;: 1762905000000, &quot;eta_date&quot;: &quot;2026-11-25&quot;, &quot;eta_text&quot;: &quot;faltam 7 dias úteis&quot;,
+      &quot;reason_code&quot;: null, &quot;reason_text&quot;: null,
+      &quot;can_appeal&quot;: false, &quot;can_cancel&quot;: false, &quot;need_action&quot;: false },
+    { &quot;withdraw_id&quot;: &quot;wd_01H7P&quot;, &quot;status&quot;: &quot;PAID&quot;, &quot;status_text&quot;: &quot;Pago&quot;,
+      &quot;coins&quot;: 100000, &quot;amount&quot;: &quot;R$ 10,00&quot;, &quot;channel&quot;: &quot;pix&quot;, &quot;channel_label&quot;: &quot;PIX&quot;,
+      &quot;created_at&quot;: 1762300800000, &quot;eta_date&quot;: &quot;2026-11-14&quot;, &quot;eta_text&quot;: &quot;concluído&quot;,
+      &quot;reason_code&quot;: null, &quot;reason_text&quot;: null,
+      &quot;can_appeal&quot;: false, &quot;can_cancel&quot;: false, &quot;need_action&quot;: false },
+    { &quot;withdraw_id&quot;: &quot;wd_01H2C&quot;, &quot;status&quot;: &quot;REJECTED&quot;, &quot;status_text&quot;: &quot;Não aprovado&quot;,
+      &quot;coins&quot;: 50000, &quot;amount&quot;: &quot;R$ 5,00&quot;, &quot;channel&quot;: &quot;pix&quot;, &quot;channel_label&quot;: &quot;PIX&quot;,
+      &quot;created_at&quot;: 1761700000000, &quot;eta_date&quot;: null, &quot;eta_text&quot;: null,
+      &quot;reason_code&quot;: &quot;R01&quot;, &quot;reason_text&quot;: &quot;Titular do PIX diferente do CPF da conta&quot;,
+      &quot;can_appeal&quot;: true, &quot;can_cancel&quot;: false, &quot;need_action&quot;: true }
+  ],
+  &quot;page&quot;: 1, &quot;size&quot;: 20, &quot;total&quot;: 4, &quot;has_more&quot;: false
+} }
+</code></pre>
+<p><strong>响应 <code>data</code> 字段</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必返</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>summary.total_paid</code></td>
+<td>string</td>
+<td>是</td>
+<td>已到账金额文案（<code>R$ 10,00</code>），<strong>只统计 <code>PAID</code></strong>，不把在途算成已到账</td>
+</tr>
+<tr>
+<td><code>summary.total_paid_coins</code></td>
+<td>long</td>
+<td>是</td>
+<td>已到账币数</td>
+</tr>
+<tr>
+<td><code>summary.count</code></td>
+<td>int</td>
+<td>是</td>
+<td>总单数</td>
+</tr>
+<tr>
+<td><code>summary.in_progress</code></td>
+<td>int</td>
+<td>是</td>
+<td>在途单数</td>
+</tr>
+<tr>
+<td><code>summary.failed</code></td>
+<td>int</td>
+<td>是</td>
+<td>被拒/失败单数</td>
+</tr>
+<tr>
+<td><code>items[].withdraw_id</code></td>
+<td>string</td>
+<td>是</td>
+<td>单号</td>
+</tr>
+<tr>
+<td><code>items[].status</code></td>
+<td>enum</td>
+<td>是</td>
+<td><code>CREATED</code> / <code>REVIEWING</code> / <code>PROCESSING</code> / <code>PAID</code> / <code>REJECTED</code> / <code>FAILED</code></td>
+</tr>
+<tr>
+<td><code>items[].status_text</code></td>
+<td>string</td>
+<td>是</td>
+<td>服务端给的 pt-BR 文案；客户端只做样式映射，<strong>不重写文案</strong></td>
+</tr>
+<tr>
+<td><code>items[].coins</code></td>
+<td>long</td>
+<td>是</td>
+<td>该单币数</td>
+</tr>
+<tr>
+<td><code>items[].amount</code></td>
+<td>string</td>
+<td>是</td>
+<td><code>R$ 5,00</code></td>
+</tr>
+<tr>
+<td><code>items[].channel</code></td>
+<td>enum</td>
+<td>是</td>
+<td><code>pix</code></td>
+</tr>
+<tr>
+<td><code>items[].channel_label</code></td>
+<td>string</td>
+<td>是</td>
+<td><code>PIX</code>（展示用）</td>
+</tr>
+<tr>
+<td><code>items[].created_at</code></td>
+<td>long</td>
+<td>是</td>
+<td>提交时间（UTC ms）</td>
+</tr>
+<tr>
+<td><code>items[].eta_date</code></td>
+<td>string（可空）</td>
+<td>否</td>
+<td>预计到账日；<code>PAID</code> / <code>REJECTED</code> 时为 <code>null</code></td>
+</tr>
+<tr>
+<td><code>items[].eta_text</code></td>
+<td>string（可空）</td>
+<td>否</td>
+<td>只在 <code>REVIEWING</code> / <code>PROCESSING</code> 出现，口径同 8.6（工作日，含加速）</td>
+</tr>
+<tr>
+<td><code>items[].reason_code</code></td>
+<td>string（可空）</td>
+<td>否</td>
+<td>仅 <code>REJECTED</code> / <code>FAILED</code> 有值，R01–R05（见 8.5）</td>
+</tr>
+<tr>
+<td><code>items[].reason_text</code></td>
+<td>string（可空）</td>
+<td>否</td>
+<td>原因文案，pt-BR</td>
+</tr>
+<tr>
+<td><code>items[].can_appeal</code></td>
+<td>boolean</td>
+<td>是</td>
+<td><code>R01</code>/<code>R02</code>/<code>R04</code> 为 <code>true</code>，<code>R05</code> 为 <code>false</code>（次日可再提，不是申诉场景）</td>
+</tr>
+<tr>
+<td><code>items[].can_cancel</code></td>
+<td>boolean</td>
+<td>是</td>
+<td><strong>恒为 <code>false</code></strong>——在途单不可取消（取消即绕过审核）</td>
+</tr>
+<tr>
+<td><code>items[].need_action</code></td>
+<td>boolean</td>
+<td>是</td>
+<td><code>true</code> 时列表项右侧显示「Ver motivo」，引导改资料或申诉</td>
+</tr>
+<tr>
+<td><code>page</code> / <code>size</code></td>
+<td>int</td>
+<td>是</td>
+<td>回显分页参数</td>
+</tr>
+<tr>
+<td><code>total</code></td>
+<td>int</td>
+<td>是</td>
+<td>符合条件的总单数</td>
+</tr>
+<tr>
+<td><code>has_more</code></td>
+<td>boolean</td>
+<td>是</td>
+<td>是否还有下一页</td>
+</tr>
+</tbody>
+</table>
+<p>规则：</p>
+<ul>
+<li><strong>在途订单不可取消</strong>（<code>can_cancel</code> 恒为 <code>false</code>）——取消即等于绕过审核。</li>
+<li>记录与账本 <code>WITHDRAW_HOLD</code> 流水一一对应，条数可对账；被 <code>REJECTED</code>/<code>FAILED</code> 的单在流水里同时有 <code>WITHDRAW_REFUND</code>。</li>
+<li>只返回 <code>app_id + user_id</code> 范围内的数据；客服/后台查同一单直连数据库只读副本，不复用此接口。</li>
+</ul>
+<h3 id="api-8-5">8.5 <code>GET /v1/withdraw/{id}</code></h3>
+<blockquote>
+<p><strong>作用</strong>｜单笔提现详情：状态机时间线 + 原因码 + 该档基础 SLA。</p>
+<p><strong>何时调</strong>｜从列表点进某一单。</p>
+<p><strong>缺了会怎样</strong>｜被拒后用户不知道原因，只能找客服。</p>
+<p><a href="#ch-0">↑ 回到总览</a></p>
+</blockquote>
+<p><strong>请求参数</strong>（path）</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>string</td>
+<td>是</td>
+<td>提现单号；服务端校验归属，他人单号返回 <code>40302</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>响应 <code>data</code> 字段</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必返</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>withdraw_id</code></td>
+<td>string</td>
+<td>是</td>
+<td>单号</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>enum</td>
+<td>是</td>
+<td><code>CREATED</code> / <code>REVIEWING</code> / <code>PROCESSING</code> / <code>PAID</code> / <code>REJECTED</code> / <code>FAILED</code></td>
+</tr>
+<tr>
+<td><code>status_text</code></td>
+<td>string</td>
+<td>是</td>
+<td>pt-BR 文案</td>
+</tr>
+<tr>
+<td><code>coins</code></td>
+<td>long</td>
+<td>是</td>
+<td>该单币数</td>
+</tr>
+<tr>
+<td><code>amount</code></td>
+<td>string</td>
+<td>是</td>
+<td><code>R$ 5,00</code></td>
+</tr>
+<tr>
+<td><code>channel</code></td>
+<td>enum</td>
+<td>是</td>
+<td><code>pix</code></td>
+</tr>
+<tr>
+<td><code>reason_code</code></td>
+<td>string（可空）</td>
+<td>否</td>
+<td>仅 <code>REJECTED</code> / <code>FAILED</code> 有值，R01–R05</td>
+</tr>
+<tr>
+<td><code>reason_text</code></td>
+<td>string（可空）</td>
+<td>否</td>
+<td>原因文案</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>long</td>
+<td>是</td>
+<td>提交时间（UTC ms）</td>
+</tr>
+<tr>
+<td><code>sla_business_days</code></td>
+<td>int</td>
+<td>是</td>
+<td>该档位基础 SLA（15/18/24/30），<strong>未扣加速</strong></td>
+</tr>
+<tr>
+<td><code>eta_date</code></td>
+<td>string（可空）</td>
+<td>否</td>
+<td>预计到账日；终态为 <code>null</code></td>
+</tr>
+<tr>
+<td><code>timeline[].status</code></td>
+<td>enum</td>
+<td>是</td>
+<td>历史节点状态</td>
+</tr>
+<tr>
+<td><code>timeline[].at</code></td>
+<td>long</td>
+<td>是</td>
+<td>该节点发生时间（UTC ms），按时间正序</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-json">{ &quot;code&quot;: 0, &quot;data&quot;: { &quot;withdraw_id&quot;: &quot;wd_01H...&quot;, &quot;status&quot;: &quot;REVIEWING&quot;, &quot;status_text&quot;: &quot;Em análise&quot;, &quot;coins&quot;: 50000, &quot;amount&quot;: &quot;R$ 5,00&quot;, &quot;channel&quot;: &quot;pix&quot;, &quot;reason_code&quot;: null, &quot;reason_text&quot;: null, &quot;created_at&quot;: 1762905000000, &quot;sla_business_days&quot;: 15, &quot;eta_date&quot;: &quot;2026-12-04&quot;, &quot;timeline&quot;: [ { &quot;status&quot;: &quot;CREATED&quot;, &quot;at&quot;: 1762905000000 } ] } }
+</code></pre>
+<p><strong>错误码</strong></p>
+<table>
+<thead>
+<tr>
+<th>code</th>
+<th>HTTP</th>
+<th>触发</th>
+<th>客户端动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>40302</code></td>
+<td>403</td>
+<td>单号不属于当前用户</td>
+<td>空态，不回退重试</td>
+</tr>
+<tr>
+<td><code>40400</code></td>
+<td>404</td>
+<td>单号不存在</td>
+<td>回列表页刷新</td>
+</tr>
+</tbody>
+</table>
+<p><strong>状态机（单向，无回退环）</strong></p>
+<pre><code>CREATED ──▶ REVIEWING ──▶ PROCESSING ──▶ PAID
+   │            │              │
+   │            └──▶ REJECTED  └──▶ FAILED
+   └── 30min 未提交渠道 → 转 REVIEWING 并告警（不自动放行）
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>状态</th>
+<th>用户可见</th>
+<th>超时</th>
+<th>允许操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CREATED</td>
+<td>已提交</td>
+<td>30min</td>
+<td>无（不可取消）</td>
+</tr>
+<tr>
+<td>REVIEWING</td>
+<td>审核中</td>
+<td>15 / ~18 / ~24 / ~30 个工作日（按档位）</td>
+<td>联系客服</td>
+</tr>
+<tr>
+<td>PROCESSING</td>
+<td>打款中</td>
+<td>1 个工作日</td>
+<td>查看流水</td>
+</tr>
+<tr>
+<td>PAID</td>
+<td>已到账</td>
+<td>终态</td>
+<td>查看凭证 / 再提</td>
+</tr>
+<tr>
+<td>REJECTED</td>
+<td>未通过</td>
+<td>终态</td>
+<td>申诉 / 改资料重提</td>
+</tr>
+<tr>
+<td>FAILED</td>
+<td>打款失败</td>
+<td>终态</td>
+<td>换渠道重提</td>
+</tr>
+</tbody>
+</table>
+<p><strong>拒绝原因码（5 个，文案与余额处理固定）</strong></p>
+<table>
+<thead>
+<tr>
+<th>码</th>
+<th>pt-BR 文案</th>
+<th>触发</th>
+<th>余额</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R01</td>
+<td>Titular do PIX diferente do CPF da conta</td>
+<td>姓名/CPF 与渠道不一致</td>
+<td>退回，可改资料重提</td>
+</tr>
+<tr>
+<td>R02</td>
+<td>Revisão de segurança não concluída</td>
+<td>同设备多账号、心跳异常</td>
+<td>退回，48h 内给结论</td>
+</tr>
+<tr>
+<td>R03</td>
+<td>Banco recusou o PIX</td>
+<td>渠道拒付</td>
+<td>退回，建议换渠道</td>
+</tr>
+<tr>
+<td>R04</td>
+<td>Conta bloqueada para saque</td>
+<td>退款滥用 / 黑产</td>
+<td>冻结，仅申诉可解</td>
+</tr>
+<tr>
+<td>R05</td>
+<td>Limite de saque atingido</td>
+<td>&gt;1 单/日 或 &gt;$10/日</td>
+<td>不冻结，次日可提</td>
+</tr>
+</tbody>
+</table>
+<h3 id="api-8-6">8.6 <code>GET /v1/withdraw/{id}/progress</code>（提现进度查询）</h3>
+<blockquote>
+<p><strong>作用</strong>｜提现进度：按工作日实时推算 ETA、邀请/新人加速（≤12 天）、超期出口。用户在这一页最焦虑。</p>
+<p><strong>何时调</strong>｜进详情页；在途期间按 <code>poll_after_sec</code> 轮询。</p>
+<p><strong>缺了会怎样</strong>｜用户看不到「还有几天」，只会反复问「钱去哪了」。</p>
+<p><a href="#ch-0">↑ 回到总览</a></p>
+</blockquote>
+<p>提现是全产品唯一的真钱出口，用户在这一页最焦虑。BF-06-14 要求：<strong>预计到账日按工作日实时推算（<code>addBusinessDays</code>，跳过周末与巴西法定假日），并常驻显示「faltam N dias úteis」</strong>。</p>
+<pre><code>GET /v1/withdraw/wd_01H9X/progress
+</code></pre>
+<pre><code class="language-json">{ &quot;code&quot;: 0, &quot;data&quot;: {
+  &quot;withdraw_id&quot;: &quot;wd_01H9X&quot;,
+  &quot;status&quot;: &quot;REVIEWING&quot;,
+  &quot;stage_index&quot;: 2, &quot;stage_total&quot;: 4,
+  &quot;stages&quot;: [
+    { &quot;key&quot;: &quot;CREATED&quot;,    &quot;label&quot;: &quot;Solicitado&quot;,  &quot;state&quot;: &quot;done&quot;,    &quot;at&quot;: 1762905000000 },
+    { &quot;key&quot;: &quot;REVIEWING&quot;,  &quot;label&quot;: &quot;Em análise&quot;,  &quot;state&quot;: &quot;current&quot;, &quot;at&quot;: 1762905060000 },
+    { &quot;key&quot;: &quot;PROCESSING&quot;, &quot;label&quot;: &quot;Pagamento&quot;,   &quot;state&quot;: &quot;pending&quot;, &quot;at&quot;: null },
+    { &quot;key&quot;: &quot;PAID&quot;,       &quot;label&quot;: &quot;Concluído&quot;,   &quot;state&quot;: &quot;pending&quot;, &quot;at&quot;: null }
+  ],
+  &quot;failed_at_status&quot;: null,
+  &quot;business_days_total&quot;: 15,
+  &quot;business_days_left&quot;: 7,
+  &quot;eta_date&quot;: &quot;2026-11-25&quot;,
+  &quot;eta_text&quot;: &quot;faltam 7 dias úteis&quot;,
+  &quot;overdue&quot;: false,
+  &quot;overdue_text&quot;: null,
+  &quot;accel&quot;: {
+    &quot;invite&quot;:  { &quot;used&quot;: 1, &quot;cap&quot;: 6, &quot;per_item_days&quot;: 3, &quot;days&quot;: 3, &quot;enabled&quot;: true,  &quot;reason&quot;: null },
+    &quot;newbie&quot;:  { &quot;used&quot;: true, &quot;days&quot;: 3, &quot;enabled&quot;: false, &quot;reason&quot;: &quot;já utilizado&quot; },
+    &quot;total_saved&quot;: 6, &quot;max_saved&quot;: 12, &quot;credit_days&quot;: 0
+  },
+  &quot;next_action&quot;: { &quot;type&quot;: &quot;invite&quot;, &quot;label&quot;: &quot;Convide amigos e adiante 3 dias úteis&quot;, &quot;enabled&quot;: true, &quot;reason&quot;: null },
+  &quot;poll_after_sec&quot;: 30,
+  &quot;server_time&quot;: 1762905600000
+} }
+</code></pre>
+<p><strong>请求参数</strong>（path）：<code>id</code> = 提现单号（必填，校验归属）。</p>
+<p><strong>响应 <code>data</code> 字段</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必返</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>withdraw_id</code></td>
+<td>string</td>
+<td>是</td>
+<td>单号</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>enum</td>
+<td>是</td>
+<td>与 8.5 同状态机</td>
+</tr>
+<tr>
+<td><code>stage_index</code></td>
+<td>int</td>
+<td>是</td>
+<td>当前处在第几段（1–4），驱动进度条</td>
+</tr>
+<tr>
+<td><code>stage_total</code></td>
+<td>int</td>
+<td>是</td>
+<td>总段数，恒为 4（客户端不要写死，读它）</td>
+</tr>
+<tr>
+<td><code>stages[].key</code></td>
+<td>enum</td>
+<td>是</td>
+<td><code>CREATED</code> / <code>REVIEWING</code> / <code>PROCESSING</code> / <code>PAID</code>，四段固定</td>
+</tr>
+<tr>
+<td><code>stages[].label</code></td>
+<td>string</td>
+<td>是</td>
+<td>pt-BR 段名（<code>Solicitado</code> / <code>Em análise</code> / <code>Pagamento</code> / <code>Concluído</code>）</td>
+</tr>
+<tr>
+<td><code>stages[].state</code></td>
+<td>enum</td>
+<td>是</td>
+<td><code>done</code> / <code>current</code> / <code>pending</code> / <code>failed</code></td>
+</tr>
+<tr>
+<td><code>stages[].at</code></td>
+<td>long（可空）</td>
+<td>否</td>
+<td>该段到达时间；未到达为 <code>null</code></td>
+</tr>
+<tr>
+<td><code>failed_at_status</code></td>
+<td>enum（可空）</td>
+<td>否</td>
+<td>仅 <code>REJECTED</code>/<code>FAILED</code> 有值，标明在哪一段断的（<code>REVIEWING</code> 被拒 / <code>PROCESSING</code> 打款失败）；此时该段 <code>state=failed</code>，后续段 <code>state=pending</code></td>
+</tr>
+<tr>
+<td><code>business_days_total</code></td>
+<td>int</td>
+<td>是</td>
+<td>该档位的基础 SLA（15 / 18 / 24 / 30，按档位）</td>
+</tr>
+<tr>
+<td><code>business_days_left</code></td>
+<td>int</td>
+<td>是</td>
+<td><strong>由 <code>eta_date</code> 反推</strong>：<code>countBusinessDays(今天, eta_date)</code>，客户端不自己减</td>
+</tr>
+<tr>
+<td><code>eta_date</code></td>
+<td>string</td>
+<td>是</td>
+<td><code>addBusinessDays(created_at 的业务日, total − saved)</code>，<code>YYYY-MM-DD</code></td>
+</tr>
+<tr>
+<td><code>eta_text</code></td>
+<td>string</td>
+<td>是</td>
+<td><code>faltam 7 dias úteis</code> / <code>concluído</code>，服务端出文案</td>
+</tr>
+<tr>
+<td><code>overdue</code></td>
+<td>boolean</td>
+<td>是</td>
+<td><code>today &gt; eta_date</code> 且仍在途 → <code>true</code>，页面停止显示倒计时</td>
+</tr>
+<tr>
+<td><code>overdue_text</code></td>
+<td>string（可空）</td>
+<td>否</td>
+<td>超期文案，固定 <code>Prazo estendido — nosso time está verificando</code>，<strong>不给第二次 ETA 承诺</strong></td>
+</tr>
+<tr>
+<td><code>accel.invite.used</code></td>
+<td>int</td>
+<td>是</td>
+<td>已生效的邀请人数</td>
+</tr>
+<tr>
+<td><code>accel.invite.cap</code></td>
+<td>int</td>
+<td>是</td>
+<td>封顶人数（<code>invite.accel_max_users</code>，默认 6）</td>
+</tr>
+<tr>
+<td><code>accel.invite.per_item_days</code></td>
+<td>int</td>
+<td>是</td>
+<td>每人减免（3 个工作日，仅首位新好友）</td>
+</tr>
+<tr>
+<td><code>accel.invite.days</code></td>
+<td>int</td>
+<td>是</td>
+<td>邀请累计减免</td>
+</tr>
+<tr>
+<td><code>accel.newbie.used</code></td>
+<td>boolean</td>
+<td>是</td>
+<td>新人礼包加速是否已用</td>
+</tr>
+<tr>
+<td><code>accel.newbie.days</code></td>
+<td>int</td>
+<td>是</td>
+<td>一次性减免（3 天）</td>
+</tr>
+<tr>
+<td><code>accel.newbie.enabled</code></td>
+<td>boolean</td>
+<td>是</td>
+<td>用过后恒为 <code>false</code></td>
+</tr>
+<tr>
+<td><code>accel.total_saved</code></td>
+<td>int</td>
+<td>是</td>
+<td>三通道累计减免，<strong>硬上限 12</strong>（原 <code>business_days_saved</code> 字段已删，避免两处同一值各自漂）</td>
+</tr>
+<tr>
+<td><code>accel.max_saved</code></td>
+<td>int</td>
+<td>是</td>
+<td>上限常量（12），客户端用于展示「6/12」</td>
+</tr>
+<tr>
+<td><code>accel.credit_days</code></td>
+<td>int</td>
+<td>是</td>
+<td>挂账待抵扣天数：邀请/新人加速在<strong>没有在途单</strong>时先记账，下次提现自动抵扣（见下方归属规则）</td>
+</tr>
+<tr>
+<td><code>next_action.type</code></td>
+<td>enum</td>
+<td>是</td>
+<td>服务端告诉客户端「下一步该点哪个」：<code>invite</code> / <code>wait</code> / <code>fix_info</code> / <code>appeal</code> / <code>contact_support</code> / <code>none</code></td>
+</tr>
+<tr>
+<td><code>next_action.label</code></td>
+<td>string</td>
+<td>是</td>
+<td>按钮文案（pt-BR）</td>
+</tr>
+<tr>
+<td><code>next_action.enabled</code></td>
+<td>boolean</td>
+<td>是</td>
+<td>按钮是否可点</td>
+</tr>
+<tr>
+<td><code>next_action.reason</code></td>
+<td>string（可空）</td>
+<td>否</td>
+<td>不可点原因</td>
+</tr>
+<tr>
+<td><code>poll_after_sec</code></td>
+<td>int（可空）</td>
+<td>否</td>
+<td>建议轮询间隔，取自 <code>withdraw.poll_after_sec</code>（默认 30s）；终态为 <code>null</code>（客户端停止轮询）</td>
+</tr>
+<tr>
+<td><code>server_time</code></td>
+<td>long</td>
+<td>是</td>
+<td>服务端时间，客户端用它算「今天」，<strong>不用本地时钟</strong>（防改时间看错倒计时）</td>
+</tr>
+</tbody>
+</table>
+<h4>工作日口径（唯一算法）</h4>
+<pre><code>eta_date            = addBusinessDays(created_at 的业务日, total − saved)
+business_days_left  = countBusinessDays(今天, eta_date)
+</code></pre>
+<p><strong>两条必须由同一个函数族产出，禁止各算一套。</strong> 曾出现 <code>left</code> 用「<code>total − saved − 已过天数</code>」、<code>eta</code> 用「<code>created_at</code> 加「<code>total − saved</code>」两套算法，结果页面写「faltam 7 dias úteis」而日期只剩 5 天，用户按日期规划却被打脸。自测断言：<code>countBusinessDays(today, eta_date) == business_days_left</code>。</p>
+<h4>加速提交链路（原来缺这段，只有 <code>enabled</code> 标志没有提交方式）</h4>
+<p>邀请与新人礼包的加速由<strong>服务端事件驱动</strong>（邀请结算 / 礼包领取），没有客户端提交步骤：</p>
+<p><strong>归属规则（两通道统一，防「以为在给 A 单加速，结果加到 B 单」）</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>通道</th>
+<th>归属哪一单</th>
+<th>无在途单时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>邀请</td>
+<td>结算时刻<strong>最早创建的 <code>REVIEWING</code> 单</strong></td>
+<td>挂 <code>accel.credit_days</code>，下次提现自动抵扣，<strong>不能白干</strong></td>
+</tr>
+<tr>
+<td>新人礼包</td>
+<td>首提单</td>
+<td>同邀请，挂账</td>
+</tr>
+</tbody>
+</table>
+<p>抵扣顺序：先 <code>credit_days</code> 再本单新增，合计仍受 12 天上限约束。</p>
+<h4>轮询与限速</h4>
+<ul>
+<li>前台按 <code>poll_after_sec</code>（<code>withdraw.poll_after_sec</code>，默认 30s）拉，状态变化靠重进页面 / 下拉刷新触发即时更新，<strong>不做 1s 轮询</strong>。</li>
+<li>切后台停止、回前台立即拉一次；终态后 <code>poll_after_sec=null</code> 停止。</li>
+<li>服务端限速：同 <code>user_id + withdraw_id</code> 10s 内 ≥3 次返回 <strong>429 + <code>retry_after_ms</code></strong>，只拒请求不改数据。</li>
+</ul>
+<p>硬规则（写进验收）：</p>
+<ol>
+<li><strong>加速只改 <code>eta_date</code> 与 <code>business_days_left</code>，不改订单金额、不改状态、不承诺具体到账时刻</strong>（BF-06-14 原文：不承诺具体到账时刻）。</li>
+<li>三通道累计减免 <strong>≤12 个工作日</strong>；达到上限后 <code>accel.*.enabled=false</code>，<code>reason</code> 必须给具体原因，不给「不可用」三个字。</li>
+<li>状态已 <code>PAID</code> 时 <code>business_days_left=0</code>、<code>eta_text="concluído"</code>，加速入口全部隐藏（不允许给已完成订单加速）。</li>
+<li><code>REJECTED</code> 的订单不再显示 <code>eta_*</code>，改显示 <code>reason_code</code> + <code>reason_text</code> + 申诉入口；<code>FAILED</code> 保留 <code>eta_*</code> 并引导换渠道重提。</li>
+<li>工作日计算<strong>以服务端为准</strong>，客户端不得本地算日期（时区与节假日表都会漂）。</li>
+<li>状态机单向：<code>CREATED→REVIEWING→PROCESSING→PAID</code>；终态由服务端后台对接打款渠道落定（无对公回调接口），任何回退请求直接拒绝并告警。</li>
+<li><code>overdue=true</code> 时<strong>不显示倒计时</strong>、不给新 ETA，改显示 <code>overdue_text</code> + 客服入口（<code>next_action.type=contact_support</code>）。</li>
+<li><code>business_days_left</code> 与 <code>eta_date</code> 必须自洽，自测按第 5 条断言；任一不自洽按 P0 缺陷处理。</li>
+</ol>
+<p><strong>加速的表述边界</strong>：加速只是缩短<strong>审核排队时间</strong>，不改变提现金额。产品上的表述必须是「adiantar a análise」（提前审核），不能说「pagar mais rápido」。</p>
+<h3 id="api-8-7">8.7 <code>GET /v1/withdraw/options</code></h3>
+<blockquote>
+<p><strong>作用</strong>｜档位与通道（服务端权威）：四档币数、对应 R$、SLA、手续费、每日限额。</p>
+<p><strong>何时调</strong>｜进提现页。</p>
+<p><strong>缺了会怎样</strong>｜客户端写死档位，改档位/改 SLA 必须发版。</p>
+<p><a href="#ch-0">↑ 回到总览</a></p>
+</blockquote>
+<p>返回档位与通道（服务端权威，客户端不写死）。<strong>请求参数</strong>：无。</p>
+<p><strong>响应 <code>data</code> 字段</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必返</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tiers[].coins</code></td>
+<td>long</td>
+<td>是</td>
+<td>档位币数（50.000 / 100.000 / 300.000 / 500.000）</td>
+</tr>
+<tr>
+<td><code>tiers[].amount</code></td>
+<td>string</td>
+<td>是</td>
+<td>对应 R$ 文案（<code>R$ 5,00</code>）</td>
+</tr>
+<tr>
+<td><code>tiers[].sla_business_days</code></td>
+<td>int</td>
+<td>是</td>
+<td>该档 SLA（15 / 18 / 24 / 30 个工作日）</td>
+</tr>
+<tr>
+<td><code>channels[].code</code></td>
+<td>enum</td>
+<td>是</td>
+<td><code>pix</code></td>
+</tr>
+<tr>
+<td><code>channels[].name</code></td>
+<td>string</td>
+<td>是</td>
+<td>展示名（<code>PIX</code>）</td>
+</tr>
+<tr>
+<td><code>channels[].fee</code></td>
+<td>string</td>
+<td>是</td>
+<td>手续费文案（<code>R$ 0,00</code>，本期全免）</td>
+</tr>
+<tr>
+<td><code>channels[].bound</code></td>
+<td>boolean</td>
+<td>是</td>
+<td>该渠道收款信息是否已绑定；<code>false</code> 时先跳资料页</td>
+</tr>
+<tr>
+<td><code>min_coins</code></td>
+<td>long</td>
+<td>是</td>
+<td>首档门槛（= <code>tiers[0].coins</code>，客户端用它做置灰判断）</td>
+</tr>
+<tr>
+<td><code>daily_limit.orders</code></td>
+<td>int</td>
+<td>是</td>
+<td>每日单数上限（1）</td>
+</tr>
+<tr>
+<td><code>daily_limit.amount_usd</code></td>
+<td>int</td>
+<td>是</td>
+<td>每日金额上限（US$10）</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-json">{ &quot;code&quot;: 0, &quot;data&quot;: { &quot;tiers&quot;: [ { &quot;coins&quot;: 50000, &quot;amount&quot;: &quot;R$ 5,00&quot;, &quot;sla_business_days&quot;: 15 }, { &quot;coins&quot;: 100000, &quot;amount&quot;: &quot;R$ 10,00&quot;, &quot;sla_business_days&quot;: 18 }, { &quot;coins&quot;: 300000, &quot;amount&quot;: &quot;R$ 30,00&quot;, &quot;sla_business_days&quot;: 24 }, { &quot;coins&quot;: 500000, &quot;amount&quot;: &quot;R$ 50,00&quot;, &quot;sla_business_days&quot;: 30 } ], &quot;channels&quot;: [ { &quot;code&quot;: &quot;pix&quot;, &quot;name&quot;: &quot;PIX&quot;, &quot;fee&quot;: &quot;R$ 0,00&quot;, &quot;bound&quot;: true } ], &quot;min_coins&quot;: 50000, &quot;daily_limit&quot;: { &quot;orders&quot;: 1, &quot;amount_usd&quot;: 10 } } }
+</code></pre>
+<h3 id="api-8-8">8.8 新人礼包（<code>GET /v1/gift/newbie</code>）</h3>
+<blockquote>
+<p><strong>作用</strong>｜新人礼包查询与领取：50.000 币入账即冻结，完成首部剧后解冻。</p>
+<p><strong>何时调</strong>｜新人礼包弹窗；Perfil 页待领入口；首部剧完成后回到本接口看解冻状态。</p>
+<p><strong>缺了会怎样</strong>｜新用户没有启动币，首档 50.000 看起来遥不可及，首日流失。</p>
+<p><a href="#ch-0">↑ 回到总览</a></p>
+</blockquote>
+<p>BF-01-04：礼包 <strong>50.000 moedas（= R$ 5,00 ≈ US$ 1,00）</strong>，<strong>入账即冻结</strong>，完成首部剧后解冻。<strong>无翻倍</strong>（BF-07-07 翻倍领取随广告链路一并下线）。这是全产品最大的单次发放，必须走账本而不是余额直加。</p>
+<p><strong>请求参数</strong>（<code>GET /v1/gift/newbie</code>）：无。</p>
+<p><strong>响应 <code>data</code> 字段</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必返</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>eligible</code></td>
+<td>boolean</td>
+<td>是</td>
+<td>是否有领取资格（新用户且未领过）</td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td>enum</td>
+<td>是</td>
+<td><code>AVAILABLE</code> / <code>CLAIMED_FROZEN</code> / <code>UNFROZEN</code> / <code>EXPIRED</code> / <code>NOT_ELIGIBLE</code></td>
+</tr>
+<tr>
+<td><code>base_coins</code></td>
+<td>long</td>
+<td>是</td>
+<td>礼包币数（50.000，固定）</td>
+</tr>
+<tr>
+<td><code>invite_bonus_coins</code></td>
+<td>long</td>
+<td>是</td>
+<td>被邀请人额外并入的币数（1.000）；非被邀请人为 <code>0</code></td>
+</tr>
+<tr>
+<td><code>claim_expires_at</code></td>
+<td>long</td>
+<td>是</td>
+<td>领取截止时间（UTC ms）；过期转 <code>EXPIRED</code></td>
+</tr>
+<tr>
+<td><code>unlock.type</code></td>
+<td>enum</td>
+<td>是</td>
+<td>解冻条件类型，当前只有 <code>finish_one_series</code></td>
+</tr>
+<tr>
+<td><code>unlock.episodes_min</code></td>
+<td>int</td>
+<td>是</td>
+<td>需完成集数（<code>gift.newbie.unlock_episodes</code> 默认 3）；<strong>领取时写快照</strong>，之后改配置不影响已领用户</td>
+</tr>
+<tr>
+<td><code>unlock.series_done</code></td>
+<td>int</td>
+<td>是</td>
+<td>当前已完成部数</td>
+</tr>
+<tr>
+<td><code>unlock.unlocked</code></td>
+<td>boolean</td>
+<td>是</td>
+<td>是否已解冻</td>
+</tr>
+<tr>
+<td><code>display.base</code></td>
+<td>string</td>
+<td>是</td>
+<td><code>R$ 5,00</code></td>
+</tr>
+<tr>
+<td><code>display.currency</code></td>
+<td>string</td>
+<td>是</td>
+<td><code>BRL</code></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-json">{ &quot;code&quot;: 0, &quot;data&quot;: {
+  &quot;eligible&quot;: true,
+  &quot;state&quot;: &quot;AVAILABLE&quot;,
+  &quot;base_coins&quot;: 50000,
+  &quot;invite_bonus_coins&quot;: 1000,
+  &quot;claim_expires_at&quot;: 1763510400000,
+  &quot;unlock&quot;: { &quot;type&quot;: &quot;finish_one_series&quot;, &quot;episodes_min&quot;: 3, &quot;series_done&quot;: 0, &quot;unlocked&quot;: false },
+  &quot;display&quot;: { &quot;base&quot;: &quot;R$ 5,00&quot;, &quot;currency&quot;: &quot;BRL&quot; }
+} }
+</code></pre>
+<p><strong><code>POST /v1/gift/newbie/claim</code></strong></p>
+<p><strong>请求参数</strong></p>
+<p><strong>请求参数</strong>：无。</p>
+<p><strong>响应 <code>data</code> 字段</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必返</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gift_id</code></td>
+<td>string</td>
+<td>是</td>
+<td>礼包记录 ID</td>
+</tr>
+<tr>
+<td><code>credited</code></td>
+<td>long</td>
+<td>是</td>
+<td>本次入账币数（含邀请加成）：50.000，被邀请人 51.000</td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td>enum</td>
+<td>是</td>
+<td>领取后恒为 <code>CLAIMED_FROZEN</code></td>
+</tr>
+<tr>
+<td><code>pending_balance</code></td>
+<td>long</td>
+<td>是</td>
+<td>领取后冻结总额（本笔 + 其他 <code>PENDING</code>）</td>
+</tr>
+<tr>
+<td><code>available_balance</code></td>
+<td>long</td>
+<td>是</td>
+<td>可用余额（<strong>不含</strong>本次礼包）</td>
+</tr>
+<tr>
+<td><code>balance_version</code></td>
+<td>long</td>
+<td>是</td>
+<td>钱包版本号</td>
+</tr>
+<tr>
+<td><code>ledger_id</code></td>
+<td>string</td>
+<td>是</td>
+<td><code>GIFT_WELCOME</code> 流水号（<code>status=PENDING</code>）</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-json">→ { &quot;code&quot;: 0, &quot;data&quot;: { &quot;gift_id&quot;: &quot;gw_01H&quot;, &quot;credited&quot;: 51000,
+    &quot;state&quot;: &quot;CLAIMED_FROZEN&quot;, &quot;pending_balance&quot;: 71000, &quot;available_balance&quot;: 42000,
+    &quot;balance_version&quot;: 9875, &quot;ledger_id&quot;: &quot;E1B3&quot; } }
+</code></pre>
+<p>（被邀请人：50.000 + 1.000 并入同一笔）</p>
+<table>
+<thead>
+<tr>
+<th>规则</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>state</code></td>
+<td><code>AVAILABLE</code> / <code>CLAIMED_FROZEN</code>（已领未解冻）/ <code>UNFROZEN</code>（已解冻）/ <code>EXPIRED</code> / <code>NOT_ELIGIBLE</code></td>
+</tr>
+<tr>
+<td>幂等</td>
+<td><code>idempotency_key = gift:newbie:{user_id}</code>，<code>UNIQUE(user_id)</code>；重复领取返回首笔，不重复发</td>
+</tr>
+<tr>
+<td><code>invite_bonus_coins</code></td>
+<td>若该用户是被邀请人，礼包额外 +1.000 <strong>并入同一笔</strong>（BF-08-02：不单独另发）</td>
+</tr>
+<tr>
+<td>冻结</td>
+<td>领取写 <code>GIFT_WELCOME</code> 且 <code>status=PENDING</code>，进 <code>pending_balance</code>；<strong>不进 available，不能提现</strong></td>
+</tr>
+<tr>
+<td>解冻</td>
+<td>完成第 1 部剧（≥ 领取时快照的 <code>unlock_episodes_snapshot</code>，默认取 <code>gift.newbie.unlock_episodes</code> = 3 集；判定同 6.1）后，服务端把该笔 <code>PENDING → SETTLED</code>：金额不动、只改状态，同时 <code>wallet.pending −N</code> / <code>available +N</code> / <code>version +1</code></td>
+</tr>
+<tr>
+<td>过期</td>
+<td><code>gift.newbie.claim_window_days</code>（默认 7）天内未领 → <code>EXPIRED</code>，不再发放、不可补领</td>
+</tr>
+<tr>
+<td>游客可领</td>
+<td>冷启即游客也能领；但提现仍要求正式账号（40301），礼包不解锁提现资格</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>为什么必须冻结而不是直接给</strong>：50.000 moedas 已等于首档提现门槛，直接进 available 等于「装完就能提 R$ 5」，单安装白送成本不可控（OPEN-13 同一问题）。冻结 = 用 3 集内容换一次留存验证。</p>
+</blockquote>
+<hr>
+<h2 id="ch-9">9. 邀请接口</h2>
+<p>对应 PRD <strong>BF-08 邀请与裂变</strong>。核心口径（不要自行发挥）：</p>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>值</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>邀请码</td>
+<td><strong>6 位</strong>，服务端生成，终身不变；不用裸链接当码</td>
+<td>BF-08-01</td>
+</tr>
+<tr>
+<td>绑定窗口</td>
+<td>注册后 <code>invite.bind_window_hours</code>（默认 <strong>24h</strong>）内可绑，<strong>绑定后不可更换</strong></td>
+<td>BF-08-01</td>
+</tr>
+<tr>
+<td>邀请人奖励</td>
+<td><strong>+2.000 moedas + 提现加速 3 个工作日</strong>（加速封顶 <code>invite.accel_max_users</code> = 6 人）</td>
+<td>BF-08-02 / BF-06-14</td>
+</tr>
+<tr>
+<td>被邀请人奖励</td>
+<td><strong>+1.000 moedas</strong>，随新人礼包合并发放，<strong>不单独再发一份</strong></td>
+<td>BF-01-04</td>
+</tr>
+<tr>
+<td>结算时点</td>
+<td>被邀请人<strong>完成首集有效观看</strong>后结算邀请人奖励（不是绑定即发）</td>
+<td>BF-08-02</td>
+</tr>
+<tr>
+<td>月上限</td>
+<td><code>invite.monthly_cap</code> = <strong>20 次/月</strong>（UI：Máx. 20 convites/mês，文案里的 20 也要跟配置走）</td>
+<td>BF-07-03 T_INV1</td>
+</tr>
+<tr>
+<td>可结算提现人数上限</td>
+<td><code>invite.settle_max</code>，默认 50，后台可调 0–200</td>
+<td>PRD 5.12</td>
+</tr>
+<tr>
+<td>状态</td>
+<td>两态：<strong>待确认 PENDING / 已确认 CONFIRMED</strong>，不预付</td>
+<td>BF-08-02</td>
+</tr>
+<tr>
+<td>反刷</td>
+<td>1 设备 1 账号；同设备新账号不计；1 个 CPF 1 个码</td>
+<td>BF-08-01 / 5.12</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注意：邀请奖励<strong>永远不解锁提现门槛</strong>（红线）。邀请带来的是金币与加速天数，不是提现资格。</p>
+</blockquote>
+<h3 id="api-9-1">9.1 <code>GET /v1/invite/info</code>（邀请中心）</h3>
+<blockquote>
+<p><strong>作用</strong>｜邀请中心的页头数据：邀请码、短链、邀请统计、规则文案、本月名额。</p>
+<p><strong>何时调</strong>｜进邀请页。</p>
+<p><strong>缺了会怎样</strong>｜邀请码只能本地拼，规则文案改不了（改一句要发版）。</p>
+<p><a href="#ch-0">↑ 回到总览</a></p>
+</blockquote>
+<pre><code class="language-json">{ &quot;code&quot;: 0, &quot;data&quot;: {
+  &quot;invite_code&quot;: &quot;K7F2Q9&quot;,
+  &quot;share_url&quot;: &quot;https://cinecoin.app/i/K7F2Q9&quot;,
+  &quot;stats&quot;: {
+    &quot;invited_total&quot;: 3, &quot;confirmed&quot;: 2, &quot;pending&quot;: 1,
+    &quot;coins_earned&quot;: 4000, &quot;coins_pending&quot;: 2000,
+    &quot;month_used&quot;: 3, &quot;month_cap&quot;: 20,
+    &quot;accelerated_days&quot;: 6, &quot;accelerated_cap&quot;: 6
+  },
+  &quot;display&quot;: { &quot;coins_earned&quot;: &quot;4.000&quot;, &quot;coins_pending&quot;: &quot;2.000&quot; },
+  &quot;rules&quot;: [
+    &quot;O bônus cai só depois do 1º saque do amigo&quot;,
+    &quot;Convite não desbloqueia saque&quot;,
+    &quot;Conta nova no mesmo aparelho não conta&quot;
+  ],
+  &quot;can_invite&quot;: true, &quot;blocked_reason&quot;: null
+} }
+</code></pre>
+<p><strong>请求参数</strong>：无。</p>
+<p><strong>响应 <code>data</code> 字段</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必返</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>invite_code</code></td>
+<td>string</td>
+<td>是</td>
+<td>6 位，展示在邀请卡上可复制；与 5.4 <code>/me</code> 的值一致</td>
+</tr>
+<tr>
+<td><code>share_url</code></td>
+<td>string</td>
+<td>是</td>
+<td>带邀请码的短链（不是裸 <code>invite_code</code>），邀请中心展示供复制</td>
+</tr>
+<tr>
+<td><code>stats.invited_total</code></td>
+<td>int</td>
+<td>是</td>
+<td>累计邀请人数（含 <code>PENDING</code>）</td>
+</tr>
+<tr>
+<td><code>stats.confirmed</code></td>
+<td>int</td>
+<td>是</td>
+<td>已结算人数（对方已完成首集有效观看）</td>
+</tr>
+<tr>
+<td><code>stats.pending</code></td>
+<td>int</td>
+<td>是</td>
+<td>已绑定但对方还没完成有效观看</td>
+</tr>
+<tr>
+<td><code>stats.coins_earned</code></td>
+<td>long</td>
+<td>是</td>
+<td>已到账邀请奖励合计</td>
+</tr>
+<tr>
+<td><code>stats.coins_pending</code></td>
+<td>long</td>
+<td>是</td>
+<td>待确认奖励，<strong>不计入余额</strong>，不显示成可用金币</td>
+</tr>
+<tr>
+<td><code>stats.month_used</code></td>
+<td>int</td>
+<td>是</td>
+<td>本月已用名额</td>
+</tr>
+<tr>
+<td><code>stats.month_cap</code></td>
+<td>int</td>
+<td>是</td>
+<td>本月上限（<code>invite.monthly_cap</code>=20），达上限后 <code>can_invite=false</code></td>
+</tr>
+<tr>
+<td><code>stats.accelerated_days</code></td>
+<td>int</td>
+<td>是</td>
+<td>已用提现加速天数</td>
+</tr>
+<tr>
+<td><code>stats.accelerated_cap</code></td>
+<td>int</td>
+<td>是</td>
+<td>加速封顶人数（<code>invite.accel_max_users</code>=6 人）；注意总减免仍受 8.6 的 12 天上限约束</td>
+</tr>
+<tr>
+<td><code>display.coins_earned</code></td>
+<td>string</td>
+<td>是</td>
+<td>pt-BR 千分位文案（<code>4.000</code>），服务端格式化</td>
+</tr>
+<tr>
+<td><code>display.coins_pending</code></td>
+<td>string</td>
+<td>是</td>
+<td>同上</td>
+</tr>
+<tr>
+<td><code>rules[]</code></td>
+<td>string[]</td>
+<td>是</td>
+<td>页面下方的规则文案（pt-BR），<strong>服务端下发、可改文案不发版</strong></td>
+</tr>
+<tr>
+<td><code>can_invite</code></td>
+<td>boolean</td>
+<td>是</td>
+<td>当前能否继续邀请（名额/风控）</td>
+</tr>
+<tr>
+<td><code>blocked_reason</code></td>
+<td>enum（可空）</td>
+<td>否</td>
+<td><code>month_limit</code> / <code>risk_blocked</code> / <code>guest_account</code>（游客邀请前先提示登录，但不强制）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>⚠️ <strong><code>rules[0]</code> 与结算逻辑自相矛盾</strong>：示例文案写的是「O bônus cai só depois do 1º saque do amigo」（朋友首提后到账），但 9.3 与 11.x 的实现是「被邀请人<strong>首集有效观看</strong>后结算」——<strong>两句话只能留一句</strong>，否则就是虚假承诺（红线 14）。该矛盾已登记为 <strong>OPEN-18</strong>，拍板前 <code>rules</code> 必须按<strong>实际实现</strong>下发，文案随口径一起改。</p>
+</blockquote>
+<h3 id="api-9-2">9.2 <code>GET /v1/invite/list?status=all&amp;page=1&amp;size=20</code>（我的邀请记录）</h3>
+<blockquote>
+<p><strong>作用</strong>｜我邀请的人与结算状态，被邀请人脱敏。</p>
+<p><strong>何时调</strong>｜进邀请记录、下拉刷新。</p>
+<p><strong>缺了会怎样</strong>｜用户不知道邀请有没有生效，会反复追问。</p>
+<p><a href="#ch-0">↑ 回到总览</a></p>
+</blockquote>
+<pre><code class="language-json">{ &quot;code&quot;: 0, &quot;data&quot;: {
+  &quot;items&quot;: [
+    { &quot;invite_id&quot;: &quot;iv_01H9&quot;, &quot;nickname&quot;: &quot;João P.&quot;, &quot;avatar_url&quot;: null,
+      &quot;status&quot;: &quot;CONFIRMED&quot;, &quot;status_text&quot;: &quot;Confirmado&quot;, &quot;coins&quot;: 2000,
+      &quot;bound_at&quot;: 1762400000000, &quot;settled_at&quot;: 1762819200000 },
+    { &quot;invite_id&quot;: &quot;iv_01H8&quot;, &quot;nickname&quot;: &quot;Carla M.&quot;, &quot;avatar_url&quot;: null,
+      &quot;status&quot;: &quot;PENDING&quot;, &quot;status_text&quot;: &quot;Pendente&quot;, &quot;coins&quot;: 0,
+      &quot;bound_at&quot;: 1762820000000, &quot;settled_at&quot;: null }
+  ],
+  &quot;page&quot;: 1, &quot;size&quot;: 20, &quot;total&quot;: 3, &quot;has_more&quot;: false
+} }
+</code></pre>
+<p><strong>请求参数</strong>（query）</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>必填</th>
+<th>默认</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>status</code></td>
+<td>enum</td>
+<td>否</td>
+<td><code>all</code></td>
+<td><code>all</code> / <code>pending</code> / <code>confirmed</code></td>
+</tr>
+<tr>
+<td><code>page</code></td>
+<td>int</td>
+<td>否</td>
+<td>1</td>
+<td>页码</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td>int</td>
+<td>否</td>
+<td>20</td>
+<td>每页条数，上限 50</td>
+</tr>
+</tbody>
+</table>
+<p><strong>响应 <code>data</code> 字段</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必返</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>items[].invite_id</code></td>
+<td>string</td>
+<td>是</td>
+<td>邀请关系 ID</td>
+</tr>
+<tr>
+<td><code>items[].nickname</code></td>
+<td>string</td>
+<td>是</td>
+<td>被邀请人脱敏昵称（<code>João P.</code>），<strong>只露首字 + 姓氏首字母</strong></td>
+</tr>
+<tr>
+<td><code>items[].avatar_url</code></td>
+<td>string（可空）</td>
+<td>否</td>
+<td>头像，可能为 <code>null</code></td>
+</tr>
+<tr>
+<td><code>items[].status</code></td>
+<td>enum</td>
+<td>是</td>
+<td><code>PENDING</code> / <code>CONFIRMED</code></td>
+</tr>
+<tr>
+<td><code>items[].status_text</code></td>
+<td>string</td>
+<td>是</td>
+<td><code>Pendente</code> / <code>Confirmado</code>，服务端文案</td>
+</tr>
+<tr>
+<td><code>items[].coins</code></td>
+<td>long</td>
+<td>是</td>
+<td>该邀请产生的奖励；<code>PENDING</code> 恒为 <strong>0</strong>（避免显示「你已赚 2.000」而实际没到账）</td>
+</tr>
+<tr>
+<td><code>items[].bound_at</code></td>
+<td>long</td>
+<td>是</td>
+<td>绑定时间（UTC ms）</td>
+</tr>
+<tr>
+<td><code>items[].settled_at</code></td>
+<td>long（可空）</td>
+<td>否</td>
+<td>结算时间；只在 <code>CONFIRMED</code> 有值</td>
+</tr>
+<tr>
+<td><code>page</code> / <code>size</code></td>
+<td>int</td>
+<td>是</td>
+<td>回显</td>
+</tr>
+<tr>
+<td><code>total</code></td>
+<td>int</td>
+<td>是</td>
+<td>总条数</td>
+</tr>
+<tr>
+<td><code>has_more</code></td>
+<td>boolean</td>
+<td>是</td>
+<td>是否还有下一页</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>被邀请人<strong>不返回</strong>手机号 / 邮箱 / 设备号（LGPD 最小化）。</li>
+</ul>
+<h3 id="api-9-3">9.3 <code>POST /v1/invite/bind</code>（绑定邀请码）</h3>
+<blockquote>
+<p><strong>作用</strong>｜被邀请人填码建立邀请关系，24h 窗口内一次有效。</p>
+<p><strong>何时调</strong>｜新人首次进 App 填码 / 从分享短链进入后自动带出。</p>
+<p><strong>缺了会怎样</strong>｜邀请关系建立不了，整个邀请体系空转。</p>
+<p><a href="#ch-0">↑ 回到总览</a></p>
+</blockquote>
+<p><strong>请求参数</strong>（<code>application/json</code>）</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>invite_code</code></td>
+<td>string</td>
+<td>是</td>
+<td>6 位邀请码，大小写不敏感（服务端统一转大写）</td>
+</tr>
+<tr>
+<td><code>device_id</code></td>
+<td>string</td>
+<td>是</td>
+<td>当前设备 ID，用于「同设备新账号不计」判定</td>
+</tr>
+</tbody>
+</table>
+<p><strong>响应 <code>data</code> 字段</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必返</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bound</code></td>
+<td>boolean</td>
+<td>是</td>
+<td>是否绑定成功</td>
+</tr>
+<tr>
+<td><code>inviter_masked</code></td>
+<td>string</td>
+<td>是</td>
+<td>邀请人脱敏名（<code>M*** S.</code>）</td>
+</tr>
+<tr>
+<td><code>reward_preview_coins</code></td>
+<td>long</td>
+<td>是</td>
+<td><strong>被邀请人</strong>那份（1.000），随新人礼包合并发放——<strong>不是</strong>邀请人的 2.000，不要显示错</td>
+</tr>
+<tr>
+<td><code>bind_expires_at</code></td>
+<td>long（可空）</td>
+<td>否</td>
+<td>绑定窗口关闭时间；已完成绑定时为 <code>null</code></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-json">// req
+{ &quot;invite_code&quot;: &quot;K7F2Q9&quot;, &quot;device_id&quot;: &quot;9f2c41a7-...&quot; }
+// resp
+{ &quot;code&quot;: 0, &quot;data&quot;: { &quot;bound&quot;: true, &quot;inviter_masked&quot;: &quot;M*** S.&quot;, &quot;reward_preview_coins&quot;: 1000, &quot;bind_expires_at&quot;: null } }
+</code></pre>
+<p>校验顺序（任一失败即拒，不写入）：</p>
+<table>
+<thead>
+<tr>
+<th>顺序</th>
+<th>校验</th>
+<th>失败码</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>邀请码存在且属于<strong>其他</strong>用户</td>
+<td><code>40420 INVITE_CODE_INVALID</code> / <code>42210 INVITE_SELF</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>本人注册时间 ≤24h，且从未绑定过</td>
+<td><code>42211 INVITE_WINDOW_CLOSED</code> / <code>40930 ALREADY_BOUND</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>本设备未绑定过其他账号，且非「同设备新账号」</td>
+<td><code>42212 INVITE_DEVICE_REUSED</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>邀请人本月名额未满（20）</td>
+<td><code>42213 INVITE_LIMIT_REACHED</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>双方 <code>risk_flag.level</code> 未命中</td>
+<td><code>40320 INVITE_RISK_BLOCKED</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>绑定后不可解绑、不可换码</strong>（BF-08-01）；重复调用返回 <code>40930</code> 并回带已绑定的邀请码掩码。</li>
+<li><code>reward_preview_coins=1000</code> 是<strong>被邀请人</strong>那份（随新人礼包合并发放），不是邀请人的 2.000，不要显示错。</li>
+<li>绑定成功<strong>不发币</strong>，只建立关系；发币在被邀请人完成首集有效观看时由服务端触发。</li>
+<li>游客也可绑定（绑定关系挂 <code>device_id</code>，登录后随账号迁移），但 <code>is_guest=true</code> 时 <code>settled</code> 延后到登录后 —— 否则清缓存重装即可刷奖励。</li>
+</ul>
+<h2 id="ch-11">11. 任务、签到与转盘接口</h2>
+<h3 id="api-11-1">11.1 <code>GET /v1/tasks</code></h3>
+<blockquote>
+<p><strong>作用</strong>｜任务清单 + 进度 + 签到阶梯。进度<strong>服务端算</strong>，客户端只展示。</p>
+<p><strong>何时调</strong>｜进 Ganhar 页、每完成一个动作后刷新。</p>
+<p><strong>缺了会怎样</strong>｜任务进度只能客户端自报，等于可以随便领。</p>
+<p><a href="#ch-0">↑ 回到总览</a></p>
+</blockquote>
+<p><strong>请求参数</strong>：无（任务清单由服务端按地区与用户状态裁剪）。</p>
+<p><strong>响应 <code>data</code> 字段</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必返</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>date</code></td>
+<td>string</td>
+<td>是</td>
+<td>业务日期（<code>America/Sao_Paulo</code>），任务进度按它重置</td>
+</tr>
+<tr>
+<td><code>items[].task_id</code></td>
+<td>string</td>
+<td>是</td>
+<td>任务 ID（<code>T_SIGN</code> / <code>T_EP3</code> / <code>T_INV1</code>）</td>
+</tr>
+<tr>
+<td><code>items[].title</code></td>
+<td>string</td>
+<td>是</td>
+<td>任务文案（pt-BR，服务端下发）</td>
+</tr>
+<tr>
+<td><code>items[].progress</code></td>
+<td>int</td>
+<td>是</td>
+<td>当前进度，<strong>服务端算</strong>；客户端不得自增</td>
+</tr>
+<tr>
+<td><code>items[].target</code></td>
+<td>int</td>
+<td>是</td>
+<td>目标值</td>
+</tr>
+<tr>
+<td><code>items[].reward_coins</code></td>
+<td>long</td>
+<td>是</td>
+<td>奖励币数（150–2.000，写死不可配）</td>
+</tr>
+<tr>
+<td><code>items[].state</code></td>
+<td>enum</td>
+<td>是</td>
+<td><code>IN_PROGRESS</code> / <code>CLAIMABLE</code> / <code>CLAIMED</code> / <code>EXPIRED</code></td>
+</tr>
+<tr>
+<td><code>items[].cooldown_text</code></td>
+<td>string（可空）</td>
+<td>否</td>
+<td>冷却提示（如「próximo em 2h」），无冷却为 <code>null</code></td>
+</tr>
+<tr>
+<td><code>checkin.streak</code></td>
+<td>int</td>
+<td>是</td>
+<td>当前连续签到天数</td>
+</tr>
+<tr>
+<td><code>checkin.today_claimed</code></td>
+<td>boolean</td>
+<td>是</td>
+<td>今日是否已签</td>
+</tr>
+<tr>
+<td><code>checkin.ladder</code></td>
+<td>long[]</td>
+<td>是</td>
+<td>7 天签到阶梯币数 <code>[100,150,200,250,300,400,800]</code>，累计 2.200</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-json">{ &quot;code&quot;: 0, &quot;data&quot;: { &quot;date&quot;: &quot;2026-11-13&quot;, &quot;items&quot;: [
+  { &quot;task_id&quot;: &quot;T_SIGN&quot;, &quot;title&quot;: &quot;Check-in diário&quot;, &quot;progress&quot;: 1, &quot;target&quot;: 1, &quot;reward_coins&quot;: 200, &quot;state&quot;: &quot;CLAIMABLE&quot;, &quot;cooldown_text&quot;: null },
+  { &quot;task_id&quot;: &quot;T_EP3&quot;,  &quot;title&quot;: &quot;Assista 3 episódios&quot;, &quot;progress&quot;: 2, &quot;target&quot;: 3, &quot;reward_coins&quot;: 300, &quot;state&quot;: &quot;IN_PROGRESS&quot;, &quot;cooldown_text&quot;: null },
+  { &quot;task_id&quot;: &quot;T_INV1&quot;, &quot;title&quot;: &quot;Convide 1 amigo&quot;, &quot;progress&quot;: 0, &quot;target&quot;: 1, &quot;reward_coins&quot;: 2000, &quot;state&quot;: &quot;IN_PROGRESS&quot;, &quot;cooldown_text&quot;: null }
+], &quot;checkin&quot;: { &quot;streak&quot;: 3, &quot;today_claimed&quot;: false, &quot;ladder&quot;: [100,150,200,250,300,400,800] } } }
+</code></pre>
+<p>任务 ID 表（写死，不可配）：</p>
+<table>
+<thead>
+<tr>
+<th>task_id</th>
+<th>任务</th>
+<th>条件</th>
+<th>奖励</th>
+<th>上限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T_SIGN</td>
+<td>每日签到</td>
+<td>进 Ganhar（任务中心）自动签</td>
+<td>100/150/200/250/300/400/800（D1–D7，周合计 2.200）</td>
+<td>1/日</td>
+</tr>
+<tr>
+<td>T_EP3</td>
+<td>看 3 集</td>
+<td>3 个不同 episode 有效观看</td>
+<td>300</td>
+<td>1/日</td>
+</tr>
+<tr>
+<td>T_INV1</td>
+<td>邀请 1 人</td>
+<td>被邀请人完成首集有效观看（见 OPEN-18）</td>
+<td>+2.000 + 提现加速 3 工作日（封顶 6 人）</td>
+<td>20 次/月</td>
+</tr>
+</tbody>
+</table>
+<h3 id="api-11-2">11.2 <code>POST /v1/task/claim</code></h3>
+<blockquote>
+<p><strong>作用</strong>｜领取已完成任务 / 签到奖励，写账本。</p>
+<p><strong>何时调</strong>｜用户点「Resgatar」。</p>
+<p><strong>缺了会怎样</strong>｜任务只有进度没有奖励，任务体系没有意义。</p>
+<p><a href="#ch-0">↑ 回到总览</a></p>
+</blockquote>
+<p><strong>请求参数</strong>（<code>application/json</code>）</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>task_id</code></td>
+<td>string</td>
+<td>是</td>
+<td>要领取的任务 ID；必须处于 <code>CLAIMABLE</code></td>
+</tr>
+<tr>
+<td><code>date</code></td>
+<td>string</td>
+<td>是</td>
+<td>任务所属业务日（<code>YYYY-MM-DD</code>），参与幂等键 <code>task:{task_id}:{user_id}:{date}</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>响应 <code>data</code> 字段</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必返</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>credited</code></td>
+<td>long</td>
+<td>是</td>
+<td>本次入账币数</td>
+</tr>
+<tr>
+<td><code>balance</code></td>
+<td>long</td>
+<td>是</td>
+<td>入账后可用余额</td>
+</tr>
+<tr>
+<td><code>balance_version</code></td>
+<td>long</td>
+<td>是</td>
+<td>钱包版本号</td>
+</tr>
+<tr>
+<td><code>streak</code></td>
+<td>int</td>
+<td>是</td>
+<td>领取后的连续天数（签到任务返回；其他任务回显当前值）</td>
+</tr>
+<tr>
+<td><code>ledger_id</code></td>
+<td>string</td>
+<td>是</td>
+<td>流水号（<code>TASK</code> / <code>SIGN_IN</code>）</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-json">{ &quot;task_id&quot;: &quot;T_SIGN&quot;, &quot;date&quot;: &quot;2026-11-13&quot; }
+→ { &quot;code&quot;: 0, &quot;data&quot;: { &quot;credited&quot;: 200, &quot;balance&quot;: 42100, &quot;balance_version&quot;: 9876, &quot;streak&quot;: 4, &quot;ledger_id&quot;: &quot;B1C4&quot; } }
+</code></pre>
+<p><strong>错误码</strong></p>
+<table>
+<thead>
+<tr>
+<th>code</th>
+<th>HTTP</th>
+<th>触发</th>
+<th>客户端动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>40901</code></td>
+<td>409</td>
+<td>任务不处于 <code>CLAIMABLE</code>（未完成 / 已领）</td>
+<td>刷新 <code>/v1/tasks</code>，不做重试</td>
+</tr>
+<tr>
+<td><code>42201</code></td>
+<td>422</td>
+<td><code>date</code> 不是当前业务日（跨天提交）</td>
+<td>刷新任务列表，按新日重算</td>
+</tr>
+</tbody>
+</table>
+<p>幂等键 <code>task_id + date</code>。断签补签走 <code>POST /v1/checkin/makeup</code>，每周 <code>checkin.makeup_per_week</code>（默认 1）次，补签计入连续天数<strong>不重复发币</strong>（补签资格不再依赖激励，直接可用）。</p>
+<h3 id="api-11-3">11.3 <code>POST /v1/wheel/spin</code>（转盘抽奖）</h3>
+<blockquote>
+<p><strong>作用</strong>｜转盘抽奖：扣 20 币抽一次，结果由服务端定，客户端只负责停盘动画。</p>
+<p><strong>何时调</strong>｜用户点「GIRAR」。</p>
+<p><strong>缺了会怎样</strong>｜转盘只能纯前端假转，抽奖结果与账本对不上。</p>
+<p><a href="#ch-0">↑ 回到总览</a></p>
+</blockquote>
+<p>MZ-11 口径：消耗 <strong>20 moedas</strong> 抽一次。奖池在服务端，客户端只拿「转到哪一格」的结果，<strong>不参与随机</strong>。</p>
+<pre><code class="language-json">POST /v1/wheel/spin   { &quot;spin_id&quot;: &quot;sp_01H9F2&quot;, &quot;mode&quot;: &quot;paid&quot; }
+</code></pre>
+<p><strong>请求参数</strong>（<code>application/json</code>）</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spin_id</code></td>
+<td>string</td>
+<td>是</td>
+<td>客户端生成的 UUID，即幂等键：同一 <code>spin_id</code> 重复提交返回同一结果，不重复扣币、不重复抽奖</td>
+</tr>
+<tr>
+<td><code>mode</code></td>
+<td>enum</td>
+<td>是</td>
+<td>恒为 <code>paid</code>（扣 20 币；免费转随广告链路一并下线）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>响应 <code>data</code> 字段</strong></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>必返</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spin_id</code></td>
+<td>string</td>
+<td>是</td>
+<td>回显，客户端用它去重</td>
+</tr>
+<tr>
+<td><code>slot_index</code></td>
+<td>int</td>
+<td>是</td>
+<td><strong>停盘格位（结果，不是入参）</strong>：客户端按它停盘，不得自己随机</td>
+</tr>
+<tr>
+<td><code>prize_type</code></td>
+<td>enum</td>
+<td>是</td>
+<td>本期恒为 <code>coins</code></td>
+</tr>
+<tr>
+<td><code>prize_coins</code></td>
+<td>long</td>
+<td>是</td>
+<td>中奖币数（5 / 10 / 20 / 100）</td>
+</tr>
+<tr>
+<td><code>cost_coins</code></td>
+<td>long</td>
+<td>是</td>
+<td>本次实际扣币（恒为 20）</td>
+</tr>
+<tr>
+<td><code>balance</code></td>
+<td>long</td>
+<td>是</td>
+<td>抽奖后可用余额</td>
+</tr>
+<tr>
+<td><code>balance_version</code></td>
+<td>long</td>
+<td>是</td>
+<td>钱包版本号</td>
+</tr>
+<tr>
+<td><code>ledger_ids</code></td>
+<td>string[]</td>
+<td>是</td>
+<td>本次产生的流水号：恒为<strong>两条</strong>（扣 + 奖）</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-json">{ &quot;code&quot;: 0, &quot;data&quot;: {
+  &quot;spin_id&quot;: &quot;sp_01H9F2&quot;, &quot;slot_index&quot;: 5, &quot;prize_type&quot;: &quot;coins&quot;, &quot;prize_coins&quot;: 20,
+  &quot;cost_coins&quot;: 20, &quot;balance&quot;: 42100, &quot;balance_version&quot;: 9877,
+  &quot;ledger_ids&quot;: [&quot;C9A1&quot;, &quot;C9A2&quot;]
+} }
+</code></pre>
+<p><strong>错误码</strong></p>
+<table>
+<thead>
+<tr>
+<th>code</th>
+<th>HTTP</th>
+<th>触发</th>
+<th>客户端动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>40901</code></td>
+<td>409</td>
+<td>余额 &lt; 20</td>
+<td>引导去看剧赚币，不重试</td>
+</tr>
+</tbody>
+</table>
+<p>奖池（写死，服务端单一真值；客户端只渲染，不参与计算）：</p>
+<table>
+<thead>
+<tr>
+<th>格</th>
+<th>权重</th>
+<th>奖品</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 × 5 格</td>
+<td>各 10%</td>
+<td>10 币</td>
+</tr>
+<tr>
+<td>5 × 10 格</td>
+<td>各 5%</td>
+<td>5 币</td>
+</tr>
+<tr>
+<td>4 × 20 格</td>
+<td>各 4%</td>
+<td>20 币</td>
+</tr>
+<tr>
+<td>1 × 100 格</td>
+<td>1%</td>
+<td>100 币</td>
+</tr>
+</tbody>
+</table>
+<p>期望返还 = Σ(权重 × 面额) ÷ 20 = <strong>70%</strong>，剩余 30% 为设计内的消耗。</p>
+<p>硬规则：</p>
+<ul>
+<li><strong>扣币与抽奖同一事务</strong>（见 8.0.2）；余额 &lt; 20 → <code>40901</code>，直接不抽。</li>
+<li><code>slot_index</code> 是<strong>结果不是入参</strong>：客户端按它停盘，不得自己随机后再上报。</li>
+<li>客户端只展示金币奖；奖池<strong>只有上面 4 种金币面额</strong>——没有实物奖、礼品卡、优惠券。</li>
+</ul>
+<hr>
+<h2 id="ch-15">15. 数据模型与唯一约束</h2>
+<table>
+<thead>
+<tr>
+<th>表</th>
+<th>关键字段</th>
+<th>唯一约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>users</code></td>
+<td>id, device_id, app_id, region, media_source, campaign_id, creative_id, install_time, registered_at, risk_level</td>
+<td><code>UNIQUE(app_id, user_id)</code>；<code>UNIQUE(device_id)</code></td>
+</tr>
+<tr>
+<td><code>wallet</code></td>
+<td>user_id, app_id, available, pending, version, updated_at</td>
+<td><code>UNIQUE(user_id)</code>；<code>CHECK(available &gt;= 0)</code>；<strong>只能由 8.0.3 记账事务改写</strong></td>
+</tr>
+<tr>
+<td><code>ledger</code></td>
+<td>ledger_id, user_id, delta, balance_after, type, ref_id, idempotency_key, status, reverses_ledger_id, created_at</td>
+<td><code>UNIQUE(idempotency_key)</code>；<code>UNIQUE(reverses_ledger_id)</code> 部分索引</td>
+</tr>
+<tr>
+<td><code>withdraw_order</code></td>
+<td>withdraw_id, user_id, coins, channel, status, reason_code, created_at, sla_deadline, business_days_total, business_days_saved, eta_date, settled_at, channel_txn_id</td>
+<td><code>UNIQUE(withdraw_id)</code>；<code>UNIQUE(channel_txn_id)</code></td>
+</tr>
+<tr>
+<td><code>withdraw_accel</code></td>
+<td>accel_id, user_id, withdraw_id（空 = 挂账待抵扣）, channel（invite/newbie）, days, created_at</td>
+<td>索引 <code>(user_id, withdraw_id)</code></td>
+</tr>
+<tr>
+<td><code>experiments</code></td>
+<td>id, app_id, scene, variant_a_strategy, variant_b_strategy, traffic, started_at, stopped_at</td>
+<td><code>UNIQUE(id)</code>；<code>UNIQUE(experiment_id, user_id)</code> 在 <code>experiment_assignments</code> 上</td>
+</tr>
+<tr>
+<td><code>popup_configs</code></td>
+<td>set_id, version, items(jsonb), effective_at</td>
+<td><code>UNIQUE(set_id, version)</code></td>
+</tr>
+<tr>
+<td><code>user_devices</code></td>
+<td>device_id, user_id, app_id, install_id, first_seen, last_seen, risk_level</td>
+<td><code>UNIQUE(device_id)</code>；索引 <code>(user_id)</code></td>
+</tr>
+<tr>
+<td><code>invites</code></td>
+<td>invite_id, inviter_id, invitee_id, code_snapshot, device_id, status, coins, accelerated_days, bound_at, settled_at, ledger_id</td>
+<td><code>UNIQUE(invitee_id)</code>（一人只能被绑一次）；<code>UNIQUE(invite_id)</code>；索引 <code>(inviter_id, status)</code></td>
+</tr>
+<tr>
+<td><code>newbie_gifts</code></td>
+<td>gift_id, user_id, base_coins, credited_coins, state, ledger_id, <strong>unlock_episodes_snapshot</strong>, claimed_at, unlock_at, expires_at</td>
+<td><code>UNIQUE(user_id)</code>（一人一次）；<code>UNIQUE(ledger_id)</code>；<code>unlock_episodes_snapshot</code> 领时快照，改配置不影响已领用户</td>
+</tr>
+</tbody>
+</table>
+<p>硬要求：</p>
+<ul>
+<li>发奖用<strong>数据库事务 + 唯一约束</strong>，不能只靠 Redis 锁。</li>
+<li>所有表含 <code>app_id</code>，查询按 <code>app_id</code> 隔离；第一期只上线一个 APP 也不许把 app_id 写死。</li>
+<li>余额不是存储字段，是账本 <code>SETTLED</code> 的物化视图；任何「UPDATE 余额」的写法都不允许。</li>
+<li><code>wallet</code> 与 <code>ledger</code> 必须在<strong>同一事务</strong>内成对写入（先插 <code>ledger</code> 幂等判重 → 再改 <code>wallet</code> → 回填 <code>balance_after</code>）；每小时跑 <code>SUM(ledger.delta) == wallet.available</code>，不为 0 即告警。</li>
+</ul>
+<hr>
+<h2 id="ch-16">16. 可配置参数总表</h2>
+<p><strong>可配（服务端下发，客户端不写死、不发版即可调）</strong></p>
+<blockquote>
+<p><strong>唯一真值是 4.1.1 的 14 个 key</strong>。本节只做运营视角的分组与红线，<strong>不重复定义数值</strong>——两处各写一份，改一次必然漂一处。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>分组</th>
+<th>key 数</th>
+<th>前缀</th>
+<th>主要来源</th>
+<th>谁改</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>观看与计币</td>
+<td>6</td>
+<td><code>watch.*</code></td>
+<td>PRD 5.2（算法见 6.1）</td>
+<td>增长</td>
+</tr>
+<tr>
+<td>任务 / 签到 / 转盘</td>
+<td>2</td>
+<td><code>checkin.*</code> <code>wheel.*</code></td>
+<td>PRD 5.5、MZ-11</td>
+<td>运营</td>
+</tr>
+<tr>
+<td>新人礼包</td>
+<td>3</td>
+<td><code>gift.newbie.*</code></td>
+<td>BF-01-04 / BF-07-07</td>
+<td>运营</td>
+</tr>
+<tr>
+<td>邀请</td>
+<td>4</td>
+<td><code>invite.*</code></td>
+<td>BF-08、PRD 5.12</td>
+<td>增长</td>
+</tr>
+<tr>
+<td>提现进度</td>
+<td>2</td>
+<td><code>withdraw.*</code></td>
+<td>BF-06-14</td>
+<td>运营（条数只可下调）</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td><strong>23</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>另有 <strong>3 类结构化配置</strong>不在这 14 个 key 里（各自独立 version、各自校验）：弹窗集 <code>parts.popup_set</code>（4.1.3）、提现页 A/B <code>parts.withdraw_page</code>（4.1.4）、区域包 <code>parts.region</code>（4.1.2）。</p>
+<p><strong>新增一个可调项的固定流程</strong>（少一步就会出线上 0 值）：① 在 4.1.1 登记 key / 类型 / 默认 / 区间 / 生效方式 → ② 客户端 <code>ConfigDefaults</code> 加常量 + 单测断言 key 数 = 14 → ③ 后台灰度到 1% 用户 → ④ 观察 24h <code>config.key_missing</code> 指标为 0 再全量。</p>
+<p><strong>不可配（红线，做成按钮等于把「偷用户钱」做成功能）</strong></p>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>值</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>汇率</td>
+<td>10.000 moedas = R$ 1,00（fx 5,00 仅折算 US$）</td>
+<td>改汇率＝改用户钱</td>
+</tr>
+<tr>
+<td>单次奖励币数</td>
+<td>+100 单集 / +300 新剧首集 / 签到 100–800 / 日任务 300–2.000 / 邀请 +2.000 / 新人礼包 50.000</td>
+<td>与前置文案强绑定；礼包金额直接等于兑付成本</td>
+</tr>
+<tr>
+<td>提现门槛与档位</td>
+<td>首档 50.000 moedas = R$ 5,00（四档 50.000/100.000/300.000/500.000）</td>
+<td>影响兑付承诺</td>
+</tr>
+<tr>
+<td>提现 SLA 与加速上限</td>
+<td>15 / ~18 / ~24 / ~30 个工作日；加速累计 ≤12 个工作日</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>KYC 强度</td>
+<td>按 R01–R05</td>
+<td>合规</td>
+</tr>
+<tr>
+<td>进度条分段系数</td>
+<td>5.16 三段</td>
+<td>视觉不可变成承诺</td>
+</tr>
+<tr>
+<td><code>hard_cap</code> 上限</td>
+<td>锁 60</td>
+<td>防止变相关掉风控</td>
+</tr>
+<tr>
+<td><code>invite.code_length</code></td>
+<td>6 位</td>
+<td>改长度会让已发出去的码全部失效，且新旧码并存期无法校验</td>
+</tr>
+<tr>
+<td>转盘单次消耗</td>
+<td>20 moedas</td>
+<td>定价锚：改它等于改「一转值多少钱」，与展示的奖池金额立刻不自洽</td>
+</tr>
+<tr>
+<td>转盘奖池权重</td>
+<td>期望返还 70%（10×5 + 5×10 + 4×20 + 1×100）</td>
+<td>改权重就是改预算，且用户能从历史中奖率反推</td>
+</tr>
+<tr>
+<td>礼包 / 邀请 / 任务币数</td>
+<td>见上「单次奖励币数」</td>
+<td>与前置弹窗文案、任务卡文案逐字绑定；改一次要改四处文案</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="ch-17">17. 错误码与降级矩阵</h2>
+<table>
+<thead>
+<tr>
+<th>code</th>
+<th>HTTP</th>
+<th>含义</th>
+<th>客户端动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>200</td>
+<td>成功</td>
+<td>—</td>
+</tr>
+<tr>
+<td>40001</td>
+<td>400</td>
+<td>参数缺失/格式错</td>
+<td>不重试，直接提示</td>
+</tr>
+<tr>
+<td>40101</td>
+<td>401</td>
+<td>token 失效</td>
+<td>静默重新 anonymous，重放一次原请求</td>
+</tr>
+<tr>
+<td>40301</td>
+<td>403</td>
+<td>权限不足（提现需登录）</td>
+<td>引导登录</td>
+</tr>
+<tr>
+<td>40401</td>
+<td>404</td>
+<td>资源不存在（剧/集/订单）</td>
+<td>空态页</td>
+</tr>
+<tr>
+<td>40901</td>
+<td>409</td>
+<td>幂等冲突 / 状态不允许</td>
+<td>返回首笔结果，不重试</td>
+</tr>
+<tr>
+<td>40902</td>
+<td>409</td>
+<td>已验证的完成凭证已被使用</td>
+<td>提示「já utilizado」</td>
+</tr>
+<tr>
+<td>40910</td>
+<td>409</td>
+<td>有在途提现单，不允许注销账号（5.6）</td>
+<td>提示先等订单结束，给订单入口</td>
+</tr>
+<tr>
+<td>42201</td>
+<td>422</td>
+<td>余额不足 / 未达档位</td>
+<td>走「差额拦截」弹窗（BF-06-13）</td>
+</tr>
+<tr>
+<td>42901</td>
+<td>429</td>
+<td>频控命中</td>
+<td>显示 <code>retry_after_ms</code>，不自行放宽</td>
+</tr>
+<tr>
+<td>50001</td>
+<td>500</td>
+<td>服务端异常</td>
+<td>按接口降级表处理</td>
+</tr>
+<tr>
+<td>50301</td>
+<td>503</td>
+<td>内容上游不可用</td>
+<td>内容读缓存</td>
+</tr>
+</tbody>
+</table>
+<p><strong>登录 / 邀请（v1.1 新增）</strong></p>
+<table>
+<thead>
+<tr>
+<th>code</th>
+<th>HTTP</th>
+<th>含义</th>
+<th>客户端动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>40110</td>
+<td>401</td>
+<td>Google <code>id_token</code> 无效 / 过期 / <code>aud</code> 不符 / nonce 重放</td>
+<td>留在游客态，提示重试，<strong>不清本地数据</strong></td>
+</tr>
+<tr>
+<td>40911</td>
+<td>409</td>
+<td>该 Google 账号已绑定其他活跃设备</td>
+<td>提示「Conta já vinculada」，给客服入口</td>
+</tr>
+<tr>
+<td>40420</td>
+<td>404</td>
+<td>邀请码不存在</td>
+<td>提示「Código inválido」，允许重输</td>
+</tr>
+<tr>
+<td>40930</td>
+<td>409</td>
+<td>已绑定过邀请码</td>
+<td>回带已绑码掩码，不重复绑定</td>
+</tr>
+<tr>
+<td>42210</td>
+<td>422</td>
+<td>不能邀请自己</td>
+<td>提示「Você não pode usar seu próprio código」</td>
+</tr>
+<tr>
+<td>42211</td>
+<td>422</td>
+<td>超过 24h 绑定窗口</td>
+<td>提示「Prazo de 24h expirado」</td>
+</tr>
+<tr>
+<td>42212</td>
+<td>422</td>
+<td>同设备已有其他账号绑定过</td>
+<td>提示「Este aparelho já usou um convite」</td>
+</tr>
+<tr>
+<td>42213</td>
+<td>422</td>
+<td>邀请人本月名额已满（20）</td>
+<td>提示「Limite do mês atingido」</td>
+</tr>
+<tr>
+<td>40320</td>
+<td>403</td>
+<td>风控命中，禁止邀请</td>
+<td>不解释风控细节，给客服入口</td>
+</tr>
+</tbody>
+</table>
+<p><strong>降级矩阵（后端挂了产品还得能看）</strong></p>
+<table>
+<thead>
+<tr>
+<th>故障</th>
+<th>短剧播放</th>
+<th>计币</th>
+<th>弹窗</th>
+<th>提现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>配置接口 500</td>
+<td>正常</td>
+<td>正常</td>
+<td>走内置 3 条兜底</td>
+<td>正常</td>
+</tr>
+<tr>
+<td>提现服务不可用</td>
+<td>正常</td>
+<td>正常</td>
+<td>正常</td>
+<td>「已提交/稍后重试」</td>
+</tr>
+<tr>
+<td>内容上游超时</td>
+<td>读缓存（可播可计币）→ 空态</td>
+<td>正常</td>
+<td>正常</td>
+<td>正常</td>
+</tr>
+<tr>
+<td>断网冷启</td>
+<td>缓存区域包 + 上次缓存集</td>
+<td>本地排队补报</td>
+<td>兜底弹窗</td>
+<td>只读缓存余额、标 <code>Offline</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="ch-18">18. 验收用例（接口级）</h2>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>动作</th>
+<th>通过条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API-01</td>
+<td>心跳伪造 <code>position_ms</code> 跳变（0→90000）</td>
+<td>本段计 0，重建基线，不发币</td>
+</tr>
+<tr>
+<td>API-02</td>
+<td>播 80% 关闭 / 播 100% 关闭</td>
+<td>80% 不发；100% 发 50 币</td>
+</tr>
+<tr>
+<td>API-03</td>
+<td>同一集看 3 次</td>
+<td>只发 1 次（终身 1 次）</td>
+</tr>
+<tr>
+<td>API-04</td>
+<td>1s 内重复提交提现 5 次</td>
+<td>仅 1 单，只冻结 1 次</td>
+</tr>
+<tr>
+<td>API-05</td>
+<td>后台对同一单重复落终态 / 先 <code>PAID</code> 再落 <code>FAILED</code></td>
+<td>幂等命中或拒绝，状态不回退并告警</td>
+</tr>
+<tr>
+<td>API-06</td>
+<td>同一 <code>offer_id</code> 领取 10 次</td>
+<td>1 次 SETTLED，其余 40901</td>
+</tr>
+<tr>
+<td>API-07</td>
+<td>2X 奖励在基础 100 已发后领取</td>
+<td><code>incremental=100</code>，账本只加 100</td>
+</tr>
+<tr>
+<td>API-08</td>
+<td>同设备重复拉 <code>parts=withdraw_page</code></td>
+<td><code>bucket</code> 与 <code>page_id</code> 恒定，30 天内不换</td>
+</tr>
+<tr>
+<td>API-09</td>
+<td>两面各取一次 <code>/wallet</code></td>
+<td>金额、门槛、SLA、<code>gap_episodes</code> 逐字一致</td>
+</tr>
+<tr>
+<td>API-10</td>
+<td>关掉 <code>wheel</code> 配置</td>
+<td>1min 内生效，24h 内 0 次出现，其余弹窗不受影响</td>
+</tr>
+<tr>
+<td>API-11</td>
+<td>同刻 3 条弹窗命中（本地决策）</td>
+<td>只展示最高优先级 1 条，其余入队，队列满丢最低优先级（只写本地日志）</td>
+</tr>
+<tr>
+<td>API-12</td>
+<td><code>/v1/play</code> 返回 500</td>
+<td>重试 1 次 → 降备用源 → 仍失败给重试按钮，保持进度不白屏</td>
+</tr>
+<tr>
+<td>API-13</td>
+<td>游客直接调 <code>/v1/withdraw</code></td>
+<td>40301 + 引导登录，不产生订单</td>
+</tr>
+<tr>
+<td>API-14</td>
+<td>同 <code>device_id</code> 调 10 次 <code>/auth/anonymous</code></td>
+<td>恒返回同一 <code>user_id</code>，不新建账号、不重置进度</td>
+</tr>
+<tr>
+<td>API-15</td>
+<td>用错 <code>aud</code> 的 <code>id_token</code> 调 <code>/auth/google</code></td>
+<td>40110，不建账号，游客 token 仍有效</td>
+</tr>
+<tr>
+<td>API-16</td>
+<td>同一 <code>id_token</code> + 同 <code>nonce</code> 重放 5 次</td>
+<td>首次成功，其余 40110（nonce 已用）</td>
+</tr>
+<tr>
+<td>API-17</td>
+<td>游客 42.000 币 → 登录，再退出重新登录</td>
+<td>第一次 <code>MERGE +42000</code> 记 1 笔；重复登录不再加币</td>
+</tr>
+<tr>
+<td>API-18</td>
+<td><code>/coins/list</code> 拉全量后对账</td>
+<td><code>total_in − total_out = /wallet</code> 的 <code>available_balance</code>（diff=0）</td>
+</tr>
+<tr>
+<td>API-19</td>
+<td>提现 4 笔后查 <code>/withdraw/list</code></td>
+<td>条数 = <code>ledger</code> 里 <code>WITHDRAW_HOLD</code> 条数；<code>summary.total_paid</code> 只含 PAID</td>
+</tr>
+<tr>
+<td>API-20</td>
+<td>加速累计达 12 天后继续触发邀请加速</td>
+<td>拒绝且 <code>reason</code> 给具体原因，<code>eta_date</code> 不变</td>
+</tr>
+<tr>
+<td>API-21</td>
+<td><code>PAID</code> 订单调 <code>/progress</code></td>
+<td><code>business_days_left=0</code>，<code>eta_text=concluído</code>，<code>accel</code> 全部 <code>enabled=false</code></td>
+</tr>
+<tr>
+<td>API-22</td>
+<td>用自己邀请码绑 / 24h 后绑 / 同设备第二账号绑</td>
+<td>分别 42210 / 42211 / 42212，均不写入 <code>invites</code></td>
+</tr>
+<tr>
+<td>API-23</td>
+<td>客户端请求总览之外的路由（商品目录 / 收货地址类，含伪造 Host 直连网关）</td>
+<td>统一 <strong>404</strong>，不返回空列表 <code>{items:[]}</code>——空列表会让客户端误判「有功能但无货」；另：转盘连抽 1.000 次，<code>WHEEL_PRIZE</code> 只落在 5 / 10 / 20 / 100 四个面额，无任何非金币奖品</td>
+</tr>
+<tr>
+<td>API-24</td>
+<td>绕过接口往账本写一个不在 8.0.8 字典里的 <code>type</code>（后台调账 / 直插 SQL）</td>
+<td><code>ledger.post()</code> 枚举校验拒绝，写不进去；<code>SELECT DISTINCT type</code> 的结果集必须与 8.0.8 的 16 个值完全一致；<code>/coins/list?type=&lt;未知值&gt;</code> 返回 422，不静默返回空列表</td>
+</tr>
+<tr>
+<td>API-25</td>
+<td>同一 <code>spin_id</code> 并发提交 20 次 <code>/wheel/spin</code></td>
+<td>只扣 20 币、只抽 1 次，20 个响应 <code>slot_index</code> 完全一致</td>
+</tr>
+<tr>
+<td>API-26</td>
+<td>余额 15 币调 <code>paid</code> 转盘</td>
+<td>40901，不扣币、不写中奖流水（<code>ledger</code> 条数不变）</td>
+</tr>
+<tr>
+<td>API-27</td>
+<td>转盘扣币成功但抽奖抛异常（注入故障）</td>
+<td>整体回滚，<code>available</code> 与流水条数均不变，无「扣了没奖」</td>
+</tr>
+<tr>
+<td>API-28</td>
+<td>同一用户并发 50 次心跳（同集）</td>
+<td>只 1 条 <code>EPISODE</code> 流水；<code>wallet.version</code> 只 +1</td>
+</tr>
+<tr>
+<td>API-29</td>
+<td>逐笔重算 <code>SUM(ledger.delta)</code> 对比 <code>wallet.available</code></td>
+<td>差值 0；任一用户不为 0 则触发告警并冻结其提现</td>
+</tr>
+<tr>
+<td>API-30</td>
+<td>故意让响应乱序（模拟慢网：心跳响应晚于转盘响应）</td>
+<td>客户端丢弃旧 <code>balance_version</code>，本地余额等于服务端最新值</td>
+</tr>
+<tr>
+<td>API-31</td>
+<td>后台只改 <code>popup_set</code>，客户端带 <code>v_popup_set=7</code> 请求 <code>?parts=popup_set</code></td>
+<td>返回 <code>{version:7, unchanged:true}</code>，不下发 <code>items</code>；<code>params</code> / <code>region</code> 不受影响</td>
+</tr>
+<tr>
+<td>API-32</td>
+<td>把 <code>popup_set.items[].template</code> 改成客户端未内置的 id</td>
+<td>该分区整包拒绝、沿用上一版并 5min 内告警；<strong><code>params</code> 与 <code>withdraw_page</code> 分区照常下发，不连坐</strong></td>
+</tr>
+<tr>
+<td>API-33</td>
+<td>两个不同 <code>device_id</code> 各请求 <code>?parts=withdraw_page</code></td>
+<td>各拿自己的 <code>bucket</code>/<code>page_id</code>；响应头 <code>Cache-Control: private, no-store</code>，CDN 不得缓存</td>
+</tr>
+<tr>
+<td>API-34</td>
+<td>实验下线，区域 <code>withdraw_page_set</code> 只剩 <code>wp_br_a</code></td>
+<td>老客户端打开提现页做分区刷新后<strong>被强制切到 <code>wp_br_a</code></strong>，不沿用旧 bucket 渲染</td>
+</tr>
+<tr>
+<td>API-35</td>
+<td><code>bootstrap</code> 命中 304 后后台把 <code>region</code> 版本 +1</td>
+<td>下次冷启 <code>etag</code> 变化（<code>b_43_13_7_3</code>），返回 200 且只该分区内容更新</td>
+</tr>
+<tr>
+<td>API-36</td>
+<td>任意在途单连拉 <code>/progress</code>，对比 <code>countBusinessDays(today, eta_date)</code> 与 <code>business_days_left</code></td>
+<td>两者恒等；不等即 P0（防两套算法漂移）</td>
+</tr>
+<tr>
+<td>API-37</td>
+<td>用户无在途单时邀请结算成功</td>
+<td>写 <code>withdraw_accel(withdraw_id=null)</code>，<code>credit_days=3</code>；下次提现自动抵扣且仍受 12 天上限</td>
+</tr>
+<tr>
+<td>API-38</td>
+<td>10s 内连拉 5 次 <code>/progress</code></td>
+<td>第 3 次起 429 + <code>retry_after_ms</code>，订单数据不变、不产生额外流水</td>
+</tr>
+<tr>
+<td>API-39</td>
+<td>把 <code>created_at</code> 改到 30 天前模拟超期</td>
+<td><code>overdue=true</code>、<code>overdue_text</code> 有值、<code>next_action=contact_support</code>、<strong>不再返回倒计时文案</strong></td>
+</tr>
+<tr>
+<td>API-40</td>
+<td>同一 <code>user_id</code> 重复领新人礼包 5 次</td>
+<td>只发 1 笔 <code>GIFT_WELCOME</code>；<code>pending_balance</code> 只加一次</td>
+</tr>
+<tr>
+<td>API-41</td>
+<td>领礼包后直接提现</td>
+<td>available 不含冻结额，余额不足拒绝；完成 1 部剧（3 集）后转 SETTLED，此时才计入可提</td>
+</tr>
+<tr>
+<td>API-42</td>
+<td>游客 2.000 币登录（MERGE）后再领礼包</td>
+<td>礼包金额与被邀请人 +1.000 并入同一笔，不重复发两份</td>
+</tr>
+<tr>
+<td>API-43</td>
+<td>有在途提现单时调 <code>DELETE /v1/account</code></td>
+<td><code>40910</code> 拒绝，提示先等订单结束</td>
+</tr>
+<tr>
+<td>API-44</td>
+<td>注销后 7 天内登录</td>
+<td>注销被撤销，账号与账本完整恢复；7 天后登录为全新 <code>user_id</code></td>
+</tr>
+<tr>
+<td>API-45</td>
+<td><code>params</code> 里塞一个不存在的 key <code>foo.bar=1</code> + 合法 <code>watch.min_valid_ms=60000</code></td>
+<td>不整包拒：<code>foo.bar</code> 忽略并告警，<code>watch.min_valid_ms</code> 生效为 60000；<code>config.key_unknown</code> 计数 +1</td>
+</tr>
+<tr>
+<td>API-46</td>
+<td>把 <code>watch.min_valid_ms</code> 由 90000 改 60000，重跑 6.1 计币</td>
+<td>65s 有效观看即可计币（改配置不发版）；客户端仍需按 <code>effective_at</code> 到点才切</td>
+</tr>
+<tr>
+<td>API-47</td>
+<td>下发 <code>watch.min_valid_ms="5"</code>（字符串）</td>
+<td><code>params</code> 分区整包拒，回落上一版；其余分区正常返回，<code>errors={"params":"40001"}</code></td>
+</tr>
+<tr>
+<td>API-48</td>
+<td>用户 A 在 <code>unlock_episodes=3</code> 时领礼包、只看 2 集；运营改成 5</td>
+<td>A 仍按快照 3 判（再看 1 集即解冻）；领取发生在改配置之后的新用户按 5</td>
+</tr>
+<tr>
+<td>API-49</td>
+<td>一次性发布 25 个 key 变更</td>
+<td>后台拦截，要求二次确认并生成 diff 快照（单次 ≤20）</td>
+</tr>
+<tr>
+<td>API-50</td>
+<td>某日有 30 条流水，<code>size=20</code>，翻到第 2 页</td>
+<td>同一 <code>group_id</code> 出现在两页，客户端合并成<strong>1 个</strong>「14/11」分组头，28 条 + 2 条不重不漏</td>
+</tr>
+<tr>
+<td>API-51</td>
+<td>用户翻页期间又看了一集（新增 1 条更早的落库延迟流水）</td>
+<td>游标 keyset 分页不重不漏；用 <code>page</code> 偏移的旧实现会出现同一条翻两次（本条用于反向验证「为什么不许用 offset」）</td>
+</tr>
+<tr>
+<td>API-52</td>
+<td>同日转 4 次、中奖 5+5+20+5</td>
+<td><code>items[type=wheel].delta = −45</code>（净额），<code>groups[].in=35</code>、<code>out=80</code>；两者不混用</td>
+</tr>
+<tr>
+<td>API-53</td>
+<td>后台对该用户 <code>ADJUST +500</code> 并冲正 <code>REVERSAL −500</code></td>
+<td><code>/v1/coins/list</code> <strong>两条都不出现</strong>，余额不受影响；账本表可见两条且 <code>REVERSAL</code> 指向原账</td>
+</tr>
+<tr>
+<td>API-54</td>
+<td>风控把某笔邀请奖励判为疑似作弊</td>
+<td>写 <code>status=RISK_HOLD</code>：<code>available</code> 不变、8.2 不显示、客服后台可见；补证后按冲正流程处理，<strong>不得无理由拒付</strong></td>
+</tr>
+<tr>
+<td>API-55</td>
+<td>人为把 <code>wallet.available</code> 改大 1（模拟脏数据）</td>
+<td>对账告警 + 冻结该用户提现，<strong>不自动改账本</strong>；差异挂 <code>ADJUST</code> 待人工确认</td>
+</tr>
+<tr>
+<td>API-56</td>
+<td>礼包 <code>PENDING 50.000</code> 满足解冻条件</td>
+<td>新增一条 <code>SETTLED</code> 结转流水，<strong>原 <code>PENDING</code> 行状态不变</strong>；<code>SUM(delta WHERE SETTLED)</code> 正确，8.2 里两条连续可见</td>
+</tr>
+<tr>
+<td>API-57</td>
+<td>对同一笔流水冲正两次</td>
+<td>第二次 409（<code>UNIQUE(reverses_ledger_id)</code>），不产生第二条 <code>REVERSAL</code></td>
+</tr>
+<tr>
+<td>API-58</td>
+<td>尝试用任何客户端 token 访问账本查询 path</td>
+<td><strong>404/403</strong>——账本没有公网 path，客户端拿不到原始流水；客服只能走后台只读副本 + <code>staff_id</code> 审计</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="ch-19">19. 待确认项</h2>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>事项</th>
+<th>影响</th>
+<th>默认实现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OPEN-12</td>
+<td>游客→登录合并期幂等键作用域</td>
+<td>可能重复计币</td>
+<td>合并后取并集，任一已计币则不再计</td>
+</tr>
+<tr>
+<td>OPEN-13</td>
+<td>首开承诺 20.000 moedas（= R$ 2,00 ≈ US$ 0,40）的资金性质（可用余额 / PENDING）</td>
+<td>单安装白送 US$ 0,40 ≈ ARPDAU（$0,09）的 4.4 倍日收益，直接进可用余额必然资损</td>
+<td>落 PENDING 承诺金，看完 3 部剧（各 ≥3 集）转 SETTLED</td>
+</tr>
+<tr>
+<td>OPEN-14</td>
+<td>进度条是否允许「永远差一点」</td>
+<td>违反红线 14 与 Play 欺骗条款</td>
+<td>走 B 案：门槛可达 + 末端锚定 100%</td>
+</tr>
+<tr>
+<td>OPEN-15</td>
+<td>渠道 B 面内容面是否独立签名包</td>
+<td>分发合规</td>
+<td>B 面只差编排与弹窗，<strong>内容库与授权范围完全相同</strong></td>
+</tr>
+<tr>
+<td>OPEN-16</td>
+<td>上游无 <code>license_region</code> / <code>license_expire</code> 字段</td>
+<td>无法自证分发权，Play 下架风险</td>
+<td>BFF 侧补白名单，法务确认后再放量</td>
+</tr>
+<tr>
+<td>OPEN-18</td>
+<td><strong>邀请奖励结算时点自相矛盾</strong>：BF-08-02 写「被邀请人完成首集有效观看后即结算」，但邀请页 UI 文案写「O bônus cai só depois do 1º saque do amigo」</td>
+<td>决定 <code>/invite/list</code> 的 <code>CONFIRMED</code> 判定条件，也决定刷量风险</td>
+<td>按 <strong>首集有效观看</strong> 实现（原型口径，转化率高）；若风控压力大再收到「首提后」。<strong>文档与 UI 文案必须统一，不能一边写首集一边写首提</strong></td>
+</tr>
+<tr>
+<td>OPEN-19</td>
+<td>无 GMS 设备（华为 / 亚马逊 Fire）无法 Google 登录 → 永久游客 → <strong>不能提现</strong></td>
+<td>BR 市场这类设备占比不高但客诉会很硬</td>
+<td>兜底方案二选一：① 仅支持有 GMS 设备（商店层面限制）② 游客可提但限额更低（<strong>不补手机号登录</strong>，见第 5 章登录口径）</td>
+</tr>
+<tr>
+<td>OPEN-21</td>
+<td>游客「退出」或清数据时，余额如何处理</td>
+<td>直接影响用户信任与客诉</td>
+<td>默认：退出登录保留账本（重登可回）；游客身份下清数据即失去余额，需二次确认并明确告知</td>
+</tr>
+<tr>
+<td>OPEN-23</td>
+<td><strong>被邀请人 +1.000 与礼包的关系</strong>：BF-01-04 写「随礼包合并发放、不单独再发」，可理解为「50.000 + 1.000 发同一笔」或「1.000 已含在 50.000 内」</td>
+<td>差 1.000 币 = R$ 0,10/人，按 10 万安装算 = R$ 10.000</td>
+<td>按「同笔但独立计入 <code>credited_coins</code>」（50.000 之外再加 1.000），<code>base_coins</code> / <code>invite_bonus_coins</code> 分字段落库，拍板后只改一个常量</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p><strong>合规声明</strong>：本接口文档为产品与技术设计参考，涉及现金奖励、PIX 打款的具体实施，请结合公司合规与法务意见确认。文中金额、ID、示例数据均为演示构造，不代表真实用户数据。</p></main>
+</div><script>
+const links=[...document.querySelectorAll('nav.side a')];
+const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.remove('on'));const a=map.get(e.target.id);if(a){a.classList.add('on');}}});
+},{rootMargin:'-10% 0px -80% 0px'});
+document.querySelectorAll('h2[id]').forEach(h=>obs.observe(h));
+</script></body></html>
