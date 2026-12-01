@@ -2,10 +2,11 @@
 
 面向第三方的静态开发者门户。用 GitHub Pages 展示产品需求文档、产品原型和 API 文档，不需要后端、数据库、登录或构建步骤。
 
-首页提供三个入口：
+首页提供四个入口：
 
 - **Product Requirements**：产品需求文档（PRD v2.6.0）。单文件 HTML，双击可读，无外部依赖。
 - **Product Prototype**：产品原型。目录里还没有页面时，首页显示 Coming Soon，入口不可点击。
+- **Product Prototype v2**：新一代产品原型工作区（`public/prototype_v2/`）。
 - **API Documentation**：由 [Scalar](https://github.com/scalar/scalar) 渲染的 OpenAPI 3.1 文档，包含参数、响应、认证、错误码，以及 Scalar 自带的请求调试。
 
 卡片顺序按阅读链路排：需求 → 原型 → 接口。
@@ -24,6 +25,10 @@
 │   │   ├── index.html
 │   │   ├── src/
 │   │   └── data/snapshot.json
+│   ├── prototype_v2/            # 产品原型 v2
+│   │   ├── index.html
+│   │   ├── styles.css
+│   │   └── DESIGN.md
 │   └── api/
 │       ├── index.html           # Scalar API 文档
 │       ├── openapi.json         # OpenAPI 3.1 机器合同（Scalar 读的就是它）
@@ -41,6 +46,7 @@
 /              Developer Portal
 /PRD/          产品需求文档
 /prototype/    产品原型
+/prototype_v2/ 产品原型 v2
 /api/          Scalar API 文档
 ```
 
@@ -185,6 +191,7 @@ npx --yes @redocly/cli@latest lint public/api/openapi.json
 public/index.html          → /
 public/PRD/index.html      → /PRD/
 public/prototype/          → /prototype/
+public/prototype_v2/       → /prototype_v2/
 public/api/index.html      → /api/
 public/api/openapi.json    → /api/openapi.json
 ```

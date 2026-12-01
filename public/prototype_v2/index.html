@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>CineCoin Prototype v2 — Início</title>
+    <meta
+      name="description"
+      content="CineCoin Prototype v2 Home Feed (Início) — editable HTML/CSS UI design."
+    />
+    <meta name="theme-color" content="#070a09" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="cc-stage-shell">
+      <div class="cc-phone" data-component="HomeFeedScreen">
+        <!-- ================================================================
+             Main Full-Bleed Video Stage
+             Future Vue SFC: components/home/DramaVideoStage.vue
+             ================================================================ -->
+        <section
+          class="cc-video-stage"
+          data-component="DramaVideoStage"
+          data-playing="true"
+          aria-label="Reprodutor de novela curta"
+        >
+          <!-- Pure-CSS atmospheric backdrop (replaces static image background) -->
+          <div class="cc-cinema-backdrop" aria-hidden="true"></div>
+
+          <!-- Center Play Button (visible when paused) -->
+          <button
+            type="button"
+            class="cc-center-play"
+            data-action="toggle-play"
+            aria-label="Reproduzir vídeo"
+          >
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
+              <path d="M7.5 4.86c0-1.15 1.24-1.87 2.24-1.3l11.2 6.44a1.5 1.5 0 0 1 0 2.6l-11.2 6.44c-1 .57-2.24-.15-2.24-1.3V4.86Z" />
+            </svg>
+          </button>
+
+          <!-- ==============================================================
+               1. iOS-style System Status Bar
+               Future Vue SFC: components/SystemStatusBar.vue
+               ============================================================== -->
+          <header class="cc-status-bar" data-component="SystemStatusBar" aria-label="Barra de status">
+            <span class="cc-status-time" data-slot="statusTime">9:41</span>
+
+            <div class="cc-status-right" aria-hidden="true">
+              <!-- Cellular Signal -->
+              <svg viewBox="0 0 18 12" width="16" height="11" fill="currentColor">
+                <rect x="1" y="7.5" width="2.8" height="3.5" rx="0.8" />
+                <rect x="5.2" y="5.5" width="2.8" height="5.5" rx="0.8" />
+                <rect x="9.4" y="3.2" width="2.8" height="7.8" rx="0.8" />
+                <rect x="13.6" y="1" width="2.8" height="10" rx="0.8" opacity="0.38" />
+              </svg>
+              <!-- Wi-Fi -->
+              <svg viewBox="0 0 16 12" width="14" height="11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                <path d="M1.5 3.8a9.5 9.5 0 0 1 13 0" />
+                <path d="M4.2 6.6a5.8 5.8 0 0 1 7.6 0" />
+                <circle cx="8" cy="9.8" r="1.2" fill="currentColor" stroke="none" />
+              </svg>
+              <!-- Battery -->
+              <svg viewBox="0 0 25 12" width="23" height="11" fill="none">
+                <rect x="0.75" y="1" width="20.5" height="10" rx="2.8" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.2" />
+                <rect x="2.4" y="2.6" width="15.8" height="6.8" rx="1.5" fill="currentColor" />
+                <path d="M23 4.2v3.6" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </div>
+          </header>
+
+          <!-- ==============================================================
+               2. Top-Left Coin Balance & Withdraw Progress HUD
+               Future Vue SFC: components/home/WalletHud.vue
+               ============================================================== -->
+          <section class="cc-wallet-hud" data-component="WalletHud" aria-label="Saldo de moedas">
+            <div class="cc-wallet-pill">
+              <!-- Isometric 3D Green Banknote Stack with Gold Strap -->
+              <span class="cc-cash-icon" aria-hidden="true">
+                <svg viewBox="0 0 44 32" width="44" height="32" fill="none">
+                  <defs>
+                    <linearGradient id="billTop" x1="6" y1="4" x2="36" y2="20" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#9BF5B9" />
+                      <stop offset="55%" stop-color="#48CE78" />
+                      <stop offset="100%" stop-color="#259B50" />
+                    </linearGradient>
+                    <linearGradient id="billSide" x1="4" y1="14" x2="38" y2="28" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#1E7B3F" />
+                      <stop offset="100%" stop-color="#135229" />
+                    </linearGradient>
+                    <linearGradient id="goldBand" x1="15" y1="6" x2="29" y2="25" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FFE985" />
+                      <stop offset="55%" stop-color="#F4BC2B" />
+                      <stop offset="100%" stop-color="#BA7A0E" />
+                    </linearGradient>
+                  </defs>
+                  <!-- Stack thickness (side faces) -->
+                  <path d="M4 15.5 18 24.5 40 13.5V19L18 30 4 21V15.5Z" fill="url(#billSide)" />
+                  <path d="M4 17.5 18 26.5 40 15.5" stroke="#5CE08B" stroke-opacity="0.35" stroke-width="0.9" />
+                  <path d="M4 19.3 18 28.3 40 17.3" stroke="#5CE08B" stroke-opacity="0.28" stroke-width="0.9" />
+                  <!-- Top banknote face -->
+                  <path d="M4 15.5 26 4.5 40 13.5 18 24.5 4 15.5Z" fill="url(#billTop)" stroke="#BDFAD0" stroke-width="0.7" />
+                  <!-- Inner banknote border & emblem -->
+                  <path d="M8 15.3 25.6 6.5 36 13.3 18.4 22.1 8 15.3Z" stroke="#186E37" stroke-opacity="0.45" stroke-width="0.9" />
+                  <ellipse cx="22" cy="14.3" rx="4.2" ry="2.6" transform="rotate(-24 22 14.3)" fill="#1D7E40" fill-opacity="0.45" />
+                  <!-- Gold currency strap -->
+                  <path d="M15.2 9.8 29.2 18.8V24.3L24.4 26.7V21.2L10.4 12.2 15.2 9.8Z" fill="url(#goldBand)" />
+                </svg>
+              </span>
+
+              <span class="cc-wallet-amount" data-slot="coins">4.200</span>
+
+              <button type="button" class="cc-sacar-btn" data-action="withdraw">
+                <span data-slot="withdrawLabel">Sacar</span>
+              </button>
+            </div>
+
+            <div class="cc-goal-row">
+              <div
+                class="cc-goal-track"
+                role="progressbar"
+                aria-label="Progresso para o primeiro saque"
+                aria-valuemin="0"
+                aria-valuemax="50000"
+                aria-valuenow="4200"
+                style="--goal-progress: 30%"
+              >
+                <div class="cc-goal-fill"></div>
+              </div>
+              <span class="cc-goal-target" data-slot="goalTarget">50.000</span>
+            </div>
+
+            <p class="cc-goal-subtext" data-slot="goalHint">
+              faltam 45.800 moedas para o 1º saque
+            </p>
+          </section>
+
+          <!-- ==============================================================
+               3. Right Floating Reward & Social Action Rail
+               Future Vue SFCs: CollectRewardOrb.vue + FeedActionRail.vue
+               ============================================================== -->
+          <aside class="cc-action-rail" data-component="FeedActionRail" aria-label="Recompensas e interações">
+            <!-- Coletar Floating Money Pouch Widget -->
+            <button
+              type="button"
+              class="cc-collect-widget"
+              data-component="CollectRewardOrb"
+              data-action="collect"
+              aria-label="Coletar moedas"
+            >
+              <div class="cc-collect-orb">
+                <!-- Circular Glass Ring -->
+                <svg class="cc-collect-ring" viewBox="0 0 66 66" fill="none" aria-hidden="true">
+                  <circle cx="33" cy="33" r="30.5" stroke="rgba(218, 226, 196, 0.28)" stroke-width="2.6" />
+                  <circle
+                    cx="33"
+                    cy="33"
+                    r="30.5"
+                    stroke="rgba(164, 232, 168, 0.56)"
+                    stroke-width="2.8"
+                    stroke-linecap="round"
+                    stroke-dasharray="191.6"
+                    stroke-dashoffset="58"
+                  />
+                </svg>
+
+                <!-- Emerald R$ Money Bag + Floating Gold Coin -->
+                <svg class="cc-collect-art" viewBox="0 0 56 60" fill="none" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="bagBody" cx="38%" cy="35%" r="65%">
+                      <stop offset="0%" stop-color="#6DF59B" />
+                      <stop offset="48%" stop-color="#19B24F" />
+                      <stop offset="100%" stop-color="#0A5624" />
+                    </radialGradient>
+                    <linearGradient id="coinGold" x1="18" y1="2" x2="38" y2="20" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FFF29C" />
+                      <stop offset="50%" stop-color="#F7BC2A" />
+                      <stop offset="100%" stop-color="#B97109" />
+                    </linearGradient>
+                  </defs>
+                  <!-- Top Floating Gold Coin -->
+                  <circle cx="28" cy="9.2" r="8.2" fill="url(#coinGold)" stroke="#FFE98A" stroke-width="0.9" />
+                  <circle cx="28" cy="9.2" r="5.8" stroke="#B66D07" stroke-opacity="0.55" stroke-width="0.9" />
+                  <text x="28" y="12.1" text-anchor="middle" fill="#8C4E00" font-size="8" font-weight="800">$</text>
+                  <!-- Pouch Ruffled Crown -->
+                  <path d="M19 21.5c1.5-3.2 4.5-4.2 9-4.2s7.5 1 9 4.2l-3.2 3.8H22.2L19 21.5Z" fill="#23B957" stroke="#0E632B" stroke-width="0.8" />
+                  <!-- Pouch Body -->
+                  <path d="M21.5 25c-7.8 3.6-12 10.6-11.2 18.2.7 6.8 6.8 11 17.7 11s17-4.2 17.7-11c.8-7.6-3.4-14.6-11.2-18.2H21.5Z" fill="url(#bagBody)" stroke="#5CE88B" stroke-opacity="0.45" stroke-width="0.9" />
+                  <!-- Gold Cord Tie -->
+                  <rect x="20.2" y="23.6" width="15.6" height="3.2" rx="1.6" fill="url(#coinGold)" />
+                  <path d="M33 25.2c3.2.6 5.2 2.4 5.8 4.8" stroke="#F7C237" stroke-width="1.8" stroke-linecap="round" />
+                  <!-- Center R$ Gold Medallion -->
+                  <circle cx="28" cy="40.5" r="8.8" fill="url(#coinGold)" stroke="#FFF099" stroke-width="0.9" />
+                  <text x="28" y="43.8" text-anchor="middle" fill="#7D4300" font-size="9.2" font-weight="800">R$</text>
+                </svg>
+              </div>
+              <span class="cc-collect-label" data-slot="collectLabel">Coletar</span>
+            </button>
+
+            <!-- Like -->
+            <button
+              type="button"
+              class="cc-rail-btn"
+              data-action="like"
+              data-liked="false"
+              aria-label="Curtir episódio"
+              aria-pressed="false"
+            >
+              <svg
+                class="cc-icon-heart"
+                viewBox="0 0 24 24"
+                width="26"
+                height="26"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 20.4c-.3 0-.6-.1-.8-.3C6.1 15.8 3 12.7 3 8.9 3 6.1 5.2 4 7.9 4c1.6 0 3.1.8 4.1 2.1C13 4.8 14.5 4 16.1 4 18.8 4 21 6.1 21 8.9c0 3.8-3.1 6.9-8.2 11.2-.2.2-.5.3-.8.3Z" />
+              </svg>
+              <span class="cc-rail-count" data-slot="likesCount">1,2 mil</span>
+            </button>
+
+            <!-- Comments -->
+            <button type="button" class="cc-rail-btn" data-action="comments" aria-label="Comentários">
+              <svg
+                viewBox="0 0 24 24"
+                width="25"
+                height="25"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20.5 11.5c0 4.4-3.8 8-8.5 8-1.3 0-2.6-.3-3.7-.8L4 20l1.3-3.6A7.6 7.6 0 0 1 3.5 11.5c0-4.4 3.8-8 8.5-8s8.5 3.6 8.5 8Z" />
+              </svg>
+              <span class="cc-rail-count" data-slot="commentsCount">86</span>
+            </button>
+
+            <!-- WhatsApp Share -->
+            <button type="button" class="cc-rail-btn" data-action="share" aria-label="Compartilhar no WhatsApp">
+              <span class="cc-whatsapp-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                  <path d="M12.04 3.5a8.38 8.38 0 0 0-7.27 12.56L3.6 20.4l4.48-1.17a8.38 8.38 0 1 0 3.96-15.73Zm0 15.22c-1.26 0-2.49-.34-3.56-.98l-.25-.15-2.65.7.71-2.58-.17-.27a6.88 6.88 0 1 1 5.92 3.28Zm3.77-5.15c-.2-.1-1.22-.6-1.4-.67-.19-.07-.33-.1-.47.1-.14.21-.53.67-.65.81-.12.14-.24.16-.45.05-.2-.1-.87-.32-1.65-1.02-.61-.54-1.02-1.22-1.14-1.42-.12-.21-.01-.32.09-.42.1-.1.21-.24.31-.36.1-.12.14-.21.21-.35.07-.14.03-.26-.02-.36-.05-.1-.47-1.13-.64-1.55-.17-.4-.34-.35-.47-.35h-.4c-.14 0-.36.05-.55.26-.19.21-.72.7-.72 1.72 0 1.01.74 1.99.84 2.13.1.14 1.45 2.22 3.52 3.11.49.21.88.34 1.18.43.5.16.95.14 1.31.08.4-.06 1.22-.5 1.39-.98.17-.48.17-.9.12-.98-.05-.09-.19-.14-.4-.24Z" />
+                </svg>
+              </span>
+              <span class="cc-share-label" data-slot="shareLabel">Compartilhar</span>
+            </button>
+          </aside>
+
+          <!-- ==============================================================
+               4. Bottom Subtitle, Drama Info, Episodes Pill & Scrubber Bar
+               Future Vue SFCs: DramaInfoOverlay.vue + PlayerScrubberBar.vue
+               ============================================================== -->
+          <div class="cc-bottom-overlay" data-component="DramaInfoOverlay">
+            <p class="cc-subtitle" data-slot="subtitle">
+              Você não é filha dele. Nunca foi.
+            </p>
+
+            <div class="cc-drama-info">
+              <h1 class="cc-drama-title" data-slot="title">A Herdeira Bilionária</h1>
+              <p class="cc-drama-meta" data-slot="episodeMeta">Episódio 3 • Drama</p>
+            </div>
+
+            <div class="cc-episodes-row">
+              <button type="button" class="cc-episodes-pill" data-action="episodes">
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true">
+                  <rect x="1.5" y="1.5" width="5.2" height="5.2" rx="1" />
+                  <rect x="9.3" y="1.5" width="5.2" height="5.2" rx="1" />
+                  <rect x="1.5" y="9.3" width="5.2" height="5.2" rx="1" />
+                  <rect x="9.3" y="9.3" width="5.2" height="5.2" rx="1" />
+                </svg>
+                <span data-slot="episodesBtnLabel">Episódios</span>
+              </button>
+            </div>
+
+            <!-- Scrubber Row -->
+            <div class="cc-scrubber-bar" data-component="PlayerScrubberBar">
+              <button
+                type="button"
+                class="cc-play-toggle"
+                data-action="toggle-play"
+                aria-label="Pausar vídeo"
+              >
+                <svg class="cc-scrubber-play-icon" viewBox="0 0 18 18" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <rect x="3" y="2.2" width="3.8" height="13.6" rx="1" />
+                  <rect x="11.2" y="2.2" width="3.8" height="13.6" rx="1" />
+                </svg>
+              </button>
+
+              <span class="cc-time-label" data-slot="currentTime">00:52</span>
+
+              <div
+                class="cc-scrubber"
+                role="slider"
+                tabindex="0"
+                aria-label="Progresso do episódio"
+                aria-valuemin="0"
+                aria-valuemax="134"
+                aria-valuenow="52"
+                style="--progress: 31%"
+              >
+                <div class="cc-scrubber-track">
+                  <div class="cc-scrubber-fill"></div>
+                  <div class="cc-scrubber-thumb"></div>
+                </div>
+              </div>
+
+              <span class="cc-time-label" data-slot="duration">02:14</span>
+
+              <button type="button" class="cc-fullscreen-btn" data-action="fullscreen" aria-label="Tela cheia">
+                <svg viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2.5 6.2V2.5h3.7M11.8 2.5h3.7v3.7M15.5 11.8v3.7h-3.7M6.2 15.5H2.5v-3.7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             5. 5-Tab Bottom Dock with Protruding Center Ganhar Medallion
+             Future Vue SFC: components/layout/BottomTabBar.vue
+             ================================================================ -->
+        <footer class="cc-bottom-dock" data-component="BottomDock">
+          <nav class="cc-tab-bar" data-component="BottomTabBar" aria-label="Navegação principal">
+            <button type="button" class="cc-tab-item" data-tab="inicio" aria-current="page">
+              <span class="cc-tab-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 10.6 12 4l8 6.6" />
+                  <path d="M6.2 9.4V19a1.2 1.2 0 0 0 1.2 1.2h9.2a1.2 1.2 0 0 0 1.2-1.2V9.4" />
+                </svg>
+              </span>
+              <span class="cc-tab-label">Início</span>
+            </button>
+
+            <button type="button" class="cc-tab-item" data-tab="dramas">
+              <span class="cc-tab-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4.5" width="16" height="15" rx="2.2" />
+                  <path d="M4 9.5h16M8.5 4.5v5M12 4.5v5M15.5 4.5v5" />
+                </svg>
+              </span>
+              <span class="cc-tab-label">Dramas</span>
+            </button>
+
+            <!-- Center Hero Tab: Ganhar -->
+            <button type="button" class="cc-tab-ganhar" data-tab="ganhar" aria-label="Ganhar moedas">
+              <span class="cc-ganhar-medallion" aria-hidden="true">
+                <svg viewBox="0 0 88 88" width="82" height="82" fill="none">
+                  <defs>
+                    <linearGradient id="medallionRim" x1="14" y1="8" x2="74" y2="80" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FFF29E" />
+                      <stop offset="45%" stop-color="#F6B828" />
+                      <stop offset="100%" stop-color="#9A5C08" />
+                    </linearGradient>
+                    <radialGradient id="medallionWell" cx="50%" cy="42%" r="58%">
+                      <stop offset="0%" stop-color="#2D5A36" />
+                      <stop offset="68%" stop-color="#142919" />
+                      <stop offset="100%" stop-color="#09120B" />
+                    </radialGradient>
+                    <linearGradient id="fanBill" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#A6F9BE" />
+                      <stop offset="55%" stop-color="#3FD274" />
+                      <stop offset="100%" stop-color="#19843F" />
+                    </linearGradient>
+                    <linearGradient id="heroCoin" x1="38" y1="34" x2="72" y2="72" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FFF3A1" />
+                      <stop offset="48%" stop-color="#F8BC29" />
+                      <stop offset="100%" stop-color="#B86B06" />
+                    </linearGradient>
+                  </defs>
+                  <!-- Outer Golden Rim -->
+                  <circle cx="44" cy="44" r="39" fill="url(#medallionRim)" />
+                  <circle cx="44" cy="44" r="34.5" fill="url(#medallionWell)" stroke="#FFE47D" stroke-opacity="0.45" stroke-width="1" />
+
+                  <!-- Fanned 100 Banknote 1 (Left) -->
+                  <g transform="rotate(-26 30 44)">
+                    <rect x="16" y="24" width="24" height="36" rx="3" fill="url(#fanBill)" stroke="#D4FDE0" stroke-width="1" />
+                    <rect x="18.6" y="26.6" width="18.8" height="30.8" rx="1.6" stroke="#12612E" stroke-opacity="0.55" stroke-width="0.9" />
+                    <text x="20" y="34" fill="#0E4E24" font-size="6.5" font-weight="800">100</text>
+                  </g>
+
+                  <!-- Fanned 100 Banknote 2 (Center) -->
+                  <g transform="rotate(-7 41 41)">
+                    <rect x="28" y="20" width="25" height="37" rx="3" fill="url(#fanBill)" stroke="#D4FDE0" stroke-width="1" />
+                    <rect x="30.6" y="22.6" width="19.8" height="31.8" rx="1.6" stroke="#12612E" stroke-opacity="0.55" stroke-width="0.9" />
+                    <text x="32.2" y="30.2" fill="#0E4E24" font-size="6.8" font-weight="800">100</text>
+                  </g>
+
+                  <!-- Fanned 100 Banknote 3 (Right) -->
+                  <g transform="rotate(14 52 42)">
+                    <rect x="39" y="21" width="25" height="36" rx="3" fill="url(#fanBill)" stroke="#D4FDE0" stroke-width="1" />
+                    <rect x="41.6" y="23.6" width="19.8" height="30.8" rx="1.6" stroke="#12612E" stroke-opacity="0.55" stroke-width="0.9" />
+                    <text x="43.5" y="31" fill="#0E4E24" font-size="6.8" font-weight="800">100</text>
+                  </g>
+
+                  <!-- Foreground Embossed R$ Gold Coin -->
+                  <circle cx="52" cy="54" r="17.5" fill="url(#heroCoin)" stroke="#FFF2A6" stroke-width="1.2" />
+                  <circle cx="52" cy="54" r="13.8" stroke="#9C5600" stroke-opacity="0.55" stroke-width="1.1" stroke-dasharray="2.2 1.6" />
+                  <text x="52" y="58.5" text-anchor="middle" fill="#7D4100" font-size="13.5" font-weight="800">R$</text>
+                </svg>
+              </span>
+              <span class="cc-ganhar-label" data-slot="ganharLabel">Ganhar</span>
+            </button>
+
+            <button type="button" class="cc-tab-item" data-tab="historico">
+              <span class="cc-tab-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4.5 12a7.5 7.5 0 1 0 2.1-5.2L4.5 9" />
+                  <path d="M4.5 4.8V9h4.2" />
+                  <path d="M12 8.2V12l2.6 1.8" />
+                </svg>
+              </span>
+              <span class="cc-tab-label">Histórico</span>
+            </button>
+
+            <button type="button" class="cc-tab-item" data-tab="perfil">
+              <span class="cc-tab-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8.2" r="3.4" />
+                  <path d="M5.5 19.5c.8-3.2 3.3-5 6.5-5s5.7 1.8 6.5 5" />
+                </svg>
+              </span>
+              <span class="cc-tab-label">Perfil</span>
+            </button>
+          </nav>
+        </footer>
+      </div>
+
+      <!-- ====================================================================
+           右侧演示控制栏（评审用，不属于 App 本体；按钮当前仅为视觉占位）
+           Future Vue SFC: components/dev/PrototypeConsole.vue
+           ==================================================================== -->
+      <aside class="cc-console" data-component="PrototypeConsole" aria-label="演示控制栏">
+        <div class="cc-console-header">
+          <strong class="cc-console-title" data-slot="consoleTitle">CineCoin 原型</strong>
+          <span class="cc-console-tag" data-slot="consoleVersion">v2.0 · Verde</span>
+        </div>
+
+        <p class="cc-console-hint" data-slot="consoleHint">
+          金币唯一资产 · 10.000 moedas = R$ 1,00 · 375×800dp · Vue / Nuxt
+        </p>
+
+        <hr class="cc-console-divider" />
+
+        <!-- 区域 1：弹框（当前均为占位按钮，暂不绑定功能） -->
+        <section class="cc-console-group" data-group="modals" aria-label="弹框控制区">
+          <div class="cc-console-label" data-slot="groupModalsLabel">弹框</div>
+
+          <div class="cc-console-row">
+            <button type="button" class="cc-cbtn" data-modal-placeholder="newbie-reward">
+              新人奖励弹窗
+            </button>
+          </div>
+
+          <div class="cc-console-row">
+            <button type="button" class="cc-cbtn" data-modal-placeholder="claim-coins">
+              领金币弹窗
+            </button>
+            <button type="button" class="cc-cbtn" data-modal-placeholder="lucky-wheel">
+              幸运转盘弹窗
+            </button>
+          </div>
+
+          <div class="cc-console-row">
+            <button type="button" class="cc-cbtn" data-modal-placeholder="withdraw-success">
+              提现成功弹窗
+            </button>
+            <button type="button" class="cc-cbtn" data-modal-placeholder="insufficient-balance">
+              余额不足弹窗
+            </button>
+          </div>
+
+          <div class="cc-console-row">
+            <button type="button" class="cc-cbtn" data-modal-placeholder="episodes-sheet">
+              选集抽屉
+            </button>
+            <button type="button" class="cc-cbtn" data-modal-placeholder="interstitial-ad">
+              插屏广告
+            </button>
+            <button type="button" class="cc-cbtn" data-modal-placeholder="retention-dialog">
+              卸载挽留
+            </button>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <!-- Pure UI-state micro-interactions (no backend business logic) -->
+    <script>
+      (() => {
+        const stage = document.querySelector('.cc-video-stage');
+        const scrubberIcon = document.querySelector('.cc-scrubber-play-icon');
+        const PAUSE_SVG =
+          '<rect x="3" y="2.2" width="3.8" height="13.6" rx="1" /><rect x="11.2" y="2.2" width="3.8" height="13.6" rx="1" />';
+        const PLAY_SVG =
+          '<path d="M4.2 2.6c0-.8.88-1.3 1.58-.9l9.6 5.4a1.05 1.05 0 0 1 0 1.8l-9.6 5.4c-.7.4-1.58-.1-1.58-.9V2.6Z" />';
+
+        function togglePlay() {
+          if (!stage) return;
+          const next = stage.dataset.playing !== 'true';
+          stage.dataset.playing = String(next);
+          if (scrubberIcon) {
+            scrubberIcon.innerHTML = next ? PAUSE_SVG : PLAY_SVG;
+          }
+        }
+
+        document.querySelectorAll('[data-action="toggle-play"]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            togglePlay();
+          });
+        });
+
+        stage?.addEventListener('click', (e) => {
+          if (e.target === stage || e.target.classList.contains('cc-cinema-backdrop')) {
+            togglePlay();
+          }
+        });
+
+        const likeBtn = document.querySelector('[data-action="like"]');
+        likeBtn?.addEventListener('click', () => {
+          const next = likeBtn.dataset.liked !== 'true';
+          likeBtn.dataset.liked = String(next);
+          likeBtn.setAttribute('aria-pressed', String(next));
+        });
+
+        const scrubber = document.querySelector('.cc-scrubber');
+        scrubber?.addEventListener('click', (e) => {
+          const rect = scrubber.getBoundingClientRect();
+          const pct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+          scrubber.style.setProperty('--progress', `${pct.toFixed(1)}%`);
+          const sec = Math.round((pct / 100) * 134);
+          const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+          const ss = String(sec % 60).padStart(2, '0');
+          const curEl = document.querySelector('[data-slot="currentTime"]');
+          if (curEl) curEl.textContent = `${mm}:${ss}`;
+          scrubber.setAttribute('aria-valuenow', String(sec));
+        });
+
+        document.querySelectorAll('.cc-tab-item').forEach((tab) => {
+          tab.addEventListener('click', () => {
+            document.querySelectorAll('.cc-tab-item').forEach((t) => t.removeAttribute('aria-current'));
+            tab.setAttribute('aria-current', 'page');
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

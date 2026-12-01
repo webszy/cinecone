@@ -5,6 +5,7 @@
 
 # Editors
 .idea
+.openidea/
 .vscode/
 *.swp
 *.swo
