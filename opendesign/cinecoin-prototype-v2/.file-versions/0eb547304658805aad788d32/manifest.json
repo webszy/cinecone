@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "fileName": "index.html",
-  "currentVersionId": "e647d0b7-8254-4b50-8d40-7b13b4caa408",
+  "currentVersionId": "6a1c0138-4741-49fe-a23c-ddbe02b5037f",
   "entries": [
     {
       "id": "8744b5e1-9af2-48cd-b897-fa3322a2c7c8",
@@ -615,7 +615,82 @@
       "mime": "text/html; charset=utf-8",
       "kind": "html",
       "contentPath": "0041-e647d0b7-8254-4b50-8d40-7b13b4caa408.html",
-      "contentDigest": "18d9577b00fda7508544b0e326e138db751f4f03832ca2904afd69762c0dc266",
+      "promptSource": "message",
+      "contentDigest": "18d9577b00fda7508544b0e326e138db751f4f03832ca2904afd69762c0dc266"
+    },
+    {
+      "id": "ad189a9f-2ed7-4ba0-8a47-8c067fea057d",
+      "fileName": "index.html",
+      "version": 42,
+      "label": "Version 42",
+      "createdAt": 1796196630974,
+      "source": "ai",
+      "prompt": "根据图片和提示词，新增这个弹框，在首页右侧控制栏里新增，同时当首页collect进度满了之后，金币进入先暂停，然后口袋晃动，此时点击之后弹这个弹框。collectA 3D game-style mobile UI popup \"Drama Watch Reward Multiplier\" dialog for a cash-earning app, featuring a dark, high-end \"USD & gold\" financial aesthetic. Single UI component isolated on a solid dark gray or transparent background, frontal view, no perspective distortion.\n\nVisual Features & Styling:\n\nCard Base: Rounded rectangle dialog with dark, semi-translucent glassmorphism (deep charcoal/dark green-black) and a glowing neon-green (#00FF87) and metallic gold (#FFD700) gradient border.\n\nTop Decorative Header (Out of Bounds): A glossy 3D black-and-gold movie clapperboard and film reel bursting out of the top edge, surrounded by gleaming 3D gold \"R$\" coins, warm golden light rays, and floating sparkles.\n\nBanner & Progress:\n\nShiny 3D metallic gold banner reading \"DRAMA BONUS READY!\" in bold dark uppercase text.\n\nBelow the banner: A sleek recessed dark pill showing a filled glowing neon-green mini progress bar on the left and muted light gray text \"Watched 3 mins\" on the right.\n\nBase Reward Display:\n\nCenter: A large gleaming 3D gold \"R$\" coin next to bold glowing golden-white text \"+500\".\n\nSub-text below: Crisp white text \"Watch a short video to double your reward!\".\n\nPrimary CTA Button (Heavily Highlighted - Watch Ad):\n\nA large, chunky, glossy 3D pill-shaped glowing neon-green button (#00FF87) with metallic gold trim, bright specular highlights, and floating light particles.\n\nInside: A bold dark play-video icon (▶) on the left, paired with bold dark uppercase text \"CLAIM 2X (+1,000)\".\n\nOverlapping the top-right corner of the button: A tilted, eye-catching bright gold-and-orange 3D tag badge reading \"2X\".\n\nSecondary Button (De-emphasized):\n\nPositioned below the primary button: A subtle, low-contrast muted light gray underlined text link reading \"Claim +500 only\".\n\nDismiss Button:\n\nCentered below the popup card: A small semi-translucent circular Close button (\"×\").\n\nButton Animation & Micro-interactions (Crucial):\n\nPrimary Green Button (CLAIM 2X):\n\nBreathing Pulse: Continuous smooth heartbeat/scale animation (scale(1) to scale(1.05) and back, 1.6s ease-in-out infinite) paired with a pulsing outer neon-green aura glow.\n\nDiagonal Light Sweep (Shimmer): A bright, angled white-gold glossy light streak sweeping swiftly across the button surface from left to right every 2.5s.\n\nPress State: Tactile 3D push-down effect (scale(0.96)) on tap/click.\n\n2X Corner Badge: Subtle playful bounce/wiggle animation (rotate(-6deg) to rotate(6deg) with a slight vertical hop, synced with the button pulse) to constantly draw eye attention.\n\nSecondary Link (Claim +500 only): Hidden initially, then gently fades in (opacity: 0 to 0.7) after a 1.5s delay so user attention locks onto the green button first.\n\nArt Style: High-conversion casual mobile game UI, 3D render meets clean vector UI, metallic gold and neon-green glow, crisp typography, clear visual hierarchy.",
+      "size": 99898,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0042-ad189a9f-2ed7-4ba0-8a47-8c067fea057d.html",
+      "promptSource": "message",
+      "contentDigest": "565043497f6023119eb691cfb19312e8ef9262c464d7f61437dcff2383eeb679"
+    },
+    {
+      "id": "cd0fc242-bc88-40b5-91c4-3b3be9c068e6",
+      "fileName": "index.html",
+      "version": 43,
+      "label": "Version 43",
+      "createdAt": 1796197039330,
+      "source": "ai",
+      "prompt": "根据图片和提示词新增邀请弹框，在earn任务列表里，点击邀请弹这个弹框。A 3D game-style mobile UI popup \"Invite & Earn\" and \"Speed Up\" dialog for a cash-earning app, featuring a dark, high-end \"USD & gold\" financial aesthetic. Single UI component isolated on a solid dark gray or transparent background, frontal view, no perspective distortion.\n\nTheme & Colors: Deep charcoal and dark green-black background with glowing neon-green (#00FF87), metallic gold (#FFD700), and WhatsApp-inspired bright green (#25D366) accents. High-contrast glassmorphism, glowing borders, and celebratory particle effects. English text.\n\nSection-by-Section Details (from top to bottom):\n\nCard Base: Rounded rectangle dialog with a dark, semi-translucent glassmorphism effect (deep charcoal/dark green-black) and a vibrant glowing neon-green and gold dual-color border with particle sparkle effects.\n\nTop Decorative Header (Out of Bounds):\n\nA rich, celebratory 3D cluster breaking out of the top edge, featuring a glowing 3D golden gift box, green banknote stacks, and shiny \"R$\" gold coins.\n\nSurrounded by metallic gold confetti and glittering particles, backlit by a volumetric green-and-gold warm glow.\n\nBanner & Header:\n\nA shiny 3D metallic gold ribbon/banner reading \"INVITE & EARN\" in bold dark capital letters.\n\nBold gold-and-white promotional sub-title below: \"Earn Up to R$ 10.00\" and \"+ Skip 100 Queue Spots! ⚡\".\n\nInvite Code Area (Dashed Voucher Box):\n\nA centered inset dark box with a warm-gold dashed border to resemble a virtual coupon.\n\nLeft side: Big, bold neon-green and white alphanumeric code \"BRDRAMA77\" (high visual contrast).\n\nRight side: A small 3D capsule button in metallic gold-and-orange reading \"COPY 📋\" with a copy icon.\n\nHow it Works Guide (Mini Icon Row):\n\nInside a dark, subtle inner bar, 3 horizontal steps with small icons and text:\n\nShare icon with \"1. Share Code\".\n\nTwo-user icon with \"2. Friends Join\".\n\nMoney+lightning icon with \"3. Get R$ 10 & Speed Up\".\n\nSteps are separated by tiny forward-pointing arrows.\n\nPrimary CTA Button (Share on WhatsApp):\n\nA large, chunky, glossy 3D WhatsApp-green (#25D366) pill-shaped button with bright specular highlights and a golden particle aura.\n\nInside: A bold white WhatsApp icon on the left, paired with bold white uppercase text \"SHARE ON WHATSAPP\".\n\nSecondary Sharing Row:\n\nMuted, small white text centered below the button: \"More Share Options\".\n\nFollowed by a row of 3 small circular dark translucent buttons with muted white icons (Facebook Messenger, Telegram, Copy Link) grouped closely.\n\nMicro-interactions (Animation Metadata):\n\n\"SHARE ON WHATSAPP\" Button: Ongoing smooth heartbeat/pulse scaling (scale(1) to scale(1.05) and back, 1.6s ease-in-out infinite) with a pulsing outer glow. Diagonal glossy light sweep shimmering across its face every 3s.\n\nInvite Code Area (BRDRAMA77): Light glimmer animation (diagonal fade) every 2s to make the exclusive code pop.\n\nGold Badge (INVITE & EARN): Tiny playful bounce during page load, stationary afterwards.\n\nDismiss Button:\n\nCentered below the popup card: A subtle semi-translucent \"×\" Close button.\n\nArt Style: High-quality casual game UI with clean fintech features, rich gradient glows, volumetric 3D illustrations, crisp typography, and balanced vertical alignment without clutter.",
+      "size": 103874,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0043-cd0fc242-bc88-40b5-91c4-3b3be9c068e6.html",
+      "promptSource": "message",
+      "contentDigest": "49f5a30412331fbbc31a232514209e21f5b2575c5b41fe166e25f893ec89eddc"
+    },
+    {
+      "id": "b57eee66-02c6-4b8b-a8b8-8b50902bfd6a",
+      "fileName": "index.html",
+      "version": 44,
+      "label": "Version 44",
+      "createdAt": 1796198138348,
+      "source": "ai",
+      "prompt": "根据图片和提示词新增签到成功提示框，在earn任务列表里，点击签到之后弹这个弹框。同时在首页右边增加按钮点击也可以打开这个弹框。A 3D game-style mobile UI popup \"Check-in Successful\" and \"Multiplier Reward\" dialog for a cash-earning app, featuring a dark, high-end \"USD & gold\" financial aesthetic. Single UI component isolated on a solid dark gray or transparent background, frontal view, no perspective distortion.\n\nTheme & Colors: Deep charcoal and dark green-black background with glowing neon-green (#00FF87) and metallic gold (#FFD700) accents. High-contrast glassmorphism, glowing borders, and energetic celebratory particle effects. English text.\n\nSection-by-Section Details (from top to bottom):\n\nCard Base: Rounded rectangle dialog with a dark, semi-translucent glassmorphism effect (deep charcoal/dark green-black) and a vibrant glowing neon-green and gold dual-color border with particle sparkle effects.\n\nTop Decorative Header (Out of Bounds):\n\nA giant, celebratory 3D calendar with a neon-green checkmark centered at the top.\n\nSurrounded by a rich, bursting 3D cluster of exploding green cash, shiny \"R$\" gold coins, and colorful celebratory metallic confetti, breaking the bounds with sparkly light effects and a gold/green glow behind it.\n\nBanner & Header:\n\nA shiny 3D metallic gold ribbon/banner reading \"CHECK-IN SUCCESSFUL!\" in bold dark capital letters.\n\nGold-and-white promotional sub-titles below: \"You've checked in for Day 1!\" and a large, glowing, neon-green \"+100 Coins 🪙\" with small gold icon, plus a smaller \"+ R$ 0.10 Progress ⚡\" below.\n\nNext Day Preview (Horizontal Ladder):\n\nSmall, crisp white/gray text: \"Check in tomorrow for +200 Coins!\".\n\nUnderneath, a horizontal day progress tracker (Day 1 - Day 7). Day 1 is highlighted with a green checkmark \"Claimed ✓\". Days 2 to 6 show tiny gold \"R$\" coin icons with small labels like \"+200\", \"+300\"... Day 7 is larger metallic gold badge \"+5,000\".\n\nPrimary CTA Button (4X/Double multiplier - Watch Ad):\n\nA large, chunky, glossy 3D pill-shaped glowing neon-green button (#00FF87) with specular highlights and gold sparkles.\n\nInside: A dark play-video icon (▶) on the left, paired with bold dark uppercase text \"CLAIM 4X (+400)\".\n\nTilted on the top-right of this button: A tiny bright gold-and-orange badge reading \"4X\".\n\nSecondary Action Button (Single Claim - No Ad):\n\nPositioned below the primary button: A subtle, low-contrast muted light gray text link reading \"Claim +100 only\" with no glow or bright fill.\n\nMicro-interactions (Animation Metadata):\n\n\"CLAIM 4X (+400)\" Button: Ongoing smooth heartbeat/pulse scaling (scale(1) to scale(1.05) and back, 1.6s ease-in-out infinite) with a pulsing outer glow. Diagonal glossy light sweep shimmering across its face every 3s.\n\nCheck-in Success Visual (Calendar): Glimmer animation (diagonal fade) every 2s to make the exclusive bonus pop.\n\n\"4X\" Corner Badge: Subtle playful bounce/wiggle animation (rotate(-6deg) to rotate(6deg)) to draw eye attention.\n\nSecondary Link: Hidden initially, then gently fades in (opacity: 0 to 0.7) after a 1.5s delay so user attention locks onto the green button first.\n\nDismiss Button:\n\nCentered below the popup card: A subtle semi-translucent \"×\" Close button.\n\nArt Style: High-quality casual game UI, rich gradient glows, volumetric 3D illustrations, crisp typography, and balanced vertical alignment without clutter. Fully vertical alignment.",
+      "size": 106990,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0044-b57eee66-02c6-4b8b-a8b8-8b50902bfd6a.html",
+      "promptSource": "message",
+      "contentDigest": "dae2b693c9d3a076593765ffb5a534a68f8f4f25ee082615a95e89e6af51d127"
+    },
+    {
+      "id": "9edac4a8-4dcb-4d8b-88fa-2b60f00bd2c4",
+      "fileName": "index.html",
+      "version": 45,
+      "label": "Version 45",
+      "createdAt": 1796199908654,
+      "source": "ai",
+      "prompt": "根据图片和提示词重新设计earn任务列表。A mobile app \"Earn\" task center screen UI design for a cash-earning drama app, featuring a dark, high-end \"USD & gold\" financial aesthetic. Single screen UI component isolated on a solid dark gray or transparent background, frontal view, no perspective distortion.\n\nTheme & Colors: Deep charcoal and dark green-black background with glowing neon-green (#00FF87) and metallic gold (#FFD700) accents. Sleek glassmorphism, vibrant glowing gradient borders, and crisp typography. English text.\n\nSection-by-Section Details (from top to bottom):\n\nTop Asset Bar:\n\nA compact, rounded dark glassmorphism banner.\n\nLeft: A 3D stack of green banknotes next to bold glowing neon-green \"R$ 4.20\" and smaller gold \"42,000 Coins\" underneath.\n\nRight: A glossy, glowing neon-green 3D pill button reading \"Withdraw\".\n\nUnderneath the banner: Tiny muted gray text centered: \"Daily check-in resets in 10h 30m\".\n\nSection 1: Daily Check-in\n\nTitle: \"Daily Check-in\" in bold gold and white.\n\nA dark translucent card with a glowing green-and-gold border containing 7 horizontal tiles:\n\nDay 1: Neon-green checkmark icon and \"Claimed\".\n\nDays 2 to 6: Dark tiles with small 3D gold \"R$\" coins and labels \"+100\", \"+200\", \"+300\", \"+400\", \"+500\".\n\nDay 7: Highlighted glowing metallic gold-bordered tile with a 3D cash stack and \"+5,000\".\n\nSection 2: Invite Friends + Mini Lucky Spin Row (75% / 25% Split)\n\nLeft Card (approx. 75% width): A highlighted dark glassmorphism banner with a glowing green-and-gold border. Left side features a 3D green user-group/growth-arrow and cash-and-coins icon; center/right features bold white \"Invite Friends\" and metallic gold subtitle \"Up to R$ 10 + Speed Up ⚡\".\n\nRight Tile (approx. 25% width): A compact square dark glassmorphism tile with a glowing gold-and-green border. Inside is a glossy 3D mini green-and-gold Lucky Spin fortune wheel icon centered above a small bright metallic gold pill label reading \"Free: 3\". No button inside this small wheel tile (the entire tile acts as a tappable icon entry).\n\nSection 3: Watch Drama Tasks\n\nTitle: \"Watch Drama Tasks\" in bold gold and white.\n\nA single sleek dark glassmorphism card with a glowing border containing 4 cleanly stacked task rows:\n\n\"Watch First Episode\" | Gold coin badge \"+500\" | Glowing solid neon-green pill button \"CLAIM\".\n\n\"Watch 5 Episodes\" with a mini horizontal glowing green progress bar below it labeled \"(2/5)\" | Gold coin badge \"+1,500\" | Dark green-bordered \"GO\" button.\n\n\"Finish 1 Full Drama\" with a mini dark progress bar labeled \"(0/1)\" | Gold coin badge \"+3,000\" | Dark green-bordered \"GO\" button.\n\n\"Finish 3 Dramas\" with a mini dark progress bar labeled \"(0/3)\" | Gold coin badge \"+10,000\" | Dark green-bordered \"GO\" button.\n\nSection 4: Quick Tasks\n\nTitle: \"Quick Tasks\" in bold gold and white.\n\nTwo compact single-row dark translucent cards stacked vertically:\n\nLeft: Glowing app-widget grid icon + \"Add Home Screen Widget\". Right: Gold coin badge \"+1,000\" + dark green-bordered \"GO\" button.\n\nLeft: 3D golden notification bell icon + \"Enable Notifications\". Right: Gold coin badge \"+500\" + dark green-bordered \"GO\" button.\n\nBottom Tab Bar:\n\nStandard 5-tab mobile navigation bar: Home, Dramas, \"Earn\" (center oversized glowing metallic gold circle with a 3D \"R$\" coin inside and active gold \"Earn\" label), History, and Profile.\n\nArt Style: High-conversion casual mobile game UI meets clean fintech design, volumetric 3D gold and cash icons, rich neon-green and gold gradient glows, crisp readability, balanced vertical spacing without clutter.",
+      "size": 105156,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0045-9edac4a8-4dcb-4d8b-88fa-2b60f00bd2c4.html",
+      "promptSource": "message",
+      "contentDigest": "3448b7ac8a9177d0a38ef94b86f1e7d5bcb69ea501b35bcf2b81c0b8013f02e7"
+    },
+    {
+      "id": "6a1c0138-4741-49fe-a23c-ddbe02b5037f",
+      "fileName": "index.html",
+      "version": 46,
+      "label": "Version 46",
+      "createdAt": 1796200037155,
+      "source": "ai",
+      "prompt": "首页collect进度条到了之后，里面包裹要有塞满金币的感觉，金币从袋子里漏出来的感觉。",
+      "size": 107236,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0046-6a1c0138-4741-49fe-a23c-ddbe02b5037f.html",
+      "contentDigest": "54bb29a0e75b4605adf8adf346c4449a08c7843590f13991bca807a6f0bc3590",
       "promptSource": "message"
     }
   ]

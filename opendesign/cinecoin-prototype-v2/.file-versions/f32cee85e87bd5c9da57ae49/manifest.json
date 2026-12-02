@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "fileName": "profile.html",
-  "currentVersionId": "9ca4eba0-0ea9-4681-975c-787bcce366e5",
+  "currentVersionId": "3cacd3de-588c-4432-90e3-9123f24d235e",
   "entries": [
     {
       "id": "9ca4eba0-0ea9-4681-975c-787bcce366e5",
@@ -15,7 +15,22 @@
       "mime": "text/html; charset=utf-8",
       "kind": "html",
       "contentPath": "0001-9ca4eba0-0ea9-4681-975c-787bcce366e5.html",
-      "contentDigest": "81faf48258644cf8e79364159e246732984c1254e493b8420bbd4bc3a51e12d7",
+      "promptSource": "message",
+      "contentDigest": "81faf48258644cf8e79364159e246732984c1254e493b8420bbd4bc3a51e12d7"
+    },
+    {
+      "id": "3cacd3de-588c-4432-90e3-9123f24d235e",
+      "fileName": "profile.html",
+      "version": 2,
+      "label": "Version 2",
+      "createdAt": 1796197557078,
+      "source": "ai",
+      "prompt": "在设置页里新增一个条目，输入邀请码，点击之后弹出。A 3D game-style mobile UI popup \"Enter Invite Code\" dialog for a cash-earning app, featuring a dark, high-end \"USD & gold\" financial aesthetic. Single UI component isolated on a solid dark gray or transparent background, frontal view, no perspective distortion.\n\nTheme & Colors: Deep charcoal and dark green-black background with glowing neon-green (#00FF87), metallic gold (#FFD700), and subtle Pix-inspired teal-blue accents. Glassmorphism and vibrant glowing border effects. English text.\n\nSection-by-Section Details (from top to bottom):\n\nCard Base: Rounded rectangle dialog with a dark, semi-translucent glassmorphism effect (deep charcoal/dark green-black) and a vibrant glowing neon-green and gold dual-color border with particle sparkle effects.\n\nTop Decorative Header (Out of Bounds):\n\nA rich, celebratory 3D cluster breaking out of the top edge, featuring an unlocked 3D golden padlock (symbolizing unlocking the reward), green banknote stacks, and shiny \"R$\" gold coins.\n\nSurrounded by metallic gold confetti and glittering particles, backlit by a volumetric green-and-gold warm glow.\n\nBanner & Header:\n\nA shiny 3D metallic gold ribbon/banner reading \"ENTER INVITE CODE\" in bold dark capital letters.\n\nBold gold-and-white promotional sub-title below: \"Get Instant R$ 2.00\" and \"+ Bonus Progress ⚡\".\n\nInput Code Area (Dashed Voucher Box):\n\nA centered inset dark box with a warm-gold dashed border to resemble a virtual coupon.\n\nInside: A text input field showing \"Type code here...\" in placeholder-style muted gray on the left, with an active blinking cursor, and a small gold \"Paste\" button on the far right.\n\nSmall muted gray helper text above the input box: \"Enter your friend's invite code to claim rewards\".\n\nPrimary CTA Button (Confirm):\n\nA large, chunky, glossy 3D neon-green (#00FF87) pill-shaped button with specular highlights and a gold particle aura.\n\nInside: Bold dark uppercase text \"CLAIM NOW\".\n\nMicro-info (Security & Verification):\n\nSmall, muted golden/gray icons with text centered below the button: \"🔒 Real-time verification • ⚡ Bonus credited instantly\".\n\nDismiss Button:\n\nCentered below the popup card: A subtle semi-translucent \"×\" Close button.\n\nArt Style: High-quality casual game UI with clean fintech features, rich gradient glows, volumetric 3D illustrations, crisp typography, and balanced vertical alignment without clutter.",
+      "size": 30998,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0002-3cacd3de-588c-4432-90e3-9123f24d235e.html",
+      "contentDigest": "e2f64bb15e5b3ee2c0403550e59adc904cee700ab76c9c7d7443206bc00cfc7f",
       "promptSource": "message"
     }
   ]

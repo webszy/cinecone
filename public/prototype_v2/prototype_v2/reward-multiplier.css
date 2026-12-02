@@ -94,3 +94,165 @@
 }
 .multiplier-count { font-size: 15px; }
 .multiplier-ad progress { width: 100%; height: 6px; accent-color: var(--reward-green); }
+
+/* Drama watch bonus */
+.drama-bonus .multiplier-wrap { padding-top: 90px; }
+.drama-bonus .multiplier-card {
+  background: linear-gradient(140deg, #213523ee, #111e19eb 62%, #242c1fef) padding-box,
+              linear-gradient(110deg, #ffd700, #d5b95d 42%, #00ff87 94%) border-box;
+}
+.drama-bonus .multiplier-offer { padding: 16px 17px 12px; }
+.drama-bonus .multiplier-crown { width: 78%; transform: translate(-50%, -87%); }
+.drama-bonus h2 {
+  position: relative; margin: 0; width: 94%; padding: 7px 3px;
+  border: 1px solid #fff0a1; border-radius: 9px; color: #33210c;
+  background: linear-gradient(170deg, #fff2a3, #d7a445 42%, #efcb72 57%, #bf9138);
+  box-shadow: inset 0 2px 1px #ffefa7, 0 3px 0 #76521e, 0 0 15px #e4ae3438;
+  font: 900 clamp(15px, 4.5vw, 21px)/1.1 var(--cc-font-display,sans-serif);
+}
+.drama-watch-meter {
+  display: flex; align-items: center; justify-content: center; gap: 8px; width: 91%;
+  margin: 12px 0 17px; padding: 5px 8px; border: 1px solid #71784c99; border-radius: 16px;
+  background: #0a130f; box-shadow: inset 0 2px 4px #0009; color: #c5cdbf;
+  font: 500 11px/1.2 var(--cc-font-body,sans-serif);
+}
+.drama-watch-meter i { flex: 1; height: 6px; border-radius: 9px; background: linear-gradient(90deg,#06ca71,#86ffa4); box-shadow: 0 0 6px #00ff8788; }
+.drama-bonus .multiplier-offer p { margin: 15px 0 22px; }
+.drama-bonus .multiplier-boost { width: 96%; min-height: 54px; font-size: clamp(15px, 4.4vw, 20px); }
+.drama-bonus .multiplier-close { display: grid; place-items: center; margin-top: 10px; min-height: 36px; min-width: 36px; border-radius: 50%; border: 1px solid #fff4; background: #233028c7; }
+.drama-bonus .multiplier-basic { opacity: .7; }
+.drama-bonus .multiplier-tag { transform: rotate(6deg); }
+.drama-bonus .multiplier-boost:active { scale: .96; }
+.cc-collect-widget.is-ready .cc-falling-coin,
+.cc-collect-widget.is-ready .cc-pouch-glint { visibility: hidden; animation: none; }
+.cc-collect-widget.is-ready :is(.cc-pouch-front,.cc-pouch-back) { animation: none; }
+.cc-collect-widget.is-ready .cc-collect-label { color: #aaffc2; }
+.cc-pouch-hoard, .cc-pouch-spill { display: none; pointer-events: none; }
+.cc-collect-widget.is-ready .cc-pouch-hoard { display: inline; }
+
+/* Let a coin tip off each lip in time with the ready-state shake. */
+@media (prefers-reduced-motion: no-preference) {
+  .cc-collect-widget.is-ready .cc-pouch-spill { display: inline; }
+  .cc-spill-coin {
+    --lip-x: 3px;
+    --edge-x: 10px;
+    --fall-x: 16px;
+    --turn: 1;
+    opacity: 0;
+    animation: collect-coin-spill 1.65s linear infinite both;
+  }
+  .cc-spill-left {
+    --lip-x: -3px;
+    --edge-x: -10px;
+    --fall-x: -15px;
+    --turn: -1;
+    animation-delay: .26s;
+  }
+  @keyframes collect-coin-spill {
+    0% { opacity: 0; transform: scale(.72,.53); }
+    7% { opacity: 1; transform: translate(var(--lip-x),-1px) rotate(calc(18deg * var(--turn))) scale(.93,.77); }
+    21% { opacity: 1; transform: translate(var(--edge-x),4px) rotate(calc(65deg * var(--turn))) scale(.88,.54); }
+    37% { opacity: 1; transform: translate(var(--fall-x),19px) rotate(calc(120deg * var(--turn))) scale(.83,.95); }
+    49%,100% { opacity: 0; transform: translate(var(--fall-x),36px) rotate(calc(168deg * var(--turn))) scale(.72,.48); }
+  }
+}
+.drama-flight-coin { position: absolute; pointer-events: none; z-index: 121; width: 23px; height: 23px; margin: -11px; }
+@keyframes drama-ready-wiggle {
+  0%, 35%, 100% { transform: rotate(0); }
+  8%, 22% { transform: rotate(-9deg); }
+  15%, 29% { transform: rotate(8deg); }
+}
+@keyframes drama-claim-pulse {
+  50% { transform: scale(1.05); box-shadow: inset 0 2px #edffdc, inset 0 -4px #119e53, 0 0 19px #00ff87a8; }
+}
+@keyframes drama-claim-sweep {
+  0% { background-position: 135% 0; }
+  32%, 100% { background-position: -35% 0; }
+}
+@keyframes drama-tag-hop {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: translateY(-3px) rotate(6deg); }
+}
+@keyframes drama-basic-reveal {
+  from { opacity: 0; visibility: hidden; }
+  to { opacity: .7; visibility: visible; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cc-collect-widget.is-ready .cc-collect-art { transform-origin: center 82%; animation: drama-ready-wiggle 1.65s ease-in-out infinite; }
+  .drama-bonus[open] .multiplier-boost { animation: drama-claim-pulse 1.6s ease-in-out infinite; }
+  .drama-bonus[open] .multiplier-boost:active { animation: none; }
+  .drama-bonus .multiplier-boost::before {
+    inset: 0; width: auto; height: auto; border-radius: inherit; pointer-events: none;
+    background: linear-gradient(112deg, transparent 42%, #fff8cfa8 49%, transparent 56%) 135% 0 / 280% 100% no-repeat;
+    animation: drama-claim-sweep 2.5s ease-in-out infinite;
+  }
+  .drama-bonus .multiplier-tag { animation: drama-tag-hop 1.6s ease-in-out infinite; }
+  .drama-bonus[open] .multiplier-basic { animation: drama-basic-reveal .32s ease-out 1.5s both; }
+}
+
+/* Daily check-in */
+.checkin-reward .multiplier-wrap {
+  width: min(96%, 338px);
+  padding-top: min(39vw, 146px);
+}
+.checkin-reward .multiplier-card {
+  border: 2px solid transparent;
+  background: radial-gradient(ellipse at 50% 4%, #343918, transparent 50%) padding-box,
+    linear-gradient(155deg, #14291e, #09150f 67%, #18261a) padding-box,
+    linear-gradient(115deg, #91ff98, #ffd46b 36%, #c29845 60%, #00ff87 95%) border-box;
+  box-shadow: inset 0 0 0 3px #86996b27, inset 0 2px 8px #e8ca4b24, 0 0 16px #3de67138, 0 10px 20px #0007;
+}
+.checkin-reward .multiplier-offer { padding: 54px 10px 5px; }
+.checkin-crown {
+  position: absolute; margin: 0; width: 91%; bottom: calc(100% - 49px);
+  left: 50%; transform: translateX(-50%); isolation: isolate; pointer-events: none;
+}
+.checkin-crown::before {
+  content: ''; position: absolute; z-index: -1; inset: -10% -5% 0;
+  background: repeating-conic-gradient(from 7deg at 50% 72%, transparent 0deg 12deg, #eed57660 13deg, transparent 18deg),
+    radial-gradient(ellipse at 50% 66%, #ffcd6388, #68c33d55 40%, transparent 70%);
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 72%);
+}
+.checkin-crown img { display: block; width: 100%; height: auto; filter: drop-shadow(0 3px 3px #241b0ac0); }
+.checkin-reward h3 { margin: 0 0 3px; font-size: clamp(16px, 4.8vw, 19px); color: #ffe6a0; }
+.checkin-reward .multiplier-base { gap: 6px; }
+.checkin-reward .multiplier-base strong {
+  color: #8fff9b; font-size: clamp(30px, 9vw, 38px); text-shadow: 0 1px 0 #134620, 0 0 11px #00ff8759;
+}
+.checkin-reward .multiplier-base img { width: 29px; }
+.checkin-progress { color: #ffe6a0; font-weight: 700; font-size: 15px; }
+.checkin-progress b { color: #fff372; }
+.checkin-reward .checkin-tomorrow {
+  width: 98%; padding-top: 12px; margin: 12px 0 7px; border-top: 1px solid #c9b66555;
+  color: #e4e8de; font-size: 13px;
+}
+.checkin-tomorrow b { color: #ffe395; }
+.checkin-reward .earn-week {
+  --butter: #ffe395; width: 100%; margin: 0 0 24px; padding: 0; border: 0; gap: 3px;
+  background: none; box-shadow: none;
+}
+.checkin-reward .earn-week li { min-height: 64px; background: linear-gradient(#26362b,#101e16); }
+.checkin-reward .earn-week li:first-child { border-color: #57df88; background: linear-gradient(#294d31,#14311e); }
+.checkin-reward .earn-week li:last-child { border-color: #ffd363; background: linear-gradient(135deg,#766027,#423414); }
+.checkin-reward .earn-week :is(b,small) { font-size: clamp(8px,2.5vw,10px); }
+.checkin-reward .multiplier-boost { width: 91%; min-height: 55px; }
+.checkin-reward .multiplier-tag { transform: rotate(6deg); }
+.checkin-reward .multiplier-basic { margin: 2px 0 0; opacity: .7; }
+.checkin-reward .multiplier-close {
+  width: 39px; height: 39px; min-width: 39px; min-height: 39px; margin-top: 12px;
+  border-radius: 50%; border: 1px solid #e6f1df55; background: #1f2a24d1; color: #d1d9d2;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .checkin-reward[open] .multiplier-boost { animation: drama-claim-pulse 1.6s ease-in-out infinite; }
+  .checkin-reward .multiplier-boost::before, .checkin-crown::after {
+    content: ''; position: absolute; inset: 0; width: auto; height: auto; border-radius: inherit;
+    background: linear-gradient(110deg, transparent 44%, #fffee5a6 50%, transparent 56%) 135% 0 / 280% 100% no-repeat;
+    pointer-events: none; animation: drama-claim-sweep 3s ease-in-out infinite;
+  }
+  .checkin-crown::after {
+    mask: url('../assets/checkin-calendar.png') center / contain no-repeat;
+    animation-duration: 2s; opacity: .6;
+  }
+  .checkin-reward[open] .multiplier-tag { animation: drama-tag-hop 1.6s ease-in-out infinite; }
+  .checkin-reward[open] .multiplier-basic { animation: drama-basic-reveal .35s ease-out 1.5s both; }
+}

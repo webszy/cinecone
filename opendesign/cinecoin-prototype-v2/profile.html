@@ -4,6 +4,7 @@
 <title>Profile · CineCoin</title>
 <link rel="stylesheet" href="./prototype_v2/styles.css">
 <link rel="stylesheet" href="./prototype_v2/profile.css">
+<script src="./prototype_v2/invite-code.js" defer></script>
 </head><body>
     <main class="cc-stage-shell">
       <!-- Realistic Metallic Handset Hardware Shell -->
@@ -58,6 +59,12 @@
         <span class="profile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="17.5" cy="5" r="2.6"/><circle cx="5" cy="12" r="2.6"/><circle cx="17.5" cy="19" r="2.6"/><path d="m7.4 10.7 7.8-4.4m-7.8 7 7.8 4.4"/></svg></span>
         <div class="profile-row"><div><strong>Share the App</strong></div><span class="profile-arrow" aria-hidden="true"></span></div>
       </li>
+      <li class="redeem-entry">
+        <button type="button" id="enterInvite" aria-haspopup="dialog" aria-controls="redeemDialog">
+          <span class="profile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h18v4a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM15 8v2m0 3v1m0 2v1"/></svg></span>
+          <span class="profile-row"><strong>Enter Invite Code</strong><span class="profile-arrow" aria-hidden="true"></span></span>
+        </button>
+      </li>
       <li>
         <span class="profile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5.5 6l1 15h11l1-15M10 10v7m4-7v7"/></svg></span>
         <div class="profile-row"><div><strong>Clear Cache</strong><small>80.6 MB of videos and cover images</small></div></div>
@@ -69,6 +76,24 @@
     <p>For anyone who can’t stop at episode 3.</p>
   </div>
 </section>
+<dialog class="cc-bonus-overlay redeem-overlay" id="redeemDialog" aria-modal="true" aria-labelledby="redeemTitle">
+  <div class="redeem-sheet">
+    <form class="redeem-card" id="redeemForm" novalidate>
+      <h2 id="redeemTitle"><img src="./assets/invite-code-ribbon.png" width="550" height="362" alt="Enter Invite Code"></h2>
+      <p class="redeem-amount">Get Instant R$ 2.00</p>
+      <p class="redeem-bonus">+ Bonus Progress <span aria-hidden="true">ϟ</span></p>
+      <label for="friendCode">Enter your friend's invite code to claim rewards</label>
+      <div class="redeem-voucher">
+        <input id="friendCode" name="code" placeholder="Type code here..." autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="redeemStatus">
+        <button type="button" class="redeem-paste">Paste</button>
+      </div>
+      <p id="redeemStatus" role="status" aria-live="polite"></p>
+      <button type="submit" class="redeem-claim">CLAIM NOW</button>
+      <small><span aria-hidden="true">🔒</span> Real-time verification · <span aria-hidden="true">ϟ</span> Bonus credited instantly</small>
+    </form>
+    <button type="button" class="redeem-close" aria-label="Close invite code dialog">×</button>
+  </div>
+</dialog>
 <footer class="cc-bottom-dock" data-component="BottomDock">
             <nav class="cc-tab-bar" data-component="BottomTabBar" aria-label="Main navigation">
               <a href="./index.html" class="cc-tab-item" data-tab="inicio">

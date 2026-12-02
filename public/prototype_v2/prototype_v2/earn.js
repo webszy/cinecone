@@ -3,17 +3,12 @@ function setupEarnCenter(stage, togglePlay) {
   const phone = page.closest('.cc-phone');
   const earnTab = phone.querySelector('[data-tab="ganhar"]');
   const homeTab = phone.querySelector('[data-tab="inicio"]');
-  const favorite = phone.querySelector('[data-action="like"]');
   const feedback = document.getElementById('earnFeedback');
-  const watch = page.querySelector('[data-earn="watch"]');
   const resetAt = Date.now() + (10 * 60 + 30) * 60000;
   let balance = 42000;
-  let ads = 2;
-  let episodes = 1;
+  let episodes = 2;
+  const claimedTasks = new Set();
   let resumeOnReturn = false;
-  let adTimer = null;
-  let favoriteDone = false;
-  let shareDone = false;
 
   function credit(amount) {
     balance += amount;
@@ -21,12 +16,29 @@ function setupEarnCenter(stage, togglePlay) {
     document.getElementById('earnCash').textContent = 'R$ ' + (balance / 10000).toFixed(2);
   }
 
-  function setProgress(id, count, total, suffix = '') {
-    const track = document.getElementById(id);
-    track.setAttribute('aria-valuenow', String(count));
-    track.style.setProperty('--progress', count / total * 100 + '%');
-    track.querySelector('strong').textContent = count + '/' + total + suffix;
+  const checkIn = document.getElementById('earnCheckIn');
+  const checkInKey = 'cinecoin:earn:day1';
+  let checkInState = '';
+  try { checkInState = sessionStorage.getItem(checkInKey) || ''; } catch {}
+
+  // A previously interrupted claim can finish. The seeded Day 1 is a preview.
+  const openCheckIn = setupRewardMultiplier((amount, origin, source) => {
+    if (source !== checkIn || checkInState !== 'pending') return;
+    checkInState = String(amount);
+    try { sessionStorage.setItem(checkInKey, checkInState); } catch {}
+    credit(amount);
+    checkIn.querySelector('b').textContent = 'Claimed';
+    checkIn.setAttribute('aria-label', 'Preview Day 1 claimed reward');
+    feedback.textContent = '+' + amount + ' Coins';
+  }, 'checkInReward', 'checkInPreview', 400, 100);
+
+  if (checkInState === 'pending') {
+    checkIn.querySelector('b').textContent = 'Claim';
+    checkIn.setAttribute('aria-label', 'Claim Day 1 reward');
+  } else if (checkInState === '100' || checkInState === '400') {
+    credit(Number(checkInState));
   }
+  checkIn.addEventListener('click', () => openCheckIn(checkIn));
 
   function updateClock() {
     if (page.hidden) return;
@@ -36,10 +48,6 @@ function setupEarnCenter(stage, togglePlay) {
 
   function home() {
     if (page.hidden) return;
-    clearInterval(adTimer);
-    adTimer = null;
-    watch.disabled = ads >= 10;
-    watch.textContent = ads >= 10 ? 'DONE' : '▶ WATCH';
     feedback.textContent = '';
     page.hidden = true;
     stage.hidden = false;
@@ -63,93 +71,154 @@ function setupEarnCenter(stage, togglePlay) {
   homeTab.addEventListener('click', home);
   window.setInterval(updateClock, 60000);
 
-  function finishDaily(action) {
-    const button = page.querySelector('[data-earn="' + action + '"]');
-    button.disabled = true;
-    button.textContent = 'DONE';
-    credit(500);
+  const inviteTrigger = page.querySelector('[data-earn="invite"]');
+  const invitation = document.getElementById('earnInviteDialog');
+  const inviteCode = invitation.querySelector('#inviteCode').textContent;
+  const invitationText = 'Join me on CineCoin! Use my invite code ' + inviteCode + ' to watch short dramas together.';
+  const messageLink = 'https://wa.me/?text=' + encodeURIComponent(invitationText);
+  const inviteStatus = invitation.querySelector('.invite-feedback');
+  const manualCopy = invitation.querySelector('.invite-manual');
+  const copyLabel = invitation.querySelector('[data-invite="code"] span');
+  invitation.querySelector('[data-invite="whatsapp"]').href = messageLink;
+  invitation.querySelector('[data-invite="telegram"]').href = 'https://t.me/share/url?url='
+    + encodeURIComponent(messageLink) + '&text=' + encodeURIComponent(invitationText);
+  let inactive = [];
+  function closeInvitation() {
+    if (!invitation.open) return;
+    invitation.close();
+    inactive.forEach(node => { node.inert = false; });
+    inactive = [];
+    inviteTrigger.setAttribute('aria-expanded', 'false');
+    inviteTrigger.focus({preventScroll:true});
   }
-  favorite.addEventListener('click', () => {
-    if (!favoriteDone && favorite.getAttribute('aria-pressed') === 'true') {
-      favoriteDone = true;
-      finishDaily('favorite');
-    }
+  inviteTrigger.addEventListener('click', () => {
+    if (phone.querySelector('dialog[open]')) return;
+    inviteStatus.textContent = '';
+    manualCopy.hidden = true;
+    copyLabel.textContent = 'COPY';
+    inactive = [...phone.children, document.querySelector('.cc-console')]
+      .filter(node => node && node !== invitation && !node.inert);
+    inactive.forEach(node => { node.inert = true; });
+    inviteTrigger.setAttribute('aria-expanded', 'true');
+    invitation.show();
+    invitation.querySelector('[data-invite="whatsapp"]').focus({preventScroll:true});
   });
-
-  const shareDialog = document.getElementById('earnShareDialog');
-  const message = document.getElementById('earnShareText');
-  const copy = document.getElementById('earnCopy');
-  let shareSource;
-  function completeShare() {
-    if (shareSource.dataset.earn === 'share' && !shareDone) {
-      shareDone = true;
-      finishDaily('share');
+  invitation.querySelector('.invite-dismiss').addEventListener('click', closeInvitation);
+  invitation.addEventListener('click', event => { if (event.target === invitation) closeInvitation(); });
+  invitation.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { event.preventDefault(); closeInvitation(); }
+    if (event.key !== 'Tab') return;
+    const stops = invitation.querySelectorAll('a[href],button,input:not([hidden])');
+    const first = stops[0], last = stops[stops.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  });
+  async function copyInvitation(value, success) {
+    try {
+      await navigator.clipboard.writeText(value);
+    } catch {
+      manualCopy.hidden = false;
+      manualCopy.value = value;
+      manualCopy.focus();
+      manualCopy.select();
+      if (!document.execCommand('copy')) {
+        inviteStatus.textContent = 'Select and copy the invitation below.';
+        return false;
+      }
     }
+    manualCopy.hidden = true;
+    inviteStatus.textContent = success;
+    return true;
   }
-  async function share(button) {
-    shareSource = button;
-    const invite = button.dataset.earn === 'invite';
-    const title = invite ? 'Invite Friends' : 'Share a Drama';
-    const shareText = invite ? 'Join me on CineCoin to watch short dramas.' : 'Watch The Billionaire Heiress with me on CineCoin.';
+  invitation.querySelector('[data-invite="code"]').addEventListener('click', async () => {
+    if (await copyInvitation(inviteCode, 'Invite code copied.')) copyLabel.textContent = 'Copied!';
+  });
+  invitation.querySelector('[data-invite="link"]').addEventListener('click', () => {
+    copyInvitation(messageLink, 'Invitation link copied.');
+  });
+  invitation.querySelector('[data-invite="messenger"]').addEventListener('click', async () => {
     if (navigator.share) {
       try {
-        await navigator.share({title, text: shareText});
-        completeShare();
+        inviteStatus.textContent = 'Choose Messenger in the share sheet.';
+        await navigator.share({title:'Invite & Earn', text:invitationText});
+        inviteStatus.textContent = '';
         return;
-      } catch (error) { if (error.name === 'AbortError') return; }
+      } catch (error) {
+        if (error.name === 'AbortError') { inviteStatus.textContent = ''; return; }
+      }
     }
-    document.getElementById('earnShareTitle').textContent = title;
-    message.value = shareText;
-    copy.textContent = 'Copy message';
-    shareDialog.showModal();
-  }
-  copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(message.value);
-      completeShare();
-      shareDialog.close();
-      feedback.textContent = 'Message copied';
-    } catch {
-      message.focus();
-      message.select();
-      copy.textContent = 'Select and copy';
+    if (await copyInvitation(invitationText, 'Invitation copied. ')) {
+      const messenger = document.createElement('a');
+      messenger.href = 'https://www.messenger.com/';
+      messenger.target = '_blank';
+      messenger.rel = 'noopener noreferrer';
+      messenger.textContent = 'Open Messenger';
+      inviteStatus.append(messenger);
     }
   });
-  page.querySelector('[data-earn="invite"]').addEventListener('click', e => share(e.currentTarget));
-  page.querySelector('[data-earn="share"]').addEventListener('click', e => share(e.currentTarget));
-  page.querySelector('[data-earn="favorite"]').addEventListener('click', () => { home(); favorite.focus(); });
-  page.querySelector('[data-earn="dramas"]').addEventListener('click', () => {
+  const episodeButton = page.querySelector('[data-earn="episodes"]');
+  const episodeTrack = document.getElementById('earn-episodes');
+  const quickDialog = document.getElementById('earnQuickDialog');
+  const quickConfirm = document.getElementById('earnQuickConfirm');
+  const rewardValues = { 'first-episode': 500, episodes: 1500, widget: 1000, notifications: 500 };
+  let quickSource;
+
+  function claim(button) {
+    const task = button.dataset.earn;
+    if (claimedTasks.has(task)) return;
+    claimedTasks.add(task);
+    credit(rewardValues[task]);
+    button.disabled = true;
+    button.textContent = 'CLAIMED';
+    button.className = 'earn-ghost';
+    button.setAttribute('aria-label', 'Reward claimed');
+    feedback.textContent = '+' + rewardValues[task].toLocaleString('en-US') + ' Coins';
+  }
+
+  function watchDrama() {
     home();
     if (stage.dataset.playing !== 'true') togglePlay();
+  }
+
+  page.querySelector('[data-earn="first-episode"]').addEventListener('click', event => claim(event.currentTarget));
+  episodeButton.addEventListener('click', () => {
+    if (episodes === 5) claim(episodeButton);
+    else watchDrama();
+  });
+  page.querySelectorAll('[data-earn="full-drama"], [data-earn="three-dramas"]').forEach(button => {
+    button.addEventListener('click', watchDrama);
   });
 
-  watch.addEventListener('click', () => {
-    if (adTimer !== null || ads >= 10) return;
-    watch.disabled = true;
-    feedback.textContent = 'Rewarded ad preview';
-    const end = Date.now() + 5000;
-    watch.textContent = '5s';
-    adTimer = window.setInterval(() => {
-      const seconds = Math.ceil((end - Date.now()) / 1000);
-      if (seconds > 0) { watch.textContent = seconds + 's'; return; }
-      clearInterval(adTimer);
-      adTimer = null;
-      ads++;
-      credit(500);
-      setProgress('earn-ads', ads, 10);
-      watch.disabled = ads >= 10;
-      watch.textContent = ads >= 10 ? 'DONE' : '▶ WATCH';
-      feedback.textContent = '+500 Coins';
-    }, 200);
+  page.querySelectorAll('[data-earn="widget"], [data-earn="notifications"]').forEach(button => {
+    button.addEventListener('click', () => {
+      quickSource = button;
+      document.getElementById('earnQuickTitle').textContent = button.getAttribute('aria-label');
+      document.getElementById('earnQuickDescription').textContent = 'Complete this demo task to claim '
+        + rewardValues[button.dataset.earn].toLocaleString('en-US') + ' Coins.';
+      quickDialog.showModal();
+    });
   });
+  quickConfirm.addEventListener('click', () => {
+    if (!quickDialog.open) return;
+    quickDialog.close();
+    claim(quickSource);
+    earnTab.focus({preventScroll: true});
+  });
+
   return {
     credit,
     get balance() { return balance; },
     finishEpisode() {
       if (episodes >= 5) return;
       episodes++;
-      credit(300);
-      setProgress('earn-episodes', episodes, 5, ' Episodes');
+      episodeTrack.setAttribute('aria-valuenow', String(episodes));
+      episodeTrack.style.setProperty('--progress', episodes * 20 + '%');
+      episodeTrack.querySelector('small').textContent = '(' + episodes + '/5)';
+      if (episodes === 5) {
+        episodeButton.textContent = 'CLAIM';
+        episodeButton.className = 'earn-cta';
+        episodeButton.setAttribute('aria-label', 'Claim reward for watching 5 episodes');
+      }
     }
   };
 }

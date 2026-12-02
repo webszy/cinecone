@@ -49,7 +49,14 @@ function setupLuckySpin(awardCoins, playSpinCash) {
     </g>`);
   }
 
+  const tileCount = document.getElementById('earnSpinCount');
   let remaining = Number(count.textContent);
+  function updateSpinCount() {
+    count.textContent = String(remaining);
+    tileCount.textContent = String(remaining);
+    earnTrigger.setAttribute('aria-label', 'Lucky Spin, free spins: ' + remaining);
+  }
+  updateSpinCount();
   let spinning = false;
   let rotation = 0;
   let inactive = [];
@@ -61,6 +68,7 @@ function setupLuckySpin(awardCoins, playSpinCash) {
     inactive = [];
     otherTriggers.forEach(el => { el.disabled = false; });
     trigger.setAttribute('aria-expanded', 'false');
+    earnTrigger.setAttribute('aria-expanded', 'false');
     source.focus({preventScroll: true});
   }
   function openWheel(event) {
@@ -72,6 +80,7 @@ function setupLuckySpin(awardCoins, playSpinCash) {
     otherTriggers.forEach(el => { el.disabled = true; });
     dialog.show();
     trigger.setAttribute('aria-expanded', 'true');
+    earnTrigger.setAttribute('aria-expanded', 'true');
     (start.disabled ? close : start).focus({preventScroll: true});
   }
   trigger.addEventListener('click', openWheel);
@@ -94,8 +103,7 @@ function setupLuckySpin(awardCoins, playSpinCash) {
     spinning = true;
     outline.setAttribute('opacity', '0');
     remaining--;
-    count.textContent = String(remaining);
-    document.getElementById('earnSpinCount').textContent = String(remaining);
+    updateSpinCount();
     start.disabled = true;
     start.textContent = 'SPINNING…';
     result.textContent = '';

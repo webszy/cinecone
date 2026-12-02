@@ -1,8 +1,6 @@
-function setupRewardMultiplier(awardCoins) {
-  const dialog = document.getElementById('rewardMultiplier');
-  const trigger = document.getElementById('multiplierTrigger');
-  const welcomeTrigger = document.getElementById('welcomeBonusTrigger');
-  const welcome = document.getElementById('welcomeBonus');
+function setupRewardMultiplier(awardCoins, dialogId = 'rewardMultiplier', triggerId = 'multiplierTrigger', boostedAmount = 2000, basicAmount = 500) {
+  const dialog = document.getElementById(dialogId);
+  const trigger = document.getElementById(triggerId);
   const offer = dialog.querySelector('.multiplier-offer');
   const boost = dialog.querySelector('.multiplier-boost');
   const basic = dialog.querySelector('.multiplier-basic');
@@ -12,6 +10,8 @@ function setupRewardMultiplier(awardCoins) {
   const progress = ad.querySelector('progress');
   let timer;
   let background = [];
+  let blockedTriggers = [];
+  let source = trigger;
 
   function close() {
     if (!dialog.open) return;
@@ -19,27 +19,35 @@ function setupRewardMultiplier(awardCoins) {
     dialog.close();
     background.forEach(node => { node.inert = false; });
     background = [];
-    welcomeTrigger.disabled = false;
+    blockedTriggers.forEach(button => { button.disabled = false; });
+    source.setAttribute('aria-expanded', 'false');
     trigger.setAttribute('aria-expanded', 'false');
-    trigger.focus({preventScroll: true});
+    source.focus({preventScroll: true});
   }
   function collect(amount) {
     if (!dialog.open) return;
+    const origin = (offer.hidden ? ad : offer.querySelector('.multiplier-base')).getBoundingClientRect();
     close();
-    awardCoins(amount);
+    awardCoins(amount, origin, source);
   }
-  trigger.addEventListener('click', () => {
-    if (welcome.open) return;
+  function open(opener) {
     if (dialog.open) return close();
+    if (dialog.parentElement.querySelector('dialog[open]')) return;
+    source = opener;
     offer.hidden = false;
     ad.hidden = true;
     background = Array.from(dialog.parentElement.children).filter(node => node !== dialog && !node.inert);
     background.forEach(node => { node.inert = true; });
-    welcomeTrigger.disabled = true;
+    blockedTriggers = Array.from(document.querySelectorAll('.cc-console [aria-haspopup="dialog"]'))
+      .filter(button => button !== trigger && !button.disabled);
+    blockedTriggers.forEach(button => { button.disabled = true; });
+    source.setAttribute('aria-expanded', 'true');
     trigger.setAttribute('aria-expanded', 'true');
     dialog.show();
     boost.focus({preventScroll: true});
-  });
+    return true;
+  }
+  trigger.addEventListener('click', () => open(trigger));
   boost.addEventListener('click', () => {
     if (!dialog.open || offer.hidden) return;
     offer.hidden = true;
@@ -48,7 +56,7 @@ function setupRewardMultiplier(awardCoins) {
     const start = performance.now();
     function tick() {
       const elapsed = (performance.now() - start) / 1000;
-      if (elapsed >= 5) return collect(2000);
+      if (elapsed >= 5) return collect(boostedAmount);
       progress.value = elapsed;
       const label = 'Reward in ' + Math.ceil(5 - elapsed) + 's';
       if (count.textContent !== label) count.textContent = label;
@@ -56,7 +64,7 @@ function setupRewardMultiplier(awardCoins) {
     tick();
     timer = setInterval(tick, 100);
   });
-  basic.addEventListener('click', () => { if (!offer.hidden) collect(500); });
+  basic.addEventListener('click', () => { if (!offer.hidden) collect(basicAmount); });
   dismiss.addEventListener('click', close);
   dialog.addEventListener('click', event => { if (event.target === dialog) close(); });
   document.addEventListener('keydown', event => {
@@ -65,4 +73,5 @@ function setupRewardMultiplier(awardCoins) {
       close();
     }
   });
+  return open;
 }

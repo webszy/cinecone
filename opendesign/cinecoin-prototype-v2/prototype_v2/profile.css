@@ -31,3 +31,37 @@
 .profile-arrow { width: 8px; height: 8px; flex: none; margin-right: 2px; border-right: 1.5px solid #96a29a; border-top: 1.5px solid #96a29a; transform: rotate(45deg) }
 .profile-version { flex: 1; display: grid; align-content: center; gap: 4px; padding: 32px 0 12px; text-align: center; color: #939e96; font-size: 10px; line-height: 1.5 }
 .profile-screen .cc-tab-item[href] { text-decoration: none }
+
+.profile-menu .redeem-entry { display:block; padding:0 }
+.redeem-entry button { display:grid; grid-template-columns:37px 1fr; align-items:center; gap:11px; width:100%; padding:0 0 0 12px; border:0; background:transparent; color:inherit; font:inherit; text-align:left; cursor:pointer }
+.redeem-entry button:focus-visible { outline:2px solid #81eca9; outline-offset:-3px }
+.redeem-overlay { text-align:center; font-family:var(--cc-font-body,system-ui),sans-serif; color:#fff7dc; background:#020a07c4 }
+.redeem-overlay[open] { place-items:safe center }
+.redeem-sheet { width:min(92%,324px); padding-top:clamp(98px,33vw,140px); }
+.redeem-card {
+  position:relative; border:2px solid transparent; border-radius:22px; padding:clamp(40px,12vw,51px) 17px 19px;
+  background:linear-gradient(130deg,#20382aef,#131e19fa 50%,#292919f5) padding-box,
+             linear-gradient(115deg,#00ff87,#b7ffa7 25%,#ffd700 72%,#55ebaa) border-box;
+  box-shadow:0 0 17px #52e37d40,inset 0 0 20px #c7fc7f19;
+}
+.redeem-card::before { content:''; position:absolute; inset:4px; border:1px solid #e2cc7699; border-radius:17px; pointer-events:none }
+.redeem-card h2 { position:absolute; width:89%; left:5.5%; bottom:calc(100% - 43px); margin:0; isolation:isolate; pointer-events:none }
+.redeem-card h2::before { content:''; position:absolute; z-index:-1; inset:4% -8% 12%; background:radial-gradient(ellipse at center,#f3c5595e,transparent 62%),radial-gradient(ellipse at 38% 60%,#00ff8740,transparent 70%) }
+.redeem-card h2 img { display:block; width:100%; height:auto; filter:drop-shadow(0 3px 3px #0a1009aa) }
+.redeem-amount { margin:0; color:#ffdb83; font:850 clamp(20px,6vw,27px)/1.2 var(--cc-font-display,system-ui); text-shadow:0 2px 1px #614514 }
+.redeem-bonus { margin:2px 0 24px; font-weight:700; color:#fff9eb }
+.redeem-bonus span,.redeem-card small span { color:#ffd574 }
+.redeem-card label { display:block; color:#d0d7cc; font-size:12px; line-height:1.4; margin-bottom:8px }
+.redeem-voucher { display:flex; align-items:center; gap:6px; padding:8px; border:1.5px dashed #e0b556; border-radius:10px; background:linear-gradient(120deg,#151e17,#342e1d) }
+.redeem-voucher:focus-within { box-shadow:0 0 8px #ffd7703d }
+.redeem-voucher input { flex:1; width:0; min-width:0; min-height:43px; padding:0 8px; border:1px solid #8c804a6b; border-radius:6px; background:#111813; color:#edfff4; caret-color:#70ffb7; font:600 16px/1.3 inherit; font-family:inherit; font-size:16px }
+.redeem-voucher input::placeholder { color:#abb3ad }
+.redeem-paste { padding:8px 10px; border-radius:16px; border:1px solid #ffe2a0; background:linear-gradient(#ffeaa2,#e6ad43); color:#3c290b; font-weight:750 }
+#redeemStatus { margin:7px 0 0; min-height:19px; color:#ffcea0; font-size:12px; line-height:1.45 }
+#redeemStatus[data-success] { color:#94f9b3 }
+.redeem-claim { position:relative; width:100%; min-height:48px; margin-top:4px; border:1px solid #e9e997; border-radius:40px; color:#082816; background:linear-gradient(#c7ffae,#6aff99 22%,#00ff87 67%,#10bd64); box-shadow:inset 0 2px 2px #f1ffdb,inset 0 -3px #079e56,0 0 14px #24ff8157; font:850 19px/1.2 var(--cc-font-display,system-ui) }
+.redeem-claim::after { content:'✦'; position:absolute; right:8%; top:1px; color:#fff4ac; font-size:11px; text-shadow:-5px 25px 3px #ffdb72 }
+.redeem-card small { display:block; margin:15px 0 0; color:#bdbeaa; font-size:10px; line-height:1.5 }
+.redeem-close { width:40px; height:40px; margin-top:12px; border:1px solid #d6e6ce4f; border-radius:50%; background:#2a322bd4; color:#d1d9cf; font:300 26px/1 sans-serif }
+.redeem-overlay button { cursor:pointer }
+.redeem-overlay :focus-visible { outline:2px solid #78e5cb; outline-offset:2px }

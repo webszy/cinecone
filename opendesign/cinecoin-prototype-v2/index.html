@@ -178,7 +178,7 @@
                 class="cc-collect-widget"
                 data-component="CollectRewardOrb"
                 data-action="collect"
-                aria-label="Collect coins"
+                aria-label="Collect coins" aria-haspopup="dialog" aria-controls="dramaBonus" aria-expanded="false" aria-disabled="true"
               >
                 <div class="cc-collect-orb">
                   <svg class="cc-collect-ring" viewBox="0 0 66 66" fill="none" overflow="visible" aria-hidden="true">
@@ -308,6 +308,13 @@
                         <stop offset="48%" stop-color="#E89C14" />
                         <stop offset="100%" stop-color="#8B4600" />
                       </linearGradient>
+                      <g id="collectFullCoin">
+                        <circle cy="0.8" r="4.35" fill="#894501" stroke="#693801" stroke-width=".45"/>
+                        <circle r="4.35" fill="url(#pouchDropCoinRim)" stroke="#9b6314" stroke-width=".4"/>
+                        <circle r="3.25" fill="url(#pouchDropCoinFace)" stroke="#c08629" stroke-width=".5"/>
+                        <path d="M-3.6 -.9Q-3.15 -3.4 -.8 -3.65" stroke="#fff8c0" stroke-width=".65" stroke-linecap="round"/>
+                        <text x="0" y="1.95" text-anchor="middle" font-family="Georgia,serif" font-size="5.5" font-weight="bold" fill="#91540b">$</text>
+                      </g>
                       <clipPath id="coinDropClip">
                         <rect x="-8" y="-36" width="72" height="60.4" />
                       </clipPath>
@@ -360,6 +367,16 @@
                       </g>
                     </g>
 
+                    <g class="cc-pouch-hoard">
+                      <ellipse cx="28" cy="20" rx="11" ry="4" fill="#b07b24" opacity=".6"/>
+                      <use href="#collectFullCoin" transform="translate(26 13) rotate(-19) scale(.93 .83)"/>
+                      <use href="#collectFullCoin" transform="translate(32 14.8) rotate(21) scale(.9 .76)"/>
+                      <use href="#collectFullCoin" transform="translate(21.8 16.7) rotate(-27) scale(1 .73)"/>
+                      <use href="#collectFullCoin" transform="translate(28.7 17.8) rotate(8) scale(1.09 .9)"/>
+                      <use href="#collectFullCoin" transform="translate(35 19.3) rotate(28) scale(.98 .63)"/>
+                      <use href="#collectFullCoin" transform="translate(21.4 20.5) rotate(-19) scale(1.02 .64)"/>
+                      <use href="#collectFullCoin" transform="translate(28.8 21.4) rotate(-7) scale(1.12 .49)"/>
+                    </g>
                     <!-- Front Volumetric Emerald Velvet Pouch + Braided Gold Drawstring + Center Physical Coin -->
                     <g class="cc-pouch-front">
                       <!-- Front Gathered Collar Lip -->
@@ -451,6 +468,14 @@
                       </g>
                     </g>
 
+                    <g class="cc-pouch-spill" aria-hidden="true">
+                      <g transform="translate(35 18.5)">
+                        <g class="cc-spill-coin"><use href="#collectFullCoin"/></g>
+                      </g>
+                      <g transform="translate(20.8 19.4)">
+                        <g class="cc-spill-coin cc-spill-left"><use href="#collectFullCoin" transform="scale(.84)"/></g>
+                      </g>
+                    </g>
                     <g class="cc-pouch-glint">
                       <path d="M22.2 22.6Q28 24.5 33.8 22.6" stroke="#FFF19E" stroke-width="1.2" stroke-linecap="round" />
                       <circle cx="20.5" cy="18.6" r="1.25" fill="#FFF2A6" />
@@ -589,51 +614,73 @@
                ================================================================ -->
           <section class="earn-page" id="earnPage" aria-label="Earn task center" hidden>
             <div class="earn-scroll">
-              <div class="earn-wallet"><img class="" src="./assets/withdraw-10.png" alt="" draggable="false"><div><strong id="earnCash">R$ 4.20</strong><small id="earnCoins">42,000 Coins</small></div><button type="button" class="earn-cta" data-earn="withdraw">Withdraw</button></div>
+              <header class="earn-wallet">
+                <img src="./assets/withdraw-10.png" width="148" height="100" alt="">
+                <div><strong id="earnCash">R$ 4.20</strong><small id="earnCoins">42,000 Coins</small></div>
+                <button type="button" class="earn-cta" data-earn="withdraw">Withdraw</button>
+              </header>
               <p class="earn-reset">Daily check-in resets in <span id="earnTimer">10h 30m</span></p>
-              <section><h2>Daily Check-in</h2><ol class="earn-week"><li><small>Day 1</small><span class="earn-tick" aria-hidden="true">✓</span><b>Claimed</b></li>
-<li><small>Day 2</small><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false"><b>+100</b></li>
-<li><small>Day 3</small><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false"><b>+200</b></li>
-<li><small>Day 4</small><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false"><b>+300</b></li>
-<li><small>Day 5</small><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false"><b>+400</b></li>
-<li><small>Day 6</small><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false"><b>+500</b></li>
-<li><small>Day 7</small><img class="" src="./assets/withdraw-10.png" alt="" draggable="false"><b>+5,000</b></li></ol></section>
-              <div class="earn-features">
-                <section><h2>Super Benefits</h2><article class="earn-feature earn-spins"><svg class="earn-wheel" viewBox="0 0 114 118" aria-hidden="true"><defs><linearGradient id="earn-rim" x2=".78" y2="1"><stop stop-color="#fff1ae"/><stop offset=".32" stop-color="#ffce56"/><stop offset=".52" stop-color="#96601e"/><stop offset=".76" stop-color="#ffdf76"/><stop offset="1" stop-color="#a56519"/></linearGradient></defs><path d="M49 88h15l5 18 13 4v4H32v-4l13-4z" fill="url(#earn-rim)"/><circle cx="57" cy="53" r="49" fill="url(#earn-rim)" stroke="#915c22" stroke-width="2"/><g transform="rotate(0 57 53)"><path d="M57 53 40.55 13.27a43 43 0 0 1 32.9 0z" fill="#ffe795" stroke="#b09345" stroke-width=".8"/><ellipse cx="57" cy="24" rx="3.4" ry="4.8" fill="url(#earn-rim)" stroke="#ad8035"/></g><g transform="rotate(45 57 53)"><path d="M57 53 40.55 13.27a43 43 0 0 1 32.9 0z" fill="#39a971" stroke="#b09345" stroke-width=".8"/><ellipse cx="57" cy="24" rx="3.4" ry="4.8" fill="url(#earn-rim)" stroke="#ad8035"/></g><g transform="rotate(90 57 53)"><path d="M57 53 40.55 13.27a43 43 0 0 1 32.9 0z" fill="#ffd66a" stroke="#b09345" stroke-width=".8"/><ellipse cx="57" cy="24" rx="3.4" ry="4.8" fill="url(#earn-rim)" stroke="#ad8035"/></g><g transform="rotate(135 57 53)"><path d="M57 53 40.55 13.27a43 43 0 0 1 32.9 0z" fill="#e9875e" stroke="#b09345" stroke-width=".8"/><ellipse cx="57" cy="24" rx="3.4" ry="4.8" fill="url(#earn-rim)" stroke="#ad8035"/></g><g transform="rotate(180 57 53)"><path d="M57 53 40.55 13.27a43 43 0 0 1 32.9 0z" fill="#ffe795" stroke="#b09345" stroke-width=".8"/><ellipse cx="57" cy="24" rx="3.4" ry="4.8" fill="url(#earn-rim)" stroke="#ad8035"/></g><g transform="rotate(225 57 53)"><path d="M57 53 40.55 13.27a43 43 0 0 1 32.9 0z" fill="#26865e" stroke="#b09345" stroke-width=".8"/><ellipse cx="57" cy="24" rx="3.4" ry="4.8" fill="url(#earn-rim)" stroke="#ad8035"/></g><g transform="rotate(270 57 53)"><path d="M57 53 40.55 13.27a43 43 0 0 1 32.9 0z" fill="#ffd56e" stroke="#b09345" stroke-width=".8"/><ellipse cx="57" cy="24" rx="3.4" ry="4.8" fill="url(#earn-rim)" stroke="#ad8035"/></g><g transform="rotate(315 57 53)"><path d="M57 53 40.55 13.27a43 43 0 0 1 32.9 0z" fill="#57987b" stroke="#b09345" stroke-width=".8"/><ellipse cx="57" cy="24" rx="3.4" ry="4.8" fill="url(#earn-rim)" stroke="#ad8035"/></g><circle cx="57" cy="53" r="10" fill="url(#earn-rim)" stroke="#917031"/><path d="m52 4 11 0-5.5 13z" fill="#ffeaae" stroke="#aa762a"/></svg><h3>Lucky Spin</h3><small>Free: <b id="earnSpinCount">1</b></small><button type="button" class="earn-cta" id="earnSpin" aria-controls="luckySpin" aria-haspopup="dialog">SPIN</button></article></section>
-                <section>
-                  <h2>Feature Tasks</h2>
-                  <article class="earn-feature earn-invite">
-                    <h3>Invite Friends</h3>
-                    <strong class="invite-kicker">SPEED UP WITHDRAW <span aria-hidden="true">ϟ</span></strong>
-                    <div class="invite-offer">
-                      <img class="invite-art" src="./assets/earn-invite-speed.png" width="115" height="72" alt="">
-                      <strong>Up to R$ 10</strong>
-                      <p>Skip the queue to get R$ 50 faster!</p>
-                    </div>
-                    <button type="button" class="earn-cta invite-action" data-earn="invite">
-                      INVITE &amp; SPEED UP
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.3-4.2a9.5 9.5 0 1 1 3.8 3.6z" fill="#217744" stroke="#e4ffdf" stroke-width="1.4"/><path d="M8.1 6.8c-.7.1-1.3 1.1-1.2 2.1.1 2.6 4.3 7.1 7.8 7.6 1.3.2 2.5-.5 2.7-1.7l-2.9-1.5-1.1 1.1a9 9 0 0 1-3.8-3.7l.9-1.1-1.2-2.8z" fill="#fff"/></svg>
-                    </button>
-                  </article>
-                </section>
-              </div>
-              <section><div class="earn-heading"><h2>Milestone Tasks</h2><span>Play to Earn</span></div>
-                <article class="earn-mile"><div class="earn-mile-info"><div><h3>Watch Ads to Earn</h3><span><b>+500</b> / Ad</span></div><div class="earn-track" role="progressbar" aria-label="Ads watched" aria-valuemin="0" aria-valuemax="10" aria-valuenow="2" id="earn-ads"><i></i><strong>2/10</strong><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false"><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false"><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false"></div></div><button type="button" data-earn="watch" class="earn-cta">▶ WATCH</button></article>
-                <article class="earn-mile"><div class="earn-mile-info"><div><h3>Watch Dramas</h3><span><b>+300</b> / Ep</span></div><div class="earn-track" role="progressbar" aria-label="Episodes watched" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1" id="earn-episodes"><i></i><strong>1/5 Episodes</strong><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false"><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false"><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false"></div></div><button type="button" data-earn="dramas" class="earn-ghost">GO</button></article>
+              <section><h2><span>Daily</span> Check-in</h2>
+                <ol class="earn-week" aria-label="Seven-day check-in rewards">
+                  <li><button id="earnCheckIn" type="button" aria-label="Preview Day 1 claimed reward" aria-haspopup="dialog" aria-controls="checkInReward" aria-expanded="false">
+                    <small>Day 1</small><span class="earn-tick" aria-hidden="true">✓</span><b>Claimed</b>
+                  </button></li>
+                  <li><small>Day 2</small><img src="./assets/multiplier-coin.png" alt=""><b>+100</b></li>
+                  <li><small>Day 3</small><img src="./assets/multiplier-coin.png" alt=""><b>+200</b></li>
+                  <li><small>Day 4</small><img src="./assets/multiplier-coin.png" alt=""><b>+300</b></li>
+                  <li><small>Day 5</small><img src="./assets/multiplier-coin.png" alt=""><b>+400</b></li>
+                  <li><small>Day 6</small><img src="./assets/multiplier-coin.png" alt=""><b>+500</b></li>
+                  <li><small>Day 7</small><img src="./assets/withdraw-10.png" alt=""><b>+5,000</b></li>
+                </ol>
               </section>
-              <section><h2>Daily Tasks</h2>
-                <div class="earn-daily"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S2 14.3 2 7.9C2 2.8 8.5 1.8 12 6.4 15.5 1.8 22 2.8 22 7.9 22 14.3 12 20 12 20Z"/></svg><span>Favorite a Drama</span><b><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false">+500</b><button type="button" data-earn="favorite" class="earn-ghost">GO</button></div>
-                <div class="earn-daily"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25d366" d="M4 18a10 10 0 1 1 5 3L3 22z"/><path d="M8 7c0 5 4 9 9 10l1-3-3-1-1 1c-2-1-3-2-4-4l1-1-1-3z" fill="white" stroke="none"/></svg><span>Share a Drama</span><b><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false">+500</b><button type="button" data-earn="share" class="earn-ghost">GO</button></div>
+              <div class="earn-features">
+                <button type="button" class="earn-invite earn-surface" data-earn="invite" aria-controls="earnInviteDialog" aria-haspopup="dialog" aria-expanded="false">
+                  <img src="./assets/earn-invite-group.webp" width="177" height="117" alt="">
+                  <span><strong>Invite Friends</strong><small>Up to R$ 10 + Speed Up <i aria-label="lightning">ϟ</i></small></span>
+                </button>
+                <button type="button" class="earn-spin-tile earn-surface" id="earnSpin" aria-controls="luckySpin" aria-haspopup="dialog" aria-expanded="false">
+                  <img src="./assets/earn-mini-wheel.webp" width="88" height="88" alt="Lucky Spin"><span>Free: <b id="earnSpinCount">3</b></span>
+                </button>
+              </div>
+              <section><h2><span>Watch Drama</span> Tasks</h2>
+                <div class="earn-task-list earn-surface">
+                  <div class="earn-task">
+                    <span>Watch First Episode</span><b class="earn-prize"><img src="./assets/multiplier-coin.png" alt="">+500</b>
+                    <button type="button" class="earn-cta" data-earn="first-episode" aria-label="Claim — Watch First Episode">CLAIM</button>
+                  </div>
+                  <div class="earn-task">
+                    <span>Watch 5 Episodes</span><b class="earn-prize"><img src="./assets/multiplier-coin.png" alt="">+1,500</b>
+                    <button type="button" class="earn-ghost" data-earn="episodes" aria-label="Go — Watch 5 Episodes">GO</button>
+                    <div class="earn-track" id="earn-episodes" role="progressbar" aria-label="Watch 5 Episodes" aria-valuemin="0" aria-valuemax="5" aria-valuenow="2" style="--progress:40%"><i></i><small>(2/5)</small></div>
+                  </div>
+                  <div class="earn-task">
+                    <span>Finish 1 Full Drama</span><b class="earn-prize"><img src="./assets/multiplier-coin.png" alt="">+3,000</b>
+                    <button type="button" class="earn-ghost" data-earn="full-drama" aria-label="Go — Finish 1 Full Drama">GO</button>
+                    <div class="earn-track" id="earn-full-drama" role="progressbar" aria-label="Finish 1 Full Drama" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" style="--progress:0%"><i></i><small>(0/1)</small></div>
+                  </div>
+                  <div class="earn-task">
+                    <span>Finish 3 Dramas</span><b class="earn-prize"><img src="./assets/multiplier-coin.png" alt="">+10,000</b>
+                    <button type="button" class="earn-ghost" data-earn="three-dramas" aria-label="Go — Finish 3 Dramas">GO</button>
+                    <div class="earn-track" id="earn-three-dramas" role="progressbar" aria-label="Finish 3 Dramas" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" style="--progress:0%"><i></i><small>(0/3)</small></div>
+                  </div>
+                </div>
+              </section>
+              <section><h2><span>Quick</span> Tasks</h2>
+                <div class="earn-quick">
+                  <span class="earn-widget-art" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Add Home Screen Widget</span><b class="earn-prize"><img src="./assets/multiplier-coin.png" alt="">+1,000</b>
+                  <button type="button" class="earn-ghost" data-earn="widget" aria-label="Add Home Screen Widget">GO</button>
+                </div>
+                <div class="earn-quick">
+                  <svg class="earn-bell" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="earnBellMetal" x2="1" y2=".5"><stop stop-color="#a66919"/><stop offset=".29" stop-color="#ffe794"/><stop offset=".54" stop-color="#ffd056"/><stop offset="1" stop-color="#a25c14"/></linearGradient></defs><g fill="url(#earnBellMetal)" stroke="#e2b455" stroke-width=".8"><circle cx="12" cy="4" r="1.9"/><circle cx="12" cy="19.5" r="2.7"/><path d="M3.2 18.3c3-2 3-4.3 3.1-7.4 0-3.8 2.2-6.5 5.7-6.5s5.7 2.7 5.7 6.5c.1 3.1.1 5.4 3.1 7.4v1.1q-8.8 2.2-17.6 0z"/></g></svg><span>Enable Notifications</span><b class="earn-prize"><img src="./assets/multiplier-coin.png" alt="">+500</b>
+                  <button type="button" class="earn-ghost" data-earn="notifications" aria-label="Enable Notifications">GO</button>
+                </div>
               </section>
               <p id="earnFeedback" role="status"></p>
             </div>
-            <dialog id="earnShareDialog" aria-labelledby="earnShareTitle">
-              <h2 id="earnShareTitle">Invite Friends</h2>
-              <textarea id="earnShareText" aria-label="Message to share" rows="3" readonly></textarea>
-              <form method="dialog">
-                <button type="submit" class="earn-ghost">Close</button>
-                <button type="button" id="earnCopy" class="earn-cta">Copy message</button>
-              </form>
+            <dialog id="earnQuickDialog" aria-labelledby="earnQuickTitle">
+              <h2 id="earnQuickTitle"></h2><p id="earnQuickDescription"></p>
+              <form method="dialog"><button type="submit" class="earn-ghost">Cancel</button>
+                <button type="button" class="earn-cta" id="earnQuickConfirm">Confirm</button></form>
             </dialog>
           </section>
           <footer class="cc-bottom-dock" data-component="BottomDock">
@@ -939,6 +986,34 @@
             </div>
           </dialog>
 
+          <dialog class="cc-bonus-overlay invite-overlay" id="earnInviteDialog" aria-modal="true" aria-labelledby="inviteTitle">
+            <div class="invite-sheet">
+              <section class="invite-panel">
+                <h2 id="inviteTitle"><img src="./assets/invite-gift-ribbon.png" alt="Invite &amp; Earn" width="540" height="345"></h2>
+                <p class="invite-prize">Earn Up to R$ 10.00</p>
+                <p class="invite-queue">+ Skip 100 Queue Spots! <span aria-hidden="true">ϟ</span></p>
+                <div class="invite-voucher">
+                  <strong id="inviteCode">BRDRAMA77</strong>
+                  <button type="button" data-invite="code"><span>COPY</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="7" width="12" height="15" rx="2"/><path d="M15 4V2H4v15h2"/></svg></button>
+                </div>
+                <ol class="invite-steps" aria-label="How it works">
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 13-7M5 12l13 7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="5" cy="12" r="4"/><circle cx="18" cy="5" r="4"/><circle cx="18" cy="19" r="4"/></svg>1. Share Code</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M1 21v-2a8 8 0 0 1 16 0v2z"/><circle cx="18" cy="7" r="3" fill="#ffe088"/><path d="M18 14c3 0 5 2 5 5v2h-4a11 11 0 0 0-2-7z" fill="#ffe088"/></svg>2. Friends Join</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 8h21v13H1z"/><circle cx="10" cy="14.5" r="3.5" fill="#17442b"/><path d="m20 1-6 9h4l-2 6 8-10h-5z" fill="#ffdc79"/></svg>3. Get R$ 10 &amp; Speed Up</li>
+                </ol>
+                <a class="invite-whatsapp" data-invite="whatsapp" target="_blank" rel="noopener noreferrer"><svg viewBox="2 2 20 20" aria-hidden="true"><path d="M12.04 3.5a8.38 8.38 0 0 0-7.27 12.56L3.6 20.4l4.48-1.17a8.38 8.38 0 1 0 3.96-15.73Zm0 15.22c-1.26 0-2.49-.34-3.56-.98l-.25-.15-2.65.7.71-2.58-.17-.27a6.88 6.88 0 1 1 5.92 3.28Zm3.77-5.15c-.2-.1-1.22-.6-1.4-.67-.19-.07-.33-.1-.47.1-.14.21-.53.67-.65.81-.12.14-.24.16-.45.05-.2-.1-.87-.32-1.65-1.02-.61-.54-1.02-1.22-1.14-1.42-.12-.21-.01-.32.09-.42.1-.1.21-.24.31-.36.1-.12.14-.21.21-.35.07-.14.03-.26-.02-.36-.05-.1-.47-1.13-.64-1.55-.17-.4-.34-.35-.47-.35h-.4c-.14 0-.36.05-.55.26-.19.21-.72.7-.72 1.72 0 1.01.74 1.99.84 2.13.1.14 1.45 2.22 3.52 3.11.49.21.88.34 1.18.43.5.16.95.14 1.31.08.4-.06 1.22-.5 1.39-.98.17-.48.17-.9.12-.98-.05-.09-.19-.14-.4-.24Z"/></svg>SHARE ON WHATSAPP</a>
+                <p class="invite-more">More Share Options</p>
+                <div class="invite-networks">
+                  <button type="button" data-invite="messenger" aria-label="Share via Messenger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 9.5 0 0 0-8 15l.1 4.5 4-2A10 9.5 0 1 0 12 2Zm-6 12 5-6 3 2.6 4-2.4-5 6-3-2.6z"/></svg></button>
+                  <a data-invite="telegram" aria-label="Share via Telegram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 3.3 18 20.6c-.2.8-.8 1-1.5.5l-5.7-4.4-2.7 2.6.6-4.7 9.1-8.2-11.2 7-4.7-1.5c-.9-.3-.9-.9.2-1.3z"/></svg></a>
+                  <button type="button" data-invite="link" aria-label="Copy invitation link"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m14 7 2-2a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0M10 17l-2 2a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0M8 16l8-8"/></g></svg></button>
+                </div>
+                <p class="invite-feedback" role="status"></p>
+                <input class="invite-manual" aria-label="Invitation to copy" readonly hidden>
+              </section>
+              <button type="button" class="invite-dismiss" aria-label="Close invitation">×</button>
+            </div>
+          </dialog>
           <dialog class="cc-bonus-overlay multiplier" id="rewardMultiplier" aria-label="Reward Multiplier">
             <div class="multiplier-wrap">
               <div class="multiplier-card">
@@ -962,11 +1037,68 @@
             </div>
           </dialog>
 
+          <dialog class="cc-bonus-overlay multiplier drama-bonus" id="dramaBonus" aria-labelledby="dramaBonusTitle">
+            <div class="multiplier-wrap">
+              <div class="multiplier-card">
+                <section class="multiplier-offer" aria-labelledby="dramaBonusTitle">
+                  <div class="multiplier-crown"><img src="./assets/drama-bonus-crown.png" width="406" height="228" alt="" /></div>
+                  <h2 id="dramaBonusTitle">DRAMA BONUS READY!</h2>
+                  <div class="drama-watch-meter"><i aria-hidden="true"></i>Watched 3 mins</div>
+                  <div class="multiplier-base"><img src="./assets/multiplier-coin.png" width="108" height="108" alt="Coins" /><strong>+500</strong></div>
+                  <p>Watch a short video to<br />double your reward!</p>
+                  <button type="button" class="multiplier-boost" aria-label="Watch an ad and claim 1,000 coins">
+                    <span class="multiplier-play" aria-hidden="true">▶</span> CLAIM 2X (+1,000)
+                    <b class="multiplier-tag" aria-hidden="true">2X</b>
+                  </button>
+                  <button type="button" class="multiplier-basic">Claim +500 only</button>
+                </section>
+                <section class="multiplier-ad" aria-label="Rewarded ad preview" hidden>
+                  <strong>Rewarded ad preview</strong>
+                  <span class="multiplier-count" role="status"></span>
+                  <progress max="5" value="0" aria-label="Ad progress"></progress>
+                </section>
+              </div>
+              <button type="button" class="multiplier-close" aria-label="Close drama bonus">×</button>
+            </div>
+          </dialog>
+
+          <dialog class="cc-bonus-overlay multiplier checkin-reward" id="checkInReward" aria-labelledby="checkInTitle">
+            <div class="multiplier-wrap">
+              <div class="multiplier-card">
+                <section class="multiplier-offer" aria-labelledby="checkInTitle">
+                  <h2 class="checkin-crown" id="checkInTitle"><img src="./assets/checkin-calendar.png" width="538" height="352" alt="Check-in Successful!"></h2>
+                  <h3>You've checked in for Day 1!</h3>
+                  <div class="multiplier-base"><strong>+100 Coins</strong><img src="./assets/multiplier-coin.png" width="108" height="108" alt=""></div>
+                  <span class="checkin-progress">+ R$ 0.10 Progress <b aria-hidden="true">ϟ</b></span>
+                  <p class="checkin-tomorrow">Check in tomorrow for <b>+100 Coins!</b></p>
+                  <ol class="earn-week" aria-label="Seven-day check-in rewards"><li><small>Day 1</small><span class="earn-tick" aria-hidden="true">✓</span><b>Claimed</b></li>
+<li><small>Day 2</small><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false"><b>+100</b></li>
+<li><small>Day 3</small><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false"><b>+200</b></li>
+<li><small>Day 4</small><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false"><b>+300</b></li>
+<li><small>Day 5</small><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false"><b>+400</b></li>
+<li><small>Day 6</small><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false"><b>+500</b></li>
+<li><small>Day 7</small><img class="" src="./assets/withdraw-10.png" alt="" draggable="false"><b>+5,000</b></li></ol>
+                  <button type="button" class="multiplier-boost" aria-label="Watch an ad and claim 400 coins">
+                    <span class="multiplier-play" aria-hidden="true">▶</span> CLAIM 4X (+400)
+                    <b class="multiplier-tag" aria-hidden="true">4X</b>
+                  </button>
+                  <button type="button" class="multiplier-basic">Claim +100 only</button>
+                </section>
+                <section class="multiplier-ad" aria-label="Rewarded ad preview" hidden>
+                  <strong>Rewarded ad preview</strong>
+                  <span class="multiplier-count" role="status"></span>
+                  <progress max="5" value="0" aria-label="Ad progress"></progress>
+                </section>
+              </div>
+              <button type="button" class="multiplier-close" aria-label="Close check-in reward">×</button>
+            </div>
+          </dialog>
+
           <dialog class="cc-bonus-overlay lucky-spin" id="luckySpin" aria-labelledby="luckySpinTitle">
             <div class="spin-layout">
               <header class="spin-header">
                 <h2 id="luckySpinTitle"><span>LUCKY SPIN</span></h2>
-                <p>Free Spins: <strong data-spin-count>1</strong></p>
+                <p>Free Spins: <strong data-spin-count>3</strong></p>
               </header>
               <svg class="spin-wheel" viewBox="0 0 340 350" role="img" aria-labelledby="spinWheelDesc">
                 <desc id="spinWheelDesc">Eight prize wedges with a fixed pointer at twelve o’clock.</desc>
@@ -1039,7 +1171,7 @@
 
         <hr class="cc-console-divider" />
 
-        <!-- 区域 1：弹框（三个演示入口） -->
+        <!-- 弹框演示入口 -->
         <section class="cc-console-group" data-group="modals" aria-label="弹框控制区">
           <div class="cc-console-label" data-slot="groupModalsLabel">弹框</div>
 
@@ -1053,6 +1185,14 @@
             <button type="button" class="cc-cbtn" id="multiplierTrigger" aria-controls="rewardMultiplier" aria-haspopup="dialog" aria-expanded="false">
               激励领金币(惊喜弹框)
             </button>
+          </div>
+
+          <div class="cc-console-row">
+            <button type="button" class="cc-cbtn" id="dramaBonusTrigger" aria-controls="dramaBonus" aria-haspopup="dialog" aria-expanded="false">看剧奖励弹框</button>
+          </div>
+
+          <div class="cc-console-row">
+            <button type="button" class="cc-cbtn" id="checkInPreview" aria-haspopup="dialog" aria-controls="checkInReward" aria-expanded="false">签到成功弹框</button>
           </div>
 
           <div class="cc-console-row">
@@ -1076,7 +1216,6 @@
       (() => {
         const DURATION_SEC = 134;
         const GOAL_COINS = 50000;
-        const COLLECT_REWARD = 150;
         const RING_DURATION_MS = 20000;
         const RING_RADIUS = 30.5;
         const RING_CENTER = 33;
@@ -1210,6 +1349,34 @@
           }
         }
 
+        function flyDramaCoins(origin) {
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          const target = coinsEl.getBoundingClientRect();
+          const frame = phone.getBoundingClientRect();
+          const scale = phone.offsetWidth / frame.width;
+          const x = (origin.left + origin.width / 2 - frame.left) * scale - phone.clientLeft;
+          const y = (origin.top + origin.height / 2 - frame.top) * scale - phone.clientTop;
+          const dx = (target.left + target.width / 2 - origin.left - origin.width / 2) * scale;
+          const dy = (target.top + target.height / 2 - origin.top - origin.height / 2) * scale;
+          for (let i = 0; i < 8; i++) {
+            const coin = document.createElement('img');
+            coin.src = './assets/multiplier-coin.png';
+            coin.alt = '';
+            coin.className = 'drama-flight-coin';
+            coin.style.left = x + 'px';
+            coin.style.top = y + 'px';
+            phone.append(coin);
+            const arc = (i - 3.5) * 10;
+            const flight = coin.animate([
+              {transform: 'scale(.5)', opacity: 0},
+              {transform: 'translate(' + arc + 'px,-28px) scale(1)', opacity: 1, offset: .2},
+              {transform: 'translate(' + (dx * .4 + arc) + 'px,' + dy * .64 + 'px) scale(.85)', opacity: 1, offset: .65},
+              {transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.35)', opacity: 0}
+            ], {duration: 720, delay: i * 32, easing: 'ease-in-out', fill: 'both'});
+            flight.onfinish = () => coin.remove();
+          }
+        }
+
         function scrubToClientX(clientX) {
           if (!scrubber) return;
           const rect = scrubber.getBoundingClientRect();
@@ -1250,9 +1417,7 @@
 
         collectBtn?.addEventListener('click', (e) => {
           e.stopPropagation();
-          collectBtn.classList.add('is-collecting');
-          awardCoins(COLLECT_REWARD);
-          window.setTimeout(() => collectBtn.classList.remove('is-collecting'), 360);
+          if (ringElapsedMs === RING_DURATION_MS) openDramaBonus(collectBtn);
         });
 
         if (scrubber) {
@@ -1311,10 +1476,7 @@
         }, 1000);
 
         // Exact 20s clockwise Collect ring progress (synced with playback state)
-        const prefersReducedMotion = Boolean(
-          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        );
-        let ringElapsedMs = prefersReducedMotion ? RING_DURATION_MS * 0.68 : RING_DURATION_MS * 0.18;
+        let ringElapsedMs = 0;
         let lastRingFrame = performance.now();
 
         function renderCollectRing(progress) {
@@ -1344,14 +1506,12 @@
         function tickCollectRing(now) {
           const dt = Math.min(100, Math.max(0, now - lastRingFrame));
           lastRingFrame = now;
-          if (stage && stage.dataset.playing === 'true') {
-            ringElapsedMs += dt;
-            if (ringElapsedMs >= RING_DURATION_MS) {
-              ringElapsedMs %= RING_DURATION_MS;
-              if (collectBtn) {
-                collectBtn.classList.add('is-collecting');
-                window.setTimeout(() => collectBtn.classList.remove('is-collecting'), 420);
-              }
+          if (stage.dataset.playing === 'true' && !stage.inert && !document.hidden && ringElapsedMs < RING_DURATION_MS) {
+            ringElapsedMs = Math.min(RING_DURATION_MS, ringElapsedMs + dt);
+            if (ringElapsedMs === RING_DURATION_MS) {
+              collectBtn.classList.add('is-ready');
+              collectBtn.setAttribute('aria-disabled', 'false');
+              collectBtn.setAttribute('aria-label', 'Claim your drama watch reward');
             }
             renderCollectRing(ringElapsedMs / RING_DURATION_MS);
           }
@@ -1396,11 +1556,18 @@
 
         const playSpinCash = setupWelcomeBonus(() => awardCoins(100000, true));
         setupLuckySpin(awardCoins, playSpinCash);
-        setupRewardMultiplier(awardCoins);
+        setupRewardMultiplier(amount => awardCoins(amount));
         renderCollectRing(ringElapsedMs / RING_DURATION_MS);
-        if (!prefersReducedMotion) {
-          window.requestAnimationFrame(tickCollectRing);
-        }
+        const openDramaBonus = setupRewardMultiplier((amount, origin) => {
+          ringElapsedMs = 0;
+          renderCollectRing(0);
+          collectBtn.classList.remove('is-ready');
+          collectBtn.setAttribute('aria-label', 'Collect coins');
+          collectBtn.setAttribute('aria-disabled', 'true');
+          flyDramaCoins(origin);
+          awardCoins(amount);
+        }, 'dramaBonus', 'dramaBonusTrigger', 1000);
+        window.requestAnimationFrame(tickCollectRing);
 
         syncPlaybackUI();
       })();
