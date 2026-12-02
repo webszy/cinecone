@@ -18,6 +18,11 @@
     <link rel="stylesheet" href="./prototype_v2/styles.css?v=10" />
     <link rel="stylesheet" href="./prototype_v2/reward-multiplier.css" />
     <link rel="stylesheet" href="./prototype_v2/lucky-spin.css" />
+    <style>
+      #withdrawScreen { position: absolute; top: 46px; left: 0; width: 100%; height: calc(100% - 46px); z-index: 13; border: 0; background: #101915; }
+      #withdrawScreen[hidden] { display: none; }
+      .cc-phone.is-withdrawing .cc-status-bar { background: #101915; }
+    </style>
   </head>
   <body>
     <main class="cc-stage-shell">
@@ -138,7 +143,7 @@
 
                   <span class="cc-wallet-amount" data-slot="coins">4,200</span>
 
-                  <button type="button" class="cc-sacar-btn" data-action="withdraw">
+                  <button type="button" class="cc-sacar-btn" data-action="withdraw" aria-controls="withdrawScreen">
                     <span data-slot="withdrawLabel">Withdraw</span>
                   </button>
                 </div>
@@ -963,6 +968,7 @@
           </dialog>
 
           <!-- Home Indicator Bar -->
+          <iframe id="withdrawScreen" title="Withdraw" hidden></iframe>
           <div class="cc-home-indicator" aria-hidden="true"></div>
         </div>
       </div>
@@ -1298,6 +1304,36 @@
           }
           window.requestAnimationFrame(tickCollectRing);
         }
+
+        const withdrawal = document.getElementById('withdrawScreen');
+        const openWithdraw = document.querySelector('[data-action="withdraw"]');
+        const phone = withdrawal.parentElement;
+        let resumeAfterWithdraw = false;
+        let inactiveDuringWithdraw = [];
+        openWithdraw.addEventListener('click', event => {
+          event.stopPropagation();
+          if (!withdrawal.hidden) return;
+          resumeAfterWithdraw = stage.dataset.playing === 'true';
+          if (resumeAfterWithdraw) togglePlay();
+          inactiveDuringWithdraw = [...phone.children, document.querySelector('.cc-console')]
+            .filter(node => node && node !== withdrawal && !node.inert &&
+              !node.matches('.cc-status-bar,.cc-dynamic-island,.cc-home-indicator'));
+          inactiveDuringWithdraw.forEach(node => { node.inert = true; });
+          phone.classList.add('is-withdrawing');
+          withdrawal.src = './withdraw.html?embedded';
+          withdrawal.hidden = false;
+          withdrawal.focus();
+        });
+        window.addEventListener('message', event => {
+          if (withdrawal.hidden || event.source !== withdrawal.contentWindow ||
+              event.data !== 'cinecoin:close-withdraw') return;
+          withdrawal.hidden = true;
+          phone.classList.remove('is-withdrawing');
+          inactiveDuringWithdraw.forEach(node => { node.inert = false; });
+          inactiveDuringWithdraw = [];
+          if (resumeAfterWithdraw && stage.dataset.playing !== 'true') togglePlay();
+          openWithdraw.focus();
+        });
 
         const playSpinCash = setupWelcomeBonus(() => awardCoins(100000, true));
         setupLuckySpin(awardCoins, playSpinCash);
