@@ -15,7 +15,9 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=4" />
+    <link rel="stylesheet" href="./prototype_v2/styles.css?v=10" />
+    <link rel="stylesheet" href="./prototype_v2/reward-multiplier.css" />
+    <link rel="stylesheet" href="./prototype_v2/lucky-spin.css" />
   </head>
   <body>
     <main class="cc-stage-shell">
@@ -874,13 +876,99 @@
             </nav>
           </footer>
 
+          <dialog class="cc-bonus-overlay" id="welcomeBonus" aria-label="Welcome Bonus" aria-description="You won free cash! R$ 10.00. Watch dramas &amp; withdraw via Pix. Fast payment via Pix.">
+            <div class="cc-bonus-art">
+              <img src="./assets/welcome-bonus.svg?v=5" width="504" height="874" alt="" draggable="false" />
+              <button type="button" class="cc-bonus-claim" aria-label="Claim now"></button>
+              <button type="button" class="cc-bonus-close" aria-label="Close welcome bonus"></button>
+            </div>
+          </dialog>
+
+          <dialog class="cc-bonus-overlay multiplier" id="rewardMultiplier" aria-label="Reward Multiplier">
+            <div class="multiplier-wrap">
+              <div class="multiplier-card">
+                <section class="multiplier-offer" aria-label="Congratulations!">
+                  <div class="multiplier-crown"><img src="./assets/multiplier-crown.png" width="500" height="344" alt="Congratulations!" /></div>
+                  <div class="multiplier-base"><img src="./assets/multiplier-coin.png" width="108" height="108" alt="Coins" /><strong>+500</strong></div>
+                  <p>Watch a short video to<br />multiply your reward!</p>
+                  <button type="button" class="multiplier-boost" aria-label="Watch an ad and claim 2,000 coins">
+                    <span class="multiplier-play" aria-hidden="true">▶</span> CLAIM +2,000
+                    <b class="multiplier-tag" aria-hidden="true">4X</b>
+                  </button>
+                  <button type="button" class="multiplier-basic">Claim +500 only</button>
+                </section>
+                <section class="multiplier-ad" aria-label="Rewarded ad preview" hidden>
+                  <strong>Rewarded ad preview</strong>
+                  <span class="multiplier-count" role="status"></span>
+                  <progress max="5" value="0" aria-label="Ad progress"></progress>
+                </section>
+              </div>
+              <button type="button" class="multiplier-close" aria-label="Close reward multiplier">×</button>
+            </div>
+          </dialog>
+
+          <dialog class="cc-bonus-overlay lucky-spin" id="luckySpin" aria-labelledby="luckySpinTitle">
+            <div class="spin-layout">
+              <header class="spin-header">
+                <h2 id="luckySpinTitle"><span>LUCKY SPIN</span></h2>
+                <p>Free Spins: <strong data-spin-count>3</strong></p>
+              </header>
+              <svg class="spin-wheel" viewBox="0 0 340 350" role="img" aria-labelledby="spinWheelDesc">
+                <desc id="spinWheelDesc">Eight prize wedges with a fixed pointer at twelve o’clock.</desc>
+                <defs>
+                  <radialGradient id="spin-flare"><stop stop-color="#fff5c0" stop-opacity=".74"/><stop offset=".55" stop-color="#ffcd52" stop-opacity=".38"/><stop offset="1" stop-color="#ffe594" stop-opacity=".85"/></radialGradient>
+                  <filter id="spin-soft-glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4"/></filter>
+                  <path id="spin-winner-edge" transform="translate(170 178)" d="M-12.63 -30.49 L-52.81 -127.49 A138 138 0 0 1 52.81 -127.49 L12.63 -30.49 A33 33 0 0 0 -12.63 -30.49 Z"/>
+                  <linearGradient id="spin-rim" x2=".74" y2="1">
+                    <stop stop-color="#fff5b2"/><stop offset=".14" stop-color="#b4751d"/><stop offset=".30" stop-color="#fcd57c"/>
+                    <stop offset=".48" stop-color="#875013"/><stop offset=".64" stop-color="#f2bd55"/><stop offset=".83" stop-color="#99601b"/><stop offset="1" stop-color="#ffe6a0"/>
+                  </linearGradient>
+                  <radialGradient id="spin-emerald" cx=".35" cy=".12" r=".99"><stop stop-color="#297c4c"/><stop offset=".56" stop-color="#125539"/><stop offset="1" stop-color="#052e20"/></radialGradient>
+                  <radialGradient id="spin-black"><stop stop-color="#26352c"/><stop offset="1" stop-color="#111c17"/></radialGradient>
+                  <linearGradient id="spin-gold" x2=".7" y2="1"><stop stop-color="#fff2ad"/><stop offset=".45" stop-color="#f5c55a"/><stop offset="1" stop-color="#ad7429"/></linearGradient>
+                  <radialGradient id="spin-gold-led"><stop stop-color="#fffef3"/><stop offset=".34" stop-color="#fff6b6"/><stop offset=".49" stop-color="#ffc252"/><stop offset="1" stop-color="#ffb72c" stop-opacity="0"/></radialGradient>
+                  <radialGradient id="spin-green-led"><stop stop-color="#fff"/><stop offset=".34" stop-color="#dcffd4"/><stop offset=".49" stop-color="#8cffa1"/><stop offset="1" stop-color="#00ff87" stop-opacity="0"/></radialGradient>
+                  <g id="spin-cash">
+                    <path d="m-17-3 22-10 15 7v8L-3 13l-14-7z" fill="#0b5135"/>
+                    <path d="M-16 1-3 8 19-2M-16 4-3 11 19 1" fill="none" stroke="#55b970"/>
+                    <path d="m-17-3 22-10 15 7L-3 6z" fill="#98ed9c" stroke="#d7ffad"/>
+                    <path d="m-12-3 16-7 10 4-17 8z" fill="none" stroke="#388b51"/>
+                    <path d="m-5-9 5-2 15 8-5 3v7l-5 2V1z" fill="url(#spin-gold)"/>
+                  </g>
+                </defs>
+                <circle cx="170" cy="182" r="160" fill="#362410" stroke="#936b29" stroke-width="3"/>
+                <circle cx="170" cy="178" r="160" fill="url(#spin-rim)" stroke="#ffe6a1" stroke-width="2"/>
+                <circle cx="170" cy="178" r="142" fill="#18231a" stroke="#664019" stroke-width="3"/>
+                <g data-spin-bulbs></g>
+                <g transform="translate(170 178)"><g data-spin-rotor></g></g>
+                <circle cx="170" cy="178" r="138" fill="none" stroke="#e4c97b" stroke-opacity=".65"/>
+                <circle cx="170" cy="181" r="31" fill="#6f4719"/>
+                <circle cx="170" cy="178" r="31" fill="url(#spin-rim)" stroke="#ffe5a1" stroke-width="1.5"/>
+                <image href="./assets/multiplier-coin.png" x="142" y="150" width="56" height="56"/>
+                <g stroke-linejoin="round">
+                  <path d="m149 8 42 0-21 43z" fill="#683d10" stroke="#774819" stroke-width="3"/>
+                  <path d="m150 5 40 0-20 40z" fill="url(#spin-gold)" stroke="#ffe3a0" stroke-width="2"/>
+                  <path d="m150 5 20 12 20-12z" fill="#fff0af"/><path d="m170 17 20-12-20 40z" fill="#a97323"/>
+                </g>
+                <circle data-spin-flash cx="170" cy="178" r="160" fill="url(#spin-flare)" stroke="#ffe69c" stroke-width="3" opacity="0" pointer-events="none"/>
+                <g data-spin-outline opacity="0" fill="none" stroke-linejoin="round" pointer-events="none">
+                  <use href="#spin-winner-edge" stroke="#ffbf37" stroke-width="6" filter="url(#spin-soft-glow)"/>
+                  <use href="#spin-winner-edge" stroke="#fff1a8" stroke-width="2.5"/>
+                </g>
+              </svg>
+              <output class="spin-result" aria-live="polite"></output>
+              <button class="spin-start" type="button">SPIN NOW</button>
+              <button class="spin-close" type="button" aria-label="Close lucky spin">×</button>
+            </div>
+          </dialog>
+
           <!-- Home Indicator Bar -->
           <div class="cc-home-indicator" aria-hidden="true"></div>
         </div>
       </div>
 
       <!-- ====================================================================
-           右侧演示控制栏（评审用，不属于 App 本体；按钮保持原占位结构）
+           右侧演示控制栏（评审用，不属于 App 本体）
            Future Vue SFC: components/dev/PrototypeConsole.vue
            ==================================================================== -->
       <aside class="cc-console" data-component="PrototypeConsole" aria-label="演示控制栏">
@@ -895,48 +983,36 @@
 
         <hr class="cc-console-divider" />
 
-        <!-- 区域 1：弹框（保持原占位结构，未改动其他界面） -->
+        <!-- 区域 1：弹框（三个演示入口） -->
         <section class="cc-console-group" data-group="modals" aria-label="弹框控制区">
           <div class="cc-console-label" data-slot="groupModalsLabel">弹框</div>
 
           <div class="cc-console-row">
-            <button type="button" class="cc-cbtn" data-modal-placeholder="newbie-reward">
-              新人奖励弹窗
+            <button type="button" class="cc-cbtn" id="welcomeBonusTrigger" aria-haspopup="dialog" aria-controls="welcomeBonus" aria-expanded="false">
+              新人奖励弹框
             </button>
           </div>
 
           <div class="cc-console-row">
-            <button type="button" class="cc-cbtn" data-modal-placeholder="claim-coins">
-              领金币弹窗
-            </button>
-            <button type="button" class="cc-cbtn" data-modal-placeholder="lucky-wheel">
-              幸运转盘弹窗
+            <button type="button" class="cc-cbtn" id="multiplierTrigger" aria-controls="rewardMultiplier" aria-haspopup="dialog" aria-expanded="false">
+              激励领金币(惊喜弹框)
             </button>
           </div>
 
           <div class="cc-console-row">
-            <button type="button" class="cc-cbtn" data-modal-placeholder="withdraw-success">
-              提现成功弹窗
-            </button>
-            <button type="button" class="cc-cbtn" data-modal-placeholder="insufficient-balance">
-              余额不足弹窗
-            </button>
-          </div>
-
-          <div class="cc-console-row">
-            <button type="button" class="cc-cbtn" data-modal-placeholder="episodes-sheet">
-              选集抽屉
-            </button>
-            <button type="button" class="cc-cbtn" data-modal-placeholder="interstitial-ad">
-              插屏广告
-            </button>
-            <button type="button" class="cc-cbtn" data-modal-placeholder="retention-dialog">
-              卸载挽留
+            <button type="button" class="cc-cbtn" id="luckySpinTrigger" aria-haspopup="dialog" aria-controls="luckySpin" aria-expanded="false">
+              幸运转盘弹框
             </button>
           </div>
         </section>
       </aside>
     </main>
+
+    <script src="./prototype_v2/welcome-claim.js?v=5"></script>
+
+    <script src="./prototype_v2/reward-multiplier.js"></script>
+
+    <script src="./prototype_v2/lucky-spin.js?v=6"></script>
 
     <!-- Home-only micro-interactions (player clock, subtitle sync, scrub, collect, like, clean fullscreen) -->
     <script>
@@ -1042,10 +1118,20 @@
           }
         }
 
-        function awardCoins(amount) {
+        function awardCoins(amount, welcome = false) {
+          const previous = coins;
           coins += amount;
           if (coinsEl) {
-            coinsEl.textContent = coins.toLocaleString('en-US');
+            const total = coins;
+            const start = performance.now();
+            function renderCount(now) {
+              if (coins !== total) return;
+              const t = Math.min(1, (now - start) / 450);
+              coinsEl.textContent = Math.round(previous + amount * (1 - (1 - t) ** 3)).toLocaleString('en-US');
+              if (t < 1) requestAnimationFrame(renderCount);
+            }
+            if (welcome && !matchMedia('(prefers-reduced-motion: reduce)').matches) renderCount(start);
+            else coinsEl.textContent = total.toLocaleString('en-US');
             coinsEl.classList.remove('is-bumped');
             void coinsEl.offsetWidth;
             coinsEl.classList.add('is-bumped');
@@ -1057,7 +1143,7 @@
             goalTrack.style.setProperty('--goal-progress', `${visualPct.toFixed(1)}%`);
             goalTrack.setAttribute('aria-valuenow', String(Math.min(GOAL_COINS, coins)));
           }
-          if (stage) {
+          if (stage && !welcome) {
             const burst = document.createElement('span');
             burst.className = 'cc-coin-burst';
             burst.textContent = `+${amount}`;
@@ -1213,6 +1299,9 @@
           window.requestAnimationFrame(tickCollectRing);
         }
 
+        const playSpinCash = setupWelcomeBonus(() => awardCoins(100000, true));
+        setupLuckySpin(awardCoins, playSpinCash);
+        setupRewardMultiplier(awardCoins);
         renderCollectRing(ringElapsedMs / RING_DURATION_MS);
         if (!prefersReducedMotion) {
           window.requestAnimationFrame(tickCollectRing);

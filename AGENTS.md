@@ -216,6 +216,8 @@ window.__CCAPI__    // 约 60 个动作：openWheel / openClaim / playEpisode / 
 
 ## 9. 提交前检查清单
 
+每次提交 Git 前，先将 OpenDesign Cloud 中 **CineCoin Prototype v2** 项目的最新代码和素材同步到本仓库的 `public/prototype_v2/`，保留源项目的相对路径。同步成功后，核对本次差异并完成下方检查，再执行 `git add`、`git commit`，最后执行 `git push`。
+
 ```bash
 # 1. 相对链接没写错
 grep -rn 'href="/\|src="/' public/ --include=*.html
