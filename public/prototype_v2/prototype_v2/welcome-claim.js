@@ -76,7 +76,9 @@ function setupWelcomeBonus(creditReward) {
       x: (rect.left - frame.left) * scale, y: (rect.top - frame.top) * scale,
       w: rect.width * scale, h: rect.height * scale
     });
-    const balance = relative(amount.getBoundingClientRect());
+    const earnPage = document.getElementById('earnPage');
+    const visibleAmount = earnPage && !earnPage.hidden ? document.getElementById('earnCash') : amount;
+    const balance = relative(visibleAmount.getBoundingClientRect());
     const target = { x: balance.x + balance.w / 2, y: balance.y + balance.h / 2 };
     receipt.style.left = Math.max(8, balance.x - 6) + 'px';
     receipt.style.top = Math.max(10, balance.y - 25) + 'px';

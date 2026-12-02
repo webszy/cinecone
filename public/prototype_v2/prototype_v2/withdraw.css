@@ -129,3 +129,39 @@ dialog button { background: #3de58d; border: 0; border-radius: 22px; color: #082
 @keyframes breathe { to { box-shadow: inset 0 -3px #00924c,0 3px #064f30,0 0 19px #00ff8766 } }
 @media (min-height: 800px) { .tier { min-height: 128px } .tier img { max-height: 63px } h2 { margin-top: 16px } }
 @media (prefers-reduced-motion: reduce) { .withdraw { animation: none } }
+
+.pix-test-tag { display: inline-block; vertical-align: top; margin-top: 1px; border: 1px solid #a58b4b; border-radius: 5px; padding: 2px 4px; background: #39321c; color: #ffe39a; font: 700 10px/1.1 system-ui,sans-serif }
+.show-pix { background: radial-gradient(ellipse at 12% 3%,#193b2d,transparent 32%),linear-gradient(#101d18,#0b1013 72%); padding-inline: 16px }
+.show-pix .bar { min-height: 64px; grid-template-columns: 44px 1fr 44px }
+.show-pix h1 { text-align: center; font-size: clamp(16px,5vw,22px); color: #f5f8f6; text-shadow: none; letter-spacing: .045em }
+.pix-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; border: 1px solid #6d86725c; border-radius: 16px; padding: 10px 9px; background: linear-gradient(115deg,#243d31,#19251f 72%,#2e3021); box-shadow: inset 0 1px #ffffff10 }
+.pix-summary > img { width: 35px; height: auto }
+.pix-summary strong { font-size: 14px; font-weight: 700 }
+.pix-summary b { color: var(--cream); white-space: nowrap }
+.pix-summary span { display: inline-flex; align-items: center; gap: 3px; margin-left: auto; border: 1px solid #987c3e; padding: 5px 7px; border-radius: 30px; color: #f7d68e; background: #312b1b; font-size: 11px; font-weight: 700 }
+.pix-summary span img { width: 15px; height: auto }
+.key-types { padding: 0; margin: 18px 0 0; border: 0; min-width: 0 }
+.key-types legend,#pixForm h2 { color: #f6d78f; font-size: 19px; font-weight: 780; letter-spacing: -.018em; margin: 0 0 8px; padding: 0 }
+.key-switch { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 4px; padding: 5px; border: 1px solid transparent; border-radius: 24px; background: linear-gradient(100deg,#16281f,#23291c) padding-box,linear-gradient(110deg,#52e996,#bca356) border-box; box-shadow: inset 0 1px 4px #0006 }
+.key-switch label { position: relative; display: grid; cursor: pointer }
+.key-switch input { position: absolute; opacity: 0; inset: 0; margin: 0; width: 100%; height: 100%; cursor: pointer }
+.key-switch span { pointer-events: none; text-align: center; padding: 8px 0; color: #cbd5ce; border: 1px solid #667469; border-radius: 20px; font-size: 14px; font-weight: 650 }
+.key-switch input:checked + span { color: #78ffb4; background: #153e2b; border-color: var(--green); box-shadow: 0 0 7px #00ff8740 }
+.key-switch input:checked + span::after { content: '✓'; position: absolute; top: -2px; right: 0; display: grid; place-items: center; width: 13px; height: 13px; border-radius: 100%; color: #0b4335; background: #71e3c9; font: 900 10px/1 system-ui }
+.key-switch input:focus-visible + span { outline: 2px solid white; outline-offset: 2px }
+#pixForm h2 { margin-top: 20px }
+.pix-field { margin-bottom: 12px }
+.pix-field label { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; border: 1px solid #526157; border-radius: 12px; padding: 8px 11px; background: linear-gradient(105deg,#1d2623,#191e20); box-shadow: inset 0 1px #ffffff09 }
+.pix-field label:focus-within { border-color: #60df9a; box-shadow: 0 0 0 2px #00ff871a }
+.pix-field label:has([aria-invalid=true]) { border-color: #f2a36b }
+.pix-field label span { font-weight: 700; font-size: 14px }
+.pix-field input { flex: 1 1 130px; width: 0; min-width: 0; min-height: 28px; color: white; text-align: right; background: transparent; border: none; outline: none; font: 500 16px/1.4 inherit; font-family: inherit; font-size: 16px }
+.pix-field input::placeholder { color: #9ca8a1; opacity: 1 }
+.pix-field small,.pix-error { display: block; margin: 4px 8px 0; font-size: 12px; line-height: 1.4; color: #afbbb3 }
+#nameHelp { color: #c6ba96 }
+.pix-error { color: #ffc59d }
+.pix-warning { display: flex; align-items: flex-start; gap: 7px; margin-top: 16px; padding: 11px 12px; border: 1px solid #987332; border-radius: 12px; color: #f4dca8; background: linear-gradient(115deg,#3c301c,#2c271b); font-size: 13px; line-height: 1.45 }
+.pix-warning svg { color: #ffcf68; margin-top: 1px; width: 16px; height: 16px }
+.pix-confirm { min-height: 48px; animation: none }
+.pix-confirm strong { font-size: clamp(16px,5vw,21px); letter-spacing: .045em }
+#pixResult h2 { color: var(--cream) }

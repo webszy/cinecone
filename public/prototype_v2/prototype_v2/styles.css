@@ -744,7 +744,7 @@ button:focus-visible,
   z-index: 1;
 }
 
-.cc-sacar-btn::after {
+:is(.cc-sacar-btn, [data-earn="withdraw"])::after {
   content: '';
   position: absolute;
   top: -45%;
@@ -1762,7 +1762,7 @@ button:focus-visible,
 
 @media (prefers-reduced-motion: reduce) {
   .cc-stage-media,
-  .cc-sacar-btn::after,
+  :is(.cc-sacar-btn, [data-earn="withdraw"])::after,
   .cc-falling-coin,
   .cc-pouch-front,
   .cc-pouch-back,
@@ -1777,7 +1777,7 @@ button:focus-visible,
     animation: none !important;
   }
 
-  .cc-sacar-btn::after,
+  :is(.cc-sacar-btn, [data-earn="withdraw"])::after,
   .cc-pouch-glint,
   .cc-pouch-coin-sheen,
   .cc-ganhar-coin-sheen {

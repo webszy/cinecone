@@ -1,6 +1,8 @@
 function setupLuckySpin(awardCoins, playSpinCash) {
   const dialog = document.getElementById('luckySpin');
   const trigger = document.getElementById('luckySpinTrigger');
+  const earnTrigger = document.getElementById('earnSpin');
+  let source = trigger;
   const start = dialog.querySelector('.spin-start');
   const close = dialog.querySelector('.spin-close');
   const count = dialog.querySelector('[data-spin-count]');
@@ -47,7 +49,7 @@ function setupLuckySpin(awardCoins, playSpinCash) {
     </g>`);
   }
 
-  let remaining = 3;
+  let remaining = Number(count.textContent);
   let spinning = false;
   let rotation = 0;
   let inactive = [];
@@ -59,18 +61,21 @@ function setupLuckySpin(awardCoins, playSpinCash) {
     inactive = [];
     otherTriggers.forEach(el => { el.disabled = false; });
     trigger.setAttribute('aria-expanded', 'false');
-    trigger.focus({preventScroll: true});
+    source.focus({preventScroll: true});
   }
-  trigger.addEventListener('click', () => {
+  function openWheel(event) {
     if (dialog.open) return hideWheel();
     if (dialog.parentElement.querySelector('dialog[open]')) return;
+    source = event.currentTarget;
     inactive = Array.from(dialog.parentElement.children).filter(el => el !== dialog && !el.inert);
     inactive.forEach(el => { el.inert = true; });
     otherTriggers.forEach(el => { el.disabled = true; });
     dialog.show();
     trigger.setAttribute('aria-expanded', 'true');
     (start.disabled ? close : start).focus({preventScroll: true});
-  });
+  }
+  trigger.addEventListener('click', openWheel);
+  earnTrigger.addEventListener('click', openWheel);
   close.addEventListener('click', hideWheel);
   dialog.addEventListener('click', event => { if (event.target === dialog) hideWheel(); });
   document.addEventListener('keydown', event => {
@@ -90,6 +95,7 @@ function setupLuckySpin(awardCoins, playSpinCash) {
     outline.setAttribute('opacity', '0');
     remaining--;
     count.textContent = String(remaining);
+    document.getElementById('earnSpinCount').textContent = String(remaining);
     start.disabled = true;
     start.textContent = 'SPINNING…';
     result.textContent = '';
@@ -110,7 +116,7 @@ function setupLuckySpin(awardCoins, playSpinCash) {
       const showClaim = dialog.open;
       hideWheel();
       if (showClaim && prize.label.startsWith('R$')) {
-        playSpinCash(prize.label, () => awardCoins(prize.coins, true), trigger);
+        playSpinCash(prize.label, () => awardCoins(prize.coins, true), source);
       } else {
         awardCoins(prize.coins);
       }

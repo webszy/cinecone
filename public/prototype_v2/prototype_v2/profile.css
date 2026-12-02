@@ -1,0 +1,33 @@
+.profile-screen {
+  --profile-bg: #080c0a;
+  --profile-panel: #121915;
+  --profile-rule: #27302a;
+  --profile-text: #f0f4f1;
+  --profile-muted: #a1aba5;
+  background: var(--profile-bg);
+}
+.profile-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 56px 18px 30px;
+  color: var(--profile-text);
+  font-family: var(--cc-font-body, system-ui), sans-serif;
+}
+.profile-body h1 { font-size: 28px; line-height: 1.25; letter-spacing: -.025em }
+.profile-body h2 { margin: 28px 0 10px; color: var(--profile-muted); font-size: 10px; font-weight: 650; line-height: 1.4; letter-spacing: .09em }
+.profile-menu { list-style: none; border: 1px solid var(--profile-rule); border-radius: 16px; background: var(--profile-panel); overflow: hidden }
+.profile-menu li { display: grid; grid-template-columns: 37px 1fr; column-gap: 11px; align-items: center; padding-left: 12px }
+.profile-icon { width: 37px; height: 37px; display: grid; place-items: center; border-radius: 12px; background: #1c241f }
+.profile-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round }
+.profile-icon.star { color: #27dda0; background: #12392b }
+.profile-icon.star svg { fill: currentColor; stroke: none }
+.profile-row { min-height: 63px; padding: 12px 16px 12px 0; display: flex; align-items: center; justify-content: space-between; gap: 8px }
+.profile-menu li + li .profile-row { border-top: 1px solid var(--profile-rule) }
+.profile-row strong { display: block; font-size: 13px; line-height: 1.4; font-weight: 650 }
+.profile-row small { display: block; font-size: 11px; line-height: 1.4; color: var(--profile-muted) }
+.profile-arrow { width: 8px; height: 8px; flex: none; margin-right: 2px; border-right: 1.5px solid #96a29a; border-top: 1.5px solid #96a29a; transform: rotate(45deg) }
+.profile-version { flex: 1; display: grid; align-content: center; gap: 4px; padding: 32px 0 12px; text-align: center; color: #939e96; font-size: 10px; line-height: 1.5 }
+.profile-screen .cc-tab-item[href] { text-decoration: none }

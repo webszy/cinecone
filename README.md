@@ -6,10 +6,10 @@
 
 - **Product Requirements**：产品需求文档（PRD v2.6.0）。单文件 HTML，双击可读，无外部依赖。
 - **Product Prototype**：产品原型。目录里还没有页面时，首页显示 Coming Soon，入口不可点击。
-- **Product Prototype v2**：新一代产品原型工作区（`public/prototype_v2/`）。
+- **UI示意图** 展示应用界面与交互示例（`public/prototype_v2/`）。
 - **API Documentation**：由 [Scalar](https://github.com/scalar/scalar) 渲染的 OpenAPI 3.1 文档，包含参数、响应、认证、错误码，以及 Scalar 自带的请求调试。
 
-卡片顺序按阅读链路排：需求 → 原型 → 接口。
+首页卡片依次为产品需求、产品原型、UI示意图和接口文档。
 
 页面使用相对链接。同一套文件可以放在 GitHub 项目站点（`https://<user>.github.io/<repo>/`）或自定义域名的根路径下。
 
@@ -25,7 +25,7 @@
 │   │   ├── index.html
 │   │   ├── src/
 │   │   └── data/snapshot.json
-│   ├── prototype_v2/            # 产品原型 v2
+│   ├── prototype_v2/            # UI示意图
 │   │   ├── index.html
 │   │   ├── styles.css
 │   │   └── DESIGN.md
@@ -46,7 +46,7 @@
 /              Developer Portal
 /PRD/          产品需求文档
 /prototype/    产品原型
-/prototype_v2/ 产品原型 v2
+/prototype_v2/ UI示意图
 /api/          Scalar API 文档
 ```
 

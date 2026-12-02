@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="./prototype_v2/styles.css?v=10" />
     <link rel="stylesheet" href="./prototype_v2/reward-multiplier.css" />
     <link rel="stylesheet" href="./prototype_v2/lucky-spin.css" />
+    <link rel="stylesheet" href="./prototype_v2/earn.css" />
     <style>
       #withdrawScreen { position: absolute; top: 46px; left: 0; width: 100%; height: calc(100% - 46px); z-index: 13; border: 0; background: #101915; }
       #withdrawScreen[hidden] { display: none; }
@@ -586,6 +587,55 @@
                4. 5-Tab Bottom Dock with Protruding Center Earn Medallion
                Future Vue SFC: components/layout/BottomTabBar.vue
                ================================================================ -->
+          <section class="earn-page" id="earnPage" aria-label="Earn task center" hidden>
+            <div class="earn-scroll">
+              <div class="earn-wallet"><img class="" src="./assets/withdraw-10.png" alt="" draggable="false"><div><strong id="earnCash">R$ 4.20</strong><small id="earnCoins">42,000 Coins</small></div><button type="button" class="earn-cta" data-earn="withdraw">Withdraw</button></div>
+              <p class="earn-reset">Daily check-in resets in <span id="earnTimer">10h 30m</span></p>
+              <section><h2>Daily Check-in</h2><ol class="earn-week"><li><small>Day 1</small><span class="earn-tick" aria-hidden="true">✓</span><b>Claimed</b></li>
+<li><small>Day 2</small><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false"><b>+100</b></li>
+<li><small>Day 3</small><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false"><b>+200</b></li>
+<li><small>Day 4</small><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false"><b>+300</b></li>
+<li><small>Day 5</small><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false"><b>+400</b></li>
+<li><small>Day 6</small><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false"><b>+500</b></li>
+<li><small>Day 7</small><img class="" src="./assets/withdraw-10.png" alt="" draggable="false"><b>+5,000</b></li></ol></section>
+              <div class="earn-features">
+                <section><h2>Super Benefits</h2><article class="earn-feature earn-spins"><svg class="earn-wheel" viewBox="0 0 114 118" aria-hidden="true"><defs><linearGradient id="earn-rim" x2=".78" y2="1"><stop stop-color="#fff1ae"/><stop offset=".32" stop-color="#ffce56"/><stop offset=".52" stop-color="#96601e"/><stop offset=".76" stop-color="#ffdf76"/><stop offset="1" stop-color="#a56519"/></linearGradient></defs><path d="M49 88h15l5 18 13 4v4H32v-4l13-4z" fill="url(#earn-rim)"/><circle cx="57" cy="53" r="49" fill="url(#earn-rim)" stroke="#915c22" stroke-width="2"/><g transform="rotate(0 57 53)"><path d="M57 53 40.55 13.27a43 43 0 0 1 32.9 0z" fill="#ffe795" stroke="#b09345" stroke-width=".8"/><ellipse cx="57" cy="24" rx="3.4" ry="4.8" fill="url(#earn-rim)" stroke="#ad8035"/></g><g transform="rotate(45 57 53)"><path d="M57 53 40.55 13.27a43 43 0 0 1 32.9 0z" fill="#39a971" stroke="#b09345" stroke-width=".8"/><ellipse cx="57" cy="24" rx="3.4" ry="4.8" fill="url(#earn-rim)" stroke="#ad8035"/></g><g transform="rotate(90 57 53)"><path d="M57 53 40.55 13.27a43 43 0 0 1 32.9 0z" fill="#ffd66a" stroke="#b09345" stroke-width=".8"/><ellipse cx="57" cy="24" rx="3.4" ry="4.8" fill="url(#earn-rim)" stroke="#ad8035"/></g><g transform="rotate(135 57 53)"><path d="M57 53 40.55 13.27a43 43 0 0 1 32.9 0z" fill="#e9875e" stroke="#b09345" stroke-width=".8"/><ellipse cx="57" cy="24" rx="3.4" ry="4.8" fill="url(#earn-rim)" stroke="#ad8035"/></g><g transform="rotate(180 57 53)"><path d="M57 53 40.55 13.27a43 43 0 0 1 32.9 0z" fill="#ffe795" stroke="#b09345" stroke-width=".8"/><ellipse cx="57" cy="24" rx="3.4" ry="4.8" fill="url(#earn-rim)" stroke="#ad8035"/></g><g transform="rotate(225 57 53)"><path d="M57 53 40.55 13.27a43 43 0 0 1 32.9 0z" fill="#26865e" stroke="#b09345" stroke-width=".8"/><ellipse cx="57" cy="24" rx="3.4" ry="4.8" fill="url(#earn-rim)" stroke="#ad8035"/></g><g transform="rotate(270 57 53)"><path d="M57 53 40.55 13.27a43 43 0 0 1 32.9 0z" fill="#ffd56e" stroke="#b09345" stroke-width=".8"/><ellipse cx="57" cy="24" rx="3.4" ry="4.8" fill="url(#earn-rim)" stroke="#ad8035"/></g><g transform="rotate(315 57 53)"><path d="M57 53 40.55 13.27a43 43 0 0 1 32.9 0z" fill="#57987b" stroke="#b09345" stroke-width=".8"/><ellipse cx="57" cy="24" rx="3.4" ry="4.8" fill="url(#earn-rim)" stroke="#ad8035"/></g><circle cx="57" cy="53" r="10" fill="url(#earn-rim)" stroke="#917031"/><path d="m52 4 11 0-5.5 13z" fill="#ffeaae" stroke="#aa762a"/></svg><h3>Lucky Spin</h3><small>Free: <b id="earnSpinCount">1</b></small><button type="button" class="earn-cta" id="earnSpin" aria-controls="luckySpin" aria-haspopup="dialog">SPIN</button></article></section>
+                <section>
+                  <h2>Feature Tasks</h2>
+                  <article class="earn-feature earn-invite">
+                    <h3>Invite Friends</h3>
+                    <strong class="invite-kicker">SPEED UP WITHDRAW <span aria-hidden="true">ϟ</span></strong>
+                    <div class="invite-offer">
+                      <img class="invite-art" src="./assets/earn-invite-speed.png" width="115" height="72" alt="">
+                      <strong>Up to R$ 10</strong>
+                      <p>Skip the queue to get R$ 50 faster!</p>
+                    </div>
+                    <button type="button" class="earn-cta invite-action" data-earn="invite">
+                      INVITE &amp; SPEED UP
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.3-4.2a9.5 9.5 0 1 1 3.8 3.6z" fill="#217744" stroke="#e4ffdf" stroke-width="1.4"/><path d="M8.1 6.8c-.7.1-1.3 1.1-1.2 2.1.1 2.6 4.3 7.1 7.8 7.6 1.3.2 2.5-.5 2.7-1.7l-2.9-1.5-1.1 1.1a9 9 0 0 1-3.8-3.7l.9-1.1-1.2-2.8z" fill="#fff"/></svg>
+                    </button>
+                  </article>
+                </section>
+              </div>
+              <section><div class="earn-heading"><h2>Milestone Tasks</h2><span>Play to Earn</span></div>
+                <article class="earn-mile"><div class="earn-mile-info"><div><h3>Watch Ads to Earn</h3><span><b>+500</b> / Ad</span></div><div class="earn-track" role="progressbar" aria-label="Ads watched" aria-valuemin="0" aria-valuemax="10" aria-valuenow="2" id="earn-ads"><i></i><strong>2/10</strong><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false"><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false"><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false"></div></div><button type="button" data-earn="watch" class="earn-cta">▶ WATCH</button></article>
+                <article class="earn-mile"><div class="earn-mile-info"><div><h3>Watch Dramas</h3><span><b>+300</b> / Ep</span></div><div class="earn-track" role="progressbar" aria-label="Episodes watched" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1" id="earn-episodes"><i></i><strong>1/5 Episodes</strong><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false"><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false"><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false"></div></div><button type="button" data-earn="dramas" class="earn-ghost">GO</button></article>
+              </section>
+              <section><h2>Daily Tasks</h2>
+                <div class="earn-daily"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S2 14.3 2 7.9C2 2.8 8.5 1.8 12 6.4 15.5 1.8 22 2.8 22 7.9 22 14.3 12 20 12 20Z"/></svg><span>Favorite a Drama</span><b><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false">+500</b><button type="button" data-earn="favorite" class="earn-ghost">GO</button></div>
+                <div class="earn-daily"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25d366" d="M4 18a10 10 0 1 1 5 3L3 22z"/><path d="M8 7c0 5 4 9 9 10l1-3-3-1-1 1c-2-1-3-2-4-4l1-1-1-3z" fill="white" stroke="none"/></svg><span>Share a Drama</span><b><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false">+500</b><button type="button" data-earn="share" class="earn-ghost">GO</button></div>
+              </section>
+              <p id="earnFeedback" role="status"></p>
+            </div>
+            <dialog id="earnShareDialog" aria-labelledby="earnShareTitle">
+              <h2 id="earnShareTitle">Invite Friends</h2>
+              <textarea id="earnShareText" aria-label="Message to share" rows="3" readonly></textarea>
+              <form method="dialog">
+                <button type="submit" class="earn-ghost">Close</button>
+                <button type="button" id="earnCopy" class="earn-cta">Copy message</button>
+              </form>
+            </dialog>
+          </section>
           <footer class="cc-bottom-dock" data-component="BottomDock">
             <nav class="cc-tab-bar" data-component="BottomTabBar" aria-label="Main navigation">
               <button type="button" class="cc-tab-item" data-tab="inicio" aria-current="page">
@@ -598,7 +648,7 @@
                 <span class="cc-tab-label">Home</span>
               </button>
 
-              <button type="button" class="cc-tab-item" data-tab="dramas">
+              <a href="./dramas.html" class="cc-tab-item" data-tab="dramas" style="text-decoration: none">
                 <span class="cc-tab-icon" aria-hidden="true">
                   <svg class="od-icon" style="--od-icon-size: 21px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="4" y="4.5" width="16" height="15" rx="2.2" />
@@ -606,10 +656,10 @@
                   </svg>
                 </span>
                 <span class="cc-tab-label">Dramas</span>
-              </button>
+              </a>
 
               <!-- Center Hero Tab: Earn (Preserved 5-Bill USD Fan + Realistic Minted R$ Coin + Sparkles) -->
-              <button type="button" class="cc-tab-ganhar" data-tab="ganhar" aria-label="Earn coins">
+              <button type="button" class="cc-tab-ganhar" data-tab="ganhar" aria-label="Earn coins" aria-controls="earnPage">
                 <span class="cc-ganhar-medallion" aria-hidden="true">
                   <svg viewBox="0 0 88 88" width="82" height="82" fill="none">
                     <defs>
@@ -858,7 +908,7 @@
                 <span class="cc-ganhar-label" data-slot="ganharLabel">Earn</span>
               </button>
 
-              <button type="button" class="cc-tab-item" data-tab="historico">
+              <a href="./history.html" class="cc-tab-item" data-tab="historico" style="text-decoration: none">
                 <span class="cc-tab-icon" aria-hidden="true">
                   <svg class="od-icon" style="--od-icon-size: 21px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M4.5 12a7.5 7.5 0 1 0 2.1-5.2L4.5 9" />
@@ -867,9 +917,9 @@
                   </svg>
                 </span>
                 <span class="cc-tab-label">History</span>
-              </button>
+              </a>
 
-              <button type="button" class="cc-tab-item" data-tab="perfil">
+              <a href="./profile.html" class="cc-tab-item" data-tab="perfil" style="text-decoration: none">
                 <span class="cc-tab-icon" aria-hidden="true">
                   <svg class="od-icon" style="--od-icon-size: 21px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="8.2" r="3.4" />
@@ -877,7 +927,7 @@
                   </svg>
                 </span>
                 <span class="cc-tab-label">Profile</span>
-              </button>
+              </a>
             </nav>
           </footer>
 
@@ -916,7 +966,7 @@
             <div class="spin-layout">
               <header class="spin-header">
                 <h2 id="luckySpinTitle"><span>LUCKY SPIN</span></h2>
-                <p>Free Spins: <strong data-spin-count>3</strong></p>
+                <p>Free Spins: <strong data-spin-count>1</strong></p>
               </header>
               <svg class="spin-wheel" viewBox="0 0 340 350" role="img" aria-labelledby="spinWheelDesc">
                 <desc id="spinWheelDesc">Eight prize wedges with a fixed pointer at twelve o’clock.</desc>
@@ -979,12 +1029,12 @@
            ==================================================================== -->
       <aside class="cc-console" data-component="PrototypeConsole" aria-label="演示控制栏">
         <div class="cc-console-header">
-          <strong class="cc-console-title" data-slot="consoleTitle">CineCoin 原型</strong>
+          <strong class="cc-console-title" data-slot="consoleTitle">CineCoin UI示意图v2</strong>
           <span class="cc-console-tag" data-slot="consoleVersion">v2.0 · Verde</span>
         </div>
 
         <p class="cc-console-hint" data-slot="consoleHint">
-          金币唯一资产 · 10.000 moedas = R$ 1,00 · 375×800dp · Vue / Nuxt
+          金币唯一资产 · 10.000 moedas = R$ 1,00 · 375×800dp
         </p>
 
         <hr class="cc-console-divider" />
@@ -1019,6 +1069,7 @@
     <script src="./prototype_v2/reward-multiplier.js"></script>
 
     <script src="./prototype_v2/lucky-spin.js?v=6"></script>
+    <script src="./prototype_v2/earn.js"></script>
 
     <!-- Home-only micro-interactions (player clock, subtitle sync, scrub, collect, like, clean fullscreen) -->
     <script>
@@ -1127,6 +1178,7 @@
         function awardCoins(amount, welcome = false) {
           const previous = coins;
           coins += amount;
+          if (!earnPage.hidden) earn.credit(amount);
           if (coinsEl) {
             const total = coins;
             const start = performance.now();
@@ -1153,7 +1205,7 @@
             const burst = document.createElement('span');
             burst.className = 'cc-coin-burst';
             burst.textContent = `+${amount}`;
-            stage.appendChild(burst);
+            (earnPage.hidden ? stage : earnPage).appendChild(burst);
             window.setTimeout(() => burst.remove(), 960);
           }
         }
@@ -1253,6 +1305,7 @@
         // Smooth 1s playback clock while playing
         window.setInterval(() => {
           if (!stage || stage.dataset.playing !== 'true' || isDragging) return;
+          if (currentSec === DURATION_SEC - 1) earn.finishEpisode();
           currentSec = currentSec >= DURATION_SEC ? 0 : currentSec + 1;
           syncPlaybackUI();
         }, 1000);
@@ -1308,11 +1361,15 @@
         const withdrawal = document.getElementById('withdrawScreen');
         const openWithdraw = document.querySelector('[data-action="withdraw"]');
         const phone = withdrawal.parentElement;
+        const earnPage = document.getElementById('earnPage');
+        const earn = setupEarnCenter(stage, togglePlay);
         let resumeAfterWithdraw = false;
+        let withdrawalSource = openWithdraw;
         let inactiveDuringWithdraw = [];
-        openWithdraw.addEventListener('click', event => {
+        function enterWithdrawal(event) {
           event.stopPropagation();
           if (!withdrawal.hidden) return;
+          withdrawalSource = event.currentTarget;
           resumeAfterWithdraw = stage.dataset.playing === 'true';
           if (resumeAfterWithdraw) togglePlay();
           inactiveDuringWithdraw = [...phone.children, document.querySelector('.cc-console')]
@@ -1320,10 +1377,12 @@
               !node.matches('.cc-status-bar,.cc-dynamic-island,.cc-home-indicator'));
           inactiveDuringWithdraw.forEach(node => { node.inert = true; });
           phone.classList.add('is-withdrawing');
-          withdrawal.src = './withdraw.html?embedded';
+          withdrawal.src = earnPage.hidden ? './withdraw.html?embedded' : './withdraw.html?embedded&earnCoins=' + earn.balance;
           withdrawal.hidden = false;
           withdrawal.focus();
-        });
+        }
+        openWithdraw.addEventListener('click', enterWithdrawal);
+        earnPage.querySelector('[data-earn="withdraw"]').addEventListener('click', enterWithdrawal);
         window.addEventListener('message', event => {
           if (withdrawal.hidden || event.source !== withdrawal.contentWindow ||
               event.data !== 'cinecoin:close-withdraw') return;
@@ -1332,7 +1391,7 @@
           inactiveDuringWithdraw.forEach(node => { node.inert = false; });
           inactiveDuringWithdraw = [];
           if (resumeAfterWithdraw && stage.dataset.playing !== 'true') togglePlay();
-          openWithdraw.focus();
+          withdrawalSource.focus();
         });
 
         const playSpinCash = setupWelcomeBonus(() => awardCoins(100000, true));
