@@ -1,48 +1,111 @@
 /* ==========================================================================
-   CineCoin Prototype v2 — Home Feed (Início v2: Watch-to-Earn Edition)
-   Modular CSS tokens & component blocks ready for Vue 3 / Nuxt SFC extraction
+   CineCoin Prototype v2 — Home Feed (Watch-to-Earn Edition)
+   Full stylesheet aligned with restored index.html (v2 Home Polished)
    ========================================================================== */
+
+/* OD-LAYOUT-PRIMITIVES v1 — structure only: display, flex/grid, overflow, wrapping, ratio, geometry.
+   Put this @layer first; product CSS outside the layer wins ordinary layout rules.
+   Native hidden and closed-dialog states take precedence over component display rules. */
+@layer od-layout {
+  [hidden]:not([hidden="until-found" i]) { display: none !important; }
+  dialog:not([open]) { display: none !important; }
+
+  :where(.od-stack,.od-row,.od-row-top,.od-cluster,.od-grid,.od-field,.od-stat,.od-cell,.od-tile) > :where(*) { min-width: 0; }
+
+  .od-stack   { display: flex; flex-direction: column; gap: var(--od-gap, 8px); }
+  .od-row     { display: flex; align-items: center; gap: var(--od-gap, 8px); }
+  .od-row-top { display: flex; align-items: flex-start; gap: var(--od-gap, 8px); }
+  .od-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--od-gap, 8px); }
+  .od-fill    { flex: 1 1 0; min-width: 0; }
+  .od-fixed   { flex: none; }
+  .od-grid    { display: grid; gap: var(--od-gap, 12px); grid-template-columns: repeat(var(--od-cols, 3), minmax(0, 1fr)); }
+
+  .od-stat, .od-field, .od-cell { display: grid; gap: var(--od-gap, 2px); }
+  :where(.od-stat,.od-field,.od-cell) > :where(*) { display: block; }
+  .od-tile { display: grid; grid-template-rows: auto 1fr; }
+  :where(.od-tile) > :where(*) { display: block; }
+
+  .od-media { display: block; width: 100%; height: auto; aspect-ratio: var(--od-ratio, auto); }
+  .od-media-cover { object-fit: cover; }
+
+  .od-icon { display: inline-block; inline-size: var(--od-icon-size, 1em); block-size: var(--od-icon-size, 1em); flex: none; }
+
+  .od-truncate { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .od-clamp-2, .od-clamp-3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+  .od-clamp-2 { -webkit-line-clamp: 2; }
+  .od-clamp-3 { -webkit-line-clamp: 3; }
+  .od-lines-2 { min-height: calc(2 * 1.4em); }
+  .od-nowrap  { white-space: nowrap; }
+  .od-keep    { word-break: keep-all; overflow-wrap: anywhere; }
+
+  .od-screen { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100%; }
+  .od-scroll { overflow-y: auto; overscroll-behavior: contain; min-height: 0; }
+
+  .od-rail { display: flex; gap: var(--od-gap, 8px); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+             padding-inline: var(--od-rail-pad, 16px); scroll-padding-inline: var(--od-rail-pad, 16px); }
+  .od-rail::-webkit-scrollbar { display: none; }
+  :where(.od-rail) > :where(*) { flex: none; scroll-snap-align: start; }
+  :where(.od-rail) > :where(:last-child) { margin-inline-end: var(--od-rail-pad, 16px); }
+
+  .od-spacer { flex: none; visibility: hidden; pointer-events: none; }
+  .od-touch  { min-width: 44px; min-height: 44px; }
+}
+:root [hidden]:where(:not([hidden="until-found" i])) { display: none !important; }
+/* /OD-LAYOUT-PRIMITIVES v1 */
 
 :root {
   /* Viewport Baseline */
   --cc-viewport-w: 375px;
   --cc-viewport-h: 800px;
-  --cc-dock-h: 76px;
+  --cc-dock-h: 82px;
 
   /* Surfaces & Atmospheric Stage */
   --cc-bg-canvas: #060807;
   --cc-bg-screen: #080706;
-  --cc-bg-hud-pill: rgba(18, 22, 20, 0.86);
-  --cc-bg-episodes-pill: rgba(12, 14, 14, 0.76);
+  --cc-bg-hud-pill: rgba(14, 19, 17, 0.86);
+  --cc-bg-episodes-pill: rgba(12, 16, 15, 0.82);
   --cc-bg-dock: #070a09;
 
   /* Borders */
-  --cc-border-hud: rgba(255, 255, 255, 0.38);
-  --cc-border-track: rgba(255, 255, 255, 0.34);
-  --cc-border-pill: rgba(255, 255, 255, 0.46);
-  --cc-border-dock: rgba(255, 255, 255, 0.12);
+  --cc-border-hud: rgba(255, 255, 255, 0.24);
+  --cc-border-track: rgba(255, 255, 255, 0.18);
+  --cc-border-pill: rgba(255, 255, 255, 0.34);
+  --cc-border-dock: rgba(255, 255, 255, 0.14);
 
   /* Brand Emerald & Mint */
   --cc-green-neon: #2ce67c;
   --cc-green-tab: #1ee386;
-  --cc-sacar-grad: linear-gradient(180deg, #86f7b5 0%, #43dc81 52%, #26bd64 100%);
-  --cc-progress-grad: linear-gradient(90deg, #7cfad0 0%, #42eab4 58%, #28d79b 100%);
+  --cc-sacar-grad: linear-gradient(180deg, #98f9bf 0%, #44de82 52%, #21b85f 100%);
+  --cc-sacar-text: #052e15;
+  --cc-progress-grad: linear-gradient(90deg, #88fbd5 0%, #42eab4 58%, #22d292 100%);
   --cc-whatsapp: #25d366;
   --cc-like-active: #ff4d6d;
 
-  /* Metallic Gold */
+  /* Metallic Gold & Earn Medallion Glow */
   --cc-gold-light: #ffe47e;
   --cc-gold-mid: #f7b72b;
   --cc-gold-deep: #c87b0e;
+  --cc-ganhar-glow-inner: rgba(255, 224, 118, 0.72);
+  --cc-ganhar-glow-mid: rgba(247, 183, 43, 0.44);
+  --cc-ganhar-glow-outer: rgba(212, 132, 12, 0.24);
 
   /* Typography */
   --cc-text-primary: #ffffff;
   --cc-text-secondary: rgba(255, 255, 255, 0.9);
   --cc-text-muted: rgba(255, 255, 255, 0.72);
+  --cc-font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --cc-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Roboto', 'Segoe UI', sans-serif;
 
+  /* Motion Timing Tokens */
+  --cc-withdraw-sheen-duration: 2.6s;
+  --cc-coin-drop-duration: 1.3s;
+  --cc-pouch-coin-sheen-duration: 3.4s;
+  --cc-ganhar-cycle-duration: 4.2s;
+  --cc-stage-kenburns-duration: 24s;
+
   /* Radii & Spacing */
-  --cc-radius-device: 30px;
+  --cc-radius-frame: 54px;
+  --cc-radius-device: 44px;
   --cc-radius-pill: 999px;
   --cc-pad-x: 16px;
 }
@@ -64,6 +127,7 @@ body {
   font-family: var(--cc-font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
 button {
@@ -76,13 +140,14 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 
-button:focus-visible {
+button:focus-visible,
+[tabindex]:focus-visible {
   outline: 2px solid var(--cc-green-tab);
   outline-offset: 2px;
 }
 
 /* ==========================================================================
-   Preview Stage Shell
+   Preview Stage Shell & Realistic Metallic Handset Frame
    ========================================================================== */
 
 .cc-stage-shell {
@@ -91,15 +156,14 @@ button:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 28px;
-  padding: 20px 24px;
+  gap: 32px;
+  padding: 24px 28px;
   background:
-    radial-gradient(880px 520px at 24% -8%, rgba(44, 230, 124, 0.07), transparent 60%),
-    radial-gradient(760px 520px at 86% 108%, rgba(247, 183, 43, 0.06), transparent 62%),
-    #07070a;
+    radial-gradient(880px 520px at 24% -8%, rgba(44, 230, 124, 0.08), transparent 60%),
+    radial-gradient(760px 520px at 86% 108%, rgba(247, 183, 43, 0.07), transparent 62%),
+    #07080a;
 }
 
-/* Subtle studio grid backdrop (matches reference review stage) */
 .cc-stage-shell::after {
   content: '';
   position: fixed;
@@ -111,6 +175,65 @@ button:focus-visible {
   background-size: 40px 40px;
   mask-image: radial-gradient(circle at 50% 50%, #000 42%, transparent 90%);
   -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 42%, transparent 90%);
+}
+
+/* Titanium / Metallic iPhone Chassis */
+.cc-phone-frame {
+  position: relative;
+  z-index: 1;
+  padding: 11px;
+  border-radius: var(--cc-radius-frame);
+  background: linear-gradient(145deg, #3c4248 0%, #1d2024 38%, #101215 72%, #2f343a 100%);
+  box-shadow:
+    0 34px 86px rgba(0, 0, 0, 0.84),
+    0 12px 32px rgba(0, 0, 0, 0.55),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.34),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(255, 255, 255, 0.14);
+  flex-shrink: 0;
+}
+
+.cc-phone-frame::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: calc(var(--cc-radius-frame) - 3px);
+  border: 1px solid rgba(0, 0, 0, 0.85);
+  pointer-events: none;
+}
+
+/* Physical Side Keys */
+.cc-hw-btn {
+  position: absolute;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #525961 0%, #262a2f 50%, #434950 100%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+}
+
+.cc-hw-btn--silent {
+  left: -3px;
+  top: 114px;
+  height: 28px;
+}
+
+.cc-hw-btn--vol-up {
+  left: -3px;
+  top: 164px;
+  height: 54px;
+}
+
+.cc-hw-btn--vol-down {
+  left: -3px;
+  top: 230px;
+  height: 54px;
+}
+
+.cc-hw-btn--power {
+  right: -3px;
+  top: 186px;
+  height: 82px;
 }
 
 .cc-phone {
@@ -125,28 +248,105 @@ button:focus-visible {
   overflow: hidden;
   border-radius: var(--cc-radius-device);
   box-shadow:
-    0 28px 72px rgba(0, 0, 0, 0.8),
-    0 0 0 1px rgba(255, 255, 255, 0.09);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 0 0 2px #050607;
   user-select: none;
 }
 
+/* Dynamic Island */
+.cc-dynamic-island {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 108px;
+  height: 28px;
+  border-radius: 999px;
+  background: #030404;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  z-index: 15;
+  pointer-events: none;
+}
+
+.cc-dynamic-island::after {
+  content: '';
+  position: absolute;
+  right: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #24405c 0%, #0b131d 55%, #030508 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* System Status Bar (Full-bleed Overlay on Top of Cinema Stage) */
+.cc-status-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 14;
+  height: 46px;
+  padding: 13px 22px 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.cc-status-time {
+  font-family: var(--cc-font-display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.72);
+}
+
+.cc-status-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #ffffff;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.7));
+}
+
+/* Bottom Home Indicator */
+.cc-home-indicator {
+  position: absolute;
+  left: 50%;
+  bottom: 7px;
+  transform: translateX(-50%);
+  width: 126px;
+  height: 4.5px;
+  border-radius: var(--cc-radius-pill);
+  background: rgba(255, 255, 255, 0.78);
+  z-index: 20;
+  pointer-events: none;
+}
+
 /* ==========================================================================
-   Right-Side Review Control Panel (不属于 App 本体，仅桌面预览/评审控制栏)
-   Future Vue SFC: components/dev/PrototypeConsole.vue
+   Right-Side Review Control Panel (Desktop Prototype Console)
    ========================================================================== */
 
 .cc-console {
   position: relative;
   z-index: 1;
-  width: 284px;
-  flex: 0 0 284px;
+  width: 288px;
+  flex: 0 0 288px;
   max-height: var(--cc-viewport-h);
   align-self: center;
-  background: rgba(18, 18, 23, 0.92);
+  background: rgba(18, 19, 24, 0.94);
   border-radius: 18px;
   box-shadow:
-    0 14px 36px rgba(0, 0, 0, 0.55),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    0 16px 40px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.09);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   padding: 18px 16px;
@@ -168,6 +368,7 @@ button:focus-visible {
 }
 
 .cc-console-title {
+  font-family: var(--cc-font-display);
   font-size: 16px;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -181,25 +382,25 @@ button:focus-visible {
   height: 22px;
   padding: 0 8px;
   border-radius: 6px;
-  background: rgba(46, 124, 246, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #7aaeff;
+  background: rgba(44, 230, 124, 0.14);
+  border: 1px solid rgba(44, 230, 124, 0.3);
+  color: #7df7b0;
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
 
 .cc-console-hint {
-  font-size: 11.5px;
-  line-height: 1.65;
-  color: #62626e;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #a6a9b6;
   margin-top: -2px;
 }
 
 .cc-console-divider {
   height: 1px;
   border: 0;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.08);
   margin: 2px 0;
 }
 
@@ -210,9 +411,9 @@ button:focus-visible {
 }
 
 .cc-console-label {
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
-  color: #666674;
+  color: #b4b7c5;
   letter-spacing: 0.04em;
   margin-bottom: 2px;
 }
@@ -229,61 +430,28 @@ button:focus-visible {
   height: 36px;
   padding: 0 11px;
   border-radius: 9px;
-  background: #22222a;
-  color: #d6d6e0;
+  background: #23252e;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  color: #e4e6f0;
   font-size: 12.5px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.01em;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   white-space: nowrap;
-  transition: background-color 140ms ease, color 140ms ease, transform 120ms ease;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, transform 120ms ease;
 }
 
 .cc-cbtn:hover {
-  background: #2b2b35;
+  background: #2d303c;
+  border-color: rgba(255, 255, 255, 0.16);
   color: #ffffff;
 }
 
 .cc-cbtn:active {
-  background: #343440;
+  background: #363a48;
   transform: scale(0.98);
-}
-
-@media (max-width: 700px) {
-  .cc-stage-shell {
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  .cc-console {
-    width: var(--cc-viewport-w);
-    flex: 0 0 auto;
-    max-height: none;
-  }
-}
-
-@media (max-width: 430px) {
-  .cc-stage-shell {
-    padding: 0;
-    background: var(--cc-bg-screen);
-  }
-
-  .cc-stage-shell::after {
-    display: none;
-  }
-
-  .cc-console {
-    display: none;
-  }
-
-  .cc-phone {
-    width: 100vw;
-    height: 100vh;
-    border-radius: 0;
-    box-shadow: none;
-  }
 }
 
 /* ==========================================================================
@@ -299,74 +467,135 @@ button:focus-visible {
   background: #0d0907;
 }
 
-/* Pure-CSS warm cinematic mansion bokeh backdrop (no external/reference image) */
+/* Localized Vertical Cinema Scene (Positioned Behind HUD & Overlays) */
+.cc-stage-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transform: scale(1.03);
+  transform-origin: center 35%;
+  animation: cc-stage-drift var(--cc-stage-kenburns-duration) ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+}
+
+@keyframes cc-stage-drift {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(0, -1.5%, 0);
+  }
+}
+
+.cc-video-stage[data-playing='false'] .cc-stage-media {
+  animation-play-state: paused;
+}
+
+/* Atmospheric Dark Cinema Vignette & Warm Rim Scrim */
 .cc-cinema-backdrop {
   position: absolute;
   inset: 0;
-  pointer-events: none;
+  z-index: 1;
   background:
-    /* Top & bottom cinema vignette for crisp HUD & caption contrast */
     linear-gradient(
       180deg,
-      rgba(5, 5, 5, 0.94) 0%,
-      rgba(8, 7, 6, 0.72) 15%,
-      rgba(16, 11, 8, 0.18) 34%,
-      rgba(16, 11, 8, 0.16) 66%,
-      rgba(7, 6, 6, 0.78) 88%,
-      rgba(6, 7, 6, 0.96) 100%
+      rgba(4, 6, 5, 0.84) 0%,
+      rgba(6, 7, 7, 0.56) 17%,
+      rgba(10, 9, 8, 0.16) 35%,
+      rgba(10, 9, 8, 0.12) 60%,
+      rgba(6, 7, 7, 0.62) 78%,
+      rgba(5, 7, 6, 0.94) 100%
     ),
-    /* Warm chandelier focal bokeh cluster */
-    radial-gradient(circle 28px at 54% 43%, rgba(255, 222, 148, 0.72) 0%, rgba(226, 152, 64, 0.32) 48%, transparent 100%),
-    radial-gradient(circle 18px at 51% 45%, rgba(255, 234, 178, 0.62) 0%, transparent 100%),
-    radial-gradient(circle 22px at 57% 45%, rgba(255, 214, 132, 0.54) 0%, transparent 100%),
-    /* Warm wall sconce glow */
-    radial-gradient(ellipse 46px 64px at 40% 56%, rgba(242, 176, 94, 0.36) 0%, rgba(158, 96, 36, 0.14) 58%, transparent 100%),
-    /* Left & right warm dramatic rim lighting */
-    radial-gradient(ellipse 52% 48% at 24% 58%, rgba(168, 114, 68, 0.38) 0%, rgba(72, 46, 28, 0.24) 55%, transparent 100%),
-    radial-gradient(ellipse 46% 46% at 80% 58%, rgba(132, 82, 46, 0.34) 0%, rgba(32, 52, 44, 0.26) 56%, transparent 100%),
-    /* Deep architectural hall base */
-    radial-gradient(ellipse 75% 65% at 52% 48%, #3c2615 0%, #1d130b 54%, #090807 100%);
+    radial-gradient(ellipse 92% 72% at 50% 42%, transparent 45%, rgba(4, 5, 5, 0.52) 100%);
 }
 
-/* Subtle classical hallway arch + floor reflection in pure CSS (soft lens bokeh) */
-.cc-cinema-backdrop::after {
-  content: '';
+/* Clean Fullscreen Exit Button */
+.cc-pure-exit-btn {
   position: absolute;
-  left: 32%;
-  right: 28%;
-  top: 24%;
-  bottom: 16%;
-  border-radius: 999px 999px 0 0;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 198, 118, 0.09) 0%,
-    rgba(255, 184, 92, 0.04) 55%,
-    rgba(255, 196, 112, 0.13) 100%
-  );
-  filter: blur(16px);
+  top: 54px;
+  right: 14px;
+  z-index: 12;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--cc-radius-pill);
+  background: rgba(12, 16, 15, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  transition: background-color 150ms ease, transform 140ms ease;
 }
 
-/* Optional Center Play Indicator (shown when video is paused) */
+.cc-pure-exit-btn:hover {
+  background: rgba(24, 30, 28, 0.9);
+}
+
+.cc-pure-exit-btn:active {
+  transform: scale(0.95);
+}
+
+/* Clean Fullscreen Mode Transitions */
+.cc-wallet-hud,
+.cc-action-rail,
+.cc-bottom-overlay {
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.cc-video-stage[data-pure='true'] .cc-wallet-hud {
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+}
+
+.cc-video-stage[data-pure='true'] .cc-wallet-pill {
+  pointer-events: none;
+}
+
+.cc-video-stage[data-pure='true'] .cc-action-rail {
+  opacity: 0;
+  transform: translateX(14px);
+  pointer-events: none;
+}
+
+.cc-video-stage[data-pure='true'] .cc-bottom-overlay {
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+}
+
+/* Center Play Indicator (Visible When Paused) */
 .cc-center-play {
   position: absolute;
-  top: 48%;
+  top: 46%;
   left: 50%;
-  transform: translate(-50%, -50%) scale(0.92);
-  width: 64px;
-  height: 64px;
+  transform: translate(-50%, -50%) scale(0.9);
+  width: 66px;
+  height: 66px;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(6, 10, 8, 0.52);
+  border: 1.2px solid rgba(255, 255, 255, 0.34);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   display: flex;
   align-items: center;
   justify-content: center;
   color: #ffffff;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 160ms ease, transform 160ms ease;
-  z-index: 4;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  transition: opacity 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 6;
 }
 
 .cc-video-stage[data-playing='false'] .cc-center-play {
@@ -379,67 +608,85 @@ button:focus-visible {
   margin-left: 3px;
 }
 
-/* ==========================================================================
-   1. System Status Bar (Top Overlay)
-   Future Vue SFC: components/SystemStatusBar.vue
-   ========================================================================== */
-
-.cc-status-bar {
-  position: relative;
-  z-index: 5;
-  height: 28px;
-  padding: 8px 18px 0 22px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.cc-status-time {
-  font-size: 13.5px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+/* Floating +150 Coin Collect Burst */
+.cc-coin-burst {
+  position: absolute;
+  right: 22px;
+  bottom: 382px;
+  z-index: 12;
+  pointer-events: none;
+  font-family: var(--cc-font-display);
+  font-size: 16px;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
-  line-height: 1;
+  color: var(--cc-gold-light);
+  text-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.9),
+    0 0 14px rgba(247, 183, 43, 0.7);
+  animation: cc-coin-burst-rise 960ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.cc-status-right {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+@keyframes cc-coin-burst-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.76);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(0, -6px, 0) scale(1.1);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(-12px, -38px, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-22px, -68px, 0) scale(0.92);
+  }
 }
 
 /* ==========================================================================
-   2. Top-Left Coin Balance & Withdraw HUD
+   1. Top-Left Integrated Coin Balance & Withdraw Progress HUD
    Future Vue SFC: components/home/WalletHud.vue
    ========================================================================== */
 
 .cc-wallet-hud {
   position: relative;
-  z-index: 5;
-  padding: 3px var(--cc-pad-x) 0 14px;
+  z-index: 7;
+  padding: 52px var(--cc-pad-x) 0 14px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  pointer-events: none;
 }
 
 .cc-wallet-pill {
-  display: inline-flex;
-  align-items: center;
-  height: 48px;
-  padding: 4px 5px 4px 8px;
-  border-radius: var(--cc-radius-pill);
+  pointer-events: auto;
+  width: 264px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 10px 9px 10px;
+  border-radius: 18px;
   background: var(--cc-bg-hud-pill);
-  border: 1.4px solid var(--cc-border-hud);
+  border: 1.25px solid var(--cc-border-hud);
   box-shadow:
-    0 6px 18px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+    0 10px 26px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.cc-wallet-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
 }
 
 .cc-cash-icon {
-  width: 44px;
-  height: 32px;
+  width: 40px;
+  height: 29px;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
@@ -448,107 +695,186 @@ button:focus-visible {
 }
 
 .cc-wallet-amount {
-  font-size: 23px;
+  font-family: var(--cc-font-display);
+  font-size: 21px;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
   color: var(--cc-green-neon);
-  margin: 0 11px 0 6px;
-  text-shadow: 0 0 12px rgba(44, 230, 124, 0.28);
+  margin-right: auto;
+  white-space: nowrap;
+  text-shadow: 0 0 14px rgba(44, 230, 124, 0.34);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease;
 }
 
+.cc-wallet-amount.is-bumped {
+  transform: scale(1.1);
+  color: #88ffb8;
+}
+
+/* Primary Withdraw CTA with Diagonal Beam Sweep Animation */
 .cc-sacar-btn {
-  height: 35px;
-  padding: 0 19px;
+  position: relative;
+  overflow: hidden;
+  height: 34px;
+  padding: 0 15px;
   border-radius: var(--cc-radius-pill);
   background: var(--cc-sacar-grad);
   border: 1px solid rgba(255, 255, 255, 0.72);
   box-shadow:
-    0 2px 10px rgba(46, 222, 119, 0.42),
-    inset 0 1px 1px rgba(255, 255, 255, 0.65);
-  font-size: 14.5px;
-  font-weight: 700;
-  color: #ffffff;
-  text-shadow: 0 1px 2px rgba(9, 86, 40, 0.45);
+    0 3px 12px rgba(46, 222, 119, 0.42),
+    inset 0 1px 1px rgba(255, 255, 255, 0.72);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: var(--cc-font-display);
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  color: var(--cc-sacar-text);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.38);
   transition: transform 140ms ease, filter 140ms ease;
 }
 
+.cc-sacar-btn > span {
+  position: relative;
+  z-index: 1;
+}
+
+.cc-sacar-btn::after {
+  content: '';
+  position: absolute;
+  top: -45%;
+  bottom: -45%;
+  left: -55%;
+  width: 44%;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.24) 26%,
+    rgba(255, 255, 255, 0.82) 50%,
+    rgba(255, 255, 255, 0.22) 74%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translate3d(-110%, 0, 0) skewX(-24deg);
+  opacity: 0;
+  animation: cc-withdraw-sheen var(--cc-withdraw-sheen-duration) cubic-bezier(0.35, 0.05, 0.25, 1) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes cc-withdraw-sheen {
+  0% {
+    transform: translate3d(-110%, 0, 0) skewX(-24deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.95;
+  }
+  36% {
+    opacity: 0.95;
+  }
+  44% {
+    transform: translate3d(420%, 0, 0) skewX(-24deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(420%, 0, 0) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
 .cc-sacar-btn:hover {
-  filter: brightness(1.05);
+  filter: brightness(1.06);
 }
 
 .cc-sacar-btn:active {
-  transform: scale(0.96);
+  transform: scale(0.95);
 }
 
-/* Goal Progress Bar Row */
+/* Integrated Withdraw Goal Progress Row */
 .cc-goal-row {
-  margin-top: 9px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
+  width: 100%;
+  padding-top: 7px;
+  border-top: 1px solid rgba(255, 255, 255, 0.11);
 }
 
 .cc-goal-track {
-  width: 226px;
-  height: 12px;
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 8px;
   border-radius: var(--cc-radius-pill);
-  background: rgba(24, 28, 26, 0.85);
+  background: rgba(7, 11, 9, 0.88);
   border: 1px solid var(--cc-border-track);
   padding: 1px;
   overflow: hidden;
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.72);
 }
 
 .cc-goal-fill {
+  position: relative;
   width: var(--goal-progress, 30%);
   height: 100%;
   border-radius: var(--cc-radius-pill);
   background: var(--cc-progress-grad);
-  box-shadow: 0 0 10px rgba(74, 244, 190, 0.6);
+  box-shadow: 0 0 10px rgba(74, 244, 190, 0.62);
+  transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cc-goal-fill::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ebfff7;
+  box-shadow: 0 0 6px #86ffd8;
 }
 
 .cc-goal-target {
-  font-size: 17px;
+  font-family: var(--cc-font-display);
+  font-size: 13.5px;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
   background: linear-gradient(180deg, var(--cc-gold-light) 0%, var(--cc-gold-mid) 65%, #e59616 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 1px 5px rgba(247, 183, 43, 0.32));
-}
-
-.cc-goal-subtext {
-  margin-top: 5px;
-  font-size: 11.5px;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  color: rgba(255, 255, 255, 0.94);
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+  filter: drop-shadow(0 1px 4px rgba(247, 183, 43, 0.36));
 }
 
 /* ==========================================================================
-   3. Right Floating Reward & Social Rail
+   2. Right Floating Reward & Social Rail
    Future Vue SFCs: CollectRewardOrb.vue + FeedActionRail.vue
    ========================================================================== */
 
 .cc-action-rail {
   position: absolute;
-  right: 9px;
-  bottom: 138px;
+  right: 10px;
+  bottom: 162px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 17px;
-  z-index: 5;
+  gap: 14px;
+  z-index: 7;
 }
 
-/* Floating Coletar Money-Bag Orb */
+/* Floating Collect Money-Pouch Orb */
 .cc-collect-widget {
   position: relative;
   display: flex;
@@ -571,53 +897,192 @@ button:focus-visible {
   width: 66px;
   height: 66px;
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 48%, rgba(42, 74, 46, 0.62) 0%, rgba(16, 26, 18, 0.78) 76%);
+  overflow: visible;
+  background: radial-gradient(circle at 50% 48%, rgba(42, 74, 46, 0.68) 0%, rgba(14, 24, 17, 0.84) 76%);
   box-shadow:
-    0 6px 18px rgba(0, 0, 0, 0.5),
-    0 0 16px rgba(132, 214, 138, 0.22);
+    0 8px 20px rgba(0, 0, 0, 0.56),
+    0 0 18px rgba(88, 245, 154, 0.2);
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
 }
 
+.cc-collect-widget.is-collecting .cc-collect-orb {
+  transform: scale(1.1);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.6),
+    0 0 26px rgba(255, 224, 118, 0.62);
+}
+
+/* 20s Clockwise Ring Driven by requestAnimationFrame (do NOT rotate SVG here) */
 .cc-collect-ring {
   position: absolute;
   inset: 0;
   width: 66px;
   height: 66px;
-  transform: rotate(-90deg);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.cc-collect-ring-halo {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
 .cc-collect-art {
   position: relative;
   width: 58px;
-  height: 64px;
-  margin-top: -10px;
+  height: 62px;
+  margin-top: -6px;
+  overflow: visible;
   filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
 }
 
+/* Continuous Dual Falling Coins Into Layered Pouch Mouth */
+.cc-falling-coin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cc-coin-drop var(--cc-coin-drop-duration) cubic-bezier(0.32, 0.04, 0.82, 0.56) infinite;
+  will-change: transform, opacity;
+}
+
+.cc-falling-coin--b {
+  animation-delay: calc(var(--cc-coin-drop-duration) * -0.5);
+}
+
+@keyframes cc-coin-drop {
+  0% {
+    transform: translate3d(0, -23px, 0) scale(0.76) rotate(-12deg);
+    opacity: 0;
+  }
+  16% {
+    transform: translate3d(0.6px, -15px, 0) scale(0.92) rotate(-6deg);
+    opacity: 1;
+  }
+  58% {
+    transform: translate3d(-0.5px, 3px, 0) scale(0.96) rotate(4deg);
+    opacity: 1;
+  }
+  84% {
+    transform: translate3d(0, 15px, 0) scale(0.9) rotate(9deg);
+    opacity: 1;
+  }
+  94% {
+    transform: translate3d(0, 19px, 0) scale(0.84) rotate(11deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, 19px, 0) scale(0.84) rotate(11deg);
+    opacity: 0;
+  }
+}
+
+/* Pouch Subtle Catch Bounce When Each Coin Lands */
+.cc-pouch-front,
+.cc-pouch-back {
+  transform-origin: 28px 46px;
+  animation: cc-pouch-catch calc(var(--cc-coin-drop-duration) * 0.5) ease-out infinite;
+  will-change: transform;
+}
+
+@keyframes cc-pouch-catch {
+  0%, 58%, 100% {
+    transform: translate3d(0, 0, 0) scale(1, 1);
+  }
+  70% {
+    transform: translate3d(0, 1.3px, 0) scale(1.045, 0.955);
+  }
+  84% {
+    transform: translate3d(0, -0.5px, 0) scale(0.985, 1.02);
+  }
+}
+
+/* Golden Mouth Glint Flash Synced With Coin Impact */
+.cc-pouch-glint {
+  transform-origin: 28px 22px;
+  animation: cc-pouch-glint calc(var(--cc-coin-drop-duration) * 0.5) ease-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes cc-pouch-glint {
+  0%, 56%, 100% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  68% {
+    opacity: 0.96;
+    transform: scale(1.06);
+  }
+  86% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+/* Center Physical R$ Coin Periodic Metallic Sheen */
+.cc-pouch-coin-sheen {
+  animation: cc-pouch-coin-sheen var(--cc-pouch-coin-sheen-duration) ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes cc-pouch-coin-sheen {
+  0%, 62% {
+    transform: translateX(-16px);
+    opacity: 0;
+  }
+  70% {
+    opacity: 0.85;
+  }
+  84% {
+    transform: translateX(18px);
+    opacity: 0.85;
+  }
+  92%, 100% {
+    transform: translateX(20px);
+    opacity: 0;
+  }
+}
+
+/* Pause Collect Coin & Pouch Animations When Video Is Paused */
+.cc-video-stage[data-playing='false'] .cc-falling-coin,
+.cc-video-stage[data-playing='false'] .cc-pouch-front,
+.cc-video-stage[data-playing='false'] .cc-pouch-back,
+.cc-video-stage[data-playing='false'] .cc-pouch-glint,
+.cc-video-stage[data-playing='false'] .cc-pouch-coin-sheen {
+  animation-play-state: paused;
+}
+
 .cc-collect-label {
-  margin-top: -6px;
+  margin-top: 8px;
   position: relative;
   z-index: 2;
   font-size: 11.5px;
   font-weight: 700;
   line-height: 1.1;
+  letter-spacing: 0.01em;
   color: #ffffff;
   text-shadow:
     0 1px 3px rgba(0, 0, 0, 0.95),
-    0 0 8px rgba(0, 0, 0, 0.8);
+    0 0 8px rgba(0, 0, 0, 0.82);
 }
 
 /* Social Action Buttons (Like, Comment, Share) */
 .cc-rail-btn {
+  min-width: 44px;
+  min-height: 44px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 4px;
   color: #ffffff;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.65));
   transition: transform 140ms ease;
+}
+
+.cc-rail-btn:hover {
+  transform: scale(1.06);
 }
 
 .cc-rail-btn:active {
@@ -627,6 +1092,19 @@ button:focus-visible {
 .cc-rail-btn[data-liked='true'] .cc-icon-heart {
   color: var(--cc-like-active);
   fill: var(--cc-like-active);
+  animation: cc-heart-pop 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes cc-heart-pop {
+  0% {
+    transform: scale(0.84);
+  }
+  55% {
+    transform: scale(1.24);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 .cc-rail-count {
@@ -634,28 +1112,31 @@ button:focus-visible {
   font-weight: 600;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
 }
 
 .cc-whatsapp-circle {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   background: var(--cc-whatsapp);
   display: flex;
   align-items: center;
   justify-content: center;
   color: #ffffff;
-  box-shadow: 0 3px 10px rgba(37, 211, 102, 0.35);
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.38);
 }
 
 .cc-share-label {
   font-size: 10.5px;
   font-weight: 600;
   line-height: 1.1;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
 }
 
 /* ==========================================================================
-   4. Lower Subtitle, Drama Info & Playback Scrubber
+   3. Lower Subtitle, Drama Info & Playback Scrubber
+   (Reserved bottom clearance above protruding Earn medallion)
    Future Vue SFCs: DramaInfoOverlay.vue + PlayerScrubberBar.vue
    ========================================================================== */
 
@@ -664,30 +1145,36 @@ button:focus-visible {
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 28px var(--cc-pad-x) 10px;
+  padding: 32px var(--cc-pad-x) 42px;
   background: linear-gradient(
     180deg,
     rgba(0, 0, 0, 0) 0%,
-    rgba(5, 6, 6, 0.55) 42%,
-    rgba(6, 8, 7, 0.92) 100%
+    rgba(5, 6, 6, 0.56) 36%,
+    rgba(6, 8, 7, 0.94) 100%
   );
   display: flex;
   flex-direction: column;
-  z-index: 4;
+  z-index: 5;
 }
 
 .cc-subtitle {
   text-align: center;
   font-size: 14px;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.4;
   letter-spacing: -0.01em;
   color: #ffffff;
   margin-bottom: 14px;
-  padding: 0 52px 0 26px;
+  padding: 0 58px 0 10px;
   text-shadow:
-    0 1px 4px rgba(0, 0, 0, 0.95),
-    0 2px 10px rgba(0, 0, 0, 0.75);
+    0 1px 4px rgba(0, 0, 0, 0.96),
+    0 2px 12px rgba(0, 0, 0, 0.8);
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+
+.cc-subtitle.is-swapping {
+  opacity: 0;
+  transform: translateY(3px);
 }
 
 .cc-drama-info {
@@ -695,15 +1182,17 @@ button:focus-visible {
   flex-direction: column;
   align-items: flex-start;
   gap: 3px;
+  padding-right: 68px;
 }
 
 .cc-drama-title {
+  font-family: var(--cc-font-display);
   font-size: 19.5px;
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.02em;
   color: #ffffff;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.82);
 }
 
 .cc-drama-meta {
@@ -711,35 +1200,36 @@ button:focus-visible {
   font-weight: 500;
   line-height: 1.25;
   color: var(--cc-text-secondary);
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.82);
 }
 
 .cc-episodes-row {
   display: flex;
   justify-content: center;
-  margin: -2px 0 14px;
+  margin: 6px 0 12px;
 }
 
 .cc-episodes-pill {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  height: 34px;
-  padding: 0 17px;
+  height: 36px;
+  padding: 0 18px;
   border-radius: var(--cc-radius-pill);
   background: var(--cc-bg-episodes-pill);
   border: 1px solid var(--cc-border-pill);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   font-size: 12.5px;
   font-weight: 600;
+  letter-spacing: 0.01em;
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.52);
   transition: background-color 140ms ease, transform 140ms ease;
 }
 
 .cc-episodes-pill:hover {
-  background: rgba(28, 34, 32, 0.88);
+  background: rgba(28, 36, 33, 0.9);
 }
 
 .cc-episodes-pill:active {
@@ -750,45 +1240,61 @@ button:focus-visible {
 .cc-scrubber-bar {
   display: flex;
   align-items: center;
-  gap: 9px;
-  height: 24px;
+  gap: 6px;
+  height: 28px;
 }
 
-.cc-play-toggle {
-  width: 18px;
-  height: 18px;
+.cc-play-toggle,
+.cc-fullscreen-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
+  color: rgba(255, 255, 255, 0.94);
   flex-shrink: 0;
+  transition: background-color 140ms ease, transform 120ms ease;
+}
+
+.cc-play-toggle:hover,
+.cc-fullscreen-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.cc-play-toggle:active,
+.cc-fullscreen-btn:active {
+  transform: scale(0.92);
 }
 
 .cc-time-label {
   font-size: 11.5px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1;
   font-variant-numeric: tabular-nums;
   color: rgba(255, 255, 255, 0.92);
   flex-shrink: 0;
+  min-width: 34px;
+  text-align: center;
 }
 
 .cc-scrubber {
   position: relative;
   flex: 1;
-  height: 18px;
+  height: 26px;
   display: flex;
   align-items: center;
   cursor: pointer;
-  margin: 0 3px;
+  margin: 0 2px;
+  touch-action: none;
 }
 
 .cc-scrubber-track {
   position: relative;
   width: 100%;
-  height: 3px;
+  height: 3.5px;
   border-radius: var(--cc-radius-pill);
-  background: rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.3);
 }
 
 .cc-scrubber-fill {
@@ -796,7 +1302,7 @@ button:focus-visible {
   left: 0;
   top: 0;
   bottom: 0;
-  width: var(--progress, 31%);
+  width: var(--progress, 38.8%);
   border-radius: var(--cc-radius-pill);
   background: #ffffff;
 }
@@ -804,40 +1310,37 @@ button:focus-visible {
 .cc-scrubber-thumb {
   position: absolute;
   top: 50%;
-  left: var(--progress, 31%);
+  left: var(--progress, 38.8%);
   width: 12px;
   height: 12px;
   border-radius: 50%;
   background: #ffffff;
   transform: translate(-50%, -50%);
-  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.72);
+  transition: transform 140ms ease, box-shadow 140ms ease;
 }
 
-.cc-fullscreen-btn {
-  width: 18px;
-  height: 18px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: rgba(255, 255, 255, 0.92);
-  flex-shrink: 0;
+.cc-scrubber.is-dragging .cc-scrubber-thumb,
+.cc-scrubber:focus-visible .cc-scrubber-thumb {
+  transform: translate(-50%, -50%) scale(1.26);
+  box-shadow: 0 0 0 4px rgba(30, 227, 134, 0.35), 0 2px 8px rgba(0, 0, 0, 0.8);
 }
 
 /* ==========================================================================
-   5. 5-Tab Bottom Navigation Bar + Protruding Ganhar Medallion
+   4. 5-Tab Bottom Navigation Bar + Protruding Earn Hero Medallion
    Future Vue SFC: components/layout/BottomTabBar.vue
    ========================================================================== */
 
 .cc-bottom-dock {
   position: relative;
-  z-index: 6;
+  z-index: 8;
   height: var(--cc-dock-h);
   flex-shrink: 0;
   background: var(--cc-bg-dock);
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 1px solid var(--cc-border-dock);
   border-radius: 20px 20px 0 0;
-  margin-top: -4px;
-  padding: 0 6px 6px;
+  margin-top: -6px;
+  padding: 0 6px 14px;
 }
 
 .cc-tab-bar {
@@ -854,28 +1357,31 @@ button:focus-visible {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  color: #ffffff;
+  gap: 4px;
+  color: rgba(255, 255, 255, 0.86);
   padding-top: 4px;
   transition: color 150ms ease;
+}
+
+.cc-tab-item:hover {
+  color: #ffffff;
 }
 
 .cc-tab-item[aria-current='page'] {
   color: var(--cc-green-tab);
 }
 
-/* Active green bottom underline pill */
 .cc-tab-item[aria-current='page']::after {
   content: '';
   position: absolute;
-  bottom: 4px;
+  bottom: 2px;
   left: 50%;
   transform: translateX(-50%);
   width: 24px;
   height: 3px;
   border-radius: var(--cc-radius-pill);
   background: var(--cc-green-tab);
-  box-shadow: 0 0 8px rgba(30, 227, 134, 0.6);
+  box-shadow: 0 0 8px rgba(30, 227, 134, 0.65);
 }
 
 .cc-tab-icon {
@@ -896,7 +1402,7 @@ button:focus-visible {
   font-weight: 700;
 }
 
-/* Center Protruding Ganhar Hero Tab */
+/* Center Protruding Earn Hero Tab & Unified 4.2s Choreographed Animation */
 .cc-tab-ganhar {
   position: relative;
   height: 100%;
@@ -904,21 +1410,42 @@ button:focus-visible {
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  padding-bottom: 5px;
+  padding-bottom: 3px;
 }
 
 .cc-ganhar-medallion {
   position: relative;
   width: 82px;
   height: 82px;
-  margin-top: -38px;
+  margin-top: -40px;
   margin-bottom: 2px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  filter: drop-shadow(0 0 18px rgba(247, 183, 43, 0.56));
   transition: transform 160ms ease;
+}
+
+/* Tightened 3-Layer Breathing Golden Halo Behind Medallion Rim */
+.cc-ganhar-medallion::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  box-shadow:
+    0 0 10px 2px var(--cc-ganhar-glow-inner),
+    0 0 20px 5px var(--cc-ganhar-glow-mid),
+    0 0 30px 7px var(--cc-ganhar-glow-outer);
+  animation: cc-ganhar-glow-breathe var(--cc-ganhar-cycle-duration) ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.cc-ganhar-medallion > svg {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.65));
 }
 
 .cc-tab-ganhar:hover .cc-ganhar-medallion {
@@ -930,9 +1457,363 @@ button:focus-visible {
 }
 
 .cc-ganhar-label {
+  position: relative;
+  z-index: 3;
+  font-family: var(--cc-font-display);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.1;
+  letter-spacing: 0.01em;
   color: var(--cc-gold-mid);
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+  text-shadow:
+    0 1px 4px rgba(0, 0, 0, 0.95),
+    0 0 8px rgba(0, 0, 0, 0.85);
+}
+
+/* Phase-Synced Outer Halo Breathing (Peaks at 38.5% With Coin Pop) */
+@keyframes cc-ganhar-glow-breathe {
+  0%, 100% {
+    transform: scale(0.92);
+    opacity: 0.44;
+  }
+  26% {
+    transform: scale(1.0);
+    opacity: 0.74;
+  }
+  38.5% {
+    transform: scale(1.06);
+    opacity: 0.98;
+  }
+  54% {
+    transform: scale(1.01);
+    opacity: 0.78;
+  }
+  74% {
+    transform: scale(0.96);
+    opacity: 0.62;
+  }
+  88% {
+    transform: scale(0.92);
+    opacity: 0.42;
+  }
+}
+
+/* Inner Medallion Warm Aura Pulse */
+.cc-ganhar-aura {
+  transform-origin: 44px 46px;
+  animation: cc-ganhar-aura-pulse var(--cc-ganhar-cycle-duration) ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes cc-ganhar-aura-pulse {
+  0%, 100% {
+    transform: scale(0.86);
+    opacity: 0.35;
+  }
+  28% {
+    transform: scale(0.98);
+    opacity: 0.72;
+  }
+  38.5% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  58% {
+    transform: scale(0.98);
+    opacity: 0.72;
+  }
+  86% {
+    transform: scale(0.86);
+    opacity: 0.35;
+  }
+}
+
+/* 5-Bill USD Fan Sequential Pop-Out (1 -> 5), Resonant Lift (38.5%), Reverse Retract (5 -> 1) */
+.cc-usd-bill {
+  transform-origin: 0px 0px;
+  will-change: transform, opacity;
+}
+
+.cc-usd-bill--1 {
+  animation: cc-usd-bill-1 var(--cc-ganhar-cycle-duration) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.cc-usd-bill--2 {
+  animation: cc-usd-bill-2 var(--cc-ganhar-cycle-duration) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.cc-usd-bill--3 {
+  animation: cc-usd-bill-3 var(--cc-ganhar-cycle-duration) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.cc-usd-bill--4 {
+  animation: cc-usd-bill-4 var(--cc-ganhar-cycle-duration) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.cc-usd-bill--5 {
+  animation: cc-usd-bill-5 var(--cc-ganhar-cycle-duration) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes cc-usd-bill-1 {
+  0%, 2%   { transform: translate3d(0, 28px, 0) scale(0.5); opacity: 0; }
+  10%      { transform: translate3d(0, -2.8px, 0) scale(1.02); opacity: 1; }
+  14%      { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  35%      { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  38.5%    { transform: translate3d(0, -1.3px, 0) scale(1.015); opacity: 1; }
+  43%      { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  79%      { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  88%, 100%{ transform: translate3d(0, 28px, 0) scale(0.5); opacity: 0; }
+}
+
+@keyframes cc-usd-bill-2 {
+  0%, 6%   { transform: translate3d(0, 30px, 0) scale(0.5); opacity: 0; }
+  14%      { transform: translate3d(0, -2.8px, 0) scale(1.02); opacity: 1; }
+  18%      { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  35%      { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  38.5%    { transform: translate3d(0, -1.3px, 0) scale(1.015); opacity: 1; }
+  43%      { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  74%      { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  84%, 100%{ transform: translate3d(0, 30px, 0) scale(0.5); opacity: 0; }
+}
+
+@keyframes cc-usd-bill-3 {
+  0%, 10%  { transform: translate3d(0, 32px, 0) scale(0.5); opacity: 0; }
+  18%      { transform: translate3d(0, -3.0px, 0) scale(1.02); opacity: 1; }
+  22%      { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  35%      { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  38.5%    { transform: translate3d(0, -1.4px, 0) scale(1.015); opacity: 1; }
+  43%      { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  69%      { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  79%, 100%{ transform: translate3d(0, 32px, 0) scale(0.5); opacity: 0; }
+}
+
+@keyframes cc-usd-bill-4 {
+  0%, 14%  { transform: translate3d(0, 34px, 0) scale(0.5); opacity: 0; }
+  22%      { transform: translate3d(0, -3.0px, 0) scale(1.02); opacity: 1; }
+  26%      { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  35%      { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  38.5%    { transform: translate3d(0, -1.4px, 0) scale(1.015); opacity: 1; }
+  43%      { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  64%      { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  74%, 100%{ transform: translate3d(0, 34px, 0) scale(0.5); opacity: 0; }
+}
+
+@keyframes cc-usd-bill-5 {
+  0%, 18%  { transform: translate3d(0, 34px, 0) scale(0.5); opacity: 0; }
+  26%      { transform: translate3d(0, -3.2px, 0) scale(1.02); opacity: 1; }
+  30%      { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  35%      { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  38.5%    { transform: translate3d(0, -1.4px, 0) scale(1.018); opacity: 1; }
+  43%      { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  59%      { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  69%, 100%{ transform: translate3d(0, 34px, 0) scale(0.5); opacity: 0; }
+}
+
+/* 4-Point Star Sparkle Twinkle */
+.cc-medallion-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cc-medallion-sparkle var(--cc-ganhar-cycle-duration) ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.cc-medallion-sparkle:nth-of-type(2) {
+  animation-delay: 0.14s;
+}
+
+@keyframes cc-medallion-sparkle {
+  0%, 22%, 72%, 100% {
+    opacity: 0.18;
+    transform: scale(0.62) rotate(0deg);
+  }
+  38.5% {
+    opacity: 1;
+    transform: scale(1.22) rotate(24deg);
+  }
+  54% {
+    opacity: 0.72;
+    transform: scale(0.92) rotate(45deg);
+  }
+}
+
+/* Foreground Minted R$ Coin: Anticipation -> Pop + Damped Jiggle -> Squeeze -> Settle */
+.cc-ganhar-coin {
+  transform-origin: 54.4px 57.2px;
+  animation: cc-ganhar-coin-jiggle var(--cc-ganhar-cycle-duration) cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+  will-change: transform;
+}
+
+@keyframes cc-ganhar-coin-jiggle {
+  0%, 29% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  32.5% {
+    transform: translate3d(0.4px, 0.6px, 0) scale(0.95) rotate(-1.5deg);
+  }
+  36.5% {
+    transform: translate3d(-1.1px, -1.1px, 0) scale(1.105) rotate(5.2deg);
+  }
+  39.5% {
+    transform: translate3d(-1.2px, -1.2px, 0) scale(1.1) rotate(-5.2deg);
+  }
+  42.5% {
+    transform: translate3d(-0.9px, -0.9px, 0) scale(1.07) rotate(3.4deg);
+  }
+  45.5% {
+    transform: translate3d(-0.5px, -0.5px, 0) scale(1.035) rotate(-1.9deg);
+  }
+  49.5% {
+    transform: translate3d(0.3px, 0.4px, 0) scale(0.935) rotate(0.6deg);
+  }
+  54% {
+    transform: translate3d(0, 0, 0) scale(1.02) rotate(0deg);
+  }
+  58%, 100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+/* Coin Face Metallic Sheen Synced To Coin Pop */
+.cc-ganhar-coin-sheen {
+  animation: cc-ganhar-coin-sheen var(--cc-ganhar-cycle-duration) ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes cc-ganhar-coin-sheen {
+  0%, 31% {
+    transform: translateX(-28px);
+    opacity: 0;
+  }
+  36% {
+    opacity: 0.92;
+  }
+  48% {
+    transform: translateX(30px);
+    opacity: 0.92;
+  }
+  53%, 100% {
+    transform: translateX(34px);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Narrow Desktop & Full-Bleed Mobile <= 480px)
+   ========================================================================== */
+
+@media (max-width: 760px) {
+  .cc-stage-shell {
+    flex-direction: column;
+    gap: 20px;
+    padding: 18px 14px;
+  }
+
+  .cc-console {
+    width: min(397px, 100%);
+    flex: 0 0 auto;
+    max-height: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .cc-stage-shell {
+    padding: 0;
+    background: var(--cc-bg-screen);
+    gap: 0;
+  }
+
+  .cc-stage-shell::after,
+  .cc-console,
+  .cc-hw-btn,
+  .cc-dynamic-island,
+  .cc-home-indicator {
+    display: none;
+  }
+
+  .cc-phone-frame {
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    width: 100%;
+    height: 100dvh;
+  }
+
+  .cc-phone-frame::before {
+    display: none;
+  }
+
+  .cc-phone {
+    width: 100%;
+    height: 100dvh;
+    min-height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .cc-bottom-dock {
+    padding-bottom: max(8px, env(safe-area-inset-bottom, 8px));
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion Fallback
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-stage-media,
+  .cc-sacar-btn::after,
+  .cc-falling-coin,
+  .cc-pouch-front,
+  .cc-pouch-back,
+  .cc-pouch-glint,
+  .cc-pouch-coin-sheen,
+  .cc-ganhar-medallion::before,
+  .cc-ganhar-aura,
+  .cc-usd-bill,
+  .cc-medallion-sparkle,
+  .cc-ganhar-coin,
+  .cc-ganhar-coin-sheen {
+    animation: none !important;
+  }
+
+  .cc-sacar-btn::after,
+  .cc-pouch-glint,
+  .cc-pouch-coin-sheen,
+  .cc-ganhar-coin-sheen {
+    opacity: 0 !important;
+  }
+
+  .cc-falling-coin--a {
+    transform: translate3d(0, -1px, 0) scale(0.95);
+    opacity: 1;
+  }
+
+  .cc-falling-coin--b {
+    opacity: 0;
+  }
+
+  .cc-usd-bill {
+    transform: none;
+    opacity: 1;
+  }
+
+  .cc-ganhar-medallion::before {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+
+  .cc-ganhar-aura {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+
+  .cc-ganhar-coin {
+    transform: none;
+  }
+
+  .cc-medallion-sparkle {
+    opacity: 0.85;
+    transform: none;
+  }
 }

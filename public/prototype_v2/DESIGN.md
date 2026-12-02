@@ -1,7 +1,7 @@
 # CineCoin Prototype v2 — Home Feed Design Specification (v2)
 
-> Screen: **Início (Home Feed — Short Drama + Coin Monetization HUD)**  
-> Target Market: **Brazil (`pt-BR`)**  
+> Screen: **Home (Short Drama + Coin Monetization HUD)**  
+> UI Language: **English (`en`)**  
 > Viewport Baseline: `375 × 800 dp` (Mobile portrait, derived from `499 × 1024 px` reference capture)
 
 ---
@@ -11,10 +11,10 @@
 The v2 Home Feed merges **full-bleed vertical short-drama playback** with **high-salience reward/withdrawal cues** (CineCoin's core watch-to-earn loop):
 
 1. **Full-Bleed Cinematic Stage (`375 × 722 dp`)**: Warm-dark moody atmospheric backdrop (`#0A0807` vignette with soft amber-gold bokeh highlights) ensuring high contrast for white typography, neon-emerald coin counters, and metallic-gold reward badges.
-2. **Top-Left Monetization HUD (`WalletHud`)**: Anchors the user's live coin balance (`4.200`), primary `Sacar` pill CTA, first-payout progress bar (`50.000`), and remaining-coins microcopy (`faltam 45.800 moedas para o 1º saque`).
-3. **Right Floating Interaction & Reward Rail (`FeedActionRail`)**: Leads with a circular progress `Coletar` emerald money-pouch widget, followed by Like (`1,2 mil`), Comment (`86`), and WhatsApp Share (`Compartilhar`).
-4. **Lower Narrative & Episode Controls (`DramaInfoOverlay` + `PlayerScrubberBar`)**: Centered dialogue subtitle, bold series title (`A Herdeira Bilionária`), episode/genre metadata (`Episódio 3 • Drama`), centered `Episódios` pill button, and full-width playback scrubber (`00:52` / `02:14`).
-5. **5-Tab Bottom Dock with Protruding `Ganhar` Medallion (`BottomTabBar`, `78 dp`)**: `Início` (active with bottom emerald indicator), `Dramas`, elevated center `Ganhar` cash-and-coin medallion overlapping the scrubber, `Histórico`, and `Perfil`.
+2. **Top-Left Monetization HUD (`WalletHud`)**: Anchors the user's live coin balance (`4,200`), primary `Withdraw` pill CTA, first-payout progress bar (`50,000`), and remaining-coins microcopy (`45,800 coins left for 1st withdrawal`).
+3. **Right Floating Interaction & Reward Rail (`FeedActionRail`)**: Leads with a circular progress `Claim` emerald money-pouch widget, followed by Like (`1.2K`), Comment (`86`), and WhatsApp Share (`Share`).
+4. **Lower Narrative & Episode Controls (`DramaInfoOverlay` + `PlayerScrubberBar`)**: Centered dialogue subtitle, bold series title (`The Billionaire Heiress`), episode/genre metadata (`Episode 3 • Drama`), centered `Episodes` pill button, and full-width playback scrubber (`00:52` / `02:14`).
+5. **5-Tab Bottom Dock with Protruding `Earn` Medallion (`BottomTabBar`, `78 dp`)**: `Home` (active with bottom emerald indicator), `Dramas`, elevated center `Earn` cash-and-coin medallion overlapping the scrubber, `History`, and `Profile`.
 
 ---
 
@@ -107,5 +107,5 @@ Every visual region in `index.html` is isolated via semantic tags, `data-compone
 | `[data-component="DramaInfoOverlay"]` | `components/home/DramaInfoOverlay.vue` | `title`, `episodeMeta`, `@openEpisodes` |
 | `[data-component="PlayerScrubberBar"]` | `components/home/PlayerScrubberBar.vue` | `currentTime`, `duration`, `progress`, `isPlaying`, `@seek`, `@fullscreen` |
 | `[data-component="BottomTabBar"]` | `components/layout/BottomTabBar.vue` | `activeTab`, `@selectTab`, `@openGanhar` |
-| `[data-component="PrototypeConsole"]` | `components/dev/PrototypeConsole.vue` | Desktop-only right-side review console; Section 1 (`弹框`) holds modal trigger placeholders starting with `新人奖励弹窗` |
+| `[data-component="PrototypeConsole"]` | `components/dev/PrototypeConsole.vue` | Review console (`弹框` group): `新人奖励弹框`, `惊喜弹框`, `幸运转盘弹框` |
 
