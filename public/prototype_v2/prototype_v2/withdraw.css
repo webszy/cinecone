@@ -165,3 +165,70 @@ dialog button { background: #3de58d; border: 0; border-radius: 22px; color: #082
 .pix-confirm { min-height: 48px; animation: none }
 .pix-confirm strong { font-size: clamp(16px,5vw,21px); letter-spacing: .045em }
 #pixResult h2 { color: var(--cream) }
+
+/* Pix submission receipt */
+#pixResult {
+  width: min(376px, 96vw); max-width: none; max-height: 98vh; max-height: 98dvh;
+  margin: auto; padding: clamp(88px, 16vh, 120px) 12px 8px;
+  overflow: auto; scrollbar-width: thin; border: 0; background: transparent;
+  color: #fbf8e9; text-align: center; box-shadow: none;
+}
+#pixResult::backdrop { background: rgb(1 9 7 / 78%); backdrop-filter: blur(2px) }
+.receipt-card {
+  position: relative; isolation: isolate; padding: 21px clamp(12px, 4vw, 19px) 17px;
+  border: 1.5px solid transparent; border-radius: 19px;
+  background: linear-gradient(145deg, #20382cf7, #101b18fa 44%, #302b1cf9) padding-box,
+    linear-gradient(105deg, #00ff87, #d4ffbc 26%, #ffd700 76%, #b98336) border-box;
+  box-shadow: inset 0 0 26px #f9d45a12, 0 0 9px #3fff7330, 0 9px 24px #0008;
+}
+.receipt-card::before {
+  content: ''; position: absolute; inset: -24% 4% 78%; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse, #e4d45952, transparent 66%);
+}
+.receipt-crown {
+  position: absolute; left: 50%; bottom: calc(100% - 12px); width: 85%;
+  max-height: clamp(99px, 17vh, 132px); object-fit: contain; object-position: bottom;
+  transform: translateX(-50%); filter: drop-shadow(0 0 6px #ffd45873); pointer-events: none;
+}
+#pixResult h2 {
+  margin: 0; font: 900 clamp(26px, 8.6vw, 38px)/.98 'Avenir Next Condensed', 'Arial Narrow', system-ui, sans-serif;
+  letter-spacing: -.035em; color: #ffe8a4;
+  background: linear-gradient(#fffbe0 5%, #ffd268 42%, #fff8d9 57%, #f2e1bc);
+  background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 1px #241605); outline: none;
+}
+.receipt-queue { margin: 15px 0 21px; padding: 13px 10px; border-radius: 10px; background: #090f0ee3; border: 1px solid #c7c09242; box-shadow: inset 0 2px 8px #0008 }
+.receipt-queue p { color: #f6f8ee; font-size: clamp(15px, 4.6vw, 20px); line-height: 1.25; font-weight: 650 }
+.receipt-queue strong { color: #ffcf66; white-space: nowrap; font-variant-numeric: tabular-nums }
+.receipt-queue small { display: block; margin-top: 8px; font-size: 12px; color: #bdcbbd }
+.receipt-card h3 { margin: 0 0 9px; color: #ffe49a; font-size: clamp(13px, 4.1vw, 17px); line-height: 1.25; letter-spacing: -.025em }
+#pixResult .receipt-action {
+  position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr);
+  width: 100%; align-items: center; justify-items: center;
+  gap: 6px; margin: 0; padding: 10px clamp(10px, 4vw, 18px); min-height: 46px; border-radius: 30px;
+  border: 1px solid #d2ffac; color: #062513; font-weight: 850; font-size: clamp(12px, 3.85vw, 16px);
+  background: linear-gradient(#c1ffad, #46fd92 24%, #00ff87 58%, #13bf64);
+  box-shadow: inset 0 1px 2px #fff, inset 0 -3px 4px #016a4261, 0 0 13px #51ff7461;
+}
+.receipt-play { width: 22px; height: 19px }
+#pixResult #receiptShare { margin-top: 15px; border-color: #96eb9f; background: linear-gradient(#71ed85, #25d366 54%, #13a952); box-shadow: inset 0 1px #b7ffcc, inset 0 -2px 3px #086c3b55 }
+#receiptShare svg { width: 21px; height: 21px; color: white }
+.receipt-double { position: absolute; right: -3px; top: -11px; transform: rotate(-6deg); border-radius: 12px; padding: 2px 7px; border: 1px solid #ffe299; background: linear-gradient(#fff0a1,#ffba43); color: #422d0c; font-size: 10px; box-shadow: 0 2px 4px #0015078c }
+#pixResult .receipt-action:disabled { opacity: .65; cursor: default }
+#pixResult .receipt-feedback { margin-top: 8px; font-size: 12px; color: #d5e8d6 }
+.receipt-feedback:empty { display: none }
+#pixResult .receipt-dismiss { min-height: 44px; margin: 6px 0 0; background: transparent; color: #ced6cf; font-size: 14px; font-weight: 550 }
+@media (prefers-reduced-motion: no-preference) {
+  #pixResult[open] .receipt-card { animation: receipt-in .29s ease-out }
+  #pixResult[open] #receiptShare:enabled .receipt-double {
+    transform-origin: 45% 85%;
+    animation: receipt-badge-wiggle 3s ease-in-out .35s infinite;
+  }
+  @keyframes receipt-badge-wiggle {
+    0%, 26%, 100% { transform: rotate(-6deg) }
+    6% { transform: rotate(3deg) }
+    12% { transform: rotate(-13deg) }
+    18% { transform: rotate(-2deg) }
+  }
+  @keyframes receipt-in { from { opacity: 0; transform: translateY(7px) scale(.97) } to { opacity: 1; transform: none } }
+}

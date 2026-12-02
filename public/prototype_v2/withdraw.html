@@ -7,6 +7,12 @@
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<linearGradient id="speed-play-colors" x2=".88" y2="1">
+          <stop stop-color="#48d8fc"/><stop offset=".48" stop-color="#5062e0"/><stop offset="1" stop-color="#c1469a"/></linearGradient>
+<symbol id="queue-play" viewBox="0 0 24 20">
+<rect x="1" y="2" width="22" height="16" rx="5" fill="url(#speed-play-colors)" stroke="#272c63" stroke-width="1.2"/>
+        <path d="m9.5 5.7 7 4.3-7 4.3z" fill="white" stroke="none"/>
+</symbol>
 <symbol id="lock" viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4.5" y="10" width="15" height="11" rx="2.8"/><path d="M12 14v3"/></symbol>
 <symbol id="clock" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1.5 8M3 4v6h6m3-3v5l4 2"/></symbol>
 <symbol id="back" viewBox="0 0 24 24"><path d="m11 5-7 7 7 7M5 12h15"/></symbol>
@@ -97,9 +103,20 @@
     </footer>
   </form>
   <dialog id="pixResult" aria-labelledby="pixResultTitle">
-    <h2 id="pixResultTitle">Demo withdrawal confirmed</h2>
-    <p>R$ 5.00 · Pix simulation. Your balance is unchanged.</p>
-    <form method="dialog"><button autofocus>Back to Withdraw</button></form>
+    <div class="receipt-card">
+      <img class="receipt-crown" src="./assets/withdrawal-submitted-crown.png" alt="">
+      <h2 id="pixResultTitle" tabindex="-1" autofocus>WITHDRAWAL<br>SUBMITTED!</h2>
+      <div class="receipt-queue">
+        <p aria-live="polite">Your Queue Number: <strong id="receiptRank">#1,420</strong></p>
+        <div class="queue-track" id="receiptTrack" role="progressbar" aria-label="Queue progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68"><i></i></div>
+        <small>Review in progress. Est. arrival: 1-2 hours</small>
+      </div>
+      <h3><span aria-hidden="true">🚀</span> SPEED UP &amp; GET PAID FASTER!</h3>
+      <button class="receipt-action" id="receiptAd" type="button"><svg class="receipt-play" viewBox="0 0 24 20" aria-hidden="true"><use href="#queue-play"/></svg> WATCH AD TO SKIP 50 SPOTS</button>
+      <button class="receipt-action" id="receiptShare" type="button"><svg aria-hidden="true" viewBox="2 2 20 20"><path fill="currentColor" stroke="none" d="M12.04 3.5a8.38 8.38 0 0 0-7.27 12.56L3.6 20.4l4.48-1.17a8.38 8.38 0 1 0 3.96-15.73Zm0 15.22c-1.26 0-2.49-.34-3.56-.98l-.25-.15-2.65.7.71-2.58-.17-.27a6.88 6.88 0 1 1 5.92 3.28Zm3.77-5.15c-.2-.1-1.22-.6-1.4-.67-.19-.07-.33-.1-.47.1-.14.21-.53.67-.65.81-.12.14-.24.16-.45.05-.2-.1-.87-.32-1.65-1.02-.61-.54-1.02-1.22-1.14-1.42-.12-.21-.01-.32.09-.42.1-.1.21-.24.31-.36.1-.12.14-.21.21-.35.07-.14.03-.26-.02-.36-.05-.1-.47-1.13-.64-1.55-.17-.4-.34-.35-.47-.35h-.4c-.14 0-.36.05-.55.26-.19.21-.72.7-.72 1.72 0 1.01.74 1.99.84 2.13.1.14 1.45 2.22 3.52 3.11.49.21.88.34 1.18.43.5.16.95.14 1.31.08.4-.06 1.22-.5 1.39-.98.17-.48.17-.9.12-.98-.05-.09-.19-.14-.4-.24Z"/></svg> SHARE TO SKIP 100 SPOTS <span class="receipt-double">Double Speed</span></button>
+      <p class="receipt-feedback" id="receiptFeedback" role="status"></p>
+    </div>
+    <form method="dialog"><button class="receipt-dismiss">Wait in line (slow)</button></form>
   </dialog>
 </section>
 <section id="historyPage" hidden aria-label="Withdrawal history">
@@ -120,11 +137,7 @@
     </div>
     <button type="button" id="speedUp">
       <svg class="speed-play" viewBox="0 0 24 20" aria-hidden="true">
-        <defs><linearGradient id="speed-play-colors" x2=".88" y2="1">
-          <stop stop-color="#48d8fc"/><stop offset=".48" stop-color="#5062e0"/><stop offset="1" stop-color="#c1469a"/>
-        </linearGradient></defs>
-        <rect x="1" y="2" width="22" height="16" rx="5" fill="url(#speed-play-colors)" stroke="#272c63" stroke-width="1.2"/>
-        <path d="m9.5 5.7 7 4.3-7 4.3z" fill="white" stroke="none"/>
+        <use href="#queue-play"/>
       </svg>
       <span>SPEED UP NOW <b>(-50 Queue)</b></span>
       <svg aria-hidden="true"><use href="#bolt"/></svg>
@@ -200,8 +213,13 @@ function filterRecords(value) {
 filters.forEach(button => button.addEventListener('click', () => filterRecords(button.dataset.filter)));
 
 const speedButton = document.getElementById('speedUp');
+const receiptAd = document.getElementById('receiptAd');
+const receiptShare = document.getElementById('receiptShare');
+const receiptFeedback = document.getElementById('receiptFeedback');
 const dailyLimit = 5;
 let boosts = 0;
+let queueRank = 1420;
+let sharing = false;
 let activeDay;
 function syncDailyUsage() {
   const day = new Date().toLocaleDateString('en-CA');
@@ -213,27 +231,60 @@ function syncDailyUsage() {
     if (saved?.day === day && Number.isInteger(saved.count)) {
       boosts = Math.max(0, Math.min(dailyLimit, saved.count));
     }
+    if (Number.isInteger(saved?.rank)) queueRank = Math.max(1, Math.min(1420, saved.rank));
+    else if (boosts) queueRank = 1420 - boosts * 50;
   } catch { /* Local-file previews can disable storage. */ }
 }
 function renderQueue() {
-  const rank = 1420 - boosts * 50;
-  const percent = Math.round((1 - rank / 4400) * 100);
-  const track = document.getElementById('queueTrack');
-  const number = rank.toLocaleString('en-US');
-  document.getElementById('queueRank').textContent = '#' + number;
-  track.style.setProperty('--advanced', percent + '%');
-  track.setAttribute('aria-valuenow', String(percent));
-  track.setAttribute('aria-valuetext', 'Queue position ' + number);
-  document.getElementById('speedCount').textContent = boosts + '/' + dailyLimit;
-  speedButton.disabled = boosts >= dailyLimit;
-}
-speedButton.addEventListener('click', () => {
-  syncDailyUsage();
-  if (boosts < dailyLimit) {
-    boosts++;
-    try { sessionStorage.setItem('cinecoin:demo-queue', JSON.stringify({day: activeDay, count: boosts})); } catch {}
+  const percent = Math.round((1 - queueRank / 4400) * 100);
+  const number = queueRank.toLocaleString('en-US');
+  for (const id of ['queueRank', 'receiptRank']) document.getElementById(id).textContent = '#' + number;
+  for (const id of ['queueTrack', 'receiptTrack']) {
+    const track = document.getElementById(id);
+    track.style.setProperty('--advanced', percent + '%');
+    track.setAttribute('aria-valuenow', String(percent));
+    track.setAttribute('aria-valuetext', 'Queue position ' + number);
   }
+  document.getElementById('speedCount').textContent = boosts + '/' + dailyLimit;
+  speedButton.disabled = receiptAd.disabled = boosts >= dailyLimit || queueRank === 1;
+  receiptShare.disabled = sharing || queueRank === 1;
+}
+function advanceQueue(spots) {
+  queueRank = Math.max(1, queueRank - spots);
+  try {
+    sessionStorage.setItem('cinecoin:demo-queue', JSON.stringify({day: activeDay, count: boosts, rank: queueRank}));
+  } catch { /* Keep the demo functional when storage is disabled. */ }
   renderQueue();
+}
+function applyAdBoost() {
+  syncDailyUsage();
+  if (boosts < dailyLimit && queueRank > 1) {
+    boosts++;
+    advanceQueue(50);
+  } else renderQueue();
+  receiptFeedback.textContent = queueRank === 1 ? 'You are first in line.' : 'Daily ad speed-ups: ' + boosts + '/' + dailyLimit;
+}
+speedButton.addEventListener('click', applyAdBoost);
+receiptAd.addEventListener('click', applyAdBoost);
+receiptShare.addEventListener('click', async () => {
+  if (sharing || queueRank === 1) return;
+  if (!navigator.share) {
+    receiptFeedback.textContent = 'Sharing is unavailable in this browser.';
+    return;
+  }
+  sharing = true;
+  renderQueue();
+  try {
+    await navigator.share({text: 'Watch short dramas with me on CineCoin!'});
+    syncDailyUsage();
+    advanceQueue(100);
+    receiptFeedback.textContent = 'Share complete. Your queue position has been updated.';
+  } catch (error) {
+    receiptFeedback.textContent = error.name === 'AbortError' ? 'Share canceled.' : 'Sharing is unavailable here.';
+  } finally {
+    sharing = false;
+    renderQueue();
+  }
 });
 historyBtn.addEventListener('click', () => {
   syncDailyUsage();

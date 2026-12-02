@@ -49,6 +49,12 @@ pixForm.addEventListener('submit', event => {
   showFieldError(taxInput, taxError);
   const invalid = pixForm.querySelector('[aria-invalid="true"]');
   if (invalid) invalid.focus();
-  else pixResult.showModal();
+  else {
+    syncDailyUsage();
+    renderQueue();
+    receiptFeedback.textContent = queueRank === 1 ? 'You are first in line.' :
+      boosts >= dailyLimit ? 'Daily ad speed-up limit reached.' : '';
+    pixResult.showModal();
+  }
 });
 pixResult.addEventListener('close', back);
