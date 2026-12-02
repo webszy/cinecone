@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Withdraw · CineCoin</title>
+<link rel="stylesheet" href="./prototype_v2/withdraw.css">
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="lock" viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4.5" y="10" width="15" height="11" rx="2.8"/><path d="M12 14v3"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1.5 8M3 4v6h6m3-3v5l4 2"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="m11 5-7 7 7 7M5 12h15"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M14.8 1 4 14h6.5L9 23l11-14h-7z"/></symbol>
+</defs></svg>
+<main class="screen">
+<header class="bar">
+<button id="backBtn" class="back" aria-label="Back"><svg><use href="#back"/></svg></button>
+<h1 id="pageTitle">WITHDRAW</h1>
+<button id="historyBtn" class="history">Withdrawal<br>History <svg><use href="#clock"/></svg></button>
+</header>
+<div id="list">
+<section class="balance" aria-label="Available balance">
+  <div class="balance-top"><div><span class="label">Available Balance</span><strong class="figure">R$ 4.20</strong><span class="chip">42,000 Coins</span></div>
+  <div class="conversion"><span>Fast conversion</span><b>10,000 Coins = R$ 1.00</b></div></div>
+  <div class="progress"><progress value="4.2" max="50" aria-label="Balance towards R$ 50.00"></progress><b>R$ 50.00</b></div>
+  <p class="hint">Earn R$ 45.80 more to withdraw!</p>
+</section>
+<h2>Withdraw to</h2>
+<section class="pix" aria-label="Pix selected">
+  <svg class="pix-mark" viewBox="0 0 44 44" aria-hidden="true"><g fill="currentColor"><path d="m15 7 4-4a4 4 0 0 1 6 0l5 5h-4l-4 4-4-4h-4zM3 18l7-7h7l5 5 5-5h7l7 7a5 5 0 0 1 0 7l-7 7h-7l-5-5-5 5h-7l-7-7a5 5 0 0 1 0-7zM14 35h4l4-4 4 4h4l-5 6a4 4 0 0 1-6 0z"/></g></svg>
+  <div><strong>Pix</strong><p>Instant Transfer to bank accounts</p><small><svg><use href="#lock"/></svg> Pix Key (CPF/E-mail) required</small></div>
+  <span class="check" aria-label="Selected">✓</span>
+</section>
+<h2>Select Amount</h2>
+<div class="tiers">
+<button type="button" class="tier tier-5" data-amount="5" aria-pressed="true">
+    <strong>R$ 5</strong><img src="./assets/withdraw-5.png" width="148" height="94" alt="">
+    <span class="condition"><svg aria-hidden="true"><use href="#lock"/></svg>Need 5 Active Days</span>
+</button>
+<button type="button" class="tier tier-10" data-amount="10" aria-pressed="false">
+    <strong>R$ 10</strong><img src="./assets/withdraw-10.png" width="148" height="100" alt="">
+    <span class="condition"><svg aria-hidden="true"><use href="#lock"/></svg>Need 10 Active Days</span>
+</button>
+<button type="button" class="tier tier-30" data-amount="30" aria-pressed="false">
+    <strong>R$ 30</strong><img src="./assets/withdraw-30.png" width="164" height="100" alt="">
+    <span class="condition"><svg aria-hidden="true"><use href="#lock"/></svg>Need 25 Active Days or Watch 50 episodes</span>
+</button>
+<button type="button" class="tier tier-50" data-amount="50" aria-pressed="false">
+    <strong>R$ 50</strong><img src="./assets/withdraw-50.png" width="278" height="142" alt="">
+    <span class="condition"><svg aria-hidden="true"><use href="#lock"/></svg>Locked</span>
+</button>
+</div>
+<footer>
+<button class="withdraw" id="withdrawBtn"><strong>WITHDRAW NOW</strong><span>ENTER PIX KEY TO WITHDRAW</span></button>
+<small><svg class="bolt"><use href="#bolt"/></svg> Pix funds arrive in 1-2 hours • Safe &amp; secure <svg><use href="#lock"/></svg></small>
+</footer>
+</div>
+<section id="historyPage" hidden><div class="empty-icon"><svg><use href="#clock"/></svg></div><h2>No withdrawals yet</h2><p>Your Pix withdrawals will appear here.</p></section>
+<dialog id="details" aria-labelledby="detailTitle"><h2 id="detailTitle"></h2><p id="reason"></p><button id="closeDetails" autofocus>Got it</button></dialog>
+</main>
+<script>
+const embedded = window.parent !== window && new URLSearchParams(location.search).has('embedded');
+const list = document.getElementById('list');
+const historyPage = document.getElementById('historyPage');
+const historyBtn = document.getElementById('historyBtn');
+const title = document.getElementById('pageTitle');
+const details = document.getElementById('details');
+const tiers = Array.from(document.querySelectorAll('.tier'));
+let selected = tiers[0];
+const reasons = {
+  5:'Complete 5 active days and reach 50,000 coins to unlock this amount.',
+  10:'Complete 10 active days and reach 100,000 coins to unlock this amount.',
+  30:'Complete 25 active days or watch 50 episodes, and reach 300,000 coins to unlock this amount.',
+  50:'This tier is locked. The balance target for this amount is 500,000 coins.'
+};
+function explain() {
+  document.getElementById('detailTitle').textContent = 'R$ ' + selected.dataset.amount + ' is locked';
+  document.getElementById('reason').textContent = reasons[selected.dataset.amount];
+  details.showModal();
+}
+tiers.forEach(button => button.addEventListener('click', () => {
+  selected.setAttribute('aria-pressed','false');
+  selected = button;
+  selected.setAttribute('aria-pressed','true');
+  explain();
+}));
+document.getElementById('withdrawBtn').addEventListener('click', explain);
+document.getElementById('closeDetails').addEventListener('click', () => details.close());
+historyBtn.addEventListener('click', () => {
+  list.hidden = historyBtn.hidden = true;
+  historyPage.hidden = false;
+  title.textContent = 'HISTORY';
+  document.getElementById('backBtn').focus();
+});
+function back() {
+  if (!historyPage.hidden) {
+    list.hidden = historyBtn.hidden = false;
+    historyPage.hidden = true;
+    title.textContent = 'WITHDRAW';
+    historyBtn.focus();
+  } else if (embedded) parent.postMessage('cinecoin:close-withdraw','*');
+  else location.assign('./index.html');
+}
+document.getElementById('backBtn').addEventListener('click', back);
+document.addEventListener('keydown',event => {
+  if (event.key === 'Escape' && !details.open) {event.preventDefault(); back();}
+});
+</script>
+</body></html>

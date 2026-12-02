@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "fileName": "profile.html",
+  "currentVersionId": "9ca4eba0-0ea9-4681-975c-787bcce366e5",
+  "entries": [
+    {
+      "id": "9ca4eba0-0ea9-4681-975c-787bcce366e5",
+      "fileName": "profile.html",
+      "version": 1,
+      "label": "Version 1",
+      "createdAt": 1796191553111,
+      "source": "ai",
+      "prompt": "这是tabbar最后一个，profile页面，你按图片样式先实现样式，不管点击事件，界面语言翻译为英语",
+      "size": 29225,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0001-9ca4eba0-0ea9-4681-975c-787bcce366e5.html",
+      "contentDigest": "81faf48258644cf8e79364159e246732984c1254e493b8420bbd4bc3a51e12d7",
+      "promptSource": "message"
+    }
+  ]
+}

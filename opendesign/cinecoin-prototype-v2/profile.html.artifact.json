@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "profile.html",
+  "entry": "profile.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-12-02T06:05:30.875Z",
+  "updatedAt": "2026-12-02T06:05:30.875Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

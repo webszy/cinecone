@@ -1,0 +1,74 @@
+.lucky-spin {
+  --spin-gold: #ffe3a1;
+  --spin-green: #00ff87;
+  background: radial-gradient(ellipse at 50% 45%, #13241973, #070c09ce 76%);
+  color: #fff3d2;
+  font-family: var(--cc-font-display, sans-serif);
+  text-align: center;
+}
+.spin-layout {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  width: min(95%, 340px);
+  margin: auto;
+}
+.spin-header h2 {
+  position: relative;
+  margin: 0;
+  font-size: clamp(32px, 9vw, 43px);
+  font-weight: 900;
+  letter-spacing: -.035em;
+  line-height: 1.22;
+  transform: rotate(-2deg);
+  filter: drop-shadow(0 3px 0 #825319) drop-shadow(0 2px 0 #3d2b0a) drop-shadow(0 0 9px #e6ba414d);
+}
+.spin-header h2 span {
+  background: linear-gradient(#fff7ad 8%,#ffdf6b 38%,#96f589 61%,#05ad63 94%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1px #ffda74;
+}
+.spin-header h2::before, .spin-header h2::after, .spin-start::after {
+  content: '';
+  display: block;
+  position: absolute;
+  width: 12px; height: 15px;
+  background: #fff7be;
+  clip-path: polygon(50% 0,58% 40%,100% 50%,58% 57%,50% 100%,42% 57%,0 50%,42% 40%);
+  pointer-events: none;
+}
+.spin-header h2::before { left: -9px; bottom: 5px; }
+.spin-header h2::after { right: -9px; top: 3px; width: 8px; }
+.spin-header p {
+  display: inline-block; margin: 8px 0 20px; padding: 4px 14px;
+  font: 600 13px/1.4 var(--cc-font-body,sans-serif); color: #edf4e7;
+  background: #17251ee6; border: 1px solid #afb69d50; border-radius: 100px;
+}
+.spin-header strong { color: var(--spin-gold); }
+.spin-wheel { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 6px 9px #0009); }
+.spin-wheel text { font-family: var(--cc-font-display,sans-serif); font-weight: 800; text-anchor: middle; }
+.spin-result { display: block; min-height: 28px; margin: 8px 0 4px; font-size: 16px; line-height: 1.4; color: var(--spin-gold); }
+.spin-start {
+  position: relative; width: 70%; min-height: 56px; border-radius: 100px;
+  border: 1.5px solid #b2ffb4; color: #072916;
+  font: 800 24px/1 var(--cc-font-display,sans-serif);
+  background: linear-gradient(#bcffbb 0%,#74ff95 24%,var(--spin-green) 78%,#00c36a 100%);
+  box-shadow: inset 0 2px 1px #e5ffd2,inset 0 -4px 0 #008f4c,0 3px 0 #146638,0 0 20px #49ff8766;
+  cursor: pointer;
+}
+.spin-start::before { content: ''; position: absolute; top: 4px; left: 12%; right: 12%; height: 2px; border-radius: 100%; background: #efffd2bb; }
+.spin-start::after { right: 8%; top: -6px; }
+.spin-start:active:not(:disabled) { transform: translateY(2px); }
+.spin-start:disabled { cursor: default; filter: saturate(.52); }
+.spin-close {
+  width: 44px; height: 44px; margin-top: 24px; border-radius: 50%;
+  border: 1px solid #b5c6b252; background: #16241cbb; color: #e0e9db;
+  cursor: pointer; font: 300 24px/1 sans-serif;
+}
+.lucky-spin button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+@media (max-height: 640px) {
+  .spin-header p { margin-bottom: 8px; }
+  .spin-close { margin-top: 12px; }
+}

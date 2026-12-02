@@ -1,0 +1,93 @@
+.cc-phone.is-earning { background: #10231a }
+.earn-page {
+  --leaf: #55ee94;
+  --butter: #ffdc84;
+  --rim: linear-gradient(110deg,#78e7a2,#557965 48%,#eac166);
+  --panel: linear-gradient(125deg,#223a2e,#14251d 58%,#282b1a);
+  --radius: 13px;
+  position: relative; min-height: 0; flex: 1; display: flex; flex-direction: column; padding-top: 46px;
+  color: #f4f7ed; font: 500 14px/1.35 var(--cc-font-body,sans-serif);
+  background: radial-gradient(ellipse at 82% 25%,#27412a66,transparent 48%),linear-gradient(160deg,#13291f,#0a150f 50%,#090e0c);
+  font-variant-numeric: tabular-nums;
+}
+.earn-scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #47624e transparent; padding: 8px 15px 48px }
+.earn-page h2,.earn-page h3,.earn-page p,.earn-page ol { margin: 0 }
+.earn-page h2,.earn-heading span { margin: 13px 0 6px; font: 800 17px/1.25 var(--cc-font-display,sans-serif); letter-spacing: -.025em }
+.earn-page h3 { font: 760 15px/1.23 var(--cc-font-display,sans-serif) }
+.earn-week,.earn-feature,.earn-mile { border-radius: var(--radius); border: 1px solid transparent; background: var(--panel) padding-box,var(--rim) border-box; box-shadow: inset 0 1px 2px #fff2,0 3px 12px #0004 }
+.earn-wallet { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid #74927c77; border-radius: 16px; background: linear-gradient(125deg,#364b3e,#1a2922 62%,#193629); box-shadow: inset 0 1px #ffffff21,0 4px 12px #0004 }
+.earn-wallet img { width: 37px; height: auto }
+.earn-wallet strong,.earn-wallet small { display: block }
+.earn-wallet strong { color: var(--leaf); font: 850 24px/1.05 var(--cc-font-display,sans-serif); letter-spacing: -.03em }
+.earn-wallet small,.earn-invite small { color: var(--butter); font-weight: 750; font-size: 12px }
+.earn-cta,.earn-ghost { min-height: 29px; padding: 4px 12px; border-radius: 24px; font: 800 12px/1.2 var(--cc-font-display,sans-serif); letter-spacing: .025em }
+.earn-cta { background: linear-gradient(#a2ffbc,#55ec91 44%,#23bd70); color: #072c18; border: 1px solid #a9ffd1; box-shadow: inset 0 1px 2px #fffa,0 2px #126139,0 0 10px #27dd724a }
+.earn-wallet button { position: relative; overflow: hidden; margin-left: auto; min-height: 36px; padding-inline: 18px; font-size: 14px }
+.earn-ghost { color: #88f1a9; border: 1px solid #57966a; background: #12231a }
+.earn-page button:active:enabled { transform: translateY(1px) }
+.earn-page button:disabled { opacity: .65; cursor: default }
+.earn-page .earn-reset { text-align: center; padding-top: 5px; color: #b8c6bb; font-size: 11px }
+.earn-week { padding: 4px; list-style: none; display: grid; grid-template-columns: repeat(6,minmax(0,1fr)) minmax(0,1.24fr); gap: 3px }
+.earn-week li { min-height: 70px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 5px 0; border-radius: 6px; border: 1px solid #90aa8e42; background: linear-gradient(140deg,#38473a,#202b24); font-size: 10px }
+.earn-week small { font-size: 10px; color: #e1e7df }
+.earn-week b { color: var(--butter); font-size: 10px }
+.earn-week li:first-child b { color: #d2ecda; font-weight: 500 }
+.earn-week li:last-child { background: linear-gradient(135deg,#4f431d,#243121); border-color: #f7d275; box-shadow: 0 0 6px #fac25150 }
+.earn-week img { width: 23px; max-width: 75%; height: auto }
+.earn-week li:last-child img { width: 34px }
+.earn-tick { color: #63ff9b; font-size: 26px; font-weight: 850; line-height: 1; text-shadow: 0 0 8px #00ff8780 }
+.earn-features,.earn-heading { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+.earn-features > section { display: flex; flex-direction: column; min-width: 0 }
+.earn-features .earn-feature { flex: 1 }
+@supports (grid-template-rows: subgrid) {
+  .earn-features > section { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0 }
+}
+.earn-features section:first-child h2,.earn-heading span { color: var(--butter) }
+.earn-feature { isolation: isolate; position: relative; overflow: hidden; min-height: 114px; padding: 9px; display: flex; align-items: flex-start; flex-direction: column; gap: 4px }
+.earn-feature small { font-size: 11px; font-weight: 750 }
+.earn-spins small { border: 1px solid #c7c19088; border-radius: 8px; padding: 1px 6px; background: #14261d }
+.earn-feature button { margin-top: auto }
+.earn-spins { background: radial-gradient(ellipse at 75% 72%,#467c41,transparent 65%),linear-gradient(120deg,#244d35,#193423) padding-box,var(--rim) border-box }
+.earn-feature > img,.earn-wheel { position: absolute; z-index: -1; pointer-events: none; right: -3px; bottom: 2px; width: 54%; height: auto; filter: drop-shadow(0 3px 4px #0007) }
+.earn-feature > img { width: 58%; right: 1px; bottom: 9px }
+.earn-spins .earn-wheel { width: min(66%, calc(100% - 54px)); max-height: calc(100% - 12px); right: 0; bottom: 2px }
+.earn-invite {
+  gap: 2px;
+  background: linear-gradient(115deg,#18382a,#263320 48%,#453716) padding-box,var(--rim) border-box;
+  box-shadow: inset 0 0 9px #e9cf7524,0 0 9px #48d7842b;
+}
+.earn-invite .invite-kicker { color: var(--butter); font-size: clamp(9px,2.55vw,11px); letter-spacing: .035em; line-height: 1.25 }
+.invite-kicker span { color: #ffe576; font-size: 1.25em }
+.invite-offer { position: relative; isolation: isolate; flex: 1; width: 100%; padding-block: 1px 4px }
+.invite-art { position: absolute; z-index: -1; right: -5px; bottom: 0; width: 47%; height: auto; mask-image: linear-gradient(90deg,transparent,#000 11%,#000 95%,transparent) }
+.invite-offer strong { display: block; color: #ffdc86; font: 800 15px/1.3 var(--cc-font-display,sans-serif) }
+.invite-offer p { position: relative; max-width: 58%; color: #e1e2cf; font-size: 10px; line-height: 1.25 }
+.earn-invite .invite-action { display: flex; justify-content: center; align-items: center; gap: 3px; width: 100%; min-height: 28px; padding: 4px; font-size: clamp(10px,2.85vw,12px); line-height: 1.15 }
+.invite-action svg { width: 14px; height: 14px; flex: none }
+.earn-mile { display: flex; align-items: center; gap: 9px; padding: 9px 10px }
+.earn-mile + .earn-mile,.earn-daily + .earn-daily { margin-top: 6px }
+.earn-mile-info { min-width: 0; flex: 1 }
+.earn-mile-info > div:first-child { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 1px 4px }
+.earn-mile-info h3 { font-size: 14px }
+.earn-mile-info span { color: #c5d1c8; font-size: 11px }
+.earn-mile-info b { color: var(--butter) }
+.earn-mile button { min-width: 68px; padding-inline: 8px }
+.earn-track { position: relative; margin: 11px 0 4px; height: 9px; border-radius: 12px; background: #0d150f; border: 1px solid #8f925988 }
+.earn-track i { display: block; width: var(--progress,20%); height: 100%; border-radius: inherit; background: linear-gradient(90deg,#37c778,#86ffc0); box-shadow: 0 0 6px #39f78088 }
+.earn-track strong { position: absolute; left: 0; top: 50%; transform: translateY(-50%); padding: 0 4px; border-radius: 5px; background: #78f4a7; color: #0e2e1c; font-size: 9px }
+.earn-track img { position: absolute; top: 50%; width: 13px; height: auto; transform: translate(-50%,-50%) }
+.earn-track img:nth-last-child(3) { left: 36% }
+.earn-track img:nth-last-child(2) { left: 66% }
+.earn-track img:last-child { left: 98% }
+.earn-daily { display: flex; align-items: center; gap: 6px; padding: 5px 8px; min-height: 38px; border: 1px solid #53654f; border-radius: 10px; background: linear-gradient(105deg,#213027,#16221c); font-size: 13px }
+.earn-daily svg { width: 19px; height: 19px; fill: none; stroke: #c6d9cc; stroke-width: 1.6 }
+.earn-daily b { margin-left: auto; color: var(--butter); display: flex; align-items: center; gap: 2px; font-size: 11px }
+.earn-daily img { width: 14px; height: auto }
+.earn-page #earnFeedback { text-align: center; color: #d1e7d5; font-size: 12px; margin-top: 8px }
+#earnShareDialog { width: min(300px,85vw); margin: auto; padding: 20px; border: 1px solid #759d79; border-radius: 16px; background: #172820; color: #f2f7eb }
+#earnShareDialog::backdrop { background: #030905b0 }
+#earnShareDialog h2 { margin: 0 0 12px }
+#earnShareText { background: #0e1c15; color: #eef6ed; border: 1px solid #465e4e; padding: 8px; width: 100%; resize: none; border-radius: 8px; font: inherit }
+#earnShareDialog form { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px }
+.is-earning .cc-tab-ganhar[aria-current="page"]::after { content: ''; width: 24px; height: 3px; position: absolute; bottom: 0; border-radius: 5px; background: #ffdc7a; box-shadow: 0 0 7px #ffca4280 }
+@media (max-width: 350px) { .earn-scroll { padding-inline: 9px } .earn-features { gap: 6px } .earn-mile-info h3 { font-size: 13px } }

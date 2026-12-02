@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "CineCoin Prototype v2 — Início",
+  "entry": "index.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-12-01T07:30:25.076Z",
+  "updatedAt": "2026-12-01T07:30:25.077Z"
+}

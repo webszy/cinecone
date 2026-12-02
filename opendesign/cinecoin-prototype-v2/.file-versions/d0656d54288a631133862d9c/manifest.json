@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "fileName": "prototype_v2/index.html",
+  "currentVersionId": "69e73721-b5f3-4f81-99bc-071b7d3b864d",
+  "entries": [
+    {
+      "id": "69e73721-b5f3-4f81-99bc-071b7d3b864d",
+      "fileName": "prototype_v2/index.html",
+      "version": 1,
+      "label": "Version 1",
+      "createdAt": 1796110070275,
+      "source": "manual",
+      "prompt": null,
+      "size": 29398,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0001-69e73721-b5f3-4f81-99bc-071b7d3b864d.html",
+      "contentDigest": "f0f348812838a5fb1b5c898ae3559e03b2a8f6d14b25b06190d2c1648a65d57a",
+      "promptSource": "manual"
+    }
+  ]
+}

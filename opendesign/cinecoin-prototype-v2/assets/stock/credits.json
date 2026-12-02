@@ -1,0 +1,56 @@
+{
+  "drama-heiress": {
+    "file": "assets/stock/drama-heiress.jpg",
+    "pexelsId": "20413840",
+    "alt": "Woman in black evening dress and gloves dark moody portrait",
+    "sourceUrl": "https://www.pexels.com/photo/woman-in-black-evening-dress-and-gloves-20413840/",
+    "license": "Pexels License",
+    "w": 800,
+    "h": 1067
+  },
+  "drama-betrayal": {
+    "file": "assets/stock/drama-betrayal.jpg",
+    "pexelsId": "8962453",
+    "alt": "Woman holding an umbrella at night under neon city lights",
+    "sourceUrl": "https://www.pexels.com/photo/a-woman-holding-an-umbrella-at-night-8962453/",
+    "license": "Pexels License",
+    "w": 800,
+    "h": 1198
+  },
+  "drama-ceo": {
+    "file": "assets/stock/drama-ceo.jpg",
+    "pexelsId": "13455086",
+    "alt": "Man in a black suit in city evening portrait",
+    "sourceUrl": "https://www.pexels.com/photo/a-man-in-a-black-suit-13455086/",
+    "license": "Pexels License",
+    "w": 800,
+    "h": 1067
+  },
+  "drama-revenge": {
+    "file": "assets/stock/drama-revenge.jpg",
+    "pexelsId": "18455246",
+    "alt": "Woman walking on a rainy night street under neon city lights",
+    "sourceUrl": "https://www.pexels.com/photo/woman-with-umbrella-walking-on-a-night-street-under-rain-18455246/",
+    "license": "Pexels License",
+    "w": 800,
+    "h": 1422
+  },
+  "drama-love": {
+    "file": "assets/stock/drama-love.jpg",
+    "pexelsId": "17688005",
+    "alt": "Romantic couple embracing at night under moody lighting",
+    "sourceUrl": "https://www.pexels.com/photo/red-light-over-hugging-couple-at-night-17688005/",
+    "license": "Pexels License",
+    "w": 800,
+    "h": 1067
+  },
+  "drama-secret": {
+    "file": "assets/stock/drama-secret.jpg",
+    "pexelsId": "34921744",
+    "alt": "Moody portrait of woman posing in black attire with dramatic lighting",
+    "sourceUrl": "https://www.pexels.com/photo/moody-portrait-of-woman-posing-in-black-dress-34921744/",
+    "license": "Pexels License",
+    "w": 800,
+    "h": 1200
+  }
+}

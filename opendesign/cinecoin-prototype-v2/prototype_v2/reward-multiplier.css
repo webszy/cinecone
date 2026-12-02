@@ -1,0 +1,96 @@
+.multiplier {
+  --reward-green: #00ff87;
+  --reward-gold: #ffd76c;
+  --reward-ink: #072a17;
+  color: #fff9e8;
+  background: rgb(2 8 5 / 70%);
+  font-family: var(--cc-font-display, sans-serif);
+  text-align: center;
+}
+.multiplier-wrap {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: min(88%, 306px);
+  padding-top: 111px;
+}
+.multiplier-card {
+  position: relative;
+  width: 100%;
+  border: 2.5px solid transparent;
+  border-radius: 23px;
+  background: linear-gradient(145deg, rgb(30 43 32 / 96%), rgb(12 24 19 / 98%)) padding-box,
+              linear-gradient(115deg, #ffd700, #f4cc65 27%, #00ff87 90%) border-box;
+  box-shadow: inset 0 0 0 3px rgb(0 0 0 / 35%), 0 0 14px #53cd6d38;
+}
+.multiplier-offer {
+  display: grid;
+  justify-items: center;
+  padding: 93px 16px 10px;
+}
+.multiplier-crown {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -60%);
+  width: 88%;
+  pointer-events: none;
+  isolation: isolate;
+}
+.multiplier-crown::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -25% -12% 8%;
+  background: repeating-conic-gradient(from -9deg at 50% 75%, transparent 0deg 9deg, #ffcf613d 12deg, transparent 17deg),
+              radial-gradient(ellipse at 50% 71%,#ffe694b0, #ffbd354d 39%,transparent 68%);
+  mask-image: radial-gradient(ellipse, black 22%, transparent 71%);
+}
+.multiplier-crown img { display: block; width: 100%; height: auto; filter: drop-shadow(0 3px 5px #24180180); }
+.multiplier-base { display: flex; align-items: center; justify-content: center; gap: 9px; }
+.multiplier-base img { display: block; width: 54px; height: auto; }
+.multiplier-base strong {
+  color: #ffedaf; font-weight: 800; font-size: 46px; line-height: 1.12;
+  letter-spacing: -.045em; text-shadow: 0 2px 1px #885911, 0 0 12px #ffc64d69;
+}
+.multiplier-offer p { color: #f4f7f1; font: 500 16px/1.26 var(--cc-font-body,sans-serif); margin: 16px 0 27px; }
+.multiplier-boost {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  position: relative; width: 92%; min-height: 62px;
+  border: 2px solid #ffe598; border-radius: 999px;
+  color: var(--reward-ink); background: linear-gradient(#c9ffc5, #83ff9d 18%, #45f887 58%, #00cd71);
+  box-shadow: inset 0 2px 1px #eaffdb, inset 0 -5px 0 #0b9c50, 0 2px 1px #ba851c, 0 0 15px #ffc34272;
+  font: 800 clamp(17px, 4vw, 22px)/1.1 var(--cc-font-display,sans-serif); cursor: pointer;
+}
+.multiplier-boost::before {
+  content: ''; position: absolute; top: 6px; left: 12%; width: 55%; height: 3px;
+  border-radius: 100%; background: linear-gradient(90deg,#fffde8, transparent);
+}
+.multiplier-boost::after {
+  content: '✦'; position: absolute; right: 9%; bottom: 4px; font-size: 14px; color: #ffffc6;
+  text-shadow: -182px -33px 2px #fff8b5, 9px -32px 4px #ffe990;
+}
+.multiplier-play {
+  display: grid; place-items: center; width: 24px; height: 19px; border-radius: 5px;
+  background: #09341b; color: #9affa8; font: 12px/1 sans-serif;
+}
+.multiplier-tag {
+  position: absolute; right: -12px; top: -15px; transform: rotate(18deg);
+  border: 2px solid #fff1a6; border-radius: 7px; padding: 4px 7px;
+  color: #743400; background: linear-gradient(#fff29c,#ffd055 50%,#ff9b20);
+  box-shadow: 0 3px 0 #ab6812, 0 0 9px #ffd75c8c; font-size: 22px;
+}
+.multiplier-basic, .multiplier-close {
+  background: transparent; border: 0; cursor: pointer; min-height: 44px;
+}
+.multiplier-basic { margin-top: 7px; font: 500 14px var(--cc-font-body,sans-serif); text-decoration: underline; text-underline-offset: 3px; color: #bbc6bb; }
+.multiplier-close { margin-top: 8px; min-width: 44px; font: 300 26px/1 sans-serif; color: #bec8bf; }
+.multiplier button:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.multiplier-boost:active { transform: translateY(2px); }
+.multiplier-ad {
+  display: flex; flex-direction: column; justify-content: end; align-items: stretch; gap: 12px;
+  min-height: 285px; padding: 25px 16px; border-radius: 20px;
+  background: linear-gradient(transparent, #07150cef 83%), url('../assets/stock/drama-heiress.jpg') center 30% / cover;
+}
+.multiplier-count { font-size: 15px; }
+.multiplier-ad progress { width: 100%; height: 6px; accent-color: var(--reward-green); }

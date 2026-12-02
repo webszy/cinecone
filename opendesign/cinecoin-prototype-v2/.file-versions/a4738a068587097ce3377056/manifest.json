@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 2,
+  "fileName": "dramas.html",
+  "currentVersionId": "a118ca0e-867a-48aa-bec1-8e3be51305d5",
+  "entries": [
+    {
+      "id": "615dd96c-e1dc-4476-8259-a4a62d687fa3",
+      "fileName": "dramas.html",
+      "version": 1,
+      "label": "Version 1",
+      "createdAt": 1796191217591,
+      "source": "ai",
+      "prompt": "这个tabbar第二个页面Dramas，你按图片样式先实现样式，不管点击事件",
+      "size": 28768,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0001-615dd96c-e1dc-4476-8259-a4a62d687fa3.html",
+      "promptSource": "message",
+      "contentDigest": "2cb4a6e061a254166d47b56bf7df7d6e654971b4f69f296fbcae337f9b35d8b8"
+    },
+    {
+      "id": "ed0f2a5d-38f8-4a6a-a152-de75adf0c7e5",
+      "fileName": "dramas.html",
+      "version": 2,
+      "label": "Version 2",
+      "createdAt": 1796191328356,
+      "source": "ai",
+      "prompt": "这是tabbar第四个页面history，你先实现UI，先不管点击事件，界面文字翻译为英语",
+      "size": 28766,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0002-ed0f2a5d-38f8-4a6a-a152-de75adf0c7e5.html",
+      "promptSource": "message",
+      "contentDigest": "2e6fe66626e878bde422a4de76ae5c9d0eb601f578b1824823fa6c8d1c69ea84"
+    },
+    {
+      "id": "684ced2b-ec26-4043-b3ea-d68fc0dd3b6f",
+      "fileName": "dramas.html",
+      "version": 3,
+      "label": "Version 3",
+      "createdAt": 1796191439047,
+      "source": "ai",
+      "prompt": "Dramas页面里文字翻译为英语",
+      "size": 28758,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0003-684ced2b-ec26-4043-b3ea-d68fc0dd3b6f.html",
+      "promptSource": "message",
+      "contentDigest": "a534c83d7019ce2789c7475da638adc2cded817a28b9fe72e61f130789aa5606"
+    },
+    {
+      "id": "a118ca0e-867a-48aa-bec1-8e3be51305d5",
+      "fileName": "dramas.html",
+      "version": 4,
+      "label": "Version 4",
+      "createdAt": 1796191553112,
+      "source": "ai",
+      "prompt": "这是tabbar最后一个，profile页面，你按图片样式先实现样式，不管点击事件，界面语言翻译为英语",
+      "size": 28756,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0004-a118ca0e-867a-48aa-bec1-8e3be51305d5.html",
+      "contentDigest": "0a07f78937dbeec65dadffe5851d4bedab72ea6c3a0986da16d1ea19ecd45af7",
+      "promptSource": "message"
+    }
+  ]
+}

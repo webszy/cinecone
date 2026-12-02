@@ -9,6 +9,8 @@
 - **UI示意图** 展示应用界面与交互示例（`public/prototype_v2/`）。
 - **API Documentation**：由 [Scalar](https://github.com/scalar/scalar) 渲染的 OpenAPI 3.1 文档，包含参数、响应、认证、错误码，以及 Scalar 自带的请求调试。
 
+接手 UI 示意图的设计工作，可使用 [OpenDesign Cloud 项目备份与恢复说明](./opendesign/README.md)。
+
 首页卡片依次为产品需求、产品原型、UI示意图和接口文档。
 
 页面使用相对链接。同一套文件可以放在 GitHub 项目站点（`https://<user>.github.io/<repo>/`）或自定义域名的根路径下。

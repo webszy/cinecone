@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "dramas.html",
+  "entry": "dramas.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-12-02T05:59:59.615Z",
+  "updatedAt": "2026-12-02T05:59:59.615Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}
