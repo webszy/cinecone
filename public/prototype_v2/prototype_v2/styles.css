@@ -346,29 +346,84 @@ button:focus-visible,
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
 }
-.cc-global-preview-card {
-  width: 100%;
-  max-width: 345px;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 10px;
-  padding: 12px;
-  border-radius: 16px;
-  background: #1a2321f5;
-  color: #fff;
-  box-shadow: 0 4px 20px #0006;
-  font-size: 14px;
-}
 .cc-global-preview p { margin: 4px 0 0; }
 .cc-global-preview button { align-self: start; width: 32px; height: 32px; font-size: 20px; }
-.cc-global-preview[data-kind="widget"] .cc-global-preview-card {
-  max-width: 180px;
-  grid-template-columns: 1fr auto;
-  background: linear-gradient(135deg, #204934, #10241c);
+.cc-global-preview[data-kind="widget"],
+.cc-global-preview[data-kind="notification"] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
-.cc-global-preview[data-kind="widget"] .cc-global-preview-card > div { grid-column: 1 / -1; grid-row: 2; }
-.cc-global-preview[data-kind="widget"] p { color: #ffe197; font-size: 20px; font-weight: 700; }
+.cc-notices {
+  width: min(100%, 370px);
+  flex: none;
+  margin-block: auto;
+  display: grid;
+  gap: 12px;
+  --notice-green: #00ff87;
+  --notice-gold: #ffd566;
+}
+.cc-notice {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--notice-edge, #567166);
+  border-radius: 16px;
+  background: linear-gradient(125deg, #192822f5, #101c19f7);
+  color: #fafcf9;
+  padding: 12px;
+}
+.cc-notice--cash {
+  --notice-edge: #32d887;
+  box-shadow: inset 0 0 12px #00ff871b, 0 0 12px #00ff8733;
+}
+.cc-notice--drama {
+  --notice-edge: #8e7a46;
+  background: linear-gradient(120deg,#29291ef7,#211f16f7);
+}
+.cc-notice--drama::after {
+  content: "HOT"; position: absolute; top: 9px; right: -20px;
+  width: 75px; text-align: center; transform: rotate(45deg);
+  font-size: 10px; font-weight: 800; color: #ffec97;
+  background: linear-gradient(#b84634,#82271f); border-block: 1px solid #dcac54;
+}
+.cc-notice--pix { --notice-edge: #48776a; }
+.cc-notice header {
+  display: flex; align-items: center; gap: 6px; margin-bottom: 8px;
+  color: #b8c6c1; font-size: 11px; line-height: 16px;
+}
+.cc-notice header::before { content: ""; width: 16px; height: 16px; flex: none; }
+.cc-notice-main {
+  display: grid; grid-template-columns: clamp(44px, 16vw, 67px) minmax(0,1fr) auto;
+  align-items: center; gap: 8px;
+}
+.cc-notice-main > img { display: block; width: 100%; height: auto; }
+.cc-notice:not(.cc-notice--drama) .cc-notice-main > img {
+  mask-image: radial-gradient(ellipse, black 58%, transparent 78%);
+}
+.cc-notice--drama img { border-radius: 6px; }
+.cc-notice h3 { margin: 0; font-size: 17px; line-height: 1.15; letter-spacing: -.02em; }
+.cc-notice p { color: #c8d1cb; font-size: 13px; line-height: 1.28; }
+.cc-notice em { color: var(--notice-gold); font-style: normal; }
+.cc-notice progress {
+  appearance: none; display: block; width: 100%; height: 5px; margin: 7px 0 5px;
+  border: 0; border-radius: 4px; overflow: hidden; background: #294539; accent-color: var(--notice-green);
+}
+.cc-notice progress::-webkit-progress-bar { background: #294539; }
+.cc-notice progress::-webkit-progress-value { background: var(--notice-green); border-radius: 4px; }
+.cc-notice progress::-moz-progress-bar { background: var(--notice-green); }
+.cc-global-preview .cc-notice button {
+  align-self: center; width: auto; min-width: 56px; height: 44px; padding: 0 7px;
+  position: relative; isolation: isolate; font: 800 13px/1 var(--cc-font-sans,sans-serif); color: #071b10;
+}
+.cc-notice button::before {
+  content: ""; position: absolute; z-index: -1; inset: 6px 0; border-radius: 24px;
+  background: var(--notice-cta,var(--notice-green)); box-shadow: 0 0 10px color-mix(in srgb,var(--notice-cta,var(--notice-green)) 42%,transparent);
+}
+.cc-notice--drama { --notice-cta: #ffd047; }
+.cc-notices > .cc-notices-close { justify-self: center; border-radius: 50%; color: #fff; background: #1b2925; }
 
 .cc-console {
   position: relative;

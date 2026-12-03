@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "fileName": "index.html",
-  "currentVersionId": "339de5c1-5a3b-48e8-9a1b-2878ccac9ba6",
+  "currentVersionId": "4ed57d5a-b161-439c-8572-f5f7e84d26a5",
   "entries": [
     {
       "id": "8744b5e1-9af2-48cd-b897-fa3322a2c7c8",
@@ -1125,7 +1125,82 @@
       "mime": "text/html; charset=utf-8",
       "kind": "html",
       "contentPath": "0075-339de5c1-5a3b-48e8-9a1b-2878ccac9ba6.html",
-      "contentDigest": "f48a54aaed5dbc390d8891c45d512967d5eeb1efd74a21e2593db90992c3a0b4",
+      "promptSource": "message",
+      "contentDigest": "f48a54aaed5dbc390d8891c45d512967d5eeb1efd74a21e2593db90992c3a0b4"
+    },
+    {
+      "id": "e048a0c6-249d-4e25-8ffc-aef089ad230b",
+      "fileName": "index.html",
+      "version": 76,
+      "label": "Version 76",
+      "createdAt": 1796285879823,
+      "source": "ai",
+      "prompt": "参考图片和提示词，把这个几个同一种样式还原到点击显示通知按钮之后，里面logo先留空，我一会给你。A vertical mobile UI design kit showcasing 4 distinct, high-converting, eye-catching custom Android push notification cards stacked vertically with clean spacing. Pure UI components isolated on a sleek dark blurred background, frontal view, no device frame, no perspective distortion.\n\nTheme & Colors: Deep charcoal and dark green-black glassmorphism cards (#121A16 translucent surface) with glowing neon-green (#00FF87) and metallic gold (#FFD700) accents, volumetric 3D icons, and crisp English typography. Each card has a tiny top-left app header: green play-button logo icon + \"DRAMAPLAY\" + muted timestamp.\n\n4 Notification Card Designs (from top to bottom):\n\nCard 1: Cash Reward Urgency (Highest CTR)\n\nContainer: Dark glassmorphism rounded card with a prominent glowing neon-green (#00FF87) outer border and subtle green inner aura.\n\nLeft: Glossy 3D stack of green banknotes wrapped in a gold band with gleaming 3D gold \"R$\" coins.\n\nCenter: Bold gold-and-white title \"💰 R$ 5.00 Ready to Claim!\" and light gray subtitle \"Your drama bonus expires in 15 mins!\".\n\nRight: Glowing neon-green pill CTA button with dark bold text \"CLAIM\".\n\nCard 2: Hot Drama Update + Earn (Rich Media)\n\nContainer: Dark translucent card with a subtle metallic gold border and a diagonal red-and-gold corner ribbon in the top-right reading \"HOT\".\n\nLeft: Rounded vertical romantic short-drama poster thumbnail featuring a dramatic couple with a small white play icon centered on top.\n\nCenter: Bold white title \"🎬 Ep. 12 Released! Watch & Earn\" and subtitle \"Watch 3 mins to unlock +1,000 Coins\" (with \"+1,000 Coins\" in bright gold).\n\nRight: Bright metallic gold pill CTA button with dark bold text \"WATCH\".\n\nCard 3: Daily Check-in Streak (Retention)\n\nContainer: Sleek dark glassmorphism rounded card with a thin subtle light-gray/green border.\n\nLeft: Glossy 3D golden gift box surrounded by tiny gold coins and sparkles.\n\nCenter: Bold white title \"🔥 Don't Break Your Streak!\", a sleek horizontal glowing neon-green progress bar (~85% filled) directly underneath, and small text below the bar: \"Day 6/7 • +5,000 Coins tomorrow\" (with \"+5,000 Coins\" in gold).\n\nRight: Glowing neon-green pill CTA button with dark bold text \"OPEN\".\n\nCard 4: Pix Queue Speed-Up (Withdrawal Recall)\n\nContainer: Sleek dark glassmorphism rounded card with a subtle teal-and-green border.\n\nLeft: Glowing 3D teal diamond-shaped Pix-style icon paired with a bright golden lightning bolt (⚡).\n\nCenter: Bold white title \"⚡ Queue Updated: #1,280 → #1,120\" and subtitle \"Tap to skip 50 more spots & get paid faster!\".\n\nRight: Glowing neon-green pill CTA button with dark bold text \"BOOST\".\n\nArt Style: High-conversion mobile app notification UI, crisp readability at small sizes, glossy 3D game-style icons, balanced horizontal alignment, clean fintech-meets-entertainment aesthetic. English text.",
+      "size": 102860,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0076-e048a0c6-249d-4e25-8ffc-aef089ad230b.html",
+      "promptSource": "message",
+      "contentDigest": "70738a14674434efa87cf3a11135d5f6c5c1a054b98f8f6b900154b116586535"
+    },
+    {
+      "id": "e2b69a74-a6d8-43cf-9ad1-4011d3eb774c",
+      "fileName": "index.html",
+      "version": 77,
+      "label": "Version 77",
+      "createdAt": 1796285995639,
+      "source": "ai",
+      "prompt": "现在进入earn页面，daily check-in区域，把那个黄色半透颜色放到day3，然后给day2一个偏红色的背景半透颜色，然后我想表示补签的含义",
+      "size": 102954,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0077-e2b69a74-a6d8-43cf-9ad1-4011d3eb774c.html",
+      "promptSource": "message",
+      "contentDigest": "73abb758922ceff2a49054374abd590398a3b48ffe4849eb70426d41b0464438"
+    },
+    {
+      "id": "44d547cf-f8d6-47fe-9b9c-cde2f59a493c",
+      "fileName": "index.html",
+      "version": 78,
+      "label": "Version 78",
+      "createdAt": 1796286355614,
+      "source": "ai",
+      "prompt": "把标注中的第七天图标换成这个，去掉底下+5000，只显示这个icon",
+      "size": 102957,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0078-44d547cf-f8d6-47fe-9b9c-cde2f59a493c.html",
+      "promptSource": "message",
+      "contentDigest": "180f19125f9b76c31d576720d02fd36979e859dc2e589ae13e51f22eb6e06894"
+    },
+    {
+      "id": "84f529aa-b3c3-48de-89b2-895150805815",
+      "fileName": "index.html",
+      "version": 79,
+      "label": "Version 79",
+      "createdAt": 1796286721321,
+      "source": "ai",
+      "prompt": "根据截图和提示词，在显示小组件那个按钮之后生成这个页面，A visual UI showcase displaying three highly visual, custom mobile Home Screen Widgets for the \"DRAMAPLAY\" cash-earning short-drama app, stacked vertically with clear spacing. Pure UI components isolated on a sleek dark blurred home screen background with faint mobile app icon silhouettes, frontal view, no device frame, no perspective distortion.\n\nTheme & Colors: Deep charcoal and dark green-black glassmorphism containers with glowing neon-green (#00FF87) and metallic gold (#FFD700) accents, rich 3D graphics, and iOS/Android rounded widget corners. Each widget features the green-and-gold \"DRAMAPLAY\" logo branding.\n\n3 Widget Designs (from top to bottom):\n\nWidget 1: \"Hot Drama\" Media Widget (Medium 2x2)\n\nVisual Specs: Horizontal rectangular 2x2 medium widget with a glowing neon-green and gold edge gradient.\n\nLeft: Vertical cinematic cover art of a dramatic romance short-drama with a couple, overlaid with a semi-translucent 3D Play icon. Features a small red and gold \"HOT\" badge and \"DRAMAPLAY\" branding in the top-left corner.\n\nRight: Bold gold-and-white stacked text \"🎬 Ep. 12 • Watch & Earn\" with smaller text \"Gain +1,500 Coins\" and a tiny horizontal progress bar showing active watch progress.\n\nBottom Right: A wide, chunky, 3D neon-green pill button \"▶ WATCH\" to drive deep-linking.\n\nDimension label: Soft gray/gold text below: \"Medium (2x2) • Hot Drama\"\n\nWidget 2: \"Cash Wallet & Daily Progress\" Widget (Medium 2x2)\n\nVisual Specs: Horizontal rectangular 2x2 medium widget, dark glassmorphism card with a glowing gold/green border.\n\nLeft: Huge, volumetric 3D stack of green banknotes and cascading R$ coins. On top, bold metallic gold balance \"💰 R$ 14.50\" and gold \"+42,000 Coins\" below.\n\nRight (Nested Card): A card labeled \"Split Daily-streak\" showing \"Day 5\" checked with a neon-green checkmark (+500 coins) next to a locked Day 6/7 golden bonus \"⚡ BOOST\" with a 3D gold gift box and \"Tomorrow: +5,000\" callout.\n\nBottom Right: Highly interactive glowing neon-green button reading \"or CLAIM NOW\".\n\nDimension label: Soft gray/gold text below: \"Medium (2x2) • Cash Wallet & Check-in\"\n\nWidget 3: \"Fast Reward\" Feature Small Widget (Small 1x1)\n\nVisual Specs: Standard square 1x1 small widget with a glowing golden-yellow border and ambient sparks.\n\nVisual Centerpiece: Giant, glossy 3D golden gift box and tumbling R$ coins in the center, bursting with golden particle sparkles.\n\nTop-left: Tiny green \"DRAMAPLAY\" branding play-icon.\n\nLower half: Big glowing gold text \"⚡ R$ 10.00\", tight subtitle \"Task Ready!\" in white, and a tiny high-contrast gold/black button \"CLAIM\" resting at the bottom center.\n\nDimension label: Soft gray/gold text below: \"Small (1x1) • Quick Reward\"\n\nArt Style: Rich volumetric 3D rendering of currency and media, glossy UI components, glow effects, vibrant neon-green and metallic gold contrast, iOS-style widget boundaries, highly readable micro-typography, with dimension labeling. All text in English.",
+      "size": 105891,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0079-84f529aa-b3c3-48de-89b2-895150805815.html",
+      "promptSource": "message",
+      "contentDigest": "b6aed2350b278e471fe2d5c0d48e0a4762899e7eb880783eeecbcbd17fe3a620"
+    },
+    {
+      "id": "4ed57d5a-b161-439c-8572-f5f7e84d26a5",
+      "fileName": "index.html",
+      "version": 80,
+      "label": "Version 80",
+      "createdAt": 1796286925025,
+      "source": "ai",
+      "prompt": "这里要加上Day 7",
+      "size": 105897,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0080-4ed57d5a-b161-439c-8572-f5f7e84d26a5.html",
+      "contentDigest": "ecd065cebd13455d88b5cd8faebe2568ec75f621ece165b359c4d1880284b3e0",
       "promptSource": "message"
     }
   ]

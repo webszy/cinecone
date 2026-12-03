@@ -18,6 +18,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./prototype_v2/styles.css?v=10" />
+    <link rel="stylesheet" href="./prototype_v2/widget-preview.css" />
     <link rel="stylesheet" href="./prototype_v2/reward-multiplier.css" />
     <link rel="stylesheet" href="./prototype_v2/welcome-v2.css" />
     <link rel="stylesheet" href="./prototype_v2/lucky-spin.css" />
@@ -680,12 +681,12 @@
                   <li><button id="earnCheckIn" type="button" aria-label="Preview Day 1 claimed reward" aria-haspopup="dialog" aria-controls="checkInReward" aria-expanded="false">
                     <small>Day 1</small><span class="earn-tick" aria-hidden="true">✓</span><b>Claimed</b>
                   </button></li>
-                  <li><small>Day 2</small><img src="./assets/multiplier-coin.png" alt=""><b>+100</b></li>
-                  <li><small>Day 3</small><img src="./assets/multiplier-coin.png" alt=""><b>+200</b></li>
+                  <li class="earn-day-missed"><small>Day 2</small><strong>Catch up</strong><b><img src="./assets/multiplier-coin.png" alt="">+100</b></li>
+                  <li class="earn-day-current" aria-current="date"><small>Day 3</small><img src="./assets/multiplier-coin.png" alt=""><b>+200</b></li>
                   <li><small>Day 4</small><img src="./assets/multiplier-coin.png" alt=""><b>+300</b></li>
                   <li><small>Day 5</small><img src="./assets/multiplier-coin.png" alt=""><b>+400</b></li>
                   <li><small>Day 6</small><img src="./assets/multiplier-coin.png" alt=""><b>+500</b></li>
-                  <li><small>Day 7</small><img src="./assets/withdraw-10.png" alt=""><b>+5,000</b></li>
+                  <li><small>Day 7</small><img src="./assets/checkin-day7-gift.webp" alt="Golden gift box"></li>
                 </ol>
               </section>
               <div class="earn-features">
@@ -968,14 +969,91 @@
           </dialog>
 
           <!-- Home Indicator Bar -->
-          <section class="cc-global-preview" id="globalPreview" role="dialog" aria-labelledby="globalPreviewTitle" aria-describedby="globalPreviewText" hidden>
-            <div class="cc-global-preview-card">
-              <img src="./assets/earn%20v2.svg" width="32" height="32" alt="">
-              <div>
-                <strong id="globalPreviewTitle"></strong>
-                <p id="globalPreviewText"></p>
-              </div>
-              <button type="button" aria-label="Dismiss preview">×</button>
+          <section class="cc-global-preview" id="globalPreview" role="dialog" aria-label="DRAMAPLAY previews" hidden>
+            <div class="cc-widgets" lang="en" hidden>
+              <figure>
+                <article class="cc-widget" aria-label="Hot Drama">
+                  <div class="cc-widget-brand">DRAMAPLAY <b class="hot">HOT</b></div>
+                  <div class="cc-widget-drama-body">
+                    <img class="cc-widget-poster" src="./assets/notify-poster.webp" width="137" height="175" alt="Romantic short drama">
+                    <div>
+                      <h3>🎬 Ep. 12 • <strong>Watch &amp; Earn</strong></h3>
+                      <p class="widget-detail">Gain <b>+1,500 Coins</b></p>
+                      <progress class="cc-watch-progress" value="82" max="100" aria-label="Episode progress"></progress>
+                      <button type="button" data-widget-action="watch">▶ WATCH</button>
+                    </div>
+                  </div>
+                </article>
+                <figcaption>Medium (2x2) • Hot Drama</figcaption>
+              </figure>
+              <figure>
+                <article class="cc-widget" aria-label="Cash Wallet and Daily Progress">
+                  <div class="cc-widget-brand">DRAMAPLAY</div>
+                  <div class="cc-widget-wallet-body">
+                    <div class="cc-wallet-sample">
+                      <strong>💰 R$ 14.50</strong>
+                      <b>+42,000 Coins</b>
+                      <img src="./assets/widget-wallet.webp" width="232" height="183" alt="">
+                    </div>
+                    <div class="cc-streak">
+                      <b class="cc-streak-title">Split Daily-streak</b>
+                      <div class="cc-streak-days">
+                        <div><span>Day 5</span><strong aria-label="Checked in">✓</strong><b>+500 coins</b></div>
+                        <div><span>Day 6/7</span><img src="./assets/widget-locked-gift.webp" width="85" height="67" alt="Locked gift"><b>⚡ BOOST</b></div>
+                      </div>
+                      <p class="widget-detail">Tomorrow: <b>+5,000</b></p>
+                      <button type="button" data-widget-action="checkin">or CLAIM NOW</button>
+                    </div>
+                  </div>
+                </article>
+                <figcaption>Medium (2x2) • Cash Wallet &amp; Check-in</figcaption>
+              </figure>
+              <figure>
+                <article class="cc-widget cc-widget-small" aria-label="Quick Reward">
+                  <div class="cc-widget-brand">DRAMAPLAY</div>
+                  <img src="./assets/checkin-day7-gift.webp" width="176" height="118" alt="">
+                  <h3>⚡ R$ 10.00</h3>
+                  <p>Task Ready!</p>
+                  <button type="button" data-widget-action="reward">CLAIM</button>
+                </article>
+                <figcaption>Small (1x1) • Quick Reward</figcaption>
+              </figure>
+              <button type="button" class="cc-widgets-close" aria-label="Close widgets">×</button>
+            </div>
+            <div class="cc-notices" hidden>
+              <article class="cc-notice cc-notice--cash">
+                <header>DRAMAPLAY • Now</header>
+                <div class="cc-notice-main">
+                  <img src="./assets/notify-cash.webp" width="144" height="144" alt="">
+                  <div><h3>💰 <em>R$ 5.00</em> Ready to Claim!</h3><p>Your drama bonus expires in 15 mins!</p></div>
+                  <button type="button" data-notice="claim">CLAIM</button>
+                </div>
+              </article>
+              <article class="cc-notice cc-notice--drama">
+                <header>DRAMAPLAY • 5m ago</header>
+                <div class="cc-notice-main">
+                  <img src="./assets/notify-poster.webp" width="137" height="175" alt="Dramatic Romance poster">
+                  <div><h3>🎬 Ep. 12 Released! <em>Watch &amp; Earn</em></h3><p>Watch 3 mins to unlock <em>+1,000 Coins</em></p></div>
+                  <button type="button" data-notice="watch">WATCH</button>
+                </div>
+              </article>
+              <article class="cc-notice">
+                <header>DRAMAPLAY • 15m ago</header>
+                <div class="cc-notice-main">
+                  <img src="./assets/notify-gift.webp" width="148" height="140" alt="">
+                  <div><h3>🔥 Don't Break Your Streak!</h3><progress value="6" max="7" aria-label="Check-in streak: 6 of 7 days"></progress><p>Day 6/7 • <em>+5,000 Coins</em> tomorrow</p></div>
+                  <button type="button" data-notice="checkin">OPEN</button>
+                </div>
+              </article>
+              <article class="cc-notice cc-notice--pix">
+                <header>DRAMAPLAY • 30m ago</header>
+                <div class="cc-notice-main">
+                  <img src="./assets/notify-pix.webp" width="148" height="147" alt="">
+                  <div><h3>⚡ Queue Updated: <em>#1,280 → #1,120</em></h3><p>Tap to skip 50 more spots &amp; get paid faster!</p></div>
+                  <button type="button" data-notice="boost">BOOST</button>
+                </div>
+              </article>
+              <button type="button" class="cc-notices-close" aria-label="Close notifications">×</button>
             </div>
           </section>
           <iframe id="withdrawScreen" title="Withdraw" hidden></iframe>
@@ -1064,9 +1142,9 @@
     <script>
       (() => {
         const preview = document.getElementById('globalPreview');
-        const title = document.getElementById('globalPreviewTitle');
-        const description = document.getElementById('globalPreviewText');
-        const dismiss = preview.querySelector('button');
+        const widgetCard = preview.querySelector('.cc-widgets');
+        const dismiss = widgetCard.querySelector('.cc-widgets-close');
+        const notices = preview.querySelector('.cc-notices');
         const controls = document.querySelectorAll('[data-preview]');
         let source;
         let inactive = [];
@@ -1084,24 +1162,60 @@
             source = control;
             preview.dataset.kind = control.dataset.preview;
             const widget = control.dataset.preview === 'widget';
-            title.textContent = widget ? 'Coin balance' : 'DRAMAPLAY';
-            description.textContent = widget ? document.getElementById('earnCoins').textContent : 'Continue watching your drama.';
+            widgetCard.hidden = !widget;
+            notices.hidden = widget;
+            preview.setAttribute('aria-label', widget ? 'DRAMAPLAY home screen widgets' : 'DRAMAPLAY notifications');
             preview.hidden = false;
             inactive = [...preview.parentElement.children].filter(node => node !== preview && !node.inert);
             inactive.forEach(node => { node.inert = true; });
             control.setAttribute('aria-expanded', 'true');
-            dismiss.focus({preventScroll: true});
+            preview.scrollTop = 0;
+            (widget ? widgetCard : notices).querySelector('button').focus({preventScroll: true});
           });
         }
         dismiss.addEventListener('click', () => {
           closePreview();
           source.focus({preventScroll: true});
         });
+        widgetCard.addEventListener('click', event => {
+          const action = event.target.closest('[data-widget-action]')?.dataset.widgetAction;
+          if (!action) return;
+          closePreview();
+          if (action === 'watch') {
+            document.querySelector('[data-tab="inicio"]').click();
+            const stage = document.querySelector('.cc-video-stage');
+            const play = stage.querySelector('[data-action="toggle-play"]');
+            if (stage.dataset.playing !== 'true') play.click();
+            play.focus({preventScroll: true});
+          } else if (action === 'checkin') {
+            document.querySelector('[data-tab="ganhar"]').click();
+            document.getElementById('earnCheckIn').click();
+          } else if (action === 'reward') {
+            document.getElementById('welcomeBonusV2Trigger').click();
+          }
+        });
+        notices.querySelector('.cc-notices-close').addEventListener('click', () => dismiss.click());
+        notices.addEventListener('click', event => {
+          const action = event.target.closest('[data-notice]')?.dataset.notice;
+          if (!action) return;
+          closePreview();
+          if (action === 'watch') {
+            document.querySelector('a[href="./dramas.html"][data-tab]').click();
+          } else if (action === 'boost') {
+            const inEarn = !document.getElementById('earnPage').hidden;
+            document.querySelector(inEarn ? '[data-earn="withdraw"]' : '[data-action="withdraw"]').click();
+          } else {
+            document.querySelector('[data-tab="ganhar"]').click();
+            const target = document.querySelector(action === 'checkin' ? '#earnCheckIn' : '#earnCash');
+            if (action === 'checkin') target.click();
+            else document.querySelector('[data-tab="ganhar"]').focus({preventScroll: true});
+          }
+        });
         document.addEventListener('keydown', event => {
           if (event.key === 'Escape' && !preview.hidden) dismiss.click();
         });
         preview.addEventListener('click', event => {
-          if (event.target === preview) dismiss.click();
+          if (event.target === preview || event.target === notices || event.target === widgetCard) dismiss.click();
         });
         function closeWhenOutside(event) {
           if (!preview.hidden && !preview.contains(event.target) && !event.target.closest('[data-preview]')) closePreview();
