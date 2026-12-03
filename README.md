@@ -29,6 +29,7 @@
 │   │   └── data/snapshot.json
 │   ├── prototype_v2/            # UI示意图
 │   │   ├── index.html
+│   │   ├── cinecoin-icon.jpg    # 门户首页「UI示意图」标题旁的图标
 │   │   ├── styles.css
 │   │   └── DESIGN.md
 │   └── api/

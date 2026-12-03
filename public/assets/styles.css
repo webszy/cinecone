@@ -208,6 +208,10 @@ a {
   gap: 12px;
 }
 
+.prototype-v2-heading {
+  justify-content: flex-start;
+}
+
 .card h2 {
   font-size: 1.0625rem;
   font-weight: 500;

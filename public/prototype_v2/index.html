@@ -8,6 +8,9 @@
       name="description"
       content="CineCoin Prototype v2 Home Feed — high-fidelity mobile short-drama player and reward HUD."
     />
+    <link rel="preload" as="image" href="./assets/dramaplay-splash.webp" />
+    <link rel="stylesheet" href="./prototype_v2/splash.css" />
+    <noscript><style>#launchSplash { display: none; }</style></noscript>
     <meta name="theme-color" content="#070a09" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,6 +29,257 @@
     </style>
   </head>
   <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="pouchDropCoinRim" x1="15%" y1="10%" x2="85%" y2="90%">
+          <stop offset="0%" stop-color="#FFFCE0" />
+          <stop offset="26%" stop-color="#FFE064" />
+          <stop offset="60%" stop-color="#DE8F0E" />
+          <stop offset="100%" stop-color="#8A4702" />
+        </linearGradient>
+        <radialGradient id="pouchDropCoinFace" cx="36%" cy="30%" r="68%">
+          <stop offset="0%" stop-color="#FFF6B8" />
+          <stop offset="42%" stop-color="#F8C83E" />
+          <stop offset="82%" stop-color="#CE7E08" />
+          <stop offset="100%" stop-color="#964F02" />
+        </radialGradient>
+        <g id="collectFullCoin">
+          <circle cy="0.8" r="4.35" fill="#894501" stroke="#693801" stroke-width=".45"/>
+          <circle r="4.35" fill="url(#pouchDropCoinRim)" stroke="#9b6314" stroke-width=".4"/>
+          <circle r="3.25" fill="url(#pouchDropCoinFace)" stroke="#c08629" stroke-width=".5"/>
+          <path d="M-3.6 -.9Q-3.15 -3.4 -.8 -3.65" stroke="#fff8c0" stroke-width=".65" stroke-linecap="round"/>
+          <text x="0" y="1.95" text-anchor="middle" font-family="Georgia,serif" font-size="5.5" font-weight="bold" fill="#91540b">$</text>
+        </g>
+        <linearGradient id="pouchCollarBack" x1="18" y1="15" x2="38" y2="26" gradientUnits="userSpaceOnUse">
+  <stop offset="0%" stop-color="#28B557" />
+  <stop offset="48%" stop-color="#147C38" />
+  <stop offset="100%" stop-color="#09481E" />
+</linearGradient>
+<radialGradient id="pouchMouthInner" cx="50%" cy="40%" r="65%">
+  <stop offset="0%" stop-color="#0A3B1B" />
+  <stop offset="55%" stop-color="#041E0D" />
+  <stop offset="100%" stop-color="#020E06" />
+</radialGradient>
+<radialGradient id="pouchMouthGoldGlow" cx="50%" cy="60%" r="55%">
+  <stop offset="0%" stop-color="#FFE680" stop-opacity="0.9" />
+  <stop offset="60%" stop-color="#E59816" stop-opacity="0.45" />
+  <stop offset="100%" stop-color="#E59816" stop-opacity="0" />
+</radialGradient>
+<linearGradient id="pouchCollarFront" x1="18" y1="20" x2="38" y2="27" gradientUnits="userSpaceOnUse">
+  <stop offset="0%" stop-color="#45DC79" />
+  <stop offset="35%" stop-color="#22B855" />
+  <stop offset="76%" stop-color="#117E36" />
+  <stop offset="100%" stop-color="#0A5423" />
+</linearGradient>
+<radialGradient id="pouchClothBase" cx="34%" cy="28%" r="72%">
+  <stop offset="0%" stop-color="#58E888" />
+  <stop offset="28%" stop-color="#22BA57" />
+  <stop offset="62%" stop-color="#117D36" />
+  <stop offset="88%" stop-color="#094B1F" />
+  <stop offset="100%" stop-color="#052C12" />
+</radialGradient>
+<radialGradient id="pouchClothHighlight" cx="45%" cy="40%" r="58%">
+  <stop offset="0%" stop-color="#A5FFC2" stop-opacity="0.44" />
+  <stop offset="52%" stop-color="#60EB8E" stop-opacity="0.16" />
+  <stop offset="100%" stop-color="#60EB8E" stop-opacity="0" />
+</radialGradient>
+<linearGradient id="pouchEdgeRim" x1="12" y1="26" x2="44" y2="54" gradientUnits="userSpaceOnUse">
+  <stop offset="0%" stop-color="#89FBB0" stop-opacity="0.65" />
+  <stop offset="45%" stop-color="#25B856" stop-opacity="0.32" />
+  <stop offset="100%" stop-color="#6CF29C" stop-opacity="0.42" />
+</linearGradient>
+<linearGradient id="pouchCordGold" x1="19" y1="23" x2="41" y2="32" gradientUnits="userSpaceOnUse">
+  <stop offset="0%" stop-color="#FFF5AF" />
+  <stop offset="28%" stop-color="#F7C233" />
+  <stop offset="64%" stop-color="#C97B0B" />
+  <stop offset="88%" stop-color="#8C4A02" />
+  <stop offset="100%" stop-color="#E5A222" />
+</linearGradient>
+<radialGradient id="pouchKnotGold" cx="35%" cy="30%" r="70%">
+  <stop offset="0%" stop-color="#FFF7BE" />
+  <stop offset="48%" stop-color="#F3B828" />
+  <stop offset="100%" stop-color="#8C4902" />
+</radialGradient>
+<linearGradient id="pouchCoinEdge" x1="19" y1="32" x2="39" y2="52" gradientUnits="userSpaceOnUse">
+  <stop offset="0%" stop-color="#DD9318" />
+  <stop offset="38%" stop-color="#894602" />
+  <stop offset="72%" stop-color="#BC700A" />
+  <stop offset="100%" stop-color="#482000" />
+</linearGradient>
+<linearGradient id="pouchCoinRim" x1="18" y1="31" x2="38" y2="51" gradientUnits="userSpaceOnUse">
+  <stop offset="0%" stop-color="#FFFDE6" />
+  <stop offset="20%" stop-color="#FFE26B" />
+  <stop offset="48%" stop-color="#E59811" />
+  <stop offset="74%" stop-color="#8B4802" />
+  <stop offset="90%" stop-color="#D68C15" />
+  <stop offset="100%" stop-color="#F9D160" />
+</linearGradient>
+<linearGradient id="pouchCoinBevel" x1="20" y1="33" x2="36" y2="49" gradientUnits="userSpaceOnUse">
+  <stop offset="0%" stop-color="#7A3C00" />
+  <stop offset="36%" stop-color="#BB6B06" />
+  <stop offset="72%" stop-color="#F8CC4D" />
+  <stop offset="100%" stop-color="#FFF3AE" />
+</linearGradient>
+<radialGradient id="pouchCoinFace" cx="35%" cy="29%" r="70%">
+  <stop offset="0%" stop-color="#FFF8C2" />
+  <stop offset="28%" stop-color="#FCD24A" />
+  <stop offset="68%" stop-color="#DB8B0B" />
+  <stop offset="100%" stop-color="#974F02" />
+</radialGradient>
+<linearGradient id="pouchCoinSheen" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0%" stop-color="#FFFCE8" stop-opacity="0" />
+  <stop offset="38%" stop-color="#FFFCE8" stop-opacity="0.34" />
+  <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.58" />
+  <stop offset="62%" stop-color="#FFFCE8" stop-opacity="0.22" />
+  <stop offset="100%" stop-color="#FFFCE8" stop-opacity="0" />
+</linearGradient>
+<linearGradient id="pouchCoinEmboss" x1="28" y1="37" x2="28" y2="46" gradientUnits="userSpaceOnUse">
+  <stop offset="0%" stop-color="#FFF6B8" />
+  <stop offset="48%" stop-color="#E89C14" />
+  <stop offset="100%" stop-color="#8B4600" />
+</linearGradient>
+<clipPath id="coinDropClip">
+  <rect x="-8" y="-36" width="72" height="60.4" />
+</clipPath>
+<clipPath id="pouchBodyClip">
+  <path d="M21.0 25.2 C13.2 28.8 9.2 36.2 10.2 44.0 C11.1 51.0 17.4 55.2 28.0 55.2 C38.6 55.2 44.9 51.0 45.8 44.0 C46.8 36.2 42.8 28.8 35.0 25.2 Z" />
+</clipPath>
+<clipPath id="pouchCoinClip">
+  <circle cx="28" cy="41.4" r="7.85" />
+</clipPath>
+<filter id="pouchCoinShadow" x="-26%" y="-26%" width="156%" height="156%">
+  <feDropShadow dx="0.5" dy="1.5" stdDeviation="1.35" flood-color="#03180A" flood-opacity="0.72" />
+</filter>
+        <g id="collectPouchBack">
+                      <path
+                        d="M17.2 21.2 C17.8 17.8 20.6 16.0 23.6 16.8 C25.4 15.5 30.6 15.5 32.4 16.8 C35.4 16.0 38.2 17.8 38.8 21.2 L35.2 25.4 H20.8 L17.2 21.2 Z"
+                        fill="url(#pouchCollarBack)"
+                        stroke="#0B4F21"
+                        stroke-width="0.75"
+                      />
+                      <path d="M23.5 17.0 Q24.2 20.2 23.4 23.3 M32.5 17.0 Q31.8 20.2 32.6 23.3 M28 16.1 V22.8" stroke="#073A18" stroke-opacity="0.45" stroke-width="0.7" stroke-linecap="round" />
+                      <path d="M18.4 20.5 C19.4 18.0 21.4 17.0 23.4 17.5" stroke="#6EF39B" stroke-opacity="0.38" stroke-width="0.65" stroke-linecap="round" />
+                      <ellipse id="collectPouchMouth" cx="28" cy="21.6" rx="7.6" ry="2.55" fill="url(#pouchMouthInner)" />
+                      <ellipse cx="28" cy="22.4" rx="5.1" ry="1.2" fill="url(#pouchMouthGoldGlow)" opacity="0.6" />
+                    </g>
+        <g id="collectPouchFront">
+                      <!-- Front Gathered Collar Lip -->
+                      <path
+                        d="M17.8 21.3 C20.4 22.8 24.0 23.6 28.0 23.6 C32.0 23.6 35.6 22.8 38.2 21.3 C37.4 23.3 36.2 24.8 34.8 25.6 H21.2 C19.8 24.8 18.6 23.3 17.8 21.3 Z"
+                        fill="url(#pouchCollarFront)"
+                        stroke="#0D5E29"
+                        stroke-width="0.65"
+                      />
+                      <path d="M21.4 22.8 L23.0 25.0 M25.4 23.5 L26.0 25.3 M30.6 23.5 L30.0 25.3 M34.6 22.8 L33.0 25.0" stroke="#08421C" stroke-opacity="0.45" stroke-width="0.65" stroke-linecap="round" />
+                      <path d="M18.6 21.6 C21.2 23.0 24.4 23.6 28.0 23.6 C31.6 23.6 34.8 23.0 37.4 21.6" stroke="#92FFBA" stroke-opacity="0.62" stroke-width="0.65" stroke-linecap="round" />
+
+                      <!-- Plump Weighted Pouch Body -->
+                      <path
+                        d="M21.0 25.2 C13.2 28.8 9.2 36.2 10.2 44.0 C11.1 51.0 17.4 55.2 28.0 55.2 C38.6 55.2 44.9 51.0 45.8 44.0 C46.8 36.2 42.8 28.8 35.0 25.2 Z"
+                        fill="url(#pouchClothBase)"
+                      />
+
+                      <!-- Realistic Fabric Lighting, Rim Bounce & Gathered Pinch Folds -->
+                      <g clip-path="url(#pouchBodyClip)">
+                        <ellipse cx="17.8" cy="34.2" rx="7.6" ry="10.4" transform="rotate(18 17.8 34.2)" fill="url(#pouchClothHighlight)" />
+                        <path d="M9 46.2 Q28 56.6 47 46.2 L47 57 H9 Z" fill="#031D0C" fill-opacity="0.46" />
+                        <path d="M13.2 48.0 C17.2 52.8 22.6 54.4 28.0 54.4 C33.4 54.4 39.0 52.8 42.8 47.8" stroke="#5EF295" stroke-opacity="0.3" stroke-width="1.05" stroke-linecap="round" />
+                        <!-- Cinched Throat Shadow Band -->
+                        <path d="M19.4 25.8 Q28 29.0 36.6 25.8" stroke="#03210D" stroke-opacity="0.64" stroke-width="2.8" stroke-linecap="round" />
+                        <!-- Radiating Cloth Pinch Creases (Shadow + Lit Ridge Pairs) -->
+                        <path d="M22.0 26.2 C18.2 30.0 15.2 35.0 14.5 40.8" stroke="#042E13" stroke-opacity="0.48" stroke-width="1.45" stroke-linecap="round" />
+                        <path d="M22.8 26.7 C19.2 30.4 16.4 35.2 15.6 40.6" stroke="#7BF6A7" stroke-opacity="0.28" stroke-width="0.7" stroke-linecap="round" />
+                        <path d="M24.8 26.8 C22.8 30.0 21.4 33.0 20.6 35.8" stroke="#042E13" stroke-opacity="0.42" stroke-width="1.15" stroke-linecap="round" />
+                        <path d="M25.5 27.1 C23.7 30.1 22.4 33.0 21.6 35.5" stroke="#7BF6A7" stroke-opacity="0.22" stroke-width="0.6" stroke-linecap="round" />
+                        <path d="M31.2 26.8 C33.2 30.0 34.6 33.0 35.4 35.8" stroke="#042E13" stroke-opacity="0.44" stroke-width="1.15" stroke-linecap="round" />
+                        <path d="M30.5 27.1 C32.3 30.1 33.6 33.0 34.4 35.5" stroke="#6CF09B" stroke-opacity="0.18" stroke-width="0.6" stroke-linecap="round" />
+                        <path d="M34.0 26.2 C37.8 30.0 40.6 35.2 41.4 41.2" stroke="#032610" stroke-opacity="0.54" stroke-width="1.5" stroke-linecap="round" />
+                        <path d="M33.2 26.7 C36.8 30.4 39.5 35.2 40.2 40.8" stroke="#5CE88E" stroke-opacity="0.18" stroke-width="0.65" stroke-linecap="round" />
+                        <path d="M38.8 46.8 Q42.4 44.2 43.8 39.8" stroke="#03240F" stroke-opacity="0.34" stroke-width="1.1" stroke-linecap="round" />
+                      </g>
+
+                      <!-- Crisp Silhouette Edge Rim -->
+                      <path
+                        d="M21.0 25.2 C13.2 28.8 9.2 36.2 10.2 44.0 C11.1 51.0 17.4 55.2 28.0 55.2 C38.6 55.2 44.9 51.0 45.8 44.0 C46.8 36.2 42.8 28.8 35.0 25.2 Z"
+                        stroke="url(#pouchEdgeRim)"
+                        stroke-width="0.85"
+                      />
+
+                      <!-- Braided Gold Drawstring, Knot & Hanging Tassel Tails -->
+                      <path d="M35.2 26.3 C38.8 27.5 40.8 30.5 41.2 34.0 M34.4 26.7 C37.0 28.5 38.0 31.6 37.6 35.0" stroke="#03200C" stroke-opacity="0.5" stroke-width="1.75" stroke-linecap="round" />
+                      <path d="M19.6 24.4 Q28 27.2 36.4 24.4" stroke="#6E3800" stroke-opacity="0.72" stroke-width="3.7" stroke-linecap="round" />
+                      <path d="M19.6 24.4 Q28 27.2 36.4 24.4" stroke="url(#pouchCordGold)" stroke-width="3.0" stroke-linecap="round" />
+                      <path d="M20.4 24.4 Q28 27.1 35.6 24.4" stroke="#7E4100" stroke-opacity="0.52" stroke-width="1.05" stroke-dasharray="1.15 1.75" stroke-linecap="round" />
+                      <path d="M20.6 23.6 Q28 26.2 35.4 23.6" stroke="#FFF9C8" stroke-opacity="0.78" stroke-width="0.65" stroke-linecap="round" />
+                      <path d="M35.6 25.5 C38.8 26.7 40.8 29.6 41.1 33.2" stroke="url(#pouchCordGold)" stroke-width="1.5" stroke-linecap="round" />
+                      <path d="M34.8 25.9 C37.2 27.7 38.2 30.7 37.8 34.2" stroke="url(#pouchCordGold)" stroke-width="1.35" stroke-linecap="round" />
+                      <circle cx="41.1" cy="33.5" r="1.25" fill="url(#pouchKnotGold)" stroke="#7A3E00" stroke-width="0.35" />
+                      <circle cx="37.8" cy="34.5" r="1.1" fill="url(#pouchKnotGold)" stroke="#7A3E00" stroke-width="0.35" />
+                      <ellipse cx="35.3" cy="25.0" rx="2.15" ry="1.75" fill="url(#pouchKnotGold)" stroke="#783D00" stroke-width="0.45" />
+                      <path d="M34.2 24.3 Q35.3 23.7 36.3 24.4" stroke="#FFFAD0" stroke-opacity="0.82" stroke-width="0.55" stroke-linecap="round" />
+
+                      <!-- Fabric Contact Shadow Under Center Physical Gold Coin -->
+                      <ellipse cx="28.6" cy="42.8" rx="10.7" ry="10.4" fill="#031C0B" fill-opacity="0.5" />
+                      <circle cx="28.2" cy="41.7" r="10.55" stroke="#04240F" stroke-opacity="0.42" stroke-width="0.9" />
+
+                      <!-- Center Physical Minted R$ Gold Coin -->
+                      <g class="cc-pouch-coin" filter="url(#pouchCoinShadow)">
+                        <!-- 3D Coin Thickness & Reeded Edge -->
+                        <circle cx="28.75" cy="42.25" r="10.05" fill="url(#pouchCoinEdge)" stroke="#4A2100" stroke-opacity="0.72" stroke-width="0.55" />
+                        <path d="M37.3 37.3 A9.9 9.9 0 0 1 24.0 51.3" stroke="#FFEB9E" stroke-opacity="0.44" stroke-width="0.85" stroke-dasharray="0.9 1.0" stroke-linecap="round" />
+                        <!-- Raised Outer Rim, Recessed Bevel & Brushed Metallic Face -->
+                        <circle cx="28" cy="41.4" r="10.05" fill="url(#pouchCoinRim)" stroke="#6B3700" stroke-opacity="0.72" stroke-width="0.55" />
+                        <circle cx="28" cy="41.4" r="8.5" fill="url(#pouchCoinBevel)" />
+                        <circle cx="28" cy="41.4" r="7.85" fill="url(#pouchCoinFace)" />
+                        <!-- Metallic Reflection & Periodic Shimmer Sweep -->
+                        <g clip-path="url(#pouchCoinClip)">
+                          <rect x="18" y="31.4" width="20" height="20" transform="rotate(-32 28 41.4)" fill="url(#pouchCoinSheen)" opacity="0.62" />
+                          <g transform="rotate(-32 28 41.4)">
+                            <rect class="cc-pouch-coin-sheen" x="22" y="30" width="10" height="23" fill="url(#pouchCoinSheen)" />
+                          </g>
+                          <path d="M34.2 44.7 A7.3 7.3 0 0 1 24.8 48.0" stroke="#FFE98C" stroke-opacity="0.5" stroke-width="1.2" stroke-linecap="round" />
+                        </g>
+                        <!-- Stamped Dual-Tone Beaded Inner Ring -->
+                        <circle cx="27.8" cy="41.2" r="6.8" stroke="#FFF6BD" stroke-opacity="0.76" stroke-width="0.72" stroke-dasharray="0.75 1.55" stroke-linecap="round" />
+                        <circle cx="28.2" cy="41.6" r="6.8" stroke="#7A3C00" stroke-opacity="0.62" stroke-width="0.72" stroke-dasharray="0.75 1.55" stroke-linecap="round" />
+                        <!-- 3D Struck-Metal Embossed R$ Relief -->
+                        <text x="28.38" y="44.85" text-anchor="middle" fill="#592800" fill-opacity="0.82" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="8.8" font-weight="900" letter-spacing="-0.35">R$</text>
+                        <text x="27.72" y="44.18" text-anchor="middle" fill="#FFF9CC" fill-opacity="0.95" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="8.8" font-weight="900" letter-spacing="-0.35">R$</text>
+                        <text x="28.0" y="44.48" text-anchor="middle" fill="url(#pouchCoinEmboss)" stroke="#6B3400" stroke-opacity="0.76" stroke-width="0.34" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="8.8" font-weight="900" letter-spacing="-0.35">R$</text>
+                        <!-- Polished Top-Left Rim Highlight & Upper-Right Star Glint -->
+                        <path d="M20.6 35.6 A9.35 9.35 0 0 1 26.6 32.1" stroke="#FFFDF2" stroke-opacity="0.92" stroke-width="0.95" stroke-linecap="round" />
+                        <path d="M35.2 34.4 L36.1 35.9 M36.5 34.7 L34.8 35.6" stroke="#FFFDF4" stroke-opacity="0.9" stroke-width="0.75" stroke-linecap="round" />
+                      </g>
+                    </g>
+      </defs>
+    </svg>
+    <section id="launchSplash" class="dp-splash" aria-label="DRAMAPLAY" tabindex="-1">
+      <div class="dp-poster">
+        <div class="dp-artwork">
+          <img class="dp-art" src="./assets/dramaplay-splash.webp" width="768" height="1158" fetchpriority="high"
+            alt="DRAMAPLAY — Watch dramas &amp; earn cash. A gold film reel and clapperboard above a glowing green play emblem with an R$ coin." />
+          <img class="dp-wordmark" src="./assets/dramaplay-wordmark.png" width="640" height="115" alt="" />
+        </div>
+        <div class="dp-footer">
+          <p id="launchLabel">Loading... Please wait</p>
+          <div class="dp-track" role="progressbar" aria-labelledby="launchLabel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span class="dp-fill"></span>
+            <svg class="dp-pocket" viewBox="0 0 56 60" width="48" height="52" fill="none" aria-hidden="true">
+              <g class="dp-pocket-art">
+                <use href="#collectPouchBack"/>
+                <use id="launchCoin" href="#collectFullCoin" visibility="hidden"/>
+                <use href="#collectPouchFront"/>
+              </g>
+            </svg>
+          </div>
+          <p class="dp-connecting">Connecting safely...</p>
+          <div class="dp-trust">
+            <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M6.5 9V6a3.5 3.5 0 0 1 7 0v3M10 12v3"/></svg>Safe &amp; Secure</span>
+            <span><svg viewBox="0 0 20 20" fill="#41c7b8" aria-hidden="true"><path d="m10 1 4.5 4.5h-2L10 8 7.5 5.5h-2ZM1 10l3.3-3.3H7l3 3 3-3h2.7L19 10l-3.3 3.3H13l-3-3-3 3H4.3Zm9 9-4.5-4.5h2L10 12l2.5 2.5h2Z"/></svg>Powered by pix</span>
+          </div>
+        </div>
+      </div>
+    </section>
     <main class="cc-stage-shell">
       <!-- Realistic Metallic Handset Hardware Shell -->
       <div class="cc-phone-frame" data-phone-shell data-platform="iphone">
@@ -207,141 +461,10 @@
                   </svg>
 
                   <svg class="cc-collect-art" viewBox="0 0 56 60" fill="none" aria-hidden="true">
-                    <defs>
-                      <linearGradient id="pouchCollarBack" x1="18" y1="15" x2="38" y2="26" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#28B557" />
-                        <stop offset="48%" stop-color="#147C38" />
-                        <stop offset="100%" stop-color="#09481E" />
-                      </linearGradient>
-                      <radialGradient id="pouchMouthInner" cx="50%" cy="40%" r="65%">
-                        <stop offset="0%" stop-color="#0A3B1B" />
-                        <stop offset="55%" stop-color="#041E0D" />
-                        <stop offset="100%" stop-color="#020E06" />
-                      </radialGradient>
-                      <radialGradient id="pouchMouthGoldGlow" cx="50%" cy="60%" r="55%">
-                        <stop offset="0%" stop-color="#FFE680" stop-opacity="0.9" />
-                        <stop offset="60%" stop-color="#E59816" stop-opacity="0.45" />
-                        <stop offset="100%" stop-color="#E59816" stop-opacity="0" />
-                      </radialGradient>
-                      <linearGradient id="pouchCollarFront" x1="18" y1="20" x2="38" y2="27" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#45DC79" />
-                        <stop offset="35%" stop-color="#22B855" />
-                        <stop offset="76%" stop-color="#117E36" />
-                        <stop offset="100%" stop-color="#0A5423" />
-                      </linearGradient>
-                      <radialGradient id="pouchClothBase" cx="34%" cy="28%" r="72%">
-                        <stop offset="0%" stop-color="#58E888" />
-                        <stop offset="28%" stop-color="#22BA57" />
-                        <stop offset="62%" stop-color="#117D36" />
-                        <stop offset="88%" stop-color="#094B1F" />
-                        <stop offset="100%" stop-color="#052C12" />
-                      </radialGradient>
-                      <radialGradient id="pouchClothHighlight" cx="45%" cy="40%" r="58%">
-                        <stop offset="0%" stop-color="#A5FFC2" stop-opacity="0.44" />
-                        <stop offset="52%" stop-color="#60EB8E" stop-opacity="0.16" />
-                        <stop offset="100%" stop-color="#60EB8E" stop-opacity="0" />
-                      </radialGradient>
-                      <linearGradient id="pouchEdgeRim" x1="12" y1="26" x2="44" y2="54" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#89FBB0" stop-opacity="0.65" />
-                        <stop offset="45%" stop-color="#25B856" stop-opacity="0.32" />
-                        <stop offset="100%" stop-color="#6CF29C" stop-opacity="0.42" />
-                      </linearGradient>
-                      <linearGradient id="pouchCordGold" x1="19" y1="23" x2="41" y2="32" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#FFF5AF" />
-                        <stop offset="28%" stop-color="#F7C233" />
-                        <stop offset="64%" stop-color="#C97B0B" />
-                        <stop offset="88%" stop-color="#8C4A02" />
-                        <stop offset="100%" stop-color="#E5A222" />
-                      </linearGradient>
-                      <radialGradient id="pouchKnotGold" cx="35%" cy="30%" r="70%">
-                        <stop offset="0%" stop-color="#FFF7BE" />
-                        <stop offset="48%" stop-color="#F3B828" />
-                        <stop offset="100%" stop-color="#8C4902" />
-                      </radialGradient>
-                      <linearGradient id="pouchDropCoinRim" x1="15%" y1="10%" x2="85%" y2="90%">
-                        <stop offset="0%" stop-color="#FFFCE0" />
-                        <stop offset="26%" stop-color="#FFE064" />
-                        <stop offset="60%" stop-color="#DE8F0E" />
-                        <stop offset="100%" stop-color="#8A4702" />
-                      </linearGradient>
-                      <radialGradient id="pouchDropCoinFace" cx="36%" cy="30%" r="68%">
-                        <stop offset="0%" stop-color="#FFF6B8" />
-                        <stop offset="42%" stop-color="#F8C83E" />
-                        <stop offset="82%" stop-color="#CE7E08" />
-                        <stop offset="100%" stop-color="#964F02" />
-                      </radialGradient>
-                      <linearGradient id="pouchCoinEdge" x1="19" y1="32" x2="39" y2="52" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#DD9318" />
-                        <stop offset="38%" stop-color="#894602" />
-                        <stop offset="72%" stop-color="#BC700A" />
-                        <stop offset="100%" stop-color="#482000" />
-                      </linearGradient>
-                      <linearGradient id="pouchCoinRim" x1="18" y1="31" x2="38" y2="51" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#FFFDE6" />
-                        <stop offset="20%" stop-color="#FFE26B" />
-                        <stop offset="48%" stop-color="#E59811" />
-                        <stop offset="74%" stop-color="#8B4802" />
-                        <stop offset="90%" stop-color="#D68C15" />
-                        <stop offset="100%" stop-color="#F9D160" />
-                      </linearGradient>
-                      <linearGradient id="pouchCoinBevel" x1="20" y1="33" x2="36" y2="49" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#7A3C00" />
-                        <stop offset="36%" stop-color="#BB6B06" />
-                        <stop offset="72%" stop-color="#F8CC4D" />
-                        <stop offset="100%" stop-color="#FFF3AE" />
-                      </linearGradient>
-                      <radialGradient id="pouchCoinFace" cx="35%" cy="29%" r="70%">
-                        <stop offset="0%" stop-color="#FFF8C2" />
-                        <stop offset="28%" stop-color="#FCD24A" />
-                        <stop offset="68%" stop-color="#DB8B0B" />
-                        <stop offset="100%" stop-color="#974F02" />
-                      </radialGradient>
-                      <linearGradient id="pouchCoinSheen" x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0%" stop-color="#FFFCE8" stop-opacity="0" />
-                        <stop offset="38%" stop-color="#FFFCE8" stop-opacity="0.34" />
-                        <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.58" />
-                        <stop offset="62%" stop-color="#FFFCE8" stop-opacity="0.22" />
-                        <stop offset="100%" stop-color="#FFFCE8" stop-opacity="0" />
-                      </linearGradient>
-                      <linearGradient id="pouchCoinEmboss" x1="28" y1="37" x2="28" y2="46" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#FFF6B8" />
-                        <stop offset="48%" stop-color="#E89C14" />
-                        <stop offset="100%" stop-color="#8B4600" />
-                      </linearGradient>
-                      <g id="collectFullCoin">
-                        <circle cy="0.8" r="4.35" fill="#894501" stroke="#693801" stroke-width=".45"/>
-                        <circle r="4.35" fill="url(#pouchDropCoinRim)" stroke="#9b6314" stroke-width=".4"/>
-                        <circle r="3.25" fill="url(#pouchDropCoinFace)" stroke="#c08629" stroke-width=".5"/>
-                        <path d="M-3.6 -.9Q-3.15 -3.4 -.8 -3.65" stroke="#fff8c0" stroke-width=".65" stroke-linecap="round"/>
-                        <text x="0" y="1.95" text-anchor="middle" font-family="Georgia,serif" font-size="5.5" font-weight="bold" fill="#91540b">$</text>
-                      </g>
-                      <clipPath id="coinDropClip">
-                        <rect x="-8" y="-36" width="72" height="60.4" />
-                      </clipPath>
-                      <clipPath id="pouchBodyClip">
-                        <path d="M21.0 25.2 C13.2 28.8 9.2 36.2 10.2 44.0 C11.1 51.0 17.4 55.2 28.0 55.2 C38.6 55.2 44.9 51.0 45.8 44.0 C46.8 36.2 42.8 28.8 35.0 25.2 Z" />
-                      </clipPath>
-                      <clipPath id="pouchCoinClip">
-                        <circle cx="28" cy="41.4" r="7.85" />
-                      </clipPath>
-                      <filter id="pouchCoinShadow" x="-26%" y="-26%" width="156%" height="156%">
-                        <feDropShadow dx="0.5" dy="1.5" stdDeviation="1.35" flood-color="#03180A" flood-opacity="0.72" />
-                      </filter>
-                    </defs>
+                    
 
                     <!-- Back Ruffled Cloth Collar & Deep Pouch Cavity -->
-                    <g class="cc-pouch-back">
-                      <path
-                        d="M17.2 21.2 C17.8 17.8 20.6 16.0 23.6 16.8 C25.4 15.5 30.6 15.5 32.4 16.8 C35.4 16.0 38.2 17.8 38.8 21.2 L35.2 25.4 H20.8 L17.2 21.2 Z"
-                        fill="url(#pouchCollarBack)"
-                        stroke="#0B4F21"
-                        stroke-width="0.75"
-                      />
-                      <path d="M23.5 17.0 Q24.2 20.2 23.4 23.3 M32.5 17.0 Q31.8 20.2 32.6 23.3 M28 16.1 V22.8" stroke="#073A18" stroke-opacity="0.45" stroke-width="0.7" stroke-linecap="round" />
-                      <path d="M18.4 20.5 C19.4 18.0 21.4 17.0 23.4 17.5" stroke="#6EF39B" stroke-opacity="0.38" stroke-width="0.65" stroke-linecap="round" />
-                      <ellipse cx="28" cy="21.6" rx="7.6" ry="2.55" fill="url(#pouchMouthInner)" />
-                      <ellipse cx="28" cy="22.4" rx="5.1" ry="1.2" fill="url(#pouchMouthGoldGlow)" opacity="0.6" />
-                    </g>
+                    <g class="cc-pouch-back"><use href="#collectPouchBack"/></g>
 
                     <!-- Continuous Dropping Metallic Gold Coins -->
                     <g class="cc-coin-drop-lane" clip-path="url(#coinDropClip)">
@@ -378,95 +501,7 @@
                       <use href="#collectFullCoin" transform="translate(28.8 21.4) rotate(-7) scale(1.12 .49)"/>
                     </g>
                     <!-- Front Volumetric Emerald Velvet Pouch + Braided Gold Drawstring + Center Physical Coin -->
-                    <g class="cc-pouch-front">
-                      <!-- Front Gathered Collar Lip -->
-                      <path
-                        d="M17.8 21.3 C20.4 22.8 24.0 23.6 28.0 23.6 C32.0 23.6 35.6 22.8 38.2 21.3 C37.4 23.3 36.2 24.8 34.8 25.6 H21.2 C19.8 24.8 18.6 23.3 17.8 21.3 Z"
-                        fill="url(#pouchCollarFront)"
-                        stroke="#0D5E29"
-                        stroke-width="0.65"
-                      />
-                      <path d="M21.4 22.8 L23.0 25.0 M25.4 23.5 L26.0 25.3 M30.6 23.5 L30.0 25.3 M34.6 22.8 L33.0 25.0" stroke="#08421C" stroke-opacity="0.45" stroke-width="0.65" stroke-linecap="round" />
-                      <path d="M18.6 21.6 C21.2 23.0 24.4 23.6 28.0 23.6 C31.6 23.6 34.8 23.0 37.4 21.6" stroke="#92FFBA" stroke-opacity="0.62" stroke-width="0.65" stroke-linecap="round" />
-
-                      <!-- Plump Weighted Pouch Body -->
-                      <path
-                        d="M21.0 25.2 C13.2 28.8 9.2 36.2 10.2 44.0 C11.1 51.0 17.4 55.2 28.0 55.2 C38.6 55.2 44.9 51.0 45.8 44.0 C46.8 36.2 42.8 28.8 35.0 25.2 Z"
-                        fill="url(#pouchClothBase)"
-                      />
-
-                      <!-- Realistic Fabric Lighting, Rim Bounce & Gathered Pinch Folds -->
-                      <g clip-path="url(#pouchBodyClip)">
-                        <ellipse cx="17.8" cy="34.2" rx="7.6" ry="10.4" transform="rotate(18 17.8 34.2)" fill="url(#pouchClothHighlight)" />
-                        <path d="M9 46.2 Q28 56.6 47 46.2 L47 57 H9 Z" fill="#031D0C" fill-opacity="0.46" />
-                        <path d="M13.2 48.0 C17.2 52.8 22.6 54.4 28.0 54.4 C33.4 54.4 39.0 52.8 42.8 47.8" stroke="#5EF295" stroke-opacity="0.3" stroke-width="1.05" stroke-linecap="round" />
-                        <!-- Cinched Throat Shadow Band -->
-                        <path d="M19.4 25.8 Q28 29.0 36.6 25.8" stroke="#03210D" stroke-opacity="0.64" stroke-width="2.8" stroke-linecap="round" />
-                        <!-- Radiating Cloth Pinch Creases (Shadow + Lit Ridge Pairs) -->
-                        <path d="M22.0 26.2 C18.2 30.0 15.2 35.0 14.5 40.8" stroke="#042E13" stroke-opacity="0.48" stroke-width="1.45" stroke-linecap="round" />
-                        <path d="M22.8 26.7 C19.2 30.4 16.4 35.2 15.6 40.6" stroke="#7BF6A7" stroke-opacity="0.28" stroke-width="0.7" stroke-linecap="round" />
-                        <path d="M24.8 26.8 C22.8 30.0 21.4 33.0 20.6 35.8" stroke="#042E13" stroke-opacity="0.42" stroke-width="1.15" stroke-linecap="round" />
-                        <path d="M25.5 27.1 C23.7 30.1 22.4 33.0 21.6 35.5" stroke="#7BF6A7" stroke-opacity="0.22" stroke-width="0.6" stroke-linecap="round" />
-                        <path d="M31.2 26.8 C33.2 30.0 34.6 33.0 35.4 35.8" stroke="#042E13" stroke-opacity="0.44" stroke-width="1.15" stroke-linecap="round" />
-                        <path d="M30.5 27.1 C32.3 30.1 33.6 33.0 34.4 35.5" stroke="#6CF09B" stroke-opacity="0.18" stroke-width="0.6" stroke-linecap="round" />
-                        <path d="M34.0 26.2 C37.8 30.0 40.6 35.2 41.4 41.2" stroke="#032610" stroke-opacity="0.54" stroke-width="1.5" stroke-linecap="round" />
-                        <path d="M33.2 26.7 C36.8 30.4 39.5 35.2 40.2 40.8" stroke="#5CE88E" stroke-opacity="0.18" stroke-width="0.65" stroke-linecap="round" />
-                        <path d="M38.8 46.8 Q42.4 44.2 43.8 39.8" stroke="#03240F" stroke-opacity="0.34" stroke-width="1.1" stroke-linecap="round" />
-                      </g>
-
-                      <!-- Crisp Silhouette Edge Rim -->
-                      <path
-                        d="M21.0 25.2 C13.2 28.8 9.2 36.2 10.2 44.0 C11.1 51.0 17.4 55.2 28.0 55.2 C38.6 55.2 44.9 51.0 45.8 44.0 C46.8 36.2 42.8 28.8 35.0 25.2 Z"
-                        stroke="url(#pouchEdgeRim)"
-                        stroke-width="0.85"
-                      />
-
-                      <!-- Braided Gold Drawstring, Knot & Hanging Tassel Tails -->
-                      <path d="M35.2 26.3 C38.8 27.5 40.8 30.5 41.2 34.0 M34.4 26.7 C37.0 28.5 38.0 31.6 37.6 35.0" stroke="#03200C" stroke-opacity="0.5" stroke-width="1.75" stroke-linecap="round" />
-                      <path d="M19.6 24.4 Q28 27.2 36.4 24.4" stroke="#6E3800" stroke-opacity="0.72" stroke-width="3.7" stroke-linecap="round" />
-                      <path d="M19.6 24.4 Q28 27.2 36.4 24.4" stroke="url(#pouchCordGold)" stroke-width="3.0" stroke-linecap="round" />
-                      <path d="M20.4 24.4 Q28 27.1 35.6 24.4" stroke="#7E4100" stroke-opacity="0.52" stroke-width="1.05" stroke-dasharray="1.15 1.75" stroke-linecap="round" />
-                      <path d="M20.6 23.6 Q28 26.2 35.4 23.6" stroke="#FFF9C8" stroke-opacity="0.78" stroke-width="0.65" stroke-linecap="round" />
-                      <path d="M35.6 25.5 C38.8 26.7 40.8 29.6 41.1 33.2" stroke="url(#pouchCordGold)" stroke-width="1.5" stroke-linecap="round" />
-                      <path d="M34.8 25.9 C37.2 27.7 38.2 30.7 37.8 34.2" stroke="url(#pouchCordGold)" stroke-width="1.35" stroke-linecap="round" />
-                      <circle cx="41.1" cy="33.5" r="1.25" fill="url(#pouchKnotGold)" stroke="#7A3E00" stroke-width="0.35" />
-                      <circle cx="37.8" cy="34.5" r="1.1" fill="url(#pouchKnotGold)" stroke="#7A3E00" stroke-width="0.35" />
-                      <ellipse cx="35.3" cy="25.0" rx="2.15" ry="1.75" fill="url(#pouchKnotGold)" stroke="#783D00" stroke-width="0.45" />
-                      <path d="M34.2 24.3 Q35.3 23.7 36.3 24.4" stroke="#FFFAD0" stroke-opacity="0.82" stroke-width="0.55" stroke-linecap="round" />
-
-                      <!-- Fabric Contact Shadow Under Center Physical Gold Coin -->
-                      <ellipse cx="28.6" cy="42.8" rx="10.7" ry="10.4" fill="#031C0B" fill-opacity="0.5" />
-                      <circle cx="28.2" cy="41.7" r="10.55" stroke="#04240F" stroke-opacity="0.42" stroke-width="0.9" />
-
-                      <!-- Center Physical Minted R$ Gold Coin -->
-                      <g class="cc-pouch-coin" filter="url(#pouchCoinShadow)">
-                        <!-- 3D Coin Thickness & Reeded Edge -->
-                        <circle cx="28.75" cy="42.25" r="10.05" fill="url(#pouchCoinEdge)" stroke="#4A2100" stroke-opacity="0.72" stroke-width="0.55" />
-                        <path d="M37.3 37.3 A9.9 9.9 0 0 1 24.0 51.3" stroke="#FFEB9E" stroke-opacity="0.44" stroke-width="0.85" stroke-dasharray="0.9 1.0" stroke-linecap="round" />
-                        <!-- Raised Outer Rim, Recessed Bevel & Brushed Metallic Face -->
-                        <circle cx="28" cy="41.4" r="10.05" fill="url(#pouchCoinRim)" stroke="#6B3700" stroke-opacity="0.72" stroke-width="0.55" />
-                        <circle cx="28" cy="41.4" r="8.5" fill="url(#pouchCoinBevel)" />
-                        <circle cx="28" cy="41.4" r="7.85" fill="url(#pouchCoinFace)" />
-                        <!-- Metallic Reflection & Periodic Shimmer Sweep -->
-                        <g clip-path="url(#pouchCoinClip)">
-                          <rect x="18" y="31.4" width="20" height="20" transform="rotate(-32 28 41.4)" fill="url(#pouchCoinSheen)" opacity="0.62" />
-                          <g transform="rotate(-32 28 41.4)">
-                            <rect class="cc-pouch-coin-sheen" x="22" y="30" width="10" height="23" fill="url(#pouchCoinSheen)" />
-                          </g>
-                          <path d="M34.2 44.7 A7.3 7.3 0 0 1 24.8 48.0" stroke="#FFE98C" stroke-opacity="0.5" stroke-width="1.2" stroke-linecap="round" />
-                        </g>
-                        <!-- Stamped Dual-Tone Beaded Inner Ring -->
-                        <circle cx="27.8" cy="41.2" r="6.8" stroke="#FFF6BD" stroke-opacity="0.76" stroke-width="0.72" stroke-dasharray="0.75 1.55" stroke-linecap="round" />
-                        <circle cx="28.2" cy="41.6" r="6.8" stroke="#7A3C00" stroke-opacity="0.62" stroke-width="0.72" stroke-dasharray="0.75 1.55" stroke-linecap="round" />
-                        <!-- 3D Struck-Metal Embossed R$ Relief -->
-                        <text x="28.38" y="44.85" text-anchor="middle" fill="#592800" fill-opacity="0.82" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="8.8" font-weight="900" letter-spacing="-0.35">R$</text>
-                        <text x="27.72" y="44.18" text-anchor="middle" fill="#FFF9CC" fill-opacity="0.95" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="8.8" font-weight="900" letter-spacing="-0.35">R$</text>
-                        <text x="28.0" y="44.48" text-anchor="middle" fill="url(#pouchCoinEmboss)" stroke="#6B3400" stroke-opacity="0.76" stroke-width="0.34" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="8.8" font-weight="900" letter-spacing="-0.35">R$</text>
-                        <!-- Polished Top-Left Rim Highlight & Upper-Right Star Glint -->
-                        <path d="M20.6 35.6 A9.35 9.35 0 0 1 26.6 32.1" stroke="#FFFDF2" stroke-opacity="0.92" stroke-width="0.95" stroke-linecap="round" />
-                        <path d="M35.2 34.4 L36.1 35.9 M36.5 34.7 L34.8 35.6" stroke="#FFFDF4" stroke-opacity="0.9" stroke-width="0.75" stroke-linecap="round" />
-                      </g>
-                    </g>
+                    <g class="cc-pouch-front"><use href="#collectPouchFront"/></g>
 
                     <g class="cc-pouch-spill" aria-hidden="true">
                       <g transform="translate(35 18.5)">
@@ -1171,6 +1206,10 @@
 
         <hr class="cc-console-divider" />
 
+        <div class="cc-console-row">
+          <button type="button" class="cc-cbtn" id="replaySplash" aria-controls="launchSplash">重播开屏页</button>
+        </div>
+
         <!-- 弹框演示入口 -->
         <section class="cc-console-group" data-group="modals" aria-label="弹框控制区">
           <div class="cc-console-label" data-slot="groupModalsLabel">弹框</div>
@@ -1204,6 +1243,65 @@
       </aside>
     </main>
 
+    <script>
+      (() => {
+        const splash = document.getElementById('launchSplash');
+        const app = document.querySelector('.cc-stage-shell');
+        const replay = document.getElementById('replaySplash');
+        const track = splash.querySelector('.dp-track');
+        const fill = splash.querySelector('.dp-fill');
+        const coin = document.getElementById('launchCoin');
+        const pocket = splash.querySelector('.dp-pocket');
+        const pocketArt = splash.querySelector('.dp-pocket-art');
+        const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+        const travelMs = 2400;
+        const dropMs = 190;
+        const catchMs = 310;
+        const duration = 3000;
+
+        function showSplash(fromReplay) {
+          splash.hidden = false;
+          app.inert = true;
+          splash.focus({ preventScroll: true });
+          const start = performance.now();
+          function paint(now) {
+            const elapsed = Math.max(0, now - start);
+            const progress = Math.min(1, elapsed / travelMs);
+            const drop = Math.min(1, Math.max(0, (elapsed - travelMs) / dropMs));
+            const shake = Math.min(1, Math.max(0, (elapsed - travelMs - dropMs) / catchMs));
+            fill.style.transform = 'scaleX(' + progress + ')';
+            track.setAttribute('aria-valuenow', Math.round(progress * 100));
+
+            // The tip, coin and bag share the bag's SVG coordinates. The front lip
+            // paints over the coin as it settles, including on narrow viewports.
+            const rail = track.getBoundingClientRect();
+            const bag = pocket.getBoundingClientRect();
+            const unitsPerPixel = 56 / bag.width;
+            const gap = (bag.left + bag.width / 2 - rail.right) * unitsPerPixel;
+            const x = 28 - rail.width * unitsPerPixel * (1 - progress) - gap * (1 - drop);
+            const lift = reducedMotion.matches ? 0 : 11 * Math.pow(progress, 8);
+            const y = 21.6 - lift + (lift + 12) * drop * drop;
+            coin.setAttribute('transform', `translate(${x} ${y}) scale(${2.25 - 1.35 * drop})`);
+            coin.setAttribute('visibility', drop < 1 ? 'visible' : 'hidden');
+            const angle = reducedMotion.matches ? 0 : 11 * Math.sin(shake * Math.PI * 2) * (1 - shake);
+            pocketArt.setAttribute('transform', `rotate(${angle} 28 52)`);
+
+            if (elapsed < duration) {
+              requestAnimationFrame(paint);
+              return;
+            }
+            splash.hidden = true;
+            app.inert = false;
+            if (fromReplay) replay.focus({ preventScroll: true });
+          }
+          paint(start);
+        }
+        replay.addEventListener('click', () => {
+          if (splash.hidden) showSplash(true);
+        });
+        showSplash(false);
+      })();
+    </script>
     <script src="./prototype_v2/welcome-claim.js?v=5"></script>
 
     <script src="./prototype_v2/reward-multiplier.js"></script>
@@ -1216,6 +1314,7 @@
       (() => {
         const DURATION_SEC = 134;
         const GOAL_COINS = 50000;
+        const launchSplash = document.getElementById('launchSplash');
         const RING_DURATION_MS = 20000;
         const RING_RADIUS = 30.5;
         const RING_CENTER = 33;
@@ -1469,7 +1568,7 @@
 
         // Smooth 1s playback clock while playing
         window.setInterval(() => {
-          if (!stage || stage.dataset.playing !== 'true' || isDragging) return;
+          if (!launchSplash.hidden || !stage || stage.dataset.playing !== 'true' || isDragging) return;
           if (currentSec === DURATION_SEC - 1) earn.finishEpisode();
           currentSec = currentSec >= DURATION_SEC ? 0 : currentSec + 1;
           syncPlaybackUI();
@@ -1506,7 +1605,7 @@
         function tickCollectRing(now) {
           const dt = Math.min(100, Math.max(0, now - lastRingFrame));
           lastRingFrame = now;
-          if (stage.dataset.playing === 'true' && !stage.inert && !document.hidden && ringElapsedMs < RING_DURATION_MS) {
+          if (launchSplash.hidden && stage.dataset.playing === 'true' && !stage.inert && !document.hidden && ringElapsedMs < RING_DURATION_MS) {
             ringElapsedMs = Math.min(RING_DURATION_MS, ringElapsedMs + dt);
             if (ringElapsedMs === RING_DURATION_MS) {
               collectBtn.classList.add('is-ready');
