@@ -244,7 +244,7 @@
   top: auto;
   left: auto;
   transform: none;
-  width: min(87%, 252px);
+  width: min(100%, 200px);
 }
 .reward-v2-crown::before { inset: -26% -20% -12%; }
 .reward-v2-offer .multiplier-base { gap: 6px; }

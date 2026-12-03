@@ -3,12 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>DRAMAPLAY Prototype v2 — Home</title>
+    <title>CineCoin Prototype v2 — Home</title>
     <meta
       name="description"
-      content="DRAMAPLAY Prototype v2 Home Feed — high-fidelity mobile short-drama player and reward HUD."
+      content="CineCoin Prototype v2 Home Feed — high-fidelity mobile short-drama player and reward HUD."
     />
-    <link rel="preload" as="image" href="./assets/dramaplay-splash.webp" />
+    <link rel="preload" as="image" href="./assets/cinecoin-splash-drama.webp" />
     <link rel="stylesheet" href="./prototype_v2/splash.css" />
     <meta name="theme-color" content="#070a09" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -254,12 +254,14 @@
                     </g>
       </defs>
     </svg>
-    <section id="launchSplash" class="dp-splash" aria-label="DRAMAPLAY" tabindex="-1" hidden>
+    <section id="launchSplash" class="dp-splash" aria-label="CineCoin" tabindex="-1" hidden>
       <div class="dp-poster">
-        <div class="dp-artwork">
-          <img class="dp-art" src="./assets/dramaplay-splash.webp" width="768" height="1158" fetchpriority="high"
-            alt="DRAMAPLAY — Watch dramas &amp; earn cash. A gold film reel and clapperboard above a glowing green play emblem with an R$ coin." />
-          <img class="dp-wordmark" src="./assets/dramaplay-wordmark.png" width="640" height="115" alt="" />
+        <img class="dp-portrait" src="./assets/cinecoin-splash-drama.webp" width="960" height="935" alt="" fetchpriority="high" />
+        <div class="dp-rain" aria-hidden="true"></div>
+        <div class="dp-brand">
+          <img class="dp-app-logo" src="./assets/cinecoin-logo.jpg" width="512" height="512" alt="" />
+          <strong class="dp-wordmark">CineCoin</strong>
+          <span class="dp-tagline">WATCH DRAMAS &amp; EARN CASH</span>
         </div>
         <div class="dp-footer">
           <p id="launchLabel">Loading... Please wait</p>
@@ -692,7 +694,8 @@
               <div class="earn-features">
                 <button type="button" class="earn-invite earn-surface" data-earn="invite" aria-controls="earnInviteDialog" aria-haspopup="dialog" aria-expanded="false">
                   <img src="./assets/earn-invite-group.webp" width="177" height="117" alt="">
-                  <span><strong>Invite Friends</strong><small>Up to R$ 10 + Speed Up <i aria-label="lightning">ϟ</i></small></span>
+                  <span class="earn-invite-copy"><strong>Invite Friends</strong><small>Up to R$ 10 + Speed Up <i aria-label="lightning">ϟ</i></small></span>
+                  <span class="earn-invite-cta earn-cta" aria-hidden="true">INVITE</span>
                 </button>
                 <button type="button" class="earn-spin-tile earn-surface" id="earnSpin" aria-controls="luckySpin" aria-haspopup="dialog" aria-expanded="false">
                   <img src="./assets/earn-mini-wheel.webp" width="88" height="88" alt="Lucky Spin">
@@ -865,7 +868,7 @@
           <dialog class="cc-bonus-overlay multiplier drama-bonus-v2" id="dramaBonusV2" aria-label="Drama watch reward">
             <div class="reward-v2-stack">
               <section class="multiplier-offer reward-v2-offer">
-                <div class="multiplier-crown reward-v2-crown"><img src="./assets/drama-bonus-v2-crown.png?v=2" width="640" height="640" alt="" /></div>
+                <div class="multiplier-crown reward-v2-crown"><img src="./assets/drama-bonus-v2-coins.webp" width="640" height="640" alt="" /></div>
                 <div class="multiplier-base"><img src="./assets/multiplier-coin.png" width="108" height="108" alt="Coins" /><strong>+500</strong></div>
                 <p>Watch a short video to<br>double your reward!</p>
                 <button type="button" class="multiplier-boost" aria-label="Watch an ad and claim 1,000 coins">
@@ -914,6 +917,7 @@
           </dialog>
 
           <dialog class="cc-bonus-overlay lucky-spin" id="luckySpin" aria-labelledby="luckySpinTitle">
+            <audio data-spin-sound preload="auto" src="./assets/sfx/sfxmint-prize-wheel-spin-13.mp3"></audio>
             <div class="spin-layout">
               <header class="spin-header">
                 <h2 id="luckySpinTitle"><span>LUCKY SPIN</span></h2>
@@ -970,11 +974,11 @@
           </dialog>
 
           <!-- Home Indicator Bar -->
-          <section class="cc-global-preview" id="globalPreview" role="dialog" aria-label="DRAMAPLAY previews" hidden>
+          <section class="cc-global-preview" id="globalPreview" role="dialog" aria-label="CineCoin previews" hidden>
             <div class="cc-widgets" lang="en" hidden>
               <figure>
                 <article class="cc-widget" aria-label="Hot Drama">
-                  <div class="cc-widget-brand">DRAMAPLAY <b class="hot">HOT</b></div>
+                  <div class="cc-widget-brand">CineCoin <b class="hot">HOT</b></div>
                   <div class="cc-widget-drama-body">
                     <img class="cc-widget-poster" src="./assets/notify-poster.webp" width="137" height="175" alt="Romantic short drama">
                     <div>
@@ -989,7 +993,7 @@
               </figure>
               <figure>
                 <article class="cc-widget" aria-label="Cash Wallet and Daily Progress">
-                  <div class="cc-widget-brand">DRAMAPLAY</div>
+                  <div class="cc-widget-brand">CineCoin</div>
                   <div class="cc-widget-wallet-body">
                     <div class="cc-wallet-sample">
                       <strong>💰 <span data-widget-cash>R$ 4.20</span></strong>
@@ -1011,7 +1015,7 @@
               </figure>
               <figure>
                 <article class="cc-widget cc-widget-small" aria-label="Quick Reward">
-                  <div class="cc-widget-brand">DRAMAPLAY</div>
+                  <div class="cc-widget-brand">CineCoin</div>
                   <img src="./assets/checkin-day7-gift.webp" width="176" height="118" alt="">
                   <h3>⚡ R$ 10.00</h3>
                   <p>Task Ready!</p>
@@ -1023,7 +1027,7 @@
             </div>
             <div class="cc-notices" hidden>
               <article class="cc-notice cc-notice--cash">
-                <header>DRAMAPLAY • Now</header>
+                <header>CineCoin • Now</header>
                 <div class="cc-notice-main">
                   <img src="./assets/notify-cash.webp" width="144" height="144" alt="">
                   <div><h3>💰 <em>R$ 5.00</em> Ready to Claim!</h3><p>Your drama bonus expires in 15 mins!</p></div>
@@ -1031,7 +1035,7 @@
                 </div>
               </article>
               <article class="cc-notice cc-notice--drama">
-                <header>DRAMAPLAY • 5m ago</header>
+                <header>CineCoin • 5m ago</header>
                 <div class="cc-notice-main">
                   <img src="./assets/notify-poster.webp" width="137" height="175" alt="Dramatic Romance poster">
                   <div><h3>🎬 Ep. 12 Released! <em>Watch &amp; Earn</em></h3><p>Watch 3 mins to unlock <em>+1,000 Coins</em></p></div>
@@ -1039,7 +1043,7 @@
                 </div>
               </article>
               <article class="cc-notice">
-                <header>DRAMAPLAY • 15m ago</header>
+                <header>CineCoin • 15m ago</header>
                 <div class="cc-notice-main">
                   <img src="./assets/notify-gift.webp" width="148" height="140" alt="">
                   <div><h3>🔥 Don't Break Your Streak!</h3><progress value="6" max="7" aria-label="Check-in streak: 6 of 7 days"></progress><p>Day 6/7 • <em>+5,000 Coins</em> tomorrow</p></div>
@@ -1047,7 +1051,7 @@
                 </div>
               </article>
               <article class="cc-notice cc-notice--pix">
-                <header>DRAMAPLAY • 30m ago</header>
+                <header>CineCoin • 30m ago</header>
                 <div class="cc-notice-main">
                   <img src="./assets/notify-pix.webp" width="148" height="147" alt="">
                   <div><h3>⚡ Queue Updated: <em>#1,280 → #1,120</em></h3><p>Tap to skip 50 more spots &amp; get paid faster!</p></div>
@@ -1068,7 +1072,7 @@
            ==================================================================== -->
       <aside class="cc-console" data-component="PrototypeConsole" aria-label="演示控制栏">
         <div class="cc-console-header">
-          <strong class="cc-console-title" data-slot="consoleTitle">DRAMAPLAY UI示意图v2</strong>
+          <strong class="cc-console-title" data-slot="consoleTitle">CineCoin UI示意图v2</strong>
           <span class="cc-console-tag" data-slot="consoleVersion">v2.0 · Verde</span>
         </div>
 
@@ -1079,7 +1083,7 @@
         <hr class="cc-console-divider" />
 
         <div class="cc-console-row">
-          <button type="button" class="cc-cbtn" id="replaySplash" aria-controls="launchSplash">重播开屏页</button>
+          <button type="button" class="cc-cbtn" id="replaySplash" aria-controls="launchSplash" aria-expanded="false">重播开屏页</button>
         </div>
 
         <section class="cc-console-group" aria-labelledby="globalControlsTitle" lang="zh-CN">
@@ -1165,7 +1169,7 @@
             const widget = control.dataset.preview === 'widget';
             widgetCard.hidden = !widget;
             notices.hidden = widget;
-            preview.setAttribute('aria-label', widget ? 'DRAMAPLAY home screen widgets' : 'DRAMAPLAY notifications');
+            preview.setAttribute('aria-label', widget ? 'CineCoin home screen widgets' : 'CineCoin notifications');
             preview.hidden = false;
             inactive = [...preview.parentElement.children].filter(node => node !== preview && !node.inert);
             inactive.forEach(node => { node.inert = true; });
@@ -1225,6 +1229,7 @@
         document.addEventListener('focusin', closeWhenOutside);
       })();
     </script>
+    <script src="./prototype_v2/splash-rain.js"></script>
     <script>
       (() => {
         const splash = document.getElementById('launchSplash');
@@ -1240,14 +1245,39 @@
         const dropMs = 190;
         const catchMs = 310;
         const duration = 3000;
+        const phone = app.querySelector('.cc-phone');
+        let frameId;
+        let replayInactive = [];
+
+        function closeReplay() {
+          cancelAnimationFrame(frameId);
+          splash.hidden = true;
+          for (const element of replayInactive) element.inert = false;
+          replayInactive = [];
+          replay.textContent = '重播开屏页';
+          replay.setAttribute('aria-expanded', 'false');
+          replay.focus({ preventScroll: true });
+        }
 
         function showSplash(fromReplay) {
+          const rain = splash.querySelector('.dp-rain');
+          if (!rain.childElementCount) populateSplashRain(rain);
+          if (fromReplay) {
+            phone.parentElement.append(splash);
+            replayInactive = [phone, ...replay.closest('.cc-console').children]
+              .filter(element => !element.contains(replay) && !element.inert);
+            for (const element of replayInactive) element.inert = true;
+            replay.textContent = '关闭开屏页';
+            replay.setAttribute('aria-expanded', 'true');
+          } else {
+            app.inert = true;
+          }
           splash.hidden = false;
-          app.inert = true;
-          splash.focus({ preventScroll: true });
+          if (!fromReplay) splash.focus({ preventScroll: true });
           const start = performance.now();
           function paint(now) {
-            const elapsed = Math.max(0, now - start);
+            const stopAt = fromReplay ? travelMs / 2 : duration;
+            const elapsed = Math.min(stopAt, Math.max(0, now - start));
             const progress = Math.min(1, elapsed / travelMs);
             const drop = Math.min(1, Math.max(0, (elapsed - travelMs) / dropMs));
             const shake = Math.min(1, Math.max(0, (elapsed - travelMs - dropMs) / catchMs));
@@ -1268,18 +1298,21 @@
             const angle = reducedMotion.matches ? 0 : 11 * Math.sin(shake * Math.PI * 2) * (1 - shake);
             pocketArt.setAttribute('transform', `rotate(${angle} 28 52)`);
 
-            if (elapsed < duration) {
-              requestAnimationFrame(paint);
-              return;
+            if (elapsed < stopAt) {
+              frameId = requestAnimationFrame(paint);
+            } else if (!fromReplay) {
+              splash.hidden = true;
+              app.inert = false;
             }
-            splash.hidden = true;
-            app.inert = false;
-            if (fromReplay) replay.focus({ preventScroll: true });
           }
           paint(start);
         }
         replay.addEventListener('click', () => {
           if (splash.hidden) showSplash(true);
+          else if (replay.getAttribute('aria-expanded') === 'true') closeReplay();
+        });
+        document.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && replay.getAttribute('aria-expanded') === 'true') closeReplay();
         });
         const seenKey = 'cinecoin:launchSplash:seen';
         let firstVisit = false;
@@ -1298,7 +1331,7 @@
 
     <script src="./prototype_v2/reward-multiplier.js"></script>
 
-    <script src="./prototype_v2/lucky-spin.js?v=6"></script>
+    <script src="./prototype_v2/lucky-spin.js?v=7"></script>
     <script src="./prototype_v2/earn.js"></script>
 
     <!-- Home-only micro-interactions (player clock, subtitle sync, scrub, collect, like, clean fullscreen) -->

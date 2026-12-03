@@ -4,6 +4,7 @@ function setupLuckySpin(awardCoins, playSpinCash) {
   const earnTrigger = document.getElementById('earnSpin');
   let source = trigger;
   const start = dialog.querySelector('.spin-start');
+  const sound = dialog.querySelector('[data-spin-sound]');
   const close = dialog.querySelector('.spin-close');
   const count = dialog.querySelector('[data-spin-count]');
   const result = dialog.querySelector('.spin-result');
@@ -97,6 +98,7 @@ function setupLuckySpin(awardCoins, playSpinCash) {
   const otherTriggers = document.querySelectorAll('#welcomeBonusTrigger, #multiplierTrigger');
   function hideWheel() {
     if (!dialog.open) return;
+    sound.pause();
     dialog.close();
     inactive.forEach(el => { el.inert = false; });
     inactive = [];
@@ -125,12 +127,19 @@ function setupLuckySpin(awardCoins, playSpinCash) {
     if (event.key === 'Escape' && dialog.open) { event.preventDefault(); hideWheel(); }
   });
 
-  // Integrate the velocity ramps over the first 20% and last 40% of travel.
-  function travel(t) {
-    const ramp = x => x ** 3 - .5 * x ** 4;
-    if (t < .2) return .2 * ramp(t / .2) / .7;
-    if (t < .6) return (t - .1) / .7;
-    return 1 - .4 * ramp((1 - t) / .4) / .7;
+  // Elapsed milliseconds and cumulative click counts from the supplied recording.
+  // The last clicks are far apart; the MP3's quiet tail is not part of the roll.
+  const beats = [[0, 0], [1000, 20], [2008, 41], [3008, 59], [3904, 76],
+    [4088, 78], [4488, 82], [4840, 85], [5148, 86], [5544, 87], [5920, 88]];
+  const [rollMs, beatCount] = beats[beats.length - 1];
+  function travel(elapsed) {
+    const next = beats.findIndex(([time]) => time > elapsed);
+    if (next < 0) return 1;
+    const [fromTime, fromCount] = beats[next - 1];
+    const [toTime, toCount] = beats[next];
+    let fraction = (elapsed - fromTime) / (toTime - fromTime);
+    if (toTime === rollMs) fraction = 1 - (1 - fraction) ** 2;
+    return (fromCount + (toCount - fromCount) * fraction) / beatCount;
   }
   start.addEventListener('click', () => {
     if (!dialog.open || spinning || remaining === 0) return;
@@ -142,7 +151,11 @@ function setupLuckySpin(awardCoins, playSpinCash) {
     const winner = Math.floor(Math.random() * prizes.length);
     const landing = (360 - winner * sector) % 360;
     const distance = 4 * 360 + (landing - rotation + 360) % 360;
-    const began = performance.now();
+    let began = performance.now();
+    let lastAudioTime = 0;
+    sound.currentTime = 0;
+    // A denied or unavailable sound must not interrupt the draw.
+    sound.play().catch(() => {});
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     function settle() {
       if (!spinning) return;
@@ -162,10 +175,14 @@ function setupLuckySpin(awardCoins, playSpinCash) {
     }
     function frame(now) {
       if (!spinning) return;
+      if (!sound.paused && sound.currentTime > lastAudioTime) {
+        lastAudioTime = sound.currentTime;
+        began = now - lastAudioTime * 1000;
+      }
       const elapsed = Math.max(0, now - began);
-      const rollMs = 5200, flashMs = 360, revealMs = 440;
+      const flashMs = 360, revealMs = 440;
       if (elapsed < rollMs) {
-        const progress = travel(elapsed / rollMs);
+        const progress = travel(elapsed);
         if (!reduced.matches) {
           rotor.setAttribute('transform', 'rotate(' + (rotation + distance * progress) + ')');
           const head = (progress * 2.5 + elapsed / rollMs * .5) * bulbs.children.length;

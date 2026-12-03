@@ -25,7 +25,7 @@
   box-shadow: inset 0 1px 2px #ffffff1a, 0 3px 12px #0005, 0 0 9px #27e98f25;
 }
 .cc-widget-brand { display: flex; align-items: center; gap: 5px; color: #c6d4c4; font-size: 9px; font-weight: 750; letter-spacing: .07em; }
-.cc-widget-brand::before { content: ""; width: 15px; height: 15px; border-radius: 4px; background: center / contain no-repeat url("../assets/widget-brand.webp"); }
+.cc-widget-brand::before { content: ""; width: 15px; height: 15px; border-radius: 4px; background: center / contain no-repeat url("../assets/cinecoin-logo.jpg"); }
 .cc-widget-brand .hot { margin-left: 3px; background: #9c2421; border: 1px solid #efbd74; border-radius: 9px; padding: 1px 6px; color: #fff3dd; font-size: 9px; }
 .cc-widget-drama-body,.cc-widget-wallet-body { display: grid; grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr); gap: 12px; align-items: center; margin-top: 6px; }
 .cc-widget-poster { justify-self: center; width: min(100%, 102px); height: auto; border-radius: 8px; }

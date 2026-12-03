@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>History · CineCoin</title>
+<link rel="stylesheet" href="./prototype_v2/styles.css">
+<link rel="stylesheet" href="./prototype_v2/watch-history.css">
+</head><body>
+    <main class="cc-stage-shell">
+      <!-- Realistic Metallic Handset Hardware Shell -->
+      <div class="cc-phone-frame" data-phone-shell data-platform="iphone">
+        <span class="cc-hw-btn cc-hw-btn--silent" aria-hidden="true"></span>
+        <span class="cc-hw-btn cc-hw-btn--vol-up" aria-hidden="true"></span>
+        <span class="cc-hw-btn cc-hw-btn--vol-down" aria-hidden="true"></span>
+        <span class="cc-hw-btn cc-hw-btn--power" aria-hidden="true"></span>
+
+        <div class="cc-phone watch-history">
+          <!-- System Status Bar & Dynamic Island -->
+          <div class="cc-dynamic-island" aria-hidden="true"></div>
+          <header class="cc-status-bar" data-component="SystemStatusBar" aria-label="Status bar">
+            <span class="cc-status-time" data-slot="statusTime">9:41</span>
+            <div class="cc-status-right" aria-hidden="true">
+              <svg viewBox="0 0 18 12" width="16" height="11" fill="currentColor">
+                <rect x="1" y="7.5" width="2.8" height="3.5" rx="0.8" />
+                <rect x="5.2" y="5.5" width="2.8" height="5.5" rx="0.8" />
+                <rect x="9.4" y="3.2" width="2.8" height="7.8" rx="0.8" />
+                <rect x="13.6" y="1" width="2.8" height="10" rx="0.8" opacity="0.4" />
+              </svg>
+              <svg viewBox="0 0 16 12" width="14" height="11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                <path d="M1.5 3.8a9.5 9.5 0 0 1 13 0" />
+                <path d="M4.2 6.6a5.8 5.8 0 0 1 7.6 0" />
+                <circle cx="8" cy="9.8" r="1.2" fill="currentColor" stroke="none" />
+              </svg>
+              <svg viewBox="0 0 25 12" width="23" height="11" fill="none">
+                <rect x="0.75" y="1" width="20.5" height="10" rx="2.8" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.2" />
+                <rect x="2.4" y="2.6" width="15.8" height="6.8" rx="1.5" fill="currentColor" />
+                <path d="M23 4.2v3.6" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </div>
+          </header>
+<section class="history-scroll" aria-labelledby="watch-history-title">
+  <header class="history-heading">
+    <div class="history-title-row"><h1 id="watch-history-title">History</h1><span class="history-edit">Edit</span></div>
+    <p class="history-hint">Swipe left to remove</p>
+  </header>
+  <ul class="watch-records">
+    <li class="watch-record">
+      <img class="watch-cover" src="./assets/watch-history/white-wolf.webp" alt="" width="178" height="232">
+      <div class="watch-info">
+        <h2>The Awakening of the White Wolf</h2>
+        <span class="watch-episode">Episode 1 of 41</span>
+        <span class="watch-progress" style="--watched:11%" role="progressbar" aria-label="Episode progress" aria-valuenow="11" aria-valuemin="0" aria-valuemax="100"></span>
+        <span class="watch-age"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9a7 7 0 1 1 1 5M3 4v5h5m2-3v4l3 2"/></svg>4 hours ago</span>
+      </div>
+      <span class="watch-play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 1l8 5-8 5z"/></svg></span>
+    </li>
+    <li class="watch-record">
+      <img class="watch-cover" src="./assets/watch-history/rival-on-ice.webp" alt="" width="178" height="232">
+      <div class="watch-info">
+        <h2>My Rival on the Ice (Dubbed)</h2>
+        <span class="watch-episode">Episode 1 of 32</span>
+        <span class="watch-progress" style="--watched:53%" role="progressbar" aria-label="Episode progress" aria-valuenow="53" aria-valuemin="0" aria-valuemax="100"></span>
+        <span class="watch-age"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9a7 7 0 1 1 1 5M3 4v5h5m2-3v4l3 2"/></svg>4 days ago</span>
+      </div>
+      <span class="watch-play" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M3 1l8 5-8 5z"/></svg></span>
+    </li>
+  </ul>
+</section>
+<footer class="cc-bottom-dock" data-component="BottomDock">
+            <nav class="cc-tab-bar" data-component="BottomTabBar" aria-label="Main navigation">
+              <a href="./index.html" class="cc-tab-item" data-tab="inicio">
+                <span class="cc-tab-icon" aria-hidden="true">
+                  <svg class="od-icon" style="--od-icon-size: 22px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 10.6 12 4l8 6.6" />
+                    <path d="M6.2 9.4V19a1.2 1.2 0 0 0 1.2 1.2h9.2a1.2 1.2 0 0 0 1.2-1.2V9.4" />
+                  </svg>
+                </span>
+                <span class="cc-tab-label">Home</span>
+              </a>
+
+              <a href="./dramas.html" style="text-decoration: none" class="cc-tab-item" data-tab="dramas">
+                <span class="cc-tab-icon" aria-hidden="true">
+                  <svg class="od-icon" style="--od-icon-size: 21px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="4.5" width="16" height="15" rx="2.2" />
+                    <path d="M4 9.5h16M8.5 4.5v5M12 4.5v5M15.5 4.5v5" />
+                  </svg>
+                </span>
+                <span class="cc-tab-label">Dramas</span>
+              </a>
+
+              <a href="./index.html?tab=earn" class="cc-tab-ganhar" data-tab="ganhar" aria-label="Earn coins">
+                <img class="cc-earn-v2-coin" src="./assets/earn%20v2.svg" width="42" height="42" alt="">
+                <span class="cc-ganhar-label" data-slot="ganharLabel">Earn</span>
+              </a>
+
+              <button type="button" class="cc-tab-item" data-tab="historico" aria-current="page">
+                <span class="cc-tab-icon" aria-hidden="true">
+                  <svg class="od-icon" style="--od-icon-size: 21px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4.5 12a7.5 7.5 0 1 0 2.1-5.2L4.5 9" />
+                    <path d="M4.5 4.8V9h4.2" />
+                    <path d="M12 8.2V12l2.6 1.8" />
+                  </svg>
+                </span>
+                <span class="cc-tab-label">History</span>
+              </button>
+
+              <a href="./profile.html" class="cc-tab-item" data-tab="perfil">
+                <span class="cc-tab-icon" aria-hidden="true">
+                  <svg class="od-icon" style="--od-icon-size: 21px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8.2" r="3.4" />
+                    <path d="M5.5 19.5c.8-3.2 3.3-5 6.5-5s5.7 1.8 6.5 5" />
+                  </svg>
+                </span>
+                <span class="cc-tab-label">Profile</span>
+              </a>
+            </nav>
+          </footer>
+<div class="cc-home-indicator" aria-hidden="true"></div></div></div></main></body></html>

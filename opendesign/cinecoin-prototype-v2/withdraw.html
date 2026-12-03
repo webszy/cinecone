@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Withdraw · DRAMAPLAY</title>
+<title>Withdraw · CineCoin</title>
 <link rel="stylesheet" href="./prototype_v2/withdraw.css">
 </head>
 <body>
@@ -300,7 +300,7 @@ receiptShare.addEventListener('click', async () => {
   sharing = true;
   renderQueue();
   try {
-    await navigator.share({text: 'Watch short dramas with me on DRAMAPLAY!'});
+    await navigator.share({text: 'Watch short dramas with me on CineCoin!'});
     syncDailyUsage();
     advanceQueue(100);
     receiptFeedback.textContent = 'Share complete. Your queue position has been updated.';

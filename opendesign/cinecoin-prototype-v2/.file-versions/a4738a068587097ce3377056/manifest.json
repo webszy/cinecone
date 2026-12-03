@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "fileName": "dramas.html",
-  "currentVersionId": "bce44d17-69dd-4a0d-babf-1efdcac8c2de",
+  "currentVersionId": "027fafc8-6395-4360-8891-b0627d05ff5b",
   "entries": [
     {
       "id": "615dd96c-e1dc-4476-8259-a4a62d687fa3",
@@ -90,7 +90,22 @@
       "mime": "text/html; charset=utf-8",
       "kind": "html",
       "contentPath": "0006-bce44d17-69dd-4a0d-babf-1efdcac8c2de.html",
-      "contentDigest": "791e2a971c7b4bc6ca39ff630c0afd910ead47dab6f7195c6df40657d2bb5130",
+      "promptSource": "message",
+      "contentDigest": "791e2a971c7b4bc6ca39ff630c0afd910ead47dab6f7195c6df40657d2bb5130"
+    },
+    {
+      "id": "027fafc8-6395-4360-8891-b0627d05ff5b",
+      "fileName": "dramas.html",
+      "version": 7,
+      "label": "Version 7",
+      "createdAt": 1796290099666,
+      "source": "ai",
+      "prompt": "现在看一下开屏页，app，名字改为CineCoin，产品logo改为这个",
+      "size": 7197,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0007-027fafc8-6395-4360-8891-b0627d05ff5b.html",
+      "contentDigest": "0455e9b64093dad3ceae7c1b2a75e34d14a519b8d8147fb2575b15956dd55c59",
       "promptSource": "message"
     }
   ]

@@ -101,19 +101,30 @@
 .earn-invite { display: grid; grid-template-columns: 39% 1fr; align-items: center; gap: 2px; text-align: left; }
 .earn-invite img { width: 100%; height: auto; align-self: end; max-height: 95%; object-fit: contain; object-position: center bottom; }
 .earn-features:has(> .earn-spin-tile[hidden]) .earn-invite {
-  grid-template-columns: 32% minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   padding: 8px 12px;
   column-gap: 8px;
 }
 .earn-features:has(> .earn-spin-tile[hidden]) .earn-invite img {
+  width: 32%;
+  flex: 0 1 auto;
   height: 100%;
   max-height: none;
   min-height: 0;
   align-self: center;
   object-position: center;
 }
-.earn-invite span { padding: 5px 4px 5px 0; }
+.earn-invite-copy { flex: 1; min-width: 0; padding: 5px 4px 5px 0; }
+.earn-invite-cta { display: none; }
+.earn-features:has(> .earn-spin-tile[hidden]) .earn-invite-cta {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  padding-inline: 12px;
+  background: linear-gradient(#adffcc, #00ff87 48%, #39bd72);
+}
 .earn-invite strong,.earn-invite small { display: block; }
 .earn-invite strong { font: 800 clamp(15px,4.4vw,19px)/1.16 var(--cc-font-display,sans-serif); letter-spacing: -.025em; }
 .earn-invite small { color: var(--butter); margin-top: 4px; font: 650 clamp(10px,2.85vw,12px)/1.25 var(--cc-font-body,sans-serif); }
@@ -201,6 +212,8 @@
 .invite-feedback:empty { display:none; }
 .invite-manual { width:100%; margin-top:6px; color:#fff; background:#132319; border:1px solid #798874; border-radius:6px; }
 @media (prefers-reduced-motion:no-preference) {
+  .earn-invite-cta { animation: earn-invite-glow 2s ease-in-out infinite; }
+  @keyframes earn-invite-glow { 50% { filter: drop-shadow(0 0 4px #00ff8770); } }
   .invite-overlay[open] h2 img { animation:invite-ribbon-in .55s ease-out both; }
   .invite-overlay[open] .invite-whatsapp { animation:invite-pulse 1.6s ease-in-out infinite; }
   .invite-whatsapp::before { content:''; position:absolute; z-index:-1; inset:-45% auto -45% -55%; width:40%; background:linear-gradient(90deg,transparent,#fff7bcaa,transparent); animation:invite-sweep 3s ease-in-out infinite; }

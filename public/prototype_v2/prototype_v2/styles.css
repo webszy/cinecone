@@ -394,7 +394,7 @@ button:focus-visible,
   display: flex; align-items: center; gap: 6px; margin-bottom: 8px;
   color: #b8c6c1; font-size: 11px; line-height: 16px;
 }
-.cc-notice header::before { content: ""; width: 16px; height: 16px; flex: none; }
+.cc-notice header::before { content: ""; width: 16px; height: 16px; flex: none; border-radius: 4px; background: center / cover url("../assets/cinecoin-logo.jpg"); }
 .cc-notice-main {
   display: grid; grid-template-columns: clamp(44px, 16vw, 67px) minmax(0,1fr) auto;
   align-items: center; gap: 8px;

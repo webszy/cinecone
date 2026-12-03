@@ -3,10 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>DRAMAPLAY Prototype v2 — Home</title>
+    <title>CineCoin Prototype v2 — Home</title>
+    <script>
+      // Both homepage entries open the same interactive prototype.
+      const homePreview = new URL('../index.html', document.baseURI);
+      homePreview.search = location.search;
+      homePreview.hash = location.hash;
+      if (homePreview.href !== location.href) location.replace(homePreview.href);
+    </script>
     <meta
       name="description"
-      content="DRAMAPLAY Prototype v2 Home Feed — editable HTML/CSS UI design."
+      content="CineCoin Prototype v2 Home Feed — editable HTML/CSS UI design."
     />
     <meta name="theme-color" content="#070a09" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -388,7 +395,7 @@
            ==================================================================== -->
       <aside class="cc-console" data-component="PrototypeConsole" aria-label="演示控制栏">
         <div class="cc-console-header">
-          <strong class="cc-console-title" data-slot="consoleTitle">DRAMAPLAY 原型</strong>
+          <strong class="cc-console-title" data-slot="consoleTitle">CineCoin 原型</strong>
           <span class="cc-console-tag" data-slot="consoleVersion">v2.0 · Verde</span>
         </div>
 

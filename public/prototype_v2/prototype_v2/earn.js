@@ -85,7 +85,7 @@ function setupEarnCenter(stage, togglePlay, renderPlayerBalance) {
   const inviteTrigger = page.querySelector('[data-earn="invite"]');
   const invitation = document.getElementById('earnInviteDialog');
   const inviteCode = invitation.querySelector('#inviteCode').textContent;
-  const invitationText = 'Join me on DRAMAPLAY! Use my invite code ' + inviteCode + ' to watch short dramas together.';
+  const invitationText = 'Join me on CineCoin! Use my invite code ' + inviteCode + ' to watch short dramas together.';
   const messageLink = 'https://wa.me/?text=' + encodeURIComponent(invitationText);
   const inviteStatus = invitation.querySelector('.invite-feedback');
   const manualCopy = invitation.querySelector('.invite-manual');

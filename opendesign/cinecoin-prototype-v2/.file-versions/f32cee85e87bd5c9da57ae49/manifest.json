@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "fileName": "profile.html",
-  "currentVersionId": "1cec49dd-2fe2-4e45-ad0c-30fdbef5ae48",
+  "currentVersionId": "a5e93c1e-f384-4e90-8362-c73f856c30da",
   "entries": [
     {
       "id": "9ca4eba0-0ea9-4681-975c-787bcce366e5",
@@ -60,7 +60,22 @@
       "mime": "text/html; charset=utf-8",
       "kind": "html",
       "contentPath": "0004-1cec49dd-2fe2-4e45-ad0c-30fdbef5ae48.html",
-      "contentDigest": "10e82baa8026a75b685e11941765b95aa465f01367a103eed55d38c1aa4a38d2",
+      "promptSource": "message",
+      "contentDigest": "10e82baa8026a75b685e11941765b95aa465f01367a103eed55d38c1aa4a38d2"
+    },
+    {
+      "id": "a5e93c1e-f384-4e90-8362-c73f856c30da",
+      "fileName": "profile.html",
+      "version": 5,
+      "label": "Version 5",
+      "createdAt": 1796290099666,
+      "source": "ai",
+      "prompt": "现在看一下开屏页，app，名字改为CineCoin，产品logo改为这个",
+      "size": 9439,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0005-a5e93c1e-f384-4e90-8362-c73f856c30da.html",
+      "contentDigest": "382ccba3838dbd7f062044d48870447e75fff99269680c91cf70afab80f36258",
       "promptSource": "message"
     }
   ]
