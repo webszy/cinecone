@@ -6,8 +6,8 @@ function setupRewardMultiplier(awardCoins, dialogId = 'rewardMultiplier', trigge
   const basic = dialog.querySelector('.multiplier-basic');
   const dismiss = dialog.querySelector('.multiplier-close');
   const ad = dialog.querySelector('.multiplier-ad');
-  const count = ad.querySelector('.multiplier-count');
-  const progress = ad.querySelector('progress');
+  const count = ad?.querySelector('.multiplier-count');
+  const progress = ad?.querySelector('progress');
   let timer;
   let background = [];
   let blockedTriggers = [];
@@ -26,7 +26,7 @@ function setupRewardMultiplier(awardCoins, dialogId = 'rewardMultiplier', trigge
   }
   function collect(amount) {
     if (!dialog.open) return;
-    const origin = (offer.hidden ? ad : offer.querySelector('.multiplier-base')).getBoundingClientRect();
+    const origin = (offer.hidden ? ad : (offer.querySelector('.multiplier-base') || basic)).getBoundingClientRect();
     close();
     awardCoins(amount, origin, source);
   }
@@ -35,7 +35,7 @@ function setupRewardMultiplier(awardCoins, dialogId = 'rewardMultiplier', trigge
     if (dialog.parentElement.querySelector('dialog[open]')) return;
     source = opener;
     offer.hidden = false;
-    ad.hidden = true;
+    if (ad) ad.hidden = true;
     background = Array.from(dialog.parentElement.children).filter(node => node !== dialog && !node.inert);
     background.forEach(node => { node.inert = true; });
     blockedTriggers = Array.from(document.querySelectorAll('.cc-console [aria-haspopup="dialog"]'))
@@ -44,11 +44,11 @@ function setupRewardMultiplier(awardCoins, dialogId = 'rewardMultiplier', trigge
     source.setAttribute('aria-expanded', 'true');
     trigger.setAttribute('aria-expanded', 'true');
     dialog.show();
-    boost.focus({preventScroll: true});
+    (boost || basic).focus({preventScroll: true});
     return true;
   }
   trigger.addEventListener('click', () => open(trigger));
-  boost.addEventListener('click', () => {
+  boost?.addEventListener('click', () => {
     if (!dialog.open || offer.hidden) return;
     offer.hidden = true;
     ad.hidden = false;
@@ -64,8 +64,8 @@ function setupRewardMultiplier(awardCoins, dialogId = 'rewardMultiplier', trigge
     tick();
     timer = setInterval(tick, 100);
   });
-  basic.addEventListener('click', () => { if (!offer.hidden) collect(basicAmount); });
-  dismiss.addEventListener('click', close);
+  basic?.addEventListener('click', () => { if (!offer.hidden) collect(basicAmount); });
+  dismiss?.addEventListener('click', close);
   dialog.addEventListener('click', event => { if (event.target === dialog) close(); });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && dialog.open) {

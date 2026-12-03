@@ -20,6 +20,7 @@
     />
     <link rel="stylesheet" href="./prototype_v2/styles.css?v=10" />
     <link rel="stylesheet" href="./prototype_v2/reward-multiplier.css" />
+    <link rel="stylesheet" href="./prototype_v2/welcome-v2.css" />
     <link rel="stylesheet" href="./prototype_v2/lucky-spin.css" />
     <link rel="stylesheet" href="./prototype_v2/earn.css" />
     <style>
@@ -432,7 +433,7 @@
                 class="cc-collect-widget"
                 data-component="CollectRewardOrb"
                 data-action="collect"
-                aria-label="Collect coins" aria-haspopup="dialog" aria-controls="dramaBonus" aria-expanded="false" aria-disabled="true"
+                aria-label="Collect coins" aria-haspopup="dialog" aria-controls="dramaBonusV2" aria-expanded="false" aria-disabled="true"
               >
                 <div class="cc-collect-orb">
                   <svg class="cc-collect-ring" viewBox="0 0 66 66" fill="none" overflow="visible" aria-hidden="true">
@@ -740,253 +741,9 @@
                 <span class="cc-tab-label">Dramas</span>
               </a>
 
-              <!-- Center Hero Tab: Earn (Preserved 5-Bill USD Fan + Realistic Minted R$ Coin + Sparkles) -->
+              <!-- Earn v2: single breathing coin -->
               <button type="button" class="cc-tab-ganhar" data-tab="ganhar" aria-label="Earn coins" aria-controls="earnPage">
-                <span class="cc-ganhar-medallion" aria-hidden="true">
-                  <svg viewBox="0 0 88 88" width="82" height="82" fill="none">
-                    <defs>
-                      <linearGradient id="medallionRim" x1="14" y1="8" x2="74" y2="80" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#FFF4A8" />
-                        <stop offset="38%" stop-color="#F7BC2A" />
-                        <stop offset="76%" stop-color="#D4840C" />
-                        <stop offset="100%" stop-color="#9A5806" />
-                      </linearGradient>
-                      <radialGradient id="medallionWell" cx="46%" cy="44%" r="58%">
-                        <stop offset="0%" stop-color="#293E1E" />
-                        <stop offset="62%" stop-color="#132214" />
-                        <stop offset="100%" stop-color="#070E08" />
-                      </radialGradient>
-                      <radialGradient id="medallionBurst" cx="50%" cy="54%" r="48%">
-                        <stop offset="0%" stop-color="#FFE47A" stop-opacity="0.58" />
-                        <stop offset="52%" stop-color="#F5B427" stop-opacity="0.22" />
-                        <stop offset="100%" stop-color="#F5B427" stop-opacity="0" />
-                      </radialGradient>
-                      <linearGradient id="usdRimBright" x1="0" y1="0" x2="0.85" y2="1">
-                        <stop offset="0%" stop-color="#E6FF8E" />
-                        <stop offset="48%" stop-color="#8CE844" />
-                        <stop offset="100%" stop-color="#35A924" />
-                      </linearGradient>
-                      <linearGradient id="usdRimMid" x1="0" y1="0" x2="0.85" y2="1">
-                        <stop offset="0%" stop-color="#D4FA7B" />
-                        <stop offset="52%" stop-color="#70D636" />
-                        <stop offset="100%" stop-color="#288E1E" />
-                      </linearGradient>
-                      <linearGradient id="usdBillDeep" x1="0" y1="0" x2="0.6" y2="1">
-                        <stop offset="0%" stop-color="#4CC42E" />
-                        <stop offset="52%" stop-color="#238E1E" />
-                        <stop offset="100%" stop-color="#115514" />
-                      </linearGradient>
-                      <linearGradient id="usdBillBack" x1="0" y1="0" x2="0.6" y2="1">
-                        <stop offset="0%" stop-color="#5CD334" />
-                        <stop offset="52%" stop-color="#2CA022" />
-                        <stop offset="100%" stop-color="#156517" />
-                      </linearGradient>
-                      <linearGradient id="usdBillMid" x1="0" y1="0" x2="0.6" y2="1">
-                        <stop offset="0%" stop-color="#6CDF3B" />
-                        <stop offset="52%" stop-color="#36B226" />
-                        <stop offset="100%" stop-color="#1B781A" />
-                      </linearGradient>
-                      <linearGradient id="usdBillFront" x1="0" y1="0" x2="0.6" y2="1">
-                        <stop offset="0%" stop-color="#7EEB44" />
-                        <stop offset="50%" stop-color="#3EC22A" />
-                        <stop offset="100%" stop-color="#1F851C" />
-                      </linearGradient>
-                      <linearGradient id="usdInnerBack" x1="0" y1="0" x2="0.3" y2="1">
-                        <stop offset="0%" stop-color="#D2F89C" />
-                        <stop offset="55%" stop-color="#8FDD55" />
-                        <stop offset="100%" stop-color="#4CB42D" />
-                      </linearGradient>
-                      <linearGradient id="usdInnerMid" x1="0" y1="0" x2="0.3" y2="1">
-                        <stop offset="0%" stop-color="#E2FFAE" />
-                        <stop offset="55%" stop-color="#A6EA65" />
-                        <stop offset="100%" stop-color="#5EC537" />
-                      </linearGradient>
-                      <linearGradient id="usdInnerFront" x1="0" y1="0" x2="0.3" y2="1">
-                        <stop offset="0%" stop-color="#F0FFC4" />
-                        <stop offset="52%" stop-color="#BCF37B" />
-                        <stop offset="100%" stop-color="#70D342" />
-                      </linearGradient>
-                      <radialGradient id="usdEmblemDisc" cx="38%" cy="32%" r="68%">
-                        <stop offset="0%" stop-color="#22942A" />
-                        <stop offset="65%" stop-color="#12681D" />
-                        <stop offset="100%" stop-color="#0B4614" />
-                      </radialGradient>
-                      <g id="usdBankEmblem">
-                        <path d="M-3.5 4.8 C-6.9 3.6 -8.0 -0.2 -6.3 -4.2" stroke="#136A1E" stroke-width="0.82" stroke-linecap="round" fill="none" />
-                        <ellipse cx="-5.5" cy="3.8" rx="1.35" ry="0.66" transform="rotate(24 -5.5 3.8)" fill="#167621" />
-                        <ellipse cx="-6.9" cy="1.8" rx="1.45" ry="0.7" transform="rotate(52 -6.9 1.8)" fill="#167621" />
-                        <ellipse cx="-7.5" cy="-0.6" rx="1.45" ry="0.7" transform="rotate(76 -7.5 -0.6)" fill="#187F24" />
-                        <ellipse cx="-7.1" cy="-2.9" rx="1.35" ry="0.66" transform="rotate(106 -7.1 -2.9)" fill="#187F24" />
-                        <ellipse cx="-5.8" cy="-4.5" rx="1.2" ry="0.6" transform="rotate(132 -5.8 -4.5)" fill="#1B8827" />
-                        <ellipse cx="-5.7" cy="0.6" rx="1.0" ry="0.5" transform="rotate(22 -5.7 0.6)" fill="#11621B" />
-                        <ellipse cx="-5.7" cy="-1.8" rx="1.0" ry="0.5" transform="rotate(44 -5.7 -1.8)" fill="#11621B" />
-                        <g transform="scale(-1 1)">
-                          <path d="M-3.5 4.8 C-6.9 3.6 -8.0 -0.2 -6.3 -4.2" stroke="#136A1E" stroke-width="0.82" stroke-linecap="round" fill="none" />
-                          <ellipse cx="-5.5" cy="3.8" rx="1.35" ry="0.66" transform="rotate(24 -5.5 3.8)" fill="#167621" />
-                          <ellipse cx="-6.9" cy="1.8" rx="1.45" ry="0.7" transform="rotate(52 -6.9 1.8)" fill="#167621" />
-                          <ellipse cx="-7.5" cy="-0.6" rx="1.45" ry="0.7" transform="rotate(76 -7.5 -0.6)" fill="#187F24" />
-                          <ellipse cx="-7.1" cy="-2.9" rx="1.35" ry="0.66" transform="rotate(106 -7.1 -2.9)" fill="#187F24" />
-                          <ellipse cx="-5.8" cy="-4.5" rx="1.2" ry="0.6" transform="rotate(132 -5.8 -4.5)" fill="#1B8827" />
-                          <ellipse cx="-5.7" cy="0.6" rx="1.0" ry="0.5" transform="rotate(22 -5.7 0.6)" fill="#11621B" />
-                          <ellipse cx="-5.7" cy="-1.8" rx="1.0" ry="0.5" transform="rotate(44 -5.7 -1.8)" fill="#11621B" />
-                        </g>
-                        <circle cx="0" cy="0" r="5.35" fill="url(#usdEmblemDisc)" stroke="#0B4313" stroke-width="0.45" />
-                        <circle cx="0" cy="0" r="4.55" stroke="#B6F674" stroke-opacity="0.34" stroke-width="0.42" fill="none" />
-                        <polygon points="-3.3,-1.05 0,-3.25 3.3,-1.05" fill="#E3FFB0" />
-                        <rect x="-3.4" y="-0.85" width="6.8" height="0.62" rx="0.2" fill="#C4F67E" />
-                        <rect x="-2.48" y="0.02" width="0.94" height="2.28" rx="0.2" fill="#D5FB97" />
-                        <rect x="-0.47" y="0.02" width="0.94" height="2.28" rx="0.2" fill="#D5FB97" />
-                        <rect x="1.54" y="0.02" width="0.94" height="2.28" rx="0.2" fill="#D5FB97" />
-                        <rect x="-3.45" y="2.45" width="6.9" height="0.7" rx="0.2" fill="#C4F67E" />
-                        <rect x="-3.85" y="3.24" width="7.7" height="0.56" rx="0.2" fill="#A6EB62" />
-                      </g>
-                      <linearGradient id="heroCoinEdge" x1="38" y1="40" x2="73" y2="76" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#DC9218" />
-                        <stop offset="38%" stop-color="#8C4802" />
-                        <stop offset="72%" stop-color="#BE720B" />
-                        <stop offset="100%" stop-color="#4A2200" />
-                      </linearGradient>
-                      <linearGradient id="heroCoinRim" x1="37" y1="40" x2="72" y2="75" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#FFFCE4" />
-                        <stop offset="20%" stop-color="#FFE26B" />
-                        <stop offset="48%" stop-color="#E79A12" />
-                        <stop offset="74%" stop-color="#8E4A02" />
-                        <stop offset="90%" stop-color="#D68C15" />
-                        <stop offset="100%" stop-color="#F8CE5C" />
-                      </linearGradient>
-                      <linearGradient id="heroCoinBevel" x1="40" y1="43" x2="69" y2="72" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#7D3F00" />
-                        <stop offset="35%" stop-color="#BC6C06" />
-                        <stop offset="72%" stop-color="#F8CB4B" />
-                        <stop offset="100%" stop-color="#FFF3AC" />
-                      </linearGradient>
-                      <radialGradient id="heroCoinFace" cx="36%" cy="30%" r="68%">
-                        <stop offset="0%" stop-color="#FFF7BE" />
-                        <stop offset="28%" stop-color="#FCD249" />
-                        <stop offset="68%" stop-color="#DC8D0C" />
-                        <stop offset="100%" stop-color="#9A5102" />
-                      </radialGradient>
-                      <linearGradient id="heroCoinSheen" x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0%" stop-color="#FFFCE6" stop-opacity="0" />
-                        <stop offset="38%" stop-color="#FFFCE6" stop-opacity="0.34" />
-                        <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.54" />
-                        <stop offset="62%" stop-color="#FFFCE6" stop-opacity="0.22" />
-                        <stop offset="100%" stop-color="#FFFCE6" stop-opacity="0" />
-                      </linearGradient>
-                      <linearGradient id="heroCoinEmboss" x1="54.4" y1="48" x2="54.4" y2="63" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#FFF5B2" />
-                        <stop offset="48%" stop-color="#E89C14" />
-                        <stop offset="100%" stop-color="#8F4900" />
-                      </linearGradient>
-                      <clipPath id="medallionWellClip">
-                        <circle cx="44" cy="44" r="34.8" />
-                      </clipPath>
-                      <clipPath id="heroCoinFaceClip">
-                        <circle cx="54.4" cy="57.2" r="14.3" />
-                      </clipPath>
-                      <filter id="usdBillShadow" x="-16%" y="-16%" width="136%" height="136%">
-                        <feDropShadow dx="-1.0" dy="1.3" stdDeviation="1.35" flood-color="#031206" flood-opacity="0.68" />
-                      </filter>
-                      <filter id="heroCoinShadow" x="-30%" y="-30%" width="166%" height="166%">
-                        <feDropShadow dx="-1.1" dy="1.8" stdDeviation="2.1" flood-color="#040D06" flood-opacity="0.68" />
-                      </filter>
-                    </defs>
-
-                    <circle cx="44" cy="44" r="34.8" fill="url(#medallionWell)" />
-
-                    <g clip-path="url(#medallionWellClip)">
-                      <circle class="cc-ganhar-aura" cx="44" cy="46" r="32" fill="url(#medallionBurst)" />
-
-                      <g transform="translate(46 66) rotate(-63)">
-                        <g class="cc-usd-bill cc-usd-bill--1" filter="url(#usdBillShadow)">
-                          <rect x="-10.6" y="-44.2" width="21.2" height="44.2" rx="2.3" fill="url(#usdRimMid)" stroke="#0F4D17" stroke-opacity="0.52" stroke-width="0.55" />
-                          <rect x="-9.5" y="-43.1" width="19.0" height="42.0" rx="1.5" fill="url(#usdBillDeep)" stroke="#125C1A" stroke-width="0.7" />
-                          <rect x="-8.2" y="-41.6" width="16.4" height="39.0" rx="1.1" fill="url(#usdInnerBack)" stroke="#166D1F" stroke-width="0.75" />
-                          <text x="-2.6" y="-34.9" text-anchor="middle" fill="#0E5017" stroke="#0E5017" stroke-width="0.22" font-family="Georgia, 'Times New Roman', serif" font-size="6.8" font-weight="900" letter-spacing="-0.45">100</text>
-                          <use href="#usdBankEmblem" transform="translate(-1.2 -27.8) scale(0.74)" />
-                        </g>
-                      </g>
-
-                      <g transform="translate(46 66) rotate(-44)">
-                        <g class="cc-usd-bill cc-usd-bill--2" filter="url(#usdBillShadow)">
-                          <rect x="-11.2" y="-48.2" width="22.4" height="48.2" rx="2.4" fill="url(#usdRimMid)" stroke="#0F4F18" stroke-opacity="0.5" stroke-width="0.55" />
-                          <rect x="-10.0" y="-47.0" width="20.0" height="45.8" rx="1.6" fill="url(#usdBillBack)" stroke="#14641C" stroke-width="0.72" />
-                          <rect x="-8.6" y="-45.4" width="17.2" height="42.6" rx="1.2" fill="url(#usdInnerBack)" stroke="#187221" stroke-width="0.78" />
-                          <text x="-2.6" y="-38.2" text-anchor="middle" fill="#0E5218" stroke="#0E5218" stroke-width="0.24" font-family="Georgia, 'Times New Roman', serif" font-size="7.6" font-weight="900" letter-spacing="-0.48">100</text>
-                          <use href="#usdBankEmblem" transform="translate(-1.2 -30.6) scale(0.8)" />
-                        </g>
-                      </g>
-
-                      <g transform="translate(46 66) rotate(-24)">
-                        <g class="cc-usd-bill cc-usd-bill--3" filter="url(#usdBillShadow)">
-                          <rect x="-11.6" y="-51.8" width="23.2" height="51.8" rx="2.5" fill="url(#usdRimBright)" stroke="#105218" stroke-opacity="0.48" stroke-width="0.55" />
-                          <rect x="-10.4" y="-50.6" width="20.8" height="49.4" rx="1.7" fill="url(#usdBillMid)" stroke="#166B1F" stroke-width="0.75" />
-                          <rect x="-8.9" y="-48.9" width="17.8" height="46.0" rx="1.3" fill="url(#usdInnerMid)" stroke="#1A7A23" stroke-width="0.82" />
-                          <text x="-2.5" y="-41.3" text-anchor="middle" fill="#0D5117" stroke="#0D5117" stroke-width="0.26" font-family="Georgia, 'Times New Roman', serif" font-size="8.0" font-weight="900" letter-spacing="-0.5">100</text>
-                          <use href="#usdBankEmblem" transform="translate(-1.0 -33.4) scale(0.84)" />
-                        </g>
-                      </g>
-
-                      <g transform="translate(46 66) rotate(-4)">
-                        <g class="cc-usd-bill cc-usd-bill--4" filter="url(#usdBillShadow)">
-                          <rect x="-11.8" y="-54.2" width="23.6" height="54.2" rx="2.6" fill="url(#usdRimBright)" stroke="#105318" stroke-opacity="0.46" stroke-width="0.55" />
-                          <rect x="-10.6" y="-53.0" width="21.2" height="51.8" rx="1.8" fill="url(#usdBillMid)" stroke="#176F20" stroke-width="0.78" />
-                          <rect x="-9.1" y="-51.3" width="18.2" height="48.4" rx="1.3" fill="url(#usdInnerMid)" stroke="#1C7E25" stroke-width="0.85" />
-                          <text x="-2.2" y="-43.4" text-anchor="middle" fill="#0D5117" stroke="#0D5117" stroke-width="0.28" font-family="Georgia, 'Times New Roman', serif" font-size="8.4" font-weight="900" letter-spacing="-0.52">100</text>
-                          <use href="#usdBankEmblem" transform="translate(-0.8 -35.4) scale(0.88)" />
-                        </g>
-                      </g>
-
-                      <g transform="translate(46 66) rotate(17)">
-                        <g class="cc-usd-bill cc-usd-bill--5" filter="url(#usdBillShadow)">
-                          <rect x="-12.2" y="-53.5" width="24.4" height="53.5" rx="2.7" fill="url(#usdRimBright)" stroke="#11551A" stroke-opacity="0.45" stroke-width="0.55" />
-                          <rect x="-11.0" y="-52.3" width="22.0" height="51.1" rx="1.9" fill="url(#usdBillFront)" stroke="#187521" stroke-width="0.8" />
-                          <rect x="-9.4" y="-50.6" width="18.8" height="47.7" rx="1.4" fill="url(#usdInnerFront)" stroke="#1E8527" stroke-width="0.9" />
-                          <path d="M-6.2 -49.5 H6.2 Q6.6 -47.4 8.3 -47.4 V-5.2 Q6.6 -5.2 6.2 -3.6 H-6.2 Q-6.6 -5.2 -8.3 -5.2 V-47.4 Q-6.6 -47.4 -6.2 -49.5 Z" stroke="#2D9E2C" stroke-opacity="0.4" stroke-width="0.52" fill="none" />
-                          <line x1="-8.8" y1="-52.7" x2="8.8" y2="-52.7" stroke="#F4FFBF" stroke-opacity="0.72" stroke-width="0.7" stroke-linecap="round" />
-                          <text x="0" y="-42.3" text-anchor="middle" fill="#0E5118" stroke="#0E5118" stroke-width="0.32" font-family="Georgia, 'Times New Roman', serif" font-size="9.6" font-weight="900" letter-spacing="-0.55">100</text>
-                          <use href="#usdBankEmblem" transform="translate(0 -34.2) scale(0.95)" />
-                        </g>
-                      </g>
-
-                      <!-- Crisp 4-Point Star Sparkle Accents -->
-                      <path class="cc-medallion-sparkle" d="M21 21l1 2.4L24.4 24.4 22 25.4 21 27.8l-1-2.4-2.4-1 2.4-1z" fill="#FFF7BD" />
-                      <path class="cc-medallion-sparkle" d="M68 20l.8 1.9L70.7 22.7 68.8 23.5 68 25.4l-.8-1.9-1.9-.8 1.9-.8z" fill="#FFF3A2" />
-
-                      <!-- Foreground Realistic Minted R$ Gold Coin -->
-                      <g filter="url(#heroCoinShadow)">
-                        <g class="cc-ganhar-coin">
-                          <circle cx="55.6" cy="58.6" r="18.2" fill="url(#heroCoinEdge)" stroke="#4A2200" stroke-opacity="0.68" stroke-width="0.65" />
-                          <path d="M 71.2 49.4 A 18.0 18.0 0 0 1 46.8 74.4" stroke="#FFE99B" stroke-opacity="0.36" stroke-width="1.1" stroke-dasharray="1.2 1.2" stroke-linecap="round" />
-                          <circle cx="54.4" cy="57.2" r="18.2" fill="url(#heroCoinRim)" stroke="#6B3700" stroke-opacity="0.72" stroke-width="0.7" />
-                          <circle cx="54.4" cy="57.2" r="15.4" fill="url(#heroCoinBevel)" />
-                          <circle cx="54.4" cy="57.2" r="14.3" fill="url(#heroCoinFace)" />
-                          <g clip-path="url(#heroCoinFaceClip)">
-                            <rect x="38" y="41" width="33" height="33" transform="rotate(-32 54.4 57.2)" fill="url(#heroCoinSheen)" opacity="0.68" />
-                            <g transform="rotate(-32 54.4 57.2)">
-                              <rect class="cc-ganhar-coin-sheen" x="45" y="38" width="18" height="38" fill="url(#heroCoinSheen)" />
-                            </g>
-                            <path d="M 65.6 63.2 A 13.6 13.6 0 0 1 48.6 69.3" stroke="#FFE98A" stroke-opacity="0.48" stroke-width="1.7" stroke-linecap="round" />
-                          </g>
-                          <circle cx="54.1" cy="56.9" r="12.7" stroke="#FFF6BC" stroke-opacity="0.74" stroke-width="0.95" stroke-dasharray="1.0 2.15" stroke-linecap="round" />
-                          <circle cx="54.7" cy="57.5" r="12.7" stroke="#7A3D00" stroke-opacity="0.62" stroke-width="0.95" stroke-dasharray="1.0 2.15" stroke-linecap="round" />
-                          <path d="M 45.8 61.5 A 10.6 10.6 0 0 0 51.4 67.2 M 63.0 61.5 A 10.6 10.6 0 0 1 57.4 67.2" stroke="#8C4800" stroke-opacity="0.65" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="1.6 1.2" />
-                          <path d="M 45.6 61.1 A 10.6 10.6 0 0 0 51.2 66.8 M 62.8 61.1 A 10.6 10.6 0 0 1 57.2 66.8" stroke="#FFF3A8" stroke-opacity="0.88" stroke-width="1.15" stroke-linecap="round" stroke-dasharray="1.6 1.2" />
-                          <polygon points="54.4,65.2 55.1,66.6 56.6,66.8 55.5,67.8 55.8,69.3 54.4,68.6 53.0,69.3 53.3,67.8 52.2,66.8 53.7,66.6" fill="#FFF2A0" stroke="#7A3D00" stroke-opacity="0.7" stroke-width="0.45" />
-                          <text x="55.0" y="61.2" text-anchor="middle" fill="#5A2900" fill-opacity="0.8" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="13.8" font-weight="900" letter-spacing="-0.4">R$</text>
-                          <text x="54.05" y="60.0" text-anchor="middle" fill="#FFF9CC" fill-opacity="0.94" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="13.8" font-weight="900" letter-spacing="-0.4">R$</text>
-                          <text x="54.4" y="60.45" text-anchor="middle" fill="url(#heroCoinEmboss)" stroke="#6B3400" stroke-opacity="0.74" stroke-width="0.42" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="13.8" font-weight="900" letter-spacing="-0.4">R$</text>
-                          <path d="M 41.2 46.6 A 17.0 17.0 0 0 1 51.8 40.4" stroke="#FFFDF2" stroke-opacity="0.92" stroke-width="1.25" stroke-linecap="round" />
-                          <path d="M 67.6 44.8 L 69.2 47.4 M 69.8 45.4 L 67.0 46.8" stroke="#FFFDF4" stroke-opacity="0.9" stroke-width="1.05" stroke-linecap="round" />
-                        </g>
-                      </g>
-                    </g>
-
-                    <circle cx="44" cy="44" r="36.8" stroke="url(#medallionRim)" stroke-width="4.6" fill="none" />
-                    <circle cx="44" cy="44" r="34.5" stroke="#FFE88A" stroke-opacity="0.58" stroke-width="0.9" fill="none" />
-                    <circle cx="44" cy="44" r="39.0" stroke="#7A4404" stroke-opacity="0.45" stroke-width="0.65" fill="none" />
-                  </svg>
-                </span>
+                <img class="cc-earn-v2-coin" src="./assets/earn%20v2.svg" width="42" height="42" alt="">
                 <span class="cc-ganhar-label" data-slot="ganharLabel">Earn</span>
               </button>
 
@@ -1018,6 +775,16 @@
               <img src="./assets/welcome-bonus.svg?v=5" width="504" height="874" alt="" draggable="false" />
               <button type="button" class="cc-bonus-claim" aria-label="Claim now"></button>
               <button type="button" class="cc-bonus-close" aria-label="Close welcome bonus"></button>
+            </div>
+          </dialog>
+
+          <dialog class="cc-bonus-overlay" id="welcomeBonusV2" aria-labelledby="welcomeV2Title" aria-description="Welcome bonus of R$ 10.00">
+            <div class="welcome-v2-content">
+              <div class="welcome-v2-hero"><img src="./assets/welcome-v2-cash.webp" width="680" height="680" alt="" /></div>
+              <h2 id="welcomeV2Title">WELCOME<br>BONUS</h2>
+              <strong class="welcome-v2-amount"><span class="welcome-v2-currency">R$</span> 10.00</strong>
+              <button type="button" class="cc-bonus-claim">CLAIM NOW</button>
+              <button type="button" class="cc-bonus-close" aria-label="Close welcome bonus">×</button>
             </div>
           </dialog>
 
@@ -1072,27 +839,22 @@
             </div>
           </dialog>
 
-          <dialog class="cc-bonus-overlay multiplier drama-bonus" id="dramaBonus" aria-labelledby="dramaBonusTitle">
-            <div class="multiplier-wrap">
-              <div class="multiplier-card">
-                <section class="multiplier-offer" aria-labelledby="dramaBonusTitle">
-                  <div class="multiplier-crown"><img src="./assets/drama-bonus-crown.png" width="406" height="228" alt="" /></div>
-                  <h2 id="dramaBonusTitle">DRAMA BONUS READY!</h2>
-                  <div class="drama-watch-meter"><i aria-hidden="true"></i>Watched 3 mins</div>
-                  <div class="multiplier-base"><img src="./assets/multiplier-coin.png" width="108" height="108" alt="Coins" /><strong>+500</strong></div>
-                  <p>Watch a short video to<br />double your reward!</p>
-                  <button type="button" class="multiplier-boost" aria-label="Watch an ad and claim 1,000 coins">
-                    <span class="multiplier-play" aria-hidden="true">▶</span> CLAIM 2X (+1,000)
-                    <b class="multiplier-tag" aria-hidden="true">2X</b>
-                  </button>
-                  <button type="button" class="multiplier-basic">Claim +500 only</button>
-                </section>
-                <section class="multiplier-ad" aria-label="Rewarded ad preview" hidden>
-                  <strong>Rewarded ad preview</strong>
-                  <span class="multiplier-count" role="status"></span>
-                  <progress max="5" value="0" aria-label="Ad progress"></progress>
-                </section>
-              </div>
+          <dialog class="cc-bonus-overlay multiplier drama-bonus-v2" id="dramaBonusV2" aria-label="Drama watch reward">
+            <div class="reward-v2-stack">
+              <section class="multiplier-offer reward-v2-offer">
+                <div class="multiplier-crown reward-v2-crown"><img src="./assets/drama-bonus-v2-crown.png?v=2" width="640" height="640" alt="" /></div>
+                <div class="multiplier-base"><img src="./assets/multiplier-coin.png" width="108" height="108" alt="Coins" /><strong>+500</strong></div>
+                <p>Watch a short video to<br>double your reward!</p>
+                <button type="button" class="multiplier-boost" aria-label="Watch an ad and claim 1,000 coins">
+                  <span class="multiplier-play" aria-hidden="true">▶</span> CLAIM 2X (+1,000)
+                  <b class="multiplier-tag" aria-hidden="true">2X</b>
+                </button>
+              </section>
+              <section class="multiplier-ad" aria-label="Rewarded ad preview" hidden>
+                <strong>Rewarded ad preview</strong>
+                <span class="multiplier-count" role="status"></span>
+                <progress max="5" value="0" aria-label="Ad progress"></progress>
+              </section>
               <button type="button" class="multiplier-close" aria-label="Close drama bonus">×</button>
             </div>
           </dialog>
@@ -1101,10 +863,9 @@
             <div class="multiplier-wrap">
               <div class="multiplier-card">
                 <section class="multiplier-offer" aria-labelledby="checkInTitle">
-                  <h2 class="checkin-crown" id="checkInTitle"><img src="./assets/checkin-calendar.png" width="538" height="352" alt="Check-in Successful!"></h2>
+                  <h2 class="checkin-crown" id="checkInTitle"><img src="./assets/checkin-ribbon-v2.png" width="1170" height="309" alt="Check-in Successful!"></h2>
                   <h3>You've checked in for Day 1!</h3>
                   <div class="multiplier-base"><strong>+100 Coins</strong><img src="./assets/multiplier-coin.png" width="108" height="108" alt=""></div>
-                  <span class="checkin-progress">+ R$ 0.10 Progress <b aria-hidden="true">ϟ</b></span>
                   <p class="checkin-tomorrow">Check in tomorrow for <b>+100 Coins!</b></p>
                   <ol class="earn-week" aria-label="Seven-day check-in rewards"><li><small>Day 1</small><span class="earn-tick" aria-hidden="true">✓</span><b>Claimed</b></li>
 <li><small>Day 2</small><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false"><b>+100</b></li>
@@ -1179,7 +940,8 @@
                 </g>
               </svg>
               <output class="spin-result" aria-live="polite"></output>
-              <button class="spin-start" type="button">SPIN NOW</button>
+              <button class="spin-start" type="button" aria-describedby="spinWatchHint">SPIN NOW</button>
+              <p class="spin-watch-hint" id="spinWatchHint" lang="en">Keep watching to earn more spins.</p>
               <button class="spin-close" type="button" aria-label="Close lucky spin">×</button>
             </div>
           </dialog>
@@ -1221,17 +983,21 @@
           </div>
 
           <div class="cc-console-row">
+            <button type="button" class="cc-cbtn" id="welcomeBonusV2Trigger" aria-haspopup="dialog" aria-controls="welcomeBonusV2" aria-expanded="false">新人奖励弹框 v2</button>
+          </div>
+
+          <div class="cc-console-row">
             <button type="button" class="cc-cbtn" id="multiplierTrigger" aria-controls="rewardMultiplier" aria-haspopup="dialog" aria-expanded="false">
               激励领金币(惊喜弹框)
             </button>
           </div>
 
           <div class="cc-console-row">
-            <button type="button" class="cc-cbtn" id="dramaBonusTrigger" aria-controls="dramaBonus" aria-haspopup="dialog" aria-expanded="false">看剧奖励弹框</button>
+            <button type="button" class="cc-cbtn" id="dramaBonusV2Trigger" aria-controls="dramaBonusV2" aria-haspopup="dialog" aria-expanded="false">看剧奖励弹框 v2</button>
           </div>
 
           <div class="cc-console-row">
-            <button type="button" class="cc-cbtn" id="checkInPreview" aria-haspopup="dialog" aria-controls="checkInReward" aria-expanded="false">签到成功弹框</button>
+            <button type="button" class="cc-cbtn" id="checkInPreview" aria-haspopup="dialog" aria-controls="checkInReward" aria-expanded="false">签到成功弹框 v2</button>
           </div>
 
           <div class="cc-console-row">
@@ -1653,19 +1419,23 @@
           withdrawalSource.focus();
         });
 
-        const playSpinCash = setupWelcomeBonus(() => awardCoins(100000, true));
+        const creditWelcomeBonus = () => awardCoins(100000, true);
+        const playSpinCash = setupWelcomeBonus(creditWelcomeBonus);
+        setupWelcomeBonus(creditWelcomeBonus, 'welcomeBonusV2');
         setupLuckySpin(awardCoins, playSpinCash);
         setupRewardMultiplier(amount => awardCoins(amount));
         renderCollectRing(ringElapsedMs / RING_DURATION_MS);
-        const openDramaBonus = setupRewardMultiplier((amount, origin) => {
-          ringElapsedMs = 0;
-          renderCollectRing(0);
-          collectBtn.classList.remove('is-ready');
-          collectBtn.setAttribute('aria-label', 'Collect coins');
-          collectBtn.setAttribute('aria-disabled', 'true');
-          flyDramaCoins(origin);
+        const openDramaBonus = setupRewardMultiplier((amount, origin, source) => {
+          if (source === collectBtn) {
+            ringElapsedMs = 0;
+            renderCollectRing(0);
+            collectBtn.classList.remove('is-ready');
+            collectBtn.setAttribute('aria-label', 'Collect coins');
+            collectBtn.setAttribute('aria-disabled', 'true');
+            flyDramaCoins(origin);
+          }
           awardCoins(amount);
-        }, 'dramaBonus', 'dramaBonusTrigger', 1000);
+        }, 'dramaBonusV2', 'dramaBonusV2Trigger', 1000);
         window.requestAnimationFrame(tickCollectRing);
 
         syncPlaybackUI();

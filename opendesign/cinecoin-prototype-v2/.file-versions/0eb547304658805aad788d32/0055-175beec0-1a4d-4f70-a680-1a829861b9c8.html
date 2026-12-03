@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>CineCoin Prototype v2 — Home</title>
+    <meta
+      name="description"
+      content="CineCoin Prototype v2 Home Feed — high-fidelity mobile short-drama player and reward HUD."
+    />
+    <link rel="preload" as="image" href="./assets/dramaplay-splash.webp" />
+    <link rel="stylesheet" href="./prototype_v2/splash.css" />
+    <noscript><style>#launchSplash { display: none; }</style></noscript>
+    <meta name="theme-color" content="#070a09" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./prototype_v2/styles.css?v=10" />
+    <link rel="stylesheet" href="./prototype_v2/reward-multiplier.css" />
+    <link rel="stylesheet" href="./prototype_v2/lucky-spin.css" />
+    <link rel="stylesheet" href="./prototype_v2/earn.css" />
+    <style>
+      #withdrawScreen { position: absolute; top: 46px; left: 0; width: 100%; height: calc(100% - 46px); z-index: 13; border: 0; background: #101915; }
+      #withdrawScreen[hidden] { display: none; }
+      .cc-phone.is-withdrawing .cc-status-bar { background: #101915; }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="pouchDropCoinRim" x1="15%" y1="10%" x2="85%" y2="90%">
+          <stop offset="0%" stop-color="#FFFCE0" />
+          <stop offset="26%" stop-color="#FFE064" />
+          <stop offset="60%" stop-color="#DE8F0E" />
+          <stop offset="100%" stop-color="#8A4702" />
+        </linearGradient>
+        <radialGradient id="pouchDropCoinFace" cx="36%" cy="30%" r="68%">
+          <stop offset="0%" stop-color="#FFF6B8" />
+          <stop offset="42%" stop-color="#F8C83E" />
+          <stop offset="82%" stop-color="#CE7E08" />
+          <stop offset="100%" stop-color="#964F02" />
+        </radialGradient>
+        <g id="collectFullCoin">
+          <circle cy="0.8" r="4.35" fill="#894501" stroke="#693801" stroke-width=".45"/>
+          <circle r="4.35" fill="url(#pouchDropCoinRim)" stroke="#9b6314" stroke-width=".4"/>
+          <circle r="3.25" fill="url(#pouchDropCoinFace)" stroke="#c08629" stroke-width=".5"/>
+          <path d="M-3.6 -.9Q-3.15 -3.4 -.8 -3.65" stroke="#fff8c0" stroke-width=".65" stroke-linecap="round"/>
+          <text x="0" y="1.95" text-anchor="middle" font-family="Georgia,serif" font-size="5.5" font-weight="bold" fill="#91540b">$</text>
+        </g>
+        <linearGradient id="pouchCollarBack" x1="18" y1="15" x2="38" y2="26" gradientUnits="userSpaceOnUse">
+  <stop offset="0%" stop-color="#28B557" />
+  <stop offset="48%" stop-color="#147C38" />
+  <stop offset="100%" stop-color="#09481E" />
+</linearGradient>
+<radialGradient id="pouchMouthInner" cx="50%" cy="40%" r="65%">
+  <stop offset="0%" stop-color="#0A3B1B" />
+  <stop offset="55%" stop-color="#041E0D" />
+  <stop offset="100%" stop-color="#020E06" />
+</radialGradient>
+<radialGradient id="pouchMouthGoldGlow" cx="50%" cy="60%" r="55%">
+  <stop offset="0%" stop-color="#FFE680" stop-opacity="0.9" />
+  <stop offset="60%" stop-color="#E59816" stop-opacity="0.45" />
+  <stop offset="100%" stop-color="#E59816" stop-opacity="0" />
+</radialGradient>
+<linearGradient id="pouchCollarFront" x1="18" y1="20" x2="38" y2="27" gradientUnits="userSpaceOnUse">
+  <stop offset="0%" stop-color="#45DC79" />
+  <stop offset="35%" stop-color="#22B855" />
+  <stop offset="76%" stop-color="#117E36" />
+  <stop offset="100%" stop-color="#0A5423" />
+</linearGradient>
+<radialGradient id="pouchClothBase" cx="34%" cy="28%" r="72%">
+  <stop offset="0%" stop-color="#58E888" />
+  <stop offset="28%" stop-color="#22BA57" />
+  <stop offset="62%" stop-color="#117D36" />
+  <stop offset="88%" stop-color="#094B1F" />
+  <stop offset="100%" stop-color="#052C12" />
+</radialGradient>
+<radialGradient id="pouchClothHighlight" cx="45%" cy="40%" r="58%">
+  <stop offset="0%" stop-color="#A5FFC2" stop-opacity="0.44" />
+  <stop offset="52%" stop-color="#60EB8E" stop-opacity="0.16" />
+  <stop offset="100%" stop-color="#60EB8E" stop-opacity="0" />
+</radialGradient>
+<linearGradient id="pouchEdgeRim" x1="12" y1="26" x2="44" y2="54" gradientUnits="userSpaceOnUse">
+  <stop offset="0%" stop-color="#89FBB0" stop-opacity="0.65" />
+  <stop offset="45%" stop-color="#25B856" stop-opacity="0.32" />
+  <stop offset="100%" stop-color="#6CF29C" stop-opacity="0.42" />
+</linearGradient>
+<linearGradient id="pouchCordGold" x1="19" y1="23" x2="41" y2="32" gradientUnits="userSpaceOnUse">
+  <stop offset="0%" stop-color="#FFF5AF" />
+  <stop offset="28%" stop-color="#F7C233" />
+  <stop offset="64%" stop-color="#C97B0B" />
+  <stop offset="88%" stop-color="#8C4A02" />
+  <stop offset="100%" stop-color="#E5A222" />
+</linearGradient>
+<radialGradient id="pouchKnotGold" cx="35%" cy="30%" r="70%">
+  <stop offset="0%" stop-color="#FFF7BE" />
+  <stop offset="48%" stop-color="#F3B828" />
+  <stop offset="100%" stop-color="#8C4902" />
+</radialGradient>
+<linearGradient id="pouchCoinEdge" x1="19" y1="32" x2="39" y2="52" gradientUnits="userSpaceOnUse">
+  <stop offset="0%" stop-color="#DD9318" />
+  <stop offset="38%" stop-color="#894602" />
+  <stop offset="72%" stop-color="#BC700A" />
+  <stop offset="100%" stop-color="#482000" />
+</linearGradient>
+<linearGradient id="pouchCoinRim" x1="18" y1="31" x2="38" y2="51" gradientUnits="userSpaceOnUse">
+  <stop offset="0%" stop-color="#FFFDE6" />
+  <stop offset="20%" stop-color="#FFE26B" />
+  <stop offset="48%" stop-color="#E59811" />
+  <stop offset="74%" stop-color="#8B4802" />
+  <stop offset="90%" stop-color="#D68C15" />
+  <stop offset="100%" stop-color="#F9D160" />
+</linearGradient>
+<linearGradient id="pouchCoinBevel" x1="20" y1="33" x2="36" y2="49" gradientUnits="userSpaceOnUse">
+  <stop offset="0%" stop-color="#7A3C00" />
+  <stop offset="36%" stop-color="#BB6B06" />
+  <stop offset="72%" stop-color="#F8CC4D" />
+  <stop offset="100%" stop-color="#FFF3AE" />
+</linearGradient>
+<radialGradient id="pouchCoinFace" cx="35%" cy="29%" r="70%">
+  <stop offset="0%" stop-color="#FFF8C2" />
+  <stop offset="28%" stop-color="#FCD24A" />
+  <stop offset="68%" stop-color="#DB8B0B" />
+  <stop offset="100%" stop-color="#974F02" />
+</radialGradient>
+<linearGradient id="pouchCoinSheen" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0%" stop-color="#FFFCE8" stop-opacity="0" />
+  <stop offset="38%" stop-color="#FFFCE8" stop-opacity="0.34" />
+  <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.58" />
+  <stop offset="62%" stop-color="#FFFCE8" stop-opacity="0.22" />
+  <stop offset="100%" stop-color="#FFFCE8" stop-opacity="0" />
+</linearGradient>
+<linearGradient id="pouchCoinEmboss" x1="28" y1="37" x2="28" y2="46" gradientUnits="userSpaceOnUse">
+  <stop offset="0%" stop-color="#FFF6B8" />
+  <stop offset="48%" stop-color="#E89C14" />
+  <stop offset="100%" stop-color="#8B4600" />
+</linearGradient>
+<clipPath id="coinDropClip">
+  <rect x="-8" y="-36" width="72" height="60.4" />
+</clipPath>
+<clipPath id="pouchBodyClip">
+  <path d="M21.0 25.2 C13.2 28.8 9.2 36.2 10.2 44.0 C11.1 51.0 17.4 55.2 28.0 55.2 C38.6 55.2 44.9 51.0 45.8 44.0 C46.8 36.2 42.8 28.8 35.0 25.2 Z" />
+</clipPath>
+<clipPath id="pouchCoinClip">
+  <circle cx="28" cy="41.4" r="7.85" />
+</clipPath>
+<filter id="pouchCoinShadow" x="-26%" y="-26%" width="156%" height="156%">
+  <feDropShadow dx="0.5" dy="1.5" stdDeviation="1.35" flood-color="#03180A" flood-opacity="0.72" />
+</filter>
+        <g id="collectPouchBack">
+                      <path
+                        d="M17.2 21.2 C17.8 17.8 20.6 16.0 23.6 16.8 C25.4 15.5 30.6 15.5 32.4 16.8 C35.4 16.0 38.2 17.8 38.8 21.2 L35.2 25.4 H20.8 L17.2 21.2 Z"
+                        fill="url(#pouchCollarBack)"
+                        stroke="#0B4F21"
+                        stroke-width="0.75"
+                      />
+                      <path d="M23.5 17.0 Q24.2 20.2 23.4 23.3 M32.5 17.0 Q31.8 20.2 32.6 23.3 M28 16.1 V22.8" stroke="#073A18" stroke-opacity="0.45" stroke-width="0.7" stroke-linecap="round" />
+                      <path d="M18.4 20.5 C19.4 18.0 21.4 17.0 23.4 17.5" stroke="#6EF39B" stroke-opacity="0.38" stroke-width="0.65" stroke-linecap="round" />
+                      <ellipse id="collectPouchMouth" cx="28" cy="21.6" rx="7.6" ry="2.55" fill="url(#pouchMouthInner)" />
+                      <ellipse cx="28" cy="22.4" rx="5.1" ry="1.2" fill="url(#pouchMouthGoldGlow)" opacity="0.6" />
+                    </g>
+        <g id="collectPouchFront">
+                      <!-- Front Gathered Collar Lip -->
+                      <path
+                        d="M17.8 21.3 C20.4 22.8 24.0 23.6 28.0 23.6 C32.0 23.6 35.6 22.8 38.2 21.3 C37.4 23.3 36.2 24.8 34.8 25.6 H21.2 C19.8 24.8 18.6 23.3 17.8 21.3 Z"
+                        fill="url(#pouchCollarFront)"
+                        stroke="#0D5E29"
+                        stroke-width="0.65"
+                      />
+                      <path d="M21.4 22.8 L23.0 25.0 M25.4 23.5 L26.0 25.3 M30.6 23.5 L30.0 25.3 M34.6 22.8 L33.0 25.0" stroke="#08421C" stroke-opacity="0.45" stroke-width="0.65" stroke-linecap="round" />
+                      <path d="M18.6 21.6 C21.2 23.0 24.4 23.6 28.0 23.6 C31.6 23.6 34.8 23.0 37.4 21.6" stroke="#92FFBA" stroke-opacity="0.62" stroke-width="0.65" stroke-linecap="round" />
+
+                      <!-- Plump Weighted Pouch Body -->
+                      <path
+                        d="M21.0 25.2 C13.2 28.8 9.2 36.2 10.2 44.0 C11.1 51.0 17.4 55.2 28.0 55.2 C38.6 55.2 44.9 51.0 45.8 44.0 C46.8 36.2 42.8 28.8 35.0 25.2 Z"
+                        fill="url(#pouchClothBase)"
+                      />
+
+                      <!-- Realistic Fabric Lighting, Rim Bounce & Gathered Pinch Folds -->
+                      <g clip-path="url(#pouchBodyClip)">
+                        <ellipse cx="17.8" cy="34.2" rx="7.6" ry="10.4" transform="rotate(18 17.8 34.2)" fill="url(#pouchClothHighlight)" />
+                        <path d="M9 46.2 Q28 56.6 47 46.2 L47 57 H9 Z" fill="#031D0C" fill-opacity="0.46" />
+                        <path d="M13.2 48.0 C17.2 52.8 22.6 54.4 28.0 54.4 C33.4 54.4 39.0 52.8 42.8 47.8" stroke="#5EF295" stroke-opacity="0.3" stroke-width="1.05" stroke-linecap="round" />
+                        <!-- Cinched Throat Shadow Band -->
+                        <path d="M19.4 25.8 Q28 29.0 36.6 25.8" stroke="#03210D" stroke-opacity="0.64" stroke-width="2.8" stroke-linecap="round" />
+                        <!-- Radiating Cloth Pinch Creases (Shadow + Lit Ridge Pairs) -->
+                        <path d="M22.0 26.2 C18.2 30.0 15.2 35.0 14.5 40.8" stroke="#042E13" stroke-opacity="0.48" stroke-width="1.45" stroke-linecap="round" />
+                        <path d="M22.8 26.7 C19.2 30.4 16.4 35.2 15.6 40.6" stroke="#7BF6A7" stroke-opacity="0.28" stroke-width="0.7" stroke-linecap="round" />
+                        <path d="M24.8 26.8 C22.8 30.0 21.4 33.0 20.6 35.8" stroke="#042E13" stroke-opacity="0.42" stroke-width="1.15" stroke-linecap="round" />
+                        <path d="M25.5 27.1 C23.7 30.1 22.4 33.0 21.6 35.5" stroke="#7BF6A7" stroke-opacity="0.22" stroke-width="0.6" stroke-linecap="round" />
+                        <path d="M31.2 26.8 C33.2 30.0 34.6 33.0 35.4 35.8" stroke="#042E13" stroke-opacity="0.44" stroke-width="1.15" stroke-linecap="round" />
+                        <path d="M30.5 27.1 C32.3 30.1 33.6 33.0 34.4 35.5" stroke="#6CF09B" stroke-opacity="0.18" stroke-width="0.6" stroke-linecap="round" />
+                        <path d="M34.0 26.2 C37.8 30.0 40.6 35.2 41.4 41.2" stroke="#032610" stroke-opacity="0.54" stroke-width="1.5" stroke-linecap="round" />
+                        <path d="M33.2 26.7 C36.8 30.4 39.5 35.2 40.2 40.8" stroke="#5CE88E" stroke-opacity="0.18" stroke-width="0.65" stroke-linecap="round" />
+                        <path d="M38.8 46.8 Q42.4 44.2 43.8 39.8" stroke="#03240F" stroke-opacity="0.34" stroke-width="1.1" stroke-linecap="round" />
+                      </g>
+
+                      <!-- Crisp Silhouette Edge Rim -->
+                      <path
+                        d="M21.0 25.2 C13.2 28.8 9.2 36.2 10.2 44.0 C11.1 51.0 17.4 55.2 28.0 55.2 C38.6 55.2 44.9 51.0 45.8 44.0 C46.8 36.2 42.8 28.8 35.0 25.2 Z"
+                        stroke="url(#pouchEdgeRim)"
+                        stroke-width="0.85"
+                      />
+
+                      <!-- Braided Gold Drawstring, Knot & Hanging Tassel Tails -->
+                      <path d="M35.2 26.3 C38.8 27.5 40.8 30.5 41.2 34.0 M34.4 26.7 C37.0 28.5 38.0 31.6 37.6 35.0" stroke="#03200C" stroke-opacity="0.5" stroke-width="1.75" stroke-linecap="round" />
+                      <path d="M19.6 24.4 Q28 27.2 36.4 24.4" stroke="#6E3800" stroke-opacity="0.72" stroke-width="3.7" stroke-linecap="round" />
+                      <path d="M19.6 24.4 Q28 27.2 36.4 24.4" stroke="url(#pouchCordGold)" stroke-width="3.0" stroke-linecap="round" />
+                      <path d="M20.4 24.4 Q28 27.1 35.6 24.4" stroke="#7E4100" stroke-opacity="0.52" stroke-width="1.05" stroke-dasharray="1.15 1.75" stroke-linecap="round" />
+                      <path d="M20.6 23.6 Q28 26.2 35.4 23.6" stroke="#FFF9C8" stroke-opacity="0.78" stroke-width="0.65" stroke-linecap="round" />
+                      <path d="M35.6 25.5 C38.8 26.7 40.8 29.6 41.1 33.2" stroke="url(#pouchCordGold)" stroke-width="1.5" stroke-linecap="round" />
+                      <path d="M34.8 25.9 C37.2 27.7 38.2 30.7 37.8 34.2" stroke="url(#pouchCordGold)" stroke-width="1.35" stroke-linecap="round" />
+                      <circle cx="41.1" cy="33.5" r="1.25" fill="url(#pouchKnotGold)" stroke="#7A3E00" stroke-width="0.35" />
+                      <circle cx="37.8" cy="34.5" r="1.1" fill="url(#pouchKnotGold)" stroke="#7A3E00" stroke-width="0.35" />
+                      <ellipse cx="35.3" cy="25.0" rx="2.15" ry="1.75" fill="url(#pouchKnotGold)" stroke="#783D00" stroke-width="0.45" />
+                      <path d="M34.2 24.3 Q35.3 23.7 36.3 24.4" stroke="#FFFAD0" stroke-opacity="0.82" stroke-width="0.55" stroke-linecap="round" />
+
+                      <!-- Fabric Contact Shadow Under Center Physical Gold Coin -->
+                      <ellipse cx="28.6" cy="42.8" rx="10.7" ry="10.4" fill="#031C0B" fill-opacity="0.5" />
+                      <circle cx="28.2" cy="41.7" r="10.55" stroke="#04240F" stroke-opacity="0.42" stroke-width="0.9" />
+
+                      <!-- Center Physical Minted R$ Gold Coin -->
+                      <g class="cc-pouch-coin" filter="url(#pouchCoinShadow)">
+                        <!-- 3D Coin Thickness & Reeded Edge -->
+                        <circle cx="28.75" cy="42.25" r="10.05" fill="url(#pouchCoinEdge)" stroke="#4A2100" stroke-opacity="0.72" stroke-width="0.55" />
+                        <path d="M37.3 37.3 A9.9 9.9 0 0 1 24.0 51.3" stroke="#FFEB9E" stroke-opacity="0.44" stroke-width="0.85" stroke-dasharray="0.9 1.0" stroke-linecap="round" />
+                        <!-- Raised Outer Rim, Recessed Bevel & Brushed Metallic Face -->
+                        <circle cx="28" cy="41.4" r="10.05" fill="url(#pouchCoinRim)" stroke="#6B3700" stroke-opacity="0.72" stroke-width="0.55" />
+                        <circle cx="28" cy="41.4" r="8.5" fill="url(#pouchCoinBevel)" />
+                        <circle cx="28" cy="41.4" r="7.85" fill="url(#pouchCoinFace)" />
+                        <!-- Metallic Reflection & Periodic Shimmer Sweep -->
+                        <g clip-path="url(#pouchCoinClip)">
+                          <rect x="18" y="31.4" width="20" height="20" transform="rotate(-32 28 41.4)" fill="url(#pouchCoinSheen)" opacity="0.62" />
+                          <g transform="rotate(-32 28 41.4)">
+                            <rect class="cc-pouch-coin-sheen" x="22" y="30" width="10" height="23" fill="url(#pouchCoinSheen)" />
+                          </g>
+                          <path d="M34.2 44.7 A7.3 7.3 0 0 1 24.8 48.0" stroke="#FFE98C" stroke-opacity="0.5" stroke-width="1.2" stroke-linecap="round" />
+                        </g>
+                        <!-- Stamped Dual-Tone Beaded Inner Ring -->
+                        <circle cx="27.8" cy="41.2" r="6.8" stroke="#FFF6BD" stroke-opacity="0.76" stroke-width="0.72" stroke-dasharray="0.75 1.55" stroke-linecap="round" />
+                        <circle cx="28.2" cy="41.6" r="6.8" stroke="#7A3C00" stroke-opacity="0.62" stroke-width="0.72" stroke-dasharray="0.75 1.55" stroke-linecap="round" />
+                        <!-- 3D Struck-Metal Embossed R$ Relief -->
+                        <text x="28.38" y="44.85" text-anchor="middle" fill="#592800" fill-opacity="0.82" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="8.8" font-weight="900" letter-spacing="-0.35">R$</text>
+                        <text x="27.72" y="44.18" text-anchor="middle" fill="#FFF9CC" fill-opacity="0.95" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="8.8" font-weight="900" letter-spacing="-0.35">R$</text>
+                        <text x="28.0" y="44.48" text-anchor="middle" fill="url(#pouchCoinEmboss)" stroke="#6B3400" stroke-opacity="0.76" stroke-width="0.34" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="8.8" font-weight="900" letter-spacing="-0.35">R$</text>
+                        <!-- Polished Top-Left Rim Highlight & Upper-Right Star Glint -->
+                        <path d="M20.6 35.6 A9.35 9.35 0 0 1 26.6 32.1" stroke="#FFFDF2" stroke-opacity="0.92" stroke-width="0.95" stroke-linecap="round" />
+                        <path d="M35.2 34.4 L36.1 35.9 M36.5 34.7 L34.8 35.6" stroke="#FFFDF4" stroke-opacity="0.9" stroke-width="0.75" stroke-linecap="round" />
+                      </g>
+                    </g>
+      </defs>
+    </svg>
+    <section id="launchSplash" class="dp-splash" aria-label="DRAMAPLAY" tabindex="-1">
+      <div class="dp-poster">
+        <div class="dp-artwork">
+          <img class="dp-art" src="./assets/dramaplay-splash.webp" width="768" height="1158" fetchpriority="high"
+            alt="DRAMAPLAY — Watch dramas &amp; earn cash. A gold film reel and clapperboard above a glowing green play emblem with an R$ coin." />
+          <img class="dp-wordmark" src="./assets/dramaplay-wordmark.png" width="640" height="115" alt="" />
+        </div>
+        <div class="dp-footer">
+          <p id="launchLabel">Loading... Please wait</p>
+          <div class="dp-track" role="progressbar" aria-labelledby="launchLabel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span class="dp-fill"></span>
+            <svg class="dp-pocket" viewBox="0 0 56 60" width="48" height="52" fill="none" aria-hidden="true">
+              <g class="dp-pocket-art">
+                <use href="#collectPouchBack"/>
+                <use id="launchCoin" href="#collectFullCoin" visibility="hidden"/>
+                <use href="#collectPouchFront"/>
+              </g>
+            </svg>
+          </div>
+          <p class="dp-connecting">Connecting safely...</p>
+          <div class="dp-trust">
+            <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M6.5 9V6a3.5 3.5 0 0 1 7 0v3M10 12v3"/></svg>Safe &amp; Secure</span>
+            <span><svg viewBox="0 0 20 20" fill="#41c7b8" aria-hidden="true"><path d="m10 1 4.5 4.5h-2L10 8 7.5 5.5h-2ZM1 10l3.3-3.3H7l3 3 3-3h2.7L19 10l-3.3 3.3H13l-3-3-3 3H4.3Zm9 9-4.5-4.5h2L10 12l2.5 2.5h2Z"/></svg>Powered by pix</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <main class="cc-stage-shell">
+      <!-- Realistic Metallic Handset Hardware Shell -->
+      <div class="cc-phone-frame" data-phone-shell data-platform="iphone">
+        <span class="cc-hw-btn cc-hw-btn--silent" aria-hidden="true"></span>
+        <span class="cc-hw-btn cc-hw-btn--vol-up" aria-hidden="true"></span>
+        <span class="cc-hw-btn cc-hw-btn--vol-down" aria-hidden="true"></span>
+        <span class="cc-hw-btn cc-hw-btn--power" aria-hidden="true"></span>
+
+        <div class="cc-phone" data-component="HomeFeedScreen">
+          <!-- System Status Bar & Dynamic Island -->
+          <div class="cc-dynamic-island" aria-hidden="true"></div>
+          <header class="cc-status-bar" data-component="SystemStatusBar" aria-label="Status bar">
+            <span class="cc-status-time" data-slot="statusTime">9:41</span>
+            <div class="cc-status-right" aria-hidden="true">
+              <svg viewBox="0 0 18 12" width="16" height="11" fill="currentColor">
+                <rect x="1" y="7.5" width="2.8" height="3.5" rx="0.8" />
+                <rect x="5.2" y="5.5" width="2.8" height="5.5" rx="0.8" />
+                <rect x="9.4" y="3.2" width="2.8" height="7.8" rx="0.8" />
+                <rect x="13.6" y="1" width="2.8" height="10" rx="0.8" opacity="0.4" />
+              </svg>
+              <svg viewBox="0 0 16 12" width="14" height="11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                <path d="M1.5 3.8a9.5 9.5 0 0 1 13 0" />
+                <path d="M4.2 6.6a5.8 5.8 0 0 1 7.6 0" />
+                <circle cx="8" cy="9.8" r="1.2" fill="currentColor" stroke="none" />
+              </svg>
+              <svg viewBox="0 0 25 12" width="23" height="11" fill="none">
+                <rect x="0.75" y="1" width="20.5" height="10" rx="2.8" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.2" />
+                <rect x="2.4" y="2.6" width="15.8" height="6.8" rx="1.5" fill="currentColor" />
+                <path d="M23 4.2v3.6" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </div>
+          </header>
+
+          <!-- ================================================================
+               HOME FEED: Main Full-Bleed Vertical Drama Stage
+               Future Vue SFC: components/home/DramaVideoStage.vue
+               ================================================================ -->
+          <section
+            class="cc-video-stage"
+            data-component="DramaVideoStage"
+            data-playing="true"
+            data-pure="false"
+            aria-label="Short drama player"
+          >
+            <!-- Localized Vertical Cinema Scene -->
+            <img
+              class="cc-stage-media"
+              src="./assets/stock/drama-heiress.jpg"
+              width="800"
+              height="1067"
+              alt="Scene from The Billionaire Heiress"
+            />
+            <div class="cc-cinema-backdrop" aria-hidden="true"></div>
+
+            <!-- Clean Fullscreen Exit Button -->
+            <button
+              type="button"
+              class="cc-pure-exit-btn"
+              id="ccPureExitBtn"
+              data-action="fullscreen"
+              hidden
+            >
+              <svg class="od-icon" style="--od-icon-size: 14px" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6.2 2.5v3.7H2.5M15.5 6.2h-3.7V2.5M11.8 15.5v-3.7h3.7M2.5 11.8h3.7v3.7" />
+              </svg>
+              <span>Exit</span>
+            </button>
+
+            <!-- Center Play Button (visible when paused) -->
+            <button
+              type="button"
+              class="cc-center-play"
+              data-action="toggle-play"
+              aria-label="Play video"
+            >
+              <svg class="od-icon" style="--od-icon-size: 26px" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M7.5 4.86c0-1.15 1.24-1.87 2.24-1.3l11.2 6.44a1.5 1.5 0 0 1 0 2.6l-11.2 6.44c-1 .57-2.24-.15-2.24-1.3V4.86Z" />
+              </svg>
+            </button>
+
+            <!-- ==============================================================
+                 1. Top-Left Integrated Coin Balance & Withdraw Progress HUD
+                 Future Vue SFC: components/home/WalletHud.vue
+                 ============================================================== -->
+            <section class="cc-wallet-hud" data-component="WalletHud" aria-label="Coin balance">
+              <div class="cc-wallet-pill">
+                <div class="cc-wallet-top">
+                  <!-- Isometric 3D Green Banknote Stack with Gold Strap -->
+                  <span class="cc-cash-icon" aria-hidden="true">
+                    <svg viewBox="0 0 44 32" width="40" height="29" fill="none">
+                      <defs>
+                        <linearGradient id="billTop" x1="6" y1="4" x2="36" y2="20" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#9BF5B9" />
+                          <stop offset="55%" stop-color="#48CE78" />
+                          <stop offset="100%" stop-color="#259B50" />
+                        </linearGradient>
+                        <linearGradient id="billSide" x1="4" y1="14" x2="38" y2="28" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#1E7B3F" />
+                          <stop offset="100%" stop-color="#135229" />
+                        </linearGradient>
+                        <linearGradient id="goldBand" x1="15" y1="6" x2="29" y2="25" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#FFE985" />
+                          <stop offset="55%" stop-color="#F4BC2B" />
+                          <stop offset="100%" stop-color="#BA7A0E" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M4 15.5 18 24.5 40 13.5V19L18 30 4 21V15.5Z" fill="url(#billSide)" />
+                      <path d="M4 17.5 18 26.5 40 15.5" stroke="#5CE08B" stroke-opacity="0.35" stroke-width="0.9" />
+                      <path d="M4 19.3 18 28.3 40 17.3" stroke="#5CE08B" stroke-opacity="0.28" stroke-width="0.9" />
+                      <path d="M4 15.5 26 4.5 40 13.5 18 24.5 4 15.5Z" fill="url(#billTop)" stroke="#BDFAD0" stroke-width="0.7" />
+                      <path d="M8 15.3 25.6 6.5 36 13.3 18.4 22.1 8 15.3Z" stroke="#186E37" stroke-opacity="0.45" stroke-width="0.9" />
+                      <ellipse cx="22" cy="14.3" rx="4.2" ry="2.6" transform="rotate(-24 22 14.3)" fill="#1D7E40" fill-opacity="0.45" />
+                      <path d="M15.2 9.8 29.2 18.8V24.3L24.4 26.7V21.2L10.4 12.2 15.2 9.8Z" fill="url(#goldBand)" />
+                    </svg>
+                  </span>
+
+                  <span class="cc-wallet-amount" data-slot="coins">4,200</span>
+
+                  <button type="button" class="cc-sacar-btn" data-action="withdraw" aria-controls="withdrawScreen">
+                    <span data-slot="withdrawLabel">Withdraw</span>
+                  </button>
+                </div>
+
+                <!-- Integrated Withdraw Goal Progress Bar -->
+                <div class="cc-goal-row">
+                  <div
+                    class="cc-goal-track"
+                    role="progressbar"
+                    aria-label="Progress to first withdrawal"
+                    aria-valuemin="0"
+                    aria-valuemax="50000"
+                    aria-valuenow="4200"
+                    style="--goal-progress: 30%"
+                  >
+                    <div class="cc-goal-fill"></div>
+                  </div>
+                  <span class="cc-goal-target" data-slot="goalTarget">50,000</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- ==============================================================
+                 2. Right Floating Reward & Social Action Rail
+                 Future Vue SFCs: CollectRewardOrb.vue + FeedActionRail.vue
+                 ============================================================== -->
+            <aside class="cc-action-rail" data-component="FeedActionRail" aria-label="Rewards and interactions">
+              <!-- Collect Floating Money Pouch Widget (20s Ring + Continuous Falling Coins) -->
+              <button
+                type="button"
+                class="cc-collect-widget"
+                data-component="CollectRewardOrb"
+                data-action="collect"
+                aria-label="Collect coins" aria-haspopup="dialog" aria-controls="dramaBonus" aria-expanded="false" aria-disabled="true"
+              >
+                <div class="cc-collect-orb">
+                  <svg class="cc-collect-ring" viewBox="0 0 66 66" fill="none" overflow="visible" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="collectRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#c6ffde" />
+                        <stop offset="50%" stop-color="#58f59a" />
+                        <stop offset="100%" stop-color="#22d66e" />
+                      </linearGradient>
+                    </defs>
+                    <circle cx="33" cy="33" r="30.5" stroke="rgba(218, 226, 196, 0.24)" stroke-width="2.8" />
+                    <circle
+                      class="cc-collect-ring-progress"
+                      cx="33"
+                      cy="33"
+                      r="30.5"
+                      transform="rotate(-90 33 33)"
+                      stroke="url(#collectRingGrad)"
+                      stroke-width="3.2"
+                      stroke-linecap="round"
+                      stroke-dasharray="191.64"
+                      stroke-dashoffset="157.14"
+                    />
+                    <circle class="cc-collect-ring-halo" cx="60.6" cy="20.1" r="4.8" fill="rgba(102, 255, 166, 0.36)" />
+                    <circle class="cc-collect-ring-dot" cx="60.6" cy="20.1" r="2.3" fill="#ebfff3" />
+                  </svg>
+
+                  <svg class="cc-collect-art" viewBox="0 0 56 60" fill="none" aria-hidden="true">
+                    
+
+                    <!-- Back Ruffled Cloth Collar & Deep Pouch Cavity -->
+                    <g class="cc-pouch-back"><use href="#collectPouchBack"/></g>
+
+                    <!-- Continuous Dropping Metallic Gold Coins -->
+                    <g class="cc-coin-drop-lane" clip-path="url(#coinDropClip)">
+                      <g class="cc-falling-coin cc-falling-coin--a">
+                        <circle cx="28.35" cy="9.65" r="7.2" fill="#7D4002" />
+                        <circle cx="28" cy="9.2" r="7.2" fill="url(#pouchDropCoinRim)" stroke="#6B3600" stroke-opacity="0.65" stroke-width="0.55" />
+                        <circle cx="28" cy="9.2" r="5.75" fill="#A65C04" />
+                        <circle cx="28" cy="9.2" r="5.25" fill="url(#pouchDropCoinFace)" />
+                        <path d="M24.4 6.2 L30.8 12.2" stroke="#FFFCE4" stroke-opacity="0.32" stroke-width="2.1" stroke-linecap="round" />
+                        <text x="28.25" y="12.15" text-anchor="middle" fill="#683200" fill-opacity="0.75" font-size="7.6" font-weight="900">$</text>
+                        <text x="27.85" y="11.75" text-anchor="middle" fill="#FFF7BE" fill-opacity="0.9" font-size="7.6" font-weight="900">$</text>
+                        <text x="28" y="11.9" text-anchor="middle" fill="#A85B02" font-size="7.6" font-weight="900">$</text>
+                      </g>
+                      <g class="cc-falling-coin cc-falling-coin--b">
+                        <circle cx="28.35" cy="9.65" r="7.2" fill="#7D4002" />
+                        <circle cx="28" cy="9.2" r="7.2" fill="url(#pouchDropCoinRim)" stroke="#6B3600" stroke-opacity="0.65" stroke-width="0.55" />
+                        <circle cx="28" cy="9.2" r="5.75" fill="#A65C04" />
+                        <circle cx="28" cy="9.2" r="5.25" fill="url(#pouchDropCoinFace)" />
+                        <path d="M24.4 6.2 L30.8 12.2" stroke="#FFFCE4" stroke-opacity="0.32" stroke-width="2.1" stroke-linecap="round" />
+                        <text x="28.25" y="12.15" text-anchor="middle" fill="#683200" fill-opacity="0.75" font-size="7.6" font-weight="900">$</text>
+                        <text x="27.85" y="11.75" text-anchor="middle" fill="#FFF7BE" fill-opacity="0.9" font-size="7.6" font-weight="900">$</text>
+                        <text x="28" y="11.9" text-anchor="middle" fill="#A85B02" font-size="7.6" font-weight="900">$</text>
+                      </g>
+                    </g>
+
+                    <g class="cc-pouch-hoard">
+                      <ellipse cx="28" cy="20" rx="11" ry="4" fill="#b07b24" opacity=".6"/>
+                      <use href="#collectFullCoin" transform="translate(26 13) rotate(-19) scale(.93 .83)"/>
+                      <use href="#collectFullCoin" transform="translate(32 14.8) rotate(21) scale(.9 .76)"/>
+                      <use href="#collectFullCoin" transform="translate(21.8 16.7) rotate(-27) scale(1 .73)"/>
+                      <use href="#collectFullCoin" transform="translate(28.7 17.8) rotate(8) scale(1.09 .9)"/>
+                      <use href="#collectFullCoin" transform="translate(35 19.3) rotate(28) scale(.98 .63)"/>
+                      <use href="#collectFullCoin" transform="translate(21.4 20.5) rotate(-19) scale(1.02 .64)"/>
+                      <use href="#collectFullCoin" transform="translate(28.8 21.4) rotate(-7) scale(1.12 .49)"/>
+                    </g>
+                    <!-- Front Volumetric Emerald Velvet Pouch + Braided Gold Drawstring + Center Physical Coin -->
+                    <g class="cc-pouch-front"><use href="#collectPouchFront"/></g>
+
+                    <g class="cc-pouch-spill" aria-hidden="true">
+                      <g transform="translate(35 18.5)">
+                        <g class="cc-spill-coin"><use href="#collectFullCoin"/></g>
+                      </g>
+                      <g transform="translate(20.8 19.4)">
+                        <g class="cc-spill-coin cc-spill-left"><use href="#collectFullCoin" transform="scale(.84)"/></g>
+                      </g>
+                    </g>
+                    <g class="cc-pouch-glint">
+                      <path d="M22.2 22.6Q28 24.5 33.8 22.6" stroke="#FFF19E" stroke-width="1.2" stroke-linecap="round" />
+                      <circle cx="20.5" cy="18.6" r="1.25" fill="#FFF2A6" />
+                      <circle cx="35.6" cy="18.2" r="1.05" fill="#FFE169" />
+                    </g>
+                  </svg>
+                </div>
+                <span class="cc-collect-label" data-slot="collectLabel">Collect</span>
+              </button>
+
+              <!-- Like -->
+              <button
+                type="button"
+                class="cc-rail-btn"
+                data-action="like"
+                data-liked="false"
+                aria-label="Like episode"
+                aria-pressed="false"
+              >
+                <svg
+                  class="od-icon cc-icon-heart"
+                  style="--od-icon-size: 26px"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 20.4c-.3 0-.6-.1-.8-.3C6.1 15.8 3 12.7 3 8.9 3 6.1 5.2 4 7.9 4c1.6 0 3.1.8 4.1 2.1C13 4.8 14.5 4 16.1 4 18.8 4 21 6.1 21 8.9c0 3.8-3.1 6.9-8.2 11.2-.2.2-.5.3-.8.3Z" />
+                </svg>
+                <span class="cc-rail-count" data-slot="likesCount">1.2K</span>
+              </button>
+
+              <!-- Comments -->
+              <button type="button" class="cc-rail-btn" data-action="comments" aria-label="Comments">
+                <svg
+                  class="od-icon"
+                  style="--od-icon-size: 25px"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20.5 11.5c0 4.4-3.8 8-8.5 8-1.3 0-2.6-.3-3.7-.8L4 20l1.3-3.6A7.6 7.6 0 0 1 3.5 11.5c0-4.4 3.8-8 8.5-8s8.5 3.6 8.5 8Z" />
+                </svg>
+                <span class="cc-rail-count" data-slot="commentsCount">86</span>
+              </button>
+
+              <!-- WhatsApp Share -->
+              <button type="button" class="cc-rail-btn" data-action="share" aria-label="Share on WhatsApp">
+                <span class="cc-whatsapp-circle" aria-hidden="true">
+                  <svg class="od-icon" style="--od-icon-size: 20px" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12.04 3.5a8.38 8.38 0 0 0-7.27 12.56L3.6 20.4l4.48-1.17a8.38 8.38 0 1 0 3.96-15.73Zm0 15.22c-1.26 0-2.49-.34-3.56-.98l-.25-.15-2.65.7.71-2.58-.17-.27a6.88 6.88 0 1 1 5.92 3.28Zm3.77-5.15c-.2-.1-1.22-.6-1.4-.67-.19-.07-.33-.1-.47.1-.14.21-.53.67-.65.81-.12.14-.24.16-.45.05-.2-.1-.87-.32-1.65-1.02-.61-.54-1.02-1.22-1.14-1.42-.12-.21-.01-.32.09-.42.1-.1.21-.24.31-.36.1-.12.14-.21.21-.35.07-.14.03-.26-.02-.36-.05-.1-.47-1.13-.64-1.55-.17-.4-.34-.35-.47-.35h-.4c-.14 0-.36.05-.55.26-.19.21-.72.7-.72 1.72 0 1.01.74 1.99.84 2.13.1.14 1.45 2.22 3.52 3.11.49.21.88.34 1.18.43.5.16.95.14 1.31.08.4-.06 1.22-.5 1.39-.98.17-.48.17-.9.12-.98-.05-.09-.19-.14-.4-.24Z" />
+                  </svg>
+                </span>
+                <span class="cc-share-label" data-slot="shareLabel">Share</span>
+              </button>
+            </aside>
+
+            <!-- ==============================================================
+                 3. Bottom Subtitle, Drama Info, Episodes Pill & Scrubber Bar
+                 Future Vue SFCs: DramaInfoOverlay.vue + PlayerScrubberBar.vue
+                 ============================================================== -->
+            <div class="cc-bottom-overlay" data-component="DramaInfoOverlay">
+              <p class="cc-subtitle" data-slot="subtitle" aria-live="polite">
+                You're not his daughter. You never were.
+              </p>
+
+              <div class="cc-drama-info">
+                <h1 class="cc-drama-title" data-slot="title">The Billionaire Heiress</h1>
+                <p class="cc-drama-meta" data-slot="episodeMeta">Episode 3 • Drama</p>
+              </div>
+
+              <div class="cc-episodes-row">
+                <button type="button" class="cc-episodes-pill" data-action="episodes">
+                  <svg class="od-icon" style="--od-icon-size: 13px" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <rect x="1.5" y="1.5" width="5.2" height="5.2" rx="1" />
+                    <rect x="9.3" y="1.5" width="5.2" height="5.2" rx="1" />
+                    <rect x="1.5" y="9.3" width="5.2" height="5.2" rx="1" />
+                    <rect x="9.3" y="9.3" width="5.2" height="5.2" rx="1" />
+                  </svg>
+                  <span data-slot="episodesBtnLabel">Episodes</span>
+                </button>
+              </div>
+
+              <div class="cc-scrubber-bar" data-component="PlayerScrubberBar">
+                <button
+                  type="button"
+                  class="cc-play-toggle"
+                  data-action="toggle-play"
+                  aria-label="Pause video"
+                >
+                  <svg class="od-icon cc-scrubber-play-icon" style="--od-icon-size: 16px" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+                    <rect x="3" y="2.2" width="3.8" height="13.6" rx="1" />
+                    <rect x="11.2" y="2.2" width="3.8" height="13.6" rx="1" />
+                  </svg>
+                </button>
+
+                <span class="cc-time-label" data-slot="currentTime">00:52</span>
+
+                <div
+                  class="cc-scrubber"
+                  role="slider"
+                  tabindex="0"
+                  aria-label="Episode progress"
+                  aria-valuemin="0"
+                  aria-valuemax="134"
+                  aria-valuenow="52"
+                  style="--progress: 38.8%"
+                >
+                  <div class="cc-scrubber-track">
+                    <div class="cc-scrubber-fill"></div>
+                    <div class="cc-scrubber-thumb"></div>
+                  </div>
+                </div>
+
+                <span class="cc-time-label" data-slot="duration">02:14</span>
+
+                <button type="button" class="cc-fullscreen-btn" data-action="fullscreen" aria-label="Toggle clean fullscreen">
+                  <svg class="od-icon" style="--od-icon-size: 15px" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2.5 6.2V2.5h3.7M11.8 2.5h3.7v3.7M15.5 11.8v3.7h-3.7M6.2 15.5H2.5v-3.7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               4. 5-Tab Bottom Dock with Protruding Center Earn Medallion
+               Future Vue SFC: components/layout/BottomTabBar.vue
+               ================================================================ -->
+          <section class="earn-page" id="earnPage" aria-label="Earn task center" hidden>
+            <div class="earn-scroll">
+              <header class="earn-wallet">
+                <img src="./assets/withdraw-10.png" width="148" height="100" alt="">
+                <div><strong id="earnCash">R$ 4.20</strong><small id="earnCoins">42,000 Coins</small></div>
+                <button type="button" class="earn-cta" data-earn="withdraw">Withdraw</button>
+              </header>
+              <p class="earn-reset">Daily check-in resets in <span id="earnTimer">10h 30m</span></p>
+              <section><h2><span>Daily</span> Check-in</h2>
+                <ol class="earn-week" aria-label="Seven-day check-in rewards">
+                  <li><button id="earnCheckIn" type="button" aria-label="Preview Day 1 claimed reward" aria-haspopup="dialog" aria-controls="checkInReward" aria-expanded="false">
+                    <small>Day 1</small><span class="earn-tick" aria-hidden="true">✓</span><b>Claimed</b>
+                  </button></li>
+                  <li><small>Day 2</small><img src="./assets/multiplier-coin.png" alt=""><b>+100</b></li>
+                  <li><small>Day 3</small><img src="./assets/multiplier-coin.png" alt=""><b>+200</b></li>
+                  <li><small>Day 4</small><img src="./assets/multiplier-coin.png" alt=""><b>+300</b></li>
+                  <li><small>Day 5</small><img src="./assets/multiplier-coin.png" alt=""><b>+400</b></li>
+                  <li><small>Day 6</small><img src="./assets/multiplier-coin.png" alt=""><b>+500</b></li>
+                  <li><small>Day 7</small><img src="./assets/withdraw-10.png" alt=""><b>+5,000</b></li>
+                </ol>
+              </section>
+              <div class="earn-features">
+                <button type="button" class="earn-invite earn-surface" data-earn="invite" aria-controls="earnInviteDialog" aria-haspopup="dialog" aria-expanded="false">
+                  <img src="./assets/earn-invite-group.webp" width="177" height="117" alt="">
+                  <span><strong>Invite Friends</strong><small>Up to R$ 10 + Speed Up <i aria-label="lightning">ϟ</i></small></span>
+                </button>
+                <button type="button" class="earn-spin-tile earn-surface" id="earnSpin" aria-controls="luckySpin" aria-haspopup="dialog" aria-expanded="false">
+                  <img src="./assets/earn-mini-wheel.webp" width="88" height="88" alt="Lucky Spin"><span>Free: <b id="earnSpinCount">3</b></span>
+                </button>
+              </div>
+              <section><h2><span>Watch Drama</span> Tasks</h2>
+                <div class="earn-task-list earn-surface">
+                  <div class="earn-task">
+                    <span>Watch First Episode</span><b class="earn-prize"><img src="./assets/multiplier-coin.png" alt="">+500</b>
+                    <button type="button" class="earn-cta" data-earn="first-episode" aria-label="Claim — Watch First Episode">CLAIM</button>
+                  </div>
+                  <div class="earn-task">
+                    <span>Watch 5 Episodes</span><b class="earn-prize"><img src="./assets/multiplier-coin.png" alt="">+1,500</b>
+                    <button type="button" class="earn-ghost" data-earn="episodes" aria-label="Go — Watch 5 Episodes">GO</button>
+                    <div class="earn-track" id="earn-episodes" role="progressbar" aria-label="Watch 5 Episodes" aria-valuemin="0" aria-valuemax="5" aria-valuenow="2" style="--progress:40%"><i></i><small>(2/5)</small></div>
+                  </div>
+                  <div class="earn-task">
+                    <span>Finish 1 Full Drama</span><b class="earn-prize"><img src="./assets/multiplier-coin.png" alt="">+3,000</b>
+                    <button type="button" class="earn-ghost" data-earn="full-drama" aria-label="Go — Finish 1 Full Drama">GO</button>
+                    <div class="earn-track" id="earn-full-drama" role="progressbar" aria-label="Finish 1 Full Drama" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" style="--progress:0%"><i></i><small>(0/1)</small></div>
+                  </div>
+                  <div class="earn-task">
+                    <span>Finish 3 Dramas</span><b class="earn-prize"><img src="./assets/multiplier-coin.png" alt="">+10,000</b>
+                    <button type="button" class="earn-ghost" data-earn="three-dramas" aria-label="Go — Finish 3 Dramas">GO</button>
+                    <div class="earn-track" id="earn-three-dramas" role="progressbar" aria-label="Finish 3 Dramas" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" style="--progress:0%"><i></i><small>(0/3)</small></div>
+                  </div>
+                </div>
+              </section>
+              <section><h2><span>Quick</span> Tasks</h2>
+                <div class="earn-quick">
+                  <span class="earn-widget-art" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Add Home Screen Widget</span><b class="earn-prize"><img src="./assets/multiplier-coin.png" alt="">+1,000</b>
+                  <button type="button" class="earn-ghost" data-earn="widget" aria-label="Add Home Screen Widget">GO</button>
+                </div>
+                <div class="earn-quick">
+                  <svg class="earn-bell" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="earnBellMetal" x2="1" y2=".5"><stop stop-color="#a66919"/><stop offset=".29" stop-color="#ffe794"/><stop offset=".54" stop-color="#ffd056"/><stop offset="1" stop-color="#a25c14"/></linearGradient></defs><g fill="url(#earnBellMetal)" stroke="#e2b455" stroke-width=".8"><circle cx="12" cy="4" r="1.9"/><circle cx="12" cy="19.5" r="2.7"/><path d="M3.2 18.3c3-2 3-4.3 3.1-7.4 0-3.8 2.2-6.5 5.7-6.5s5.7 2.7 5.7 6.5c.1 3.1.1 5.4 3.1 7.4v1.1q-8.8 2.2-17.6 0z"/></g></svg><span>Enable Notifications</span><b class="earn-prize"><img src="./assets/multiplier-coin.png" alt="">+500</b>
+                  <button type="button" class="earn-ghost" data-earn="notifications" aria-label="Enable Notifications">GO</button>
+                </div>
+              </section>
+              <p id="earnFeedback" role="status"></p>
+            </div>
+            <dialog id="earnQuickDialog" aria-labelledby="earnQuickTitle">
+              <h2 id="earnQuickTitle"></h2><p id="earnQuickDescription"></p>
+              <form method="dialog"><button type="submit" class="earn-ghost">Cancel</button>
+                <button type="button" class="earn-cta" id="earnQuickConfirm">Confirm</button></form>
+            </dialog>
+          </section>
+          <footer class="cc-bottom-dock" data-component="BottomDock">
+            <nav class="cc-tab-bar" data-component="BottomTabBar" aria-label="Main navigation">
+              <button type="button" class="cc-tab-item" data-tab="inicio" aria-current="page">
+                <span class="cc-tab-icon" aria-hidden="true">
+                  <svg class="od-icon" style="--od-icon-size: 22px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 10.6 12 4l8 6.6" />
+                    <path d="M6.2 9.4V19a1.2 1.2 0 0 0 1.2 1.2h9.2a1.2 1.2 0 0 0 1.2-1.2V9.4" />
+                  </svg>
+                </span>
+                <span class="cc-tab-label">Home</span>
+              </button>
+
+              <a href="./dramas.html" class="cc-tab-item" data-tab="dramas" style="text-decoration: none">
+                <span class="cc-tab-icon" aria-hidden="true">
+                  <svg class="od-icon" style="--od-icon-size: 21px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="4.5" width="16" height="15" rx="2.2" />
+                    <path d="M4 9.5h16M8.5 4.5v5M12 4.5v5M15.5 4.5v5" />
+                  </svg>
+                </span>
+                <span class="cc-tab-label">Dramas</span>
+              </a>
+
+              <!-- Center Hero Tab: Earn (Preserved 5-Bill USD Fan + Realistic Minted R$ Coin + Sparkles) -->
+              <button type="button" class="cc-tab-ganhar" data-tab="ganhar" aria-label="Earn coins" aria-controls="earnPage">
+                <span class="cc-ganhar-medallion" aria-hidden="true">
+                  <svg viewBox="0 0 88 88" width="82" height="82" fill="none">
+                    <defs>
+                      <linearGradient id="medallionRim" x1="14" y1="8" x2="74" y2="80" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FFF4A8" />
+                        <stop offset="38%" stop-color="#F7BC2A" />
+                        <stop offset="76%" stop-color="#D4840C" />
+                        <stop offset="100%" stop-color="#9A5806" />
+                      </linearGradient>
+                      <radialGradient id="medallionWell" cx="46%" cy="44%" r="58%">
+                        <stop offset="0%" stop-color="#293E1E" />
+                        <stop offset="62%" stop-color="#132214" />
+                        <stop offset="100%" stop-color="#070E08" />
+                      </radialGradient>
+                      <radialGradient id="medallionBurst" cx="50%" cy="54%" r="48%">
+                        <stop offset="0%" stop-color="#FFE47A" stop-opacity="0.58" />
+                        <stop offset="52%" stop-color="#F5B427" stop-opacity="0.22" />
+                        <stop offset="100%" stop-color="#F5B427" stop-opacity="0" />
+                      </radialGradient>
+                      <linearGradient id="usdRimBright" x1="0" y1="0" x2="0.85" y2="1">
+                        <stop offset="0%" stop-color="#E6FF8E" />
+                        <stop offset="48%" stop-color="#8CE844" />
+                        <stop offset="100%" stop-color="#35A924" />
+                      </linearGradient>
+                      <linearGradient id="usdRimMid" x1="0" y1="0" x2="0.85" y2="1">
+                        <stop offset="0%" stop-color="#D4FA7B" />
+                        <stop offset="52%" stop-color="#70D636" />
+                        <stop offset="100%" stop-color="#288E1E" />
+                      </linearGradient>
+                      <linearGradient id="usdBillDeep" x1="0" y1="0" x2="0.6" y2="1">
+                        <stop offset="0%" stop-color="#4CC42E" />
+                        <stop offset="52%" stop-color="#238E1E" />
+                        <stop offset="100%" stop-color="#115514" />
+                      </linearGradient>
+                      <linearGradient id="usdBillBack" x1="0" y1="0" x2="0.6" y2="1">
+                        <stop offset="0%" stop-color="#5CD334" />
+                        <stop offset="52%" stop-color="#2CA022" />
+                        <stop offset="100%" stop-color="#156517" />
+                      </linearGradient>
+                      <linearGradient id="usdBillMid" x1="0" y1="0" x2="0.6" y2="1">
+                        <stop offset="0%" stop-color="#6CDF3B" />
+                        <stop offset="52%" stop-color="#36B226" />
+                        <stop offset="100%" stop-color="#1B781A" />
+                      </linearGradient>
+                      <linearGradient id="usdBillFront" x1="0" y1="0" x2="0.6" y2="1">
+                        <stop offset="0%" stop-color="#7EEB44" />
+                        <stop offset="50%" stop-color="#3EC22A" />
+                        <stop offset="100%" stop-color="#1F851C" />
+                      </linearGradient>
+                      <linearGradient id="usdInnerBack" x1="0" y1="0" x2="0.3" y2="1">
+                        <stop offset="0%" stop-color="#D2F89C" />
+                        <stop offset="55%" stop-color="#8FDD55" />
+                        <stop offset="100%" stop-color="#4CB42D" />
+                      </linearGradient>
+                      <linearGradient id="usdInnerMid" x1="0" y1="0" x2="0.3" y2="1">
+                        <stop offset="0%" stop-color="#E2FFAE" />
+                        <stop offset="55%" stop-color="#A6EA65" />
+                        <stop offset="100%" stop-color="#5EC537" />
+                      </linearGradient>
+                      <linearGradient id="usdInnerFront" x1="0" y1="0" x2="0.3" y2="1">
+                        <stop offset="0%" stop-color="#F0FFC4" />
+                        <stop offset="52%" stop-color="#BCF37B" />
+                        <stop offset="100%" stop-color="#70D342" />
+                      </linearGradient>
+                      <radialGradient id="usdEmblemDisc" cx="38%" cy="32%" r="68%">
+                        <stop offset="0%" stop-color="#22942A" />
+                        <stop offset="65%" stop-color="#12681D" />
+                        <stop offset="100%" stop-color="#0B4614" />
+                      </radialGradient>
+                      <g id="usdBankEmblem">
+                        <path d="M-3.5 4.8 C-6.9 3.6 -8.0 -0.2 -6.3 -4.2" stroke="#136A1E" stroke-width="0.82" stroke-linecap="round" fill="none" />
+                        <ellipse cx="-5.5" cy="3.8" rx="1.35" ry="0.66" transform="rotate(24 -5.5 3.8)" fill="#167621" />
+                        <ellipse cx="-6.9" cy="1.8" rx="1.45" ry="0.7" transform="rotate(52 -6.9 1.8)" fill="#167621" />
+                        <ellipse cx="-7.5" cy="-0.6" rx="1.45" ry="0.7" transform="rotate(76 -7.5 -0.6)" fill="#187F24" />
+                        <ellipse cx="-7.1" cy="-2.9" rx="1.35" ry="0.66" transform="rotate(106 -7.1 -2.9)" fill="#187F24" />
+                        <ellipse cx="-5.8" cy="-4.5" rx="1.2" ry="0.6" transform="rotate(132 -5.8 -4.5)" fill="#1B8827" />
+                        <ellipse cx="-5.7" cy="0.6" rx="1.0" ry="0.5" transform="rotate(22 -5.7 0.6)" fill="#11621B" />
+                        <ellipse cx="-5.7" cy="-1.8" rx="1.0" ry="0.5" transform="rotate(44 -5.7 -1.8)" fill="#11621B" />
+                        <g transform="scale(-1 1)">
+                          <path d="M-3.5 4.8 C-6.9 3.6 -8.0 -0.2 -6.3 -4.2" stroke="#136A1E" stroke-width="0.82" stroke-linecap="round" fill="none" />
+                          <ellipse cx="-5.5" cy="3.8" rx="1.35" ry="0.66" transform="rotate(24 -5.5 3.8)" fill="#167621" />
+                          <ellipse cx="-6.9" cy="1.8" rx="1.45" ry="0.7" transform="rotate(52 -6.9 1.8)" fill="#167621" />
+                          <ellipse cx="-7.5" cy="-0.6" rx="1.45" ry="0.7" transform="rotate(76 -7.5 -0.6)" fill="#187F24" />
+                          <ellipse cx="-7.1" cy="-2.9" rx="1.35" ry="0.66" transform="rotate(106 -7.1 -2.9)" fill="#187F24" />
+                          <ellipse cx="-5.8" cy="-4.5" rx="1.2" ry="0.6" transform="rotate(132 -5.8 -4.5)" fill="#1B8827" />
+                          <ellipse cx="-5.7" cy="0.6" rx="1.0" ry="0.5" transform="rotate(22 -5.7 0.6)" fill="#11621B" />
+                          <ellipse cx="-5.7" cy="-1.8" rx="1.0" ry="0.5" transform="rotate(44 -5.7 -1.8)" fill="#11621B" />
+                        </g>
+                        <circle cx="0" cy="0" r="5.35" fill="url(#usdEmblemDisc)" stroke="#0B4313" stroke-width="0.45" />
+                        <circle cx="0" cy="0" r="4.55" stroke="#B6F674" stroke-opacity="0.34" stroke-width="0.42" fill="none" />
+                        <polygon points="-3.3,-1.05 0,-3.25 3.3,-1.05" fill="#E3FFB0" />
+                        <rect x="-3.4" y="-0.85" width="6.8" height="0.62" rx="0.2" fill="#C4F67E" />
+                        <rect x="-2.48" y="0.02" width="0.94" height="2.28" rx="0.2" fill="#D5FB97" />
+                        <rect x="-0.47" y="0.02" width="0.94" height="2.28" rx="0.2" fill="#D5FB97" />
+                        <rect x="1.54" y="0.02" width="0.94" height="2.28" rx="0.2" fill="#D5FB97" />
+                        <rect x="-3.45" y="2.45" width="6.9" height="0.7" rx="0.2" fill="#C4F67E" />
+                        <rect x="-3.85" y="3.24" width="7.7" height="0.56" rx="0.2" fill="#A6EB62" />
+                      </g>
+                      <linearGradient id="heroCoinEdge" x1="38" y1="40" x2="73" y2="76" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#DC9218" />
+                        <stop offset="38%" stop-color="#8C4802" />
+                        <stop offset="72%" stop-color="#BE720B" />
+                        <stop offset="100%" stop-color="#4A2200" />
+                      </linearGradient>
+                      <linearGradient id="heroCoinRim" x1="37" y1="40" x2="72" y2="75" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FFFCE4" />
+                        <stop offset="20%" stop-color="#FFE26B" />
+                        <stop offset="48%" stop-color="#E79A12" />
+                        <stop offset="74%" stop-color="#8E4A02" />
+                        <stop offset="90%" stop-color="#D68C15" />
+                        <stop offset="100%" stop-color="#F8CE5C" />
+                      </linearGradient>
+                      <linearGradient id="heroCoinBevel" x1="40" y1="43" x2="69" y2="72" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#7D3F00" />
+                        <stop offset="35%" stop-color="#BC6C06" />
+                        <stop offset="72%" stop-color="#F8CB4B" />
+                        <stop offset="100%" stop-color="#FFF3AC" />
+                      </linearGradient>
+                      <radialGradient id="heroCoinFace" cx="36%" cy="30%" r="68%">
+                        <stop offset="0%" stop-color="#FFF7BE" />
+                        <stop offset="28%" stop-color="#FCD249" />
+                        <stop offset="68%" stop-color="#DC8D0C" />
+                        <stop offset="100%" stop-color="#9A5102" />
+                      </radialGradient>
+                      <linearGradient id="heroCoinSheen" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#FFFCE6" stop-opacity="0" />
+                        <stop offset="38%" stop-color="#FFFCE6" stop-opacity="0.34" />
+                        <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.54" />
+                        <stop offset="62%" stop-color="#FFFCE6" stop-opacity="0.22" />
+                        <stop offset="100%" stop-color="#FFFCE6" stop-opacity="0" />
+                      </linearGradient>
+                      <linearGradient id="heroCoinEmboss" x1="54.4" y1="48" x2="54.4" y2="63" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FFF5B2" />
+                        <stop offset="48%" stop-color="#E89C14" />
+                        <stop offset="100%" stop-color="#8F4900" />
+                      </linearGradient>
+                      <clipPath id="medallionWellClip">
+                        <circle cx="44" cy="44" r="34.8" />
+                      </clipPath>
+                      <clipPath id="heroCoinFaceClip">
+                        <circle cx="54.4" cy="57.2" r="14.3" />
+                      </clipPath>
+                      <filter id="usdBillShadow" x="-16%" y="-16%" width="136%" height="136%">
+                        <feDropShadow dx="-1.0" dy="1.3" stdDeviation="1.35" flood-color="#031206" flood-opacity="0.68" />
+                      </filter>
+                      <filter id="heroCoinShadow" x="-30%" y="-30%" width="166%" height="166%">
+                        <feDropShadow dx="-1.1" dy="1.8" stdDeviation="2.1" flood-color="#040D06" flood-opacity="0.68" />
+                      </filter>
+                    </defs>
+
+                    <circle cx="44" cy="44" r="34.8" fill="url(#medallionWell)" />
+
+                    <g clip-path="url(#medallionWellClip)">
+                      <circle class="cc-ganhar-aura" cx="44" cy="46" r="32" fill="url(#medallionBurst)" />
+
+                      <g transform="translate(46 66) rotate(-63)">
+                        <g class="cc-usd-bill cc-usd-bill--1" filter="url(#usdBillShadow)">
+                          <rect x="-10.6" y="-44.2" width="21.2" height="44.2" rx="2.3" fill="url(#usdRimMid)" stroke="#0F4D17" stroke-opacity="0.52" stroke-width="0.55" />
+                          <rect x="-9.5" y="-43.1" width="19.0" height="42.0" rx="1.5" fill="url(#usdBillDeep)" stroke="#125C1A" stroke-width="0.7" />
+                          <rect x="-8.2" y="-41.6" width="16.4" height="39.0" rx="1.1" fill="url(#usdInnerBack)" stroke="#166D1F" stroke-width="0.75" />
+                          <text x="-2.6" y="-34.9" text-anchor="middle" fill="#0E5017" stroke="#0E5017" stroke-width="0.22" font-family="Georgia, 'Times New Roman', serif" font-size="6.8" font-weight="900" letter-spacing="-0.45">100</text>
+                          <use href="#usdBankEmblem" transform="translate(-1.2 -27.8) scale(0.74)" />
+                        </g>
+                      </g>
+
+                      <g transform="translate(46 66) rotate(-44)">
+                        <g class="cc-usd-bill cc-usd-bill--2" filter="url(#usdBillShadow)">
+                          <rect x="-11.2" y="-48.2" width="22.4" height="48.2" rx="2.4" fill="url(#usdRimMid)" stroke="#0F4F18" stroke-opacity="0.5" stroke-width="0.55" />
+                          <rect x="-10.0" y="-47.0" width="20.0" height="45.8" rx="1.6" fill="url(#usdBillBack)" stroke="#14641C" stroke-width="0.72" />
+                          <rect x="-8.6" y="-45.4" width="17.2" height="42.6" rx="1.2" fill="url(#usdInnerBack)" stroke="#187221" stroke-width="0.78" />
+                          <text x="-2.6" y="-38.2" text-anchor="middle" fill="#0E5218" stroke="#0E5218" stroke-width="0.24" font-family="Georgia, 'Times New Roman', serif" font-size="7.6" font-weight="900" letter-spacing="-0.48">100</text>
+                          <use href="#usdBankEmblem" transform="translate(-1.2 -30.6) scale(0.8)" />
+                        </g>
+                      </g>
+
+                      <g transform="translate(46 66) rotate(-24)">
+                        <g class="cc-usd-bill cc-usd-bill--3" filter="url(#usdBillShadow)">
+                          <rect x="-11.6" y="-51.8" width="23.2" height="51.8" rx="2.5" fill="url(#usdRimBright)" stroke="#105218" stroke-opacity="0.48" stroke-width="0.55" />
+                          <rect x="-10.4" y="-50.6" width="20.8" height="49.4" rx="1.7" fill="url(#usdBillMid)" stroke="#166B1F" stroke-width="0.75" />
+                          <rect x="-8.9" y="-48.9" width="17.8" height="46.0" rx="1.3" fill="url(#usdInnerMid)" stroke="#1A7A23" stroke-width="0.82" />
+                          <text x="-2.5" y="-41.3" text-anchor="middle" fill="#0D5117" stroke="#0D5117" stroke-width="0.26" font-family="Georgia, 'Times New Roman', serif" font-size="8.0" font-weight="900" letter-spacing="-0.5">100</text>
+                          <use href="#usdBankEmblem" transform="translate(-1.0 -33.4) scale(0.84)" />
+                        </g>
+                      </g>
+
+                      <g transform="translate(46 66) rotate(-4)">
+                        <g class="cc-usd-bill cc-usd-bill--4" filter="url(#usdBillShadow)">
+                          <rect x="-11.8" y="-54.2" width="23.6" height="54.2" rx="2.6" fill="url(#usdRimBright)" stroke="#105318" stroke-opacity="0.46" stroke-width="0.55" />
+                          <rect x="-10.6" y="-53.0" width="21.2" height="51.8" rx="1.8" fill="url(#usdBillMid)" stroke="#176F20" stroke-width="0.78" />
+                          <rect x="-9.1" y="-51.3" width="18.2" height="48.4" rx="1.3" fill="url(#usdInnerMid)" stroke="#1C7E25" stroke-width="0.85" />
+                          <text x="-2.2" y="-43.4" text-anchor="middle" fill="#0D5117" stroke="#0D5117" stroke-width="0.28" font-family="Georgia, 'Times New Roman', serif" font-size="8.4" font-weight="900" letter-spacing="-0.52">100</text>
+                          <use href="#usdBankEmblem" transform="translate(-0.8 -35.4) scale(0.88)" />
+                        </g>
+                      </g>
+
+                      <g transform="translate(46 66) rotate(17)">
+                        <g class="cc-usd-bill cc-usd-bill--5" filter="url(#usdBillShadow)">
+                          <rect x="-12.2" y="-53.5" width="24.4" height="53.5" rx="2.7" fill="url(#usdRimBright)" stroke="#11551A" stroke-opacity="0.45" stroke-width="0.55" />
+                          <rect x="-11.0" y="-52.3" width="22.0" height="51.1" rx="1.9" fill="url(#usdBillFront)" stroke="#187521" stroke-width="0.8" />
+                          <rect x="-9.4" y="-50.6" width="18.8" height="47.7" rx="1.4" fill="url(#usdInnerFront)" stroke="#1E8527" stroke-width="0.9" />
+                          <path d="M-6.2 -49.5 H6.2 Q6.6 -47.4 8.3 -47.4 V-5.2 Q6.6 -5.2 6.2 -3.6 H-6.2 Q-6.6 -5.2 -8.3 -5.2 V-47.4 Q-6.6 -47.4 -6.2 -49.5 Z" stroke="#2D9E2C" stroke-opacity="0.4" stroke-width="0.52" fill="none" />
+                          <line x1="-8.8" y1="-52.7" x2="8.8" y2="-52.7" stroke="#F4FFBF" stroke-opacity="0.72" stroke-width="0.7" stroke-linecap="round" />
+                          <text x="0" y="-42.3" text-anchor="middle" fill="#0E5118" stroke="#0E5118" stroke-width="0.32" font-family="Georgia, 'Times New Roman', serif" font-size="9.6" font-weight="900" letter-spacing="-0.55">100</text>
+                          <use href="#usdBankEmblem" transform="translate(0 -34.2) scale(0.95)" />
+                        </g>
+                      </g>
+
+                      <!-- Crisp 4-Point Star Sparkle Accents -->
+                      <path class="cc-medallion-sparkle" d="M21 21l1 2.4L24.4 24.4 22 25.4 21 27.8l-1-2.4-2.4-1 2.4-1z" fill="#FFF7BD" />
+                      <path class="cc-medallion-sparkle" d="M68 20l.8 1.9L70.7 22.7 68.8 23.5 68 25.4l-.8-1.9-1.9-.8 1.9-.8z" fill="#FFF3A2" />
+
+                      <!-- Foreground Realistic Minted R$ Gold Coin -->
+                      <g filter="url(#heroCoinShadow)">
+                        <g class="cc-ganhar-coin">
+                          <circle cx="55.6" cy="58.6" r="18.2" fill="url(#heroCoinEdge)" stroke="#4A2200" stroke-opacity="0.68" stroke-width="0.65" />
+                          <path d="M 71.2 49.4 A 18.0 18.0 0 0 1 46.8 74.4" stroke="#FFE99B" stroke-opacity="0.36" stroke-width="1.1" stroke-dasharray="1.2 1.2" stroke-linecap="round" />
+                          <circle cx="54.4" cy="57.2" r="18.2" fill="url(#heroCoinRim)" stroke="#6B3700" stroke-opacity="0.72" stroke-width="0.7" />
+                          <circle cx="54.4" cy="57.2" r="15.4" fill="url(#heroCoinBevel)" />
+                          <circle cx="54.4" cy="57.2" r="14.3" fill="url(#heroCoinFace)" />
+                          <g clip-path="url(#heroCoinFaceClip)">
+                            <rect x="38" y="41" width="33" height="33" transform="rotate(-32 54.4 57.2)" fill="url(#heroCoinSheen)" opacity="0.68" />
+                            <g transform="rotate(-32 54.4 57.2)">
+                              <rect class="cc-ganhar-coin-sheen" x="45" y="38" width="18" height="38" fill="url(#heroCoinSheen)" />
+                            </g>
+                            <path d="M 65.6 63.2 A 13.6 13.6 0 0 1 48.6 69.3" stroke="#FFE98A" stroke-opacity="0.48" stroke-width="1.7" stroke-linecap="round" />
+                          </g>
+                          <circle cx="54.1" cy="56.9" r="12.7" stroke="#FFF6BC" stroke-opacity="0.74" stroke-width="0.95" stroke-dasharray="1.0 2.15" stroke-linecap="round" />
+                          <circle cx="54.7" cy="57.5" r="12.7" stroke="#7A3D00" stroke-opacity="0.62" stroke-width="0.95" stroke-dasharray="1.0 2.15" stroke-linecap="round" />
+                          <path d="M 45.8 61.5 A 10.6 10.6 0 0 0 51.4 67.2 M 63.0 61.5 A 10.6 10.6 0 0 1 57.4 67.2" stroke="#8C4800" stroke-opacity="0.65" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="1.6 1.2" />
+                          <path d="M 45.6 61.1 A 10.6 10.6 0 0 0 51.2 66.8 M 62.8 61.1 A 10.6 10.6 0 0 1 57.2 66.8" stroke="#FFF3A8" stroke-opacity="0.88" stroke-width="1.15" stroke-linecap="round" stroke-dasharray="1.6 1.2" />
+                          <polygon points="54.4,65.2 55.1,66.6 56.6,66.8 55.5,67.8 55.8,69.3 54.4,68.6 53.0,69.3 53.3,67.8 52.2,66.8 53.7,66.6" fill="#FFF2A0" stroke="#7A3D00" stroke-opacity="0.7" stroke-width="0.45" />
+                          <text x="55.0" y="61.2" text-anchor="middle" fill="#5A2900" fill-opacity="0.8" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="13.8" font-weight="900" letter-spacing="-0.4">R$</text>
+                          <text x="54.05" y="60.0" text-anchor="middle" fill="#FFF9CC" fill-opacity="0.94" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="13.8" font-weight="900" letter-spacing="-0.4">R$</text>
+                          <text x="54.4" y="60.45" text-anchor="middle" fill="url(#heroCoinEmboss)" stroke="#6B3400" stroke-opacity="0.74" stroke-width="0.42" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="13.8" font-weight="900" letter-spacing="-0.4">R$</text>
+                          <path d="M 41.2 46.6 A 17.0 17.0 0 0 1 51.8 40.4" stroke="#FFFDF2" stroke-opacity="0.92" stroke-width="1.25" stroke-linecap="round" />
+                          <path d="M 67.6 44.8 L 69.2 47.4 M 69.8 45.4 L 67.0 46.8" stroke="#FFFDF4" stroke-opacity="0.9" stroke-width="1.05" stroke-linecap="round" />
+                        </g>
+                      </g>
+                    </g>
+
+                    <circle cx="44" cy="44" r="36.8" stroke="url(#medallionRim)" stroke-width="4.6" fill="none" />
+                    <circle cx="44" cy="44" r="34.5" stroke="#FFE88A" stroke-opacity="0.58" stroke-width="0.9" fill="none" />
+                    <circle cx="44" cy="44" r="39.0" stroke="#7A4404" stroke-opacity="0.45" stroke-width="0.65" fill="none" />
+                  </svg>
+                </span>
+                <span class="cc-ganhar-label" data-slot="ganharLabel">Earn</span>
+              </button>
+
+              <a href="./history.html" class="cc-tab-item" data-tab="historico" style="text-decoration: none">
+                <span class="cc-tab-icon" aria-hidden="true">
+                  <svg class="od-icon" style="--od-icon-size: 21px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4.5 12a7.5 7.5 0 1 0 2.1-5.2L4.5 9" />
+                    <path d="M4.5 4.8V9h4.2" />
+                    <path d="M12 8.2V12l2.6 1.8" />
+                  </svg>
+                </span>
+                <span class="cc-tab-label">History</span>
+              </a>
+
+              <a href="./profile.html" class="cc-tab-item" data-tab="perfil" style="text-decoration: none">
+                <span class="cc-tab-icon" aria-hidden="true">
+                  <svg class="od-icon" style="--od-icon-size: 21px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8.2" r="3.4" />
+                    <path d="M5.5 19.5c.8-3.2 3.3-5 6.5-5s5.7 1.8 6.5 5" />
+                  </svg>
+                </span>
+                <span class="cc-tab-label">Profile</span>
+              </a>
+            </nav>
+          </footer>
+
+          <dialog class="cc-bonus-overlay" id="welcomeBonus" aria-label="Welcome Bonus" aria-description="You won free cash! R$ 10.00. Watch dramas &amp; withdraw via Pix. Fast payment via Pix.">
+            <div class="cc-bonus-art">
+              <img src="./assets/welcome-bonus.svg?v=5" width="504" height="874" alt="" draggable="false" />
+              <button type="button" class="cc-bonus-claim" aria-label="Claim now"></button>
+              <button type="button" class="cc-bonus-close" aria-label="Close welcome bonus"></button>
+            </div>
+          </dialog>
+
+          <dialog class="cc-bonus-overlay invite-overlay" id="earnInviteDialog" aria-modal="true" aria-labelledby="inviteTitle">
+            <div class="invite-sheet">
+              <section class="invite-panel">
+                <h2 id="inviteTitle"><img src="./assets/invite-gift-ribbon.png" alt="Invite &amp; Earn" width="540" height="345"></h2>
+                <p class="invite-prize">Earn Up to R$ 10.00</p>
+                <p class="invite-queue">+ Skip 100 Queue Spots! <span aria-hidden="true">ϟ</span></p>
+                <div class="invite-voucher">
+                  <strong id="inviteCode">BRDRAMA77</strong>
+                  <button type="button" data-invite="code"><span>COPY</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="7" width="12" height="15" rx="2"/><path d="M15 4V2H4v15h2"/></svg></button>
+                </div>
+                <ol class="invite-steps" aria-label="How it works">
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 13-7M5 12l13 7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="5" cy="12" r="4"/><circle cx="18" cy="5" r="4"/><circle cx="18" cy="19" r="4"/></svg>1. Share Code</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M1 21v-2a8 8 0 0 1 16 0v2z"/><circle cx="18" cy="7" r="3" fill="#ffe088"/><path d="M18 14c3 0 5 2 5 5v2h-4a11 11 0 0 0-2-7z" fill="#ffe088"/></svg>2. Friends Join</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 8h21v13H1z"/><circle cx="10" cy="14.5" r="3.5" fill="#17442b"/><path d="m20 1-6 9h4l-2 6 8-10h-5z" fill="#ffdc79"/></svg>3. Get R$ 10 &amp; Speed Up</li>
+                </ol>
+                <a class="invite-whatsapp" data-invite="whatsapp" target="_blank" rel="noopener noreferrer"><svg viewBox="2 2 20 20" aria-hidden="true"><path d="M12.04 3.5a8.38 8.38 0 0 0-7.27 12.56L3.6 20.4l4.48-1.17a8.38 8.38 0 1 0 3.96-15.73Zm0 15.22c-1.26 0-2.49-.34-3.56-.98l-.25-.15-2.65.7.71-2.58-.17-.27a6.88 6.88 0 1 1 5.92 3.28Zm3.77-5.15c-.2-.1-1.22-.6-1.4-.67-.19-.07-.33-.1-.47.1-.14.21-.53.67-.65.81-.12.14-.24.16-.45.05-.2-.1-.87-.32-1.65-1.02-.61-.54-1.02-1.22-1.14-1.42-.12-.21-.01-.32.09-.42.1-.1.21-.24.31-.36.1-.12.14-.21.21-.35.07-.14.03-.26-.02-.36-.05-.1-.47-1.13-.64-1.55-.17-.4-.34-.35-.47-.35h-.4c-.14 0-.36.05-.55.26-.19.21-.72.7-.72 1.72 0 1.01.74 1.99.84 2.13.1.14 1.45 2.22 3.52 3.11.49.21.88.34 1.18.43.5.16.95.14 1.31.08.4-.06 1.22-.5 1.39-.98.17-.48.17-.9.12-.98-.05-.09-.19-.14-.4-.24Z"/></svg>SHARE ON WHATSAPP</a>
+                <p class="invite-more">More Share Options</p>
+                <div class="invite-networks">
+                  <button type="button" data-invite="messenger" aria-label="Share via Messenger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 9.5 0 0 0-8 15l.1 4.5 4-2A10 9.5 0 1 0 12 2Zm-6 12 5-6 3 2.6 4-2.4-5 6-3-2.6z"/></svg></button>
+                  <a data-invite="telegram" aria-label="Share via Telegram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 3.3 18 20.6c-.2.8-.8 1-1.5.5l-5.7-4.4-2.7 2.6.6-4.7 9.1-8.2-11.2 7-4.7-1.5c-.9-.3-.9-.9.2-1.3z"/></svg></a>
+                  <button type="button" data-invite="link" aria-label="Copy invitation link"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m14 7 2-2a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0M10 17l-2 2a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0M8 16l8-8"/></g></svg></button>
+                </div>
+                <p class="invite-feedback" role="status"></p>
+                <input class="invite-manual" aria-label="Invitation to copy" readonly hidden>
+              </section>
+              <button type="button" class="invite-dismiss" aria-label="Close invitation">×</button>
+            </div>
+          </dialog>
+          <dialog class="cc-bonus-overlay multiplier" id="rewardMultiplier" aria-label="Reward Multiplier">
+            <div class="multiplier-wrap">
+              <div class="multiplier-card">
+                <section class="multiplier-offer" aria-label="Congratulations!">
+                  <div class="multiplier-crown"><img src="./assets/multiplier-crown.png" width="500" height="344" alt="Congratulations!" /></div>
+                  <div class="multiplier-base"><img src="./assets/multiplier-coin.png" width="108" height="108" alt="Coins" /><strong>+500</strong></div>
+                  <p>Watch a short video to<br />multiply your reward!</p>
+                  <button type="button" class="multiplier-boost" aria-label="Watch an ad and claim 2,000 coins">
+                    <span class="multiplier-play" aria-hidden="true">▶</span> CLAIM +2,000
+                    <b class="multiplier-tag" aria-hidden="true">4X</b>
+                  </button>
+                  <button type="button" class="multiplier-basic">Claim +500 only</button>
+                </section>
+                <section class="multiplier-ad" aria-label="Rewarded ad preview" hidden>
+                  <strong>Rewarded ad preview</strong>
+                  <span class="multiplier-count" role="status"></span>
+                  <progress max="5" value="0" aria-label="Ad progress"></progress>
+                </section>
+              </div>
+              <button type="button" class="multiplier-close" aria-label="Close reward multiplier">×</button>
+            </div>
+          </dialog>
+
+          <dialog class="cc-bonus-overlay multiplier drama-bonus" id="dramaBonus" aria-labelledby="dramaBonusTitle">
+            <div class="multiplier-wrap">
+              <div class="multiplier-card">
+                <section class="multiplier-offer" aria-labelledby="dramaBonusTitle">
+                  <div class="multiplier-crown"><img src="./assets/drama-bonus-crown.png" width="406" height="228" alt="" /></div>
+                  <h2 id="dramaBonusTitle">DRAMA BONUS READY!</h2>
+                  <div class="drama-watch-meter"><i aria-hidden="true"></i>Watched 3 mins</div>
+                  <div class="multiplier-base"><img src="./assets/multiplier-coin.png" width="108" height="108" alt="Coins" /><strong>+500</strong></div>
+                  <p>Watch a short video to<br />double your reward!</p>
+                  <button type="button" class="multiplier-boost" aria-label="Watch an ad and claim 1,000 coins">
+                    <span class="multiplier-play" aria-hidden="true">▶</span> CLAIM 2X (+1,000)
+                    <b class="multiplier-tag" aria-hidden="true">2X</b>
+                  </button>
+                  <button type="button" class="multiplier-basic">Claim +500 only</button>
+                </section>
+                <section class="multiplier-ad" aria-label="Rewarded ad preview" hidden>
+                  <strong>Rewarded ad preview</strong>
+                  <span class="multiplier-count" role="status"></span>
+                  <progress max="5" value="0" aria-label="Ad progress"></progress>
+                </section>
+              </div>
+              <button type="button" class="multiplier-close" aria-label="Close drama bonus">×</button>
+            </div>
+          </dialog>
+
+          <dialog class="cc-bonus-overlay multiplier drama-bonus-v2" id="dramaBonusV2" aria-label="Drama watch reward">
+            <div class="reward-v2-stack">
+              <section class="multiplier-offer reward-v2-offer">
+                <div class="multiplier-crown reward-v2-crown"><img src="./assets/drama-bonus-v2-crown.png" width="400" height="285" alt="" /></div>
+                <div class="multiplier-base"><img src="./assets/multiplier-coin.png" width="108" height="108" alt="Coins" /><strong>+500</strong></div>
+                <p>Watch a short video to<br>double your reward!</p>
+                <button type="button" class="multiplier-boost" aria-label="Watch an ad and claim 1,000 coins">
+                  <span class="multiplier-play" aria-hidden="true">▶</span> CLAIM 2X (+1,000)
+                  <b class="multiplier-tag" aria-hidden="true">2X</b>
+                </button>
+              </section>
+              <section class="multiplier-ad" aria-label="Rewarded ad preview" hidden>
+                <strong>Rewarded ad preview</strong>
+                <span class="multiplier-count" role="status"></span>
+                <progress max="5" value="0" aria-label="Ad progress"></progress>
+              </section>
+              <button type="button" class="multiplier-close" aria-label="Close drama bonus">×</button>
+            </div>
+          </dialog>
+
+          <dialog class="cc-bonus-overlay multiplier checkin-reward" id="checkInReward" aria-labelledby="checkInTitle">
+            <div class="multiplier-wrap">
+              <div class="multiplier-card">
+                <section class="multiplier-offer" aria-labelledby="checkInTitle">
+                  <h2 class="checkin-crown" id="checkInTitle"><img src="./assets/checkin-calendar.png" width="538" height="352" alt="Check-in Successful!"></h2>
+                  <h3>You've checked in for Day 1!</h3>
+                  <div class="multiplier-base"><strong>+100 Coins</strong><img src="./assets/multiplier-coin.png" width="108" height="108" alt=""></div>
+                  <span class="checkin-progress">+ R$ 0.10 Progress <b aria-hidden="true">ϟ</b></span>
+                  <p class="checkin-tomorrow">Check in tomorrow for <b>+100 Coins!</b></p>
+                  <ol class="earn-week" aria-label="Seven-day check-in rewards"><li><small>Day 1</small><span class="earn-tick" aria-hidden="true">✓</span><b>Claimed</b></li>
+<li><small>Day 2</small><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false"><b>+100</b></li>
+<li><small>Day 3</small><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false"><b>+200</b></li>
+<li><small>Day 4</small><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false"><b>+300</b></li>
+<li><small>Day 5</small><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false"><b>+400</b></li>
+<li><small>Day 6</small><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false"><b>+500</b></li>
+<li><small>Day 7</small><img class="" src="./assets/withdraw-10.png" alt="" draggable="false"><b>+5,000</b></li></ol>
+                  <button type="button" class="multiplier-boost" aria-label="Watch an ad and claim 400 coins">
+                    <span class="multiplier-play" aria-hidden="true">▶</span> CLAIM 4X (+400)
+                    <b class="multiplier-tag" aria-hidden="true">4X</b>
+                  </button>
+                  <button type="button" class="multiplier-basic">Claim +100 only</button>
+                </section>
+                <section class="multiplier-ad" aria-label="Rewarded ad preview" hidden>
+                  <strong>Rewarded ad preview</strong>
+                  <span class="multiplier-count" role="status"></span>
+                  <progress max="5" value="0" aria-label="Ad progress"></progress>
+                </section>
+              </div>
+              <button type="button" class="multiplier-close" aria-label="Close check-in reward">×</button>
+            </div>
+          </dialog>
+
+          <dialog class="cc-bonus-overlay lucky-spin" id="luckySpin" aria-labelledby="luckySpinTitle">
+            <div class="spin-layout">
+              <header class="spin-header">
+                <h2 id="luckySpinTitle"><span>LUCKY SPIN</span></h2>
+                <p>Free Spins: <strong data-spin-count>3</strong></p>
+              </header>
+              <svg class="spin-wheel" viewBox="0 0 340 350" role="img" aria-labelledby="spinWheelDesc">
+                <desc id="spinWheelDesc">Eight prize wedges with a fixed pointer at twelve o’clock.</desc>
+                <defs>
+                  <radialGradient id="spin-flare"><stop stop-color="#fff5c0" stop-opacity=".74"/><stop offset=".55" stop-color="#ffcd52" stop-opacity=".38"/><stop offset="1" stop-color="#ffe594" stop-opacity=".85"/></radialGradient>
+                  <filter id="spin-soft-glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.4"/></filter>
+                  <path id="spin-winner-edge" transform="translate(170 178)" d="M-12.63 -30.49 L-52.81 -127.49 A138 138 0 0 1 52.81 -127.49 L12.63 -30.49 A33 33 0 0 0 -12.63 -30.49 Z"/>
+                  <linearGradient id="spin-rim" x2=".74" y2="1">
+                    <stop stop-color="#fff5b2"/><stop offset=".14" stop-color="#b4751d"/><stop offset=".30" stop-color="#fcd57c"/>
+                    <stop offset=".48" stop-color="#875013"/><stop offset=".64" stop-color="#f2bd55"/><stop offset=".83" stop-color="#99601b"/><stop offset="1" stop-color="#ffe6a0"/>
+                  </linearGradient>
+                  <radialGradient id="spin-emerald" cx=".35" cy=".12" r=".99"><stop stop-color="#297c4c"/><stop offset=".56" stop-color="#125539"/><stop offset="1" stop-color="#052e20"/></radialGradient>
+                  <radialGradient id="spin-black"><stop stop-color="#26352c"/><stop offset="1" stop-color="#111c17"/></radialGradient>
+                  <linearGradient id="spin-gold" x2=".7" y2="1"><stop stop-color="#fff2ad"/><stop offset=".45" stop-color="#f5c55a"/><stop offset="1" stop-color="#ad7429"/></linearGradient>
+                  <radialGradient id="spin-gold-led"><stop stop-color="#fffef3"/><stop offset=".34" stop-color="#fff6b6"/><stop offset=".49" stop-color="#ffc252"/><stop offset="1" stop-color="#ffb72c" stop-opacity="0"/></radialGradient>
+                  <radialGradient id="spin-green-led"><stop stop-color="#fff"/><stop offset=".34" stop-color="#dcffd4"/><stop offset=".49" stop-color="#8cffa1"/><stop offset="1" stop-color="#00ff87" stop-opacity="0"/></radialGradient>
+                  <g id="spin-cash">
+                    <path d="m-17-3 22-10 15 7v8L-3 13l-14-7z" fill="#0b5135"/>
+                    <path d="M-16 1-3 8 19-2M-16 4-3 11 19 1" fill="none" stroke="#55b970"/>
+                    <path d="m-17-3 22-10 15 7L-3 6z" fill="#98ed9c" stroke="#d7ffad"/>
+                    <path d="m-12-3 16-7 10 4-17 8z" fill="none" stroke="#388b51"/>
+                    <path d="m-5-9 5-2 15 8-5 3v7l-5 2V1z" fill="url(#spin-gold)"/>
+                  </g>
+                </defs>
+                <circle cx="170" cy="182" r="160" fill="#362410" stroke="#936b29" stroke-width="3"/>
+                <circle cx="170" cy="178" r="160" fill="url(#spin-rim)" stroke="#ffe6a1" stroke-width="2"/>
+                <circle cx="170" cy="178" r="142" fill="#18231a" stroke="#664019" stroke-width="3"/>
+                <g data-spin-bulbs></g>
+                <g transform="translate(170 178)"><g data-spin-rotor></g></g>
+                <circle cx="170" cy="178" r="138" fill="none" stroke="#e4c97b" stroke-opacity=".65"/>
+                <circle cx="170" cy="181" r="31" fill="#6f4719"/>
+                <circle cx="170" cy="178" r="31" fill="url(#spin-rim)" stroke="#ffe5a1" stroke-width="1.5"/>
+                <image href="./assets/multiplier-coin.png" x="142" y="150" width="56" height="56"/>
+                <g stroke-linejoin="round">
+                  <path d="m149 8 42 0-21 43z" fill="#683d10" stroke="#774819" stroke-width="3"/>
+                  <path d="m150 5 40 0-20 40z" fill="url(#spin-gold)" stroke="#ffe3a0" stroke-width="2"/>
+                  <path d="m150 5 20 12 20-12z" fill="#fff0af"/><path d="m170 17 20-12-20 40z" fill="#a97323"/>
+                </g>
+                <circle data-spin-flash cx="170" cy="178" r="160" fill="url(#spin-flare)" stroke="#ffe69c" stroke-width="3" opacity="0" pointer-events="none"/>
+                <g data-spin-outline opacity="0" fill="none" stroke-linejoin="round" pointer-events="none">
+                  <use href="#spin-winner-edge" stroke="#ffbf37" stroke-width="6" filter="url(#spin-soft-glow)"/>
+                  <use href="#spin-winner-edge" stroke="#fff1a8" stroke-width="2.5"/>
+                </g>
+              </svg>
+              <output class="spin-result" aria-live="polite"></output>
+              <button class="spin-start" type="button">SPIN NOW</button>
+              <button class="spin-close" type="button" aria-label="Close lucky spin">×</button>
+            </div>
+          </dialog>
+
+          <!-- Home Indicator Bar -->
+          <iframe id="withdrawScreen" title="Withdraw" hidden></iframe>
+          <div class="cc-home-indicator" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           右侧演示控制栏（评审用，不属于 App 本体）
+           Future Vue SFC: components/dev/PrototypeConsole.vue
+           ==================================================================== -->
+      <aside class="cc-console" data-component="PrototypeConsole" aria-label="演示控制栏">
+        <div class="cc-console-header">
+          <strong class="cc-console-title" data-slot="consoleTitle">CineCoin UI示意图v2</strong>
+          <span class="cc-console-tag" data-slot="consoleVersion">v2.0 · Verde</span>
+        </div>
+
+        <p class="cc-console-hint" data-slot="consoleHint">
+          金币唯一资产 · 10.000 moedas = R$ 1,00 · 375×800dp
+        </p>
+
+        <hr class="cc-console-divider" />
+
+        <div class="cc-console-row">
+          <button type="button" class="cc-cbtn" id="replaySplash" aria-controls="launchSplash">重播开屏页</button>
+        </div>
+
+        <!-- 弹框演示入口 -->
+        <section class="cc-console-group" data-group="modals" aria-label="弹框控制区">
+          <div class="cc-console-label" data-slot="groupModalsLabel">弹框</div>
+
+          <div class="cc-console-row">
+            <button type="button" class="cc-cbtn" id="welcomeBonusTrigger" aria-haspopup="dialog" aria-controls="welcomeBonus" aria-expanded="false">
+              新人奖励弹框
+            </button>
+          </div>
+
+          <div class="cc-console-row">
+            <button type="button" class="cc-cbtn" id="multiplierTrigger" aria-controls="rewardMultiplier" aria-haspopup="dialog" aria-expanded="false">
+              激励领金币(惊喜弹框)
+            </button>
+          </div>
+
+          <div class="cc-console-row">
+            <button type="button" class="cc-cbtn" id="dramaBonusTrigger" aria-controls="dramaBonus" aria-haspopup="dialog" aria-expanded="false">看剧奖励弹框</button>
+          </div>
+
+          <div class="cc-console-row">
+            <button type="button" class="cc-cbtn" id="dramaBonusV2Trigger" aria-controls="dramaBonusV2" aria-haspopup="dialog" aria-expanded="false">看剧奖励弹框 v2</button>
+          </div>
+
+          <div class="cc-console-row">
+            <button type="button" class="cc-cbtn" id="checkInPreview" aria-haspopup="dialog" aria-controls="checkInReward" aria-expanded="false">签到成功弹框</button>
+          </div>
+
+          <div class="cc-console-row">
+            <button type="button" class="cc-cbtn" id="luckySpinTrigger" aria-haspopup="dialog" aria-controls="luckySpin" aria-expanded="false">
+              幸运转盘弹框
+            </button>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <script>
+      (() => {
+        const splash = document.getElementById('launchSplash');
+        const app = document.querySelector('.cc-stage-shell');
+        const replay = document.getElementById('replaySplash');
+        const track = splash.querySelector('.dp-track');
+        const fill = splash.querySelector('.dp-fill');
+        const coin = document.getElementById('launchCoin');
+        const pocket = splash.querySelector('.dp-pocket');
+        const pocketArt = splash.querySelector('.dp-pocket-art');
+        const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+        const travelMs = 2400;
+        const dropMs = 190;
+        const catchMs = 310;
+        const duration = 3000;
+
+        function showSplash(fromReplay) {
+          splash.hidden = false;
+          app.inert = true;
+          splash.focus({ preventScroll: true });
+          const start = performance.now();
+          function paint(now) {
+            const elapsed = Math.max(0, now - start);
+            const progress = Math.min(1, elapsed / travelMs);
+            const drop = Math.min(1, Math.max(0, (elapsed - travelMs) / dropMs));
+            const shake = Math.min(1, Math.max(0, (elapsed - travelMs - dropMs) / catchMs));
+            fill.style.transform = 'scaleX(' + progress + ')';
+            track.setAttribute('aria-valuenow', Math.round(progress * 100));
+
+            // The tip, coin and bag share the bag's SVG coordinates. The front lip
+            // paints over the coin as it settles, including on narrow viewports.
+            const rail = track.getBoundingClientRect();
+            const bag = pocket.getBoundingClientRect();
+            const unitsPerPixel = 56 / bag.width;
+            const gap = (bag.left + bag.width / 2 - rail.right) * unitsPerPixel;
+            const x = 28 - rail.width * unitsPerPixel * (1 - progress) - gap * (1 - drop);
+            const lift = reducedMotion.matches ? 0 : 11 * Math.pow(progress, 8);
+            const y = 21.6 - lift + (lift + 12) * drop * drop;
+            coin.setAttribute('transform', `translate(${x} ${y}) scale(${2.25 - 1.35 * drop})`);
+            coin.setAttribute('visibility', drop < 1 ? 'visible' : 'hidden');
+            const angle = reducedMotion.matches ? 0 : 11 * Math.sin(shake * Math.PI * 2) * (1 - shake);
+            pocketArt.setAttribute('transform', `rotate(${angle} 28 52)`);
+
+            if (elapsed < duration) {
+              requestAnimationFrame(paint);
+              return;
+            }
+            splash.hidden = true;
+            app.inert = false;
+            if (fromReplay) replay.focus({ preventScroll: true });
+          }
+          paint(start);
+        }
+        replay.addEventListener('click', () => {
+          if (splash.hidden) showSplash(true);
+        });
+        showSplash(false);
+      })();
+    </script>
+    <script src="./prototype_v2/welcome-claim.js?v=5"></script>
+
+    <script src="./prototype_v2/reward-multiplier.js"></script>
+
+    <script src="./prototype_v2/lucky-spin.js?v=6"></script>
+    <script src="./prototype_v2/earn.js"></script>
+
+    <!-- Home-only micro-interactions (player clock, subtitle sync, scrub, collect, like, clean fullscreen) -->
+    <script>
+      (() => {
+        const DURATION_SEC = 134;
+        const GOAL_COINS = 50000;
+        const launchSplash = document.getElementById('launchSplash');
+        const RING_DURATION_MS = 20000;
+        const RING_RADIUS = 30.5;
+        const RING_CENTER = 33;
+        const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+
+        const SUBTITLES = [
+          { start: 0, text: 'Wait—check the DNA report inside the safe.' },
+          { start: 26, text: 'She replaced the seal before the board arrived.' },
+          { start: 48, text: "You're not his daughter. You never were." },
+          { start: 78, text: 'Every share in this tower belongs to me now.' },
+          { start: 106, text: 'Sign the transfer, or the whole city learns the truth.' }
+        ];
+
+        const stage = document.querySelector('.cc-video-stage');
+        const scrubberIcon = document.querySelector('.cc-scrubber-play-icon');
+        const playToggleBtn = document.querySelector('.cc-play-toggle');
+        const pureExitBtn = document.getElementById('ccPureExitBtn');
+        const scrubber = document.querySelector('.cc-scrubber');
+        const currentTimeEl = document.querySelector('[data-slot="currentTime"]');
+        const subtitleEl = document.querySelector('[data-slot="subtitle"]');
+        const likeBtn = document.querySelector('[data-action="like"]');
+        const likesCountEl = document.querySelector('[data-slot="likesCount"]');
+        const collectBtn = document.querySelector('[data-action="collect"]');
+        const collectRingProgress = document.querySelector('.cc-collect-ring-progress');
+        const collectRingDot = document.querySelector('.cc-collect-ring-dot');
+        const collectRingHalo = document.querySelector('.cc-collect-ring-halo');
+        const coinsEl = document.querySelector('[data-slot="coins"]');
+        const goalTrack = document.querySelector('.cc-goal-track');
+
+        const PAUSE_SVG =
+          '<rect x="3" y="2.2" width="3.8" height="13.6" rx="1" /><rect x="11.2" y="2.2" width="3.8" height="13.6" rx="1" />';
+        const PLAY_SVG =
+          '<path d="M4.2 2.6c0-.8.88-1.3 1.58-.9l9.6 5.4a1.05 1.05 0 0 1 0 1.8l-9.6 5.4c-.7.4-1.58-.1-1.58-.9V2.6Z" />';
+
+        let currentSec = 52;
+        let coins = 4200;
+        let isDragging = false;
+        let lastSubtitle = subtitleEl ? subtitleEl.textContent.trim() : '';
+
+        function formatTime(sec) {
+          const clamped = Math.max(0, Math.min(DURATION_SEC, Math.floor(sec)));
+          const mm = String(Math.floor(clamped / 60)).padStart(2, '0');
+          const ss = String(clamped % 60).padStart(2, '0');
+          return `${mm}:${ss}`;
+        }
+
+        function resolveSubtitle(sec) {
+          let active = SUBTITLES[0].text;
+          for (const cue of SUBTITLES) {
+            if (sec >= cue.start) active = cue.text;
+          }
+          return active;
+        }
+
+        function syncPlaybackUI() {
+          const pct = (currentSec / DURATION_SEC) * 100;
+          if (scrubber) {
+            scrubber.style.setProperty('--progress', `${pct.toFixed(1)}%`);
+            scrubber.setAttribute('aria-valuenow', String(Math.floor(currentSec)));
+          }
+          if (currentTimeEl) {
+            currentTimeEl.textContent = formatTime(currentSec);
+          }
+          if (subtitleEl) {
+            const nextText = resolveSubtitle(currentSec);
+            if (nextText !== lastSubtitle) {
+              lastSubtitle = nextText;
+              subtitleEl.classList.add('is-swapping');
+              window.setTimeout(() => {
+                subtitleEl.textContent = nextText;
+                subtitleEl.classList.remove('is-swapping');
+              }, 110);
+            }
+          }
+        }
+
+        function togglePlay() {
+          if (!stage) return;
+          const next = stage.dataset.playing !== 'true';
+          stage.dataset.playing = String(next);
+          if (scrubberIcon) {
+            scrubberIcon.innerHTML = next ? PAUSE_SVG : PLAY_SVG;
+          }
+          if (playToggleBtn) {
+            playToggleBtn.setAttribute('aria-label', next ? 'Pause video' : 'Play video');
+          }
+        }
+
+        function toggleFullscreen() {
+          if (!stage) return;
+          const next = stage.dataset.pure !== 'true';
+          stage.dataset.pure = String(next);
+          if (pureExitBtn) {
+            pureExitBtn.hidden = !next;
+            if (next) pureExitBtn.focus();
+          }
+        }
+
+        function awardCoins(amount, welcome = false) {
+          const previous = coins;
+          coins += amount;
+          if (!earnPage.hidden) earn.credit(amount);
+          if (coinsEl) {
+            const total = coins;
+            const start = performance.now();
+            function renderCount(now) {
+              if (coins !== total) return;
+              const t = Math.min(1, (now - start) / 450);
+              coinsEl.textContent = Math.round(previous + amount * (1 - (1 - t) ** 3)).toLocaleString('en-US');
+              if (t < 1) requestAnimationFrame(renderCount);
+            }
+            if (welcome && !matchMedia('(prefers-reduced-motion: reduce)').matches) renderCount(start);
+            else coinsEl.textContent = total.toLocaleString('en-US');
+            coinsEl.classList.remove('is-bumped');
+            void coinsEl.offsetWidth;
+            coinsEl.classList.add('is-bumped');
+            window.setTimeout(() => coinsEl.classList.remove('is-bumped'), 220);
+          }
+          if (goalTrack) {
+            const realPct = Math.min(100, Math.max(8, (coins / GOAL_COINS) * 100));
+            const visualPct = Math.min(100, Math.max(30, realPct));
+            goalTrack.style.setProperty('--goal-progress', `${visualPct.toFixed(1)}%`);
+            goalTrack.setAttribute('aria-valuenow', String(Math.min(GOAL_COINS, coins)));
+          }
+          if (stage && !welcome) {
+            const burst = document.createElement('span');
+            burst.className = 'cc-coin-burst';
+            burst.textContent = `+${amount}`;
+            (earnPage.hidden ? stage : earnPage).appendChild(burst);
+            window.setTimeout(() => burst.remove(), 960);
+          }
+        }
+
+        function flyDramaCoins(origin) {
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          const target = coinsEl.getBoundingClientRect();
+          const frame = phone.getBoundingClientRect();
+          const scale = phone.offsetWidth / frame.width;
+          const x = (origin.left + origin.width / 2 - frame.left) * scale - phone.clientLeft;
+          const y = (origin.top + origin.height / 2 - frame.top) * scale - phone.clientTop;
+          const dx = (target.left + target.width / 2 - origin.left - origin.width / 2) * scale;
+          const dy = (target.top + target.height / 2 - origin.top - origin.height / 2) * scale;
+          for (let i = 0; i < 8; i++) {
+            const coin = document.createElement('img');
+            coin.src = './assets/multiplier-coin.png';
+            coin.alt = '';
+            coin.className = 'drama-flight-coin';
+            coin.style.left = x + 'px';
+            coin.style.top = y + 'px';
+            phone.append(coin);
+            const arc = (i - 3.5) * 10;
+            const flight = coin.animate([
+              {transform: 'scale(.5)', opacity: 0},
+              {transform: 'translate(' + arc + 'px,-28px) scale(1)', opacity: 1, offset: .2},
+              {transform: 'translate(' + (dx * .4 + arc) + 'px,' + dy * .64 + 'px) scale(.85)', opacity: 1, offset: .65},
+              {transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.35)', opacity: 0}
+            ], {duration: 720, delay: i * 32, easing: 'ease-in-out', fill: 'both'});
+            flight.onfinish = () => coin.remove();
+          }
+        }
+
+        function scrubToClientX(clientX) {
+          if (!scrubber) return;
+          const rect = scrubber.getBoundingClientRect();
+          const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+          currentSec = ratio * DURATION_SEC;
+          syncPlaybackUI();
+        }
+
+        document.querySelectorAll('[data-action="toggle-play"]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            togglePlay();
+          });
+        });
+
+        document.querySelectorAll('[data-action="fullscreen"]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleFullscreen();
+          });
+        });
+
+        stage?.addEventListener('click', (e) => {
+          if (e.target === stage || e.target.classList.contains('cc-cinema-backdrop')) {
+            togglePlay();
+          }
+        });
+
+        likeBtn?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const next = likeBtn.dataset.liked !== 'true';
+          likeBtn.dataset.liked = String(next);
+          likeBtn.setAttribute('aria-pressed', String(next));
+          if (likesCountEl) {
+            likesCountEl.textContent = next ? '1,201' : '1.2K';
+          }
+        });
+
+        collectBtn?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (ringElapsedMs === RING_DURATION_MS) openDramaBonus(collectBtn);
+        });
+
+        if (scrubber) {
+          scrubber.addEventListener('pointerdown', (e) => {
+            e.stopPropagation();
+            isDragging = true;
+            scrubber.classList.add('is-dragging');
+            scrubber.setPointerCapture?.(e.pointerId);
+            scrubToClientX(e.clientX);
+          });
+
+          scrubber.addEventListener('pointermove', (e) => {
+            if (!isDragging) return;
+            scrubToClientX(e.clientX);
+          });
+
+          const endDrag = (e) => {
+            if (!isDragging) return;
+            isDragging = false;
+            scrubber.classList.remove('is-dragging');
+            if (scrubber.hasPointerCapture?.(e.pointerId)) {
+              scrubber.releasePointerCapture(e.pointerId);
+            }
+          };
+
+          scrubber.addEventListener('pointerup', endDrag);
+          scrubber.addEventListener('pointercancel', endDrag);
+
+          scrubber.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+              e.preventDefault();
+              currentSec = Math.min(DURATION_SEC, currentSec + 5);
+              syncPlaybackUI();
+            } else if (e.key === 'ArrowLeft') {
+              e.preventDefault();
+              currentSec = Math.max(0, currentSec - 5);
+              syncPlaybackUI();
+            } else if (e.key === 'Home') {
+              e.preventDefault();
+              currentSec = 0;
+              syncPlaybackUI();
+            } else if (e.key === 'End') {
+              e.preventDefault();
+              currentSec = DURATION_SEC;
+              syncPlaybackUI();
+            }
+          });
+        }
+
+        // Smooth 1s playback clock while playing
+        window.setInterval(() => {
+          if (!launchSplash.hidden || !stage || stage.dataset.playing !== 'true' || isDragging) return;
+          if (currentSec === DURATION_SEC - 1) earn.finishEpisode();
+          currentSec = currentSec >= DURATION_SEC ? 0 : currentSec + 1;
+          syncPlaybackUI();
+        }, 1000);
+
+        // Exact 20s clockwise Collect ring progress (synced with playback state)
+        let ringElapsedMs = 0;
+        let lastRingFrame = performance.now();
+
+        function renderCollectRing(progress) {
+          const clamped = Math.max(0, Math.min(1, progress));
+          const offset = RING_CIRCUMFERENCE * (1 - clamped);
+          if (collectRingProgress) {
+            const dashValue = RING_CIRCUMFERENCE.toFixed(2);
+            const offsetValue = offset.toFixed(2);
+            collectRingProgress.setAttribute('stroke-dasharray', dashValue);
+            collectRingProgress.setAttribute('stroke-dashoffset', offsetValue);
+            collectRingProgress.style.strokeDasharray = dashValue;
+            collectRingProgress.style.strokeDashoffset = offsetValue;
+          }
+          const angle = clamped * Math.PI * 2 - Math.PI / 2;
+          const x = (RING_CENTER + RING_RADIUS * Math.cos(angle)).toFixed(2);
+          const y = (RING_CENTER + RING_RADIUS * Math.sin(angle)).toFixed(2);
+          if (collectRingDot) {
+            collectRingDot.setAttribute('cx', x);
+            collectRingDot.setAttribute('cy', y);
+          }
+          if (collectRingHalo) {
+            collectRingHalo.setAttribute('cx', x);
+            collectRingHalo.setAttribute('cy', y);
+          }
+        }
+
+        function tickCollectRing(now) {
+          const dt = Math.min(100, Math.max(0, now - lastRingFrame));
+          lastRingFrame = now;
+          if (launchSplash.hidden && stage.dataset.playing === 'true' && !stage.inert && !document.hidden && ringElapsedMs < RING_DURATION_MS) {
+            ringElapsedMs = Math.min(RING_DURATION_MS, ringElapsedMs + dt);
+            if (ringElapsedMs === RING_DURATION_MS) {
+              collectBtn.classList.add('is-ready');
+              collectBtn.setAttribute('aria-disabled', 'false');
+              collectBtn.setAttribute('aria-label', 'Claim your drama watch reward');
+            }
+            renderCollectRing(ringElapsedMs / RING_DURATION_MS);
+          }
+          window.requestAnimationFrame(tickCollectRing);
+        }
+
+        const withdrawal = document.getElementById('withdrawScreen');
+        const openWithdraw = document.querySelector('[data-action="withdraw"]');
+        const phone = withdrawal.parentElement;
+        const earnPage = document.getElementById('earnPage');
+        const earn = setupEarnCenter(stage, togglePlay);
+        let resumeAfterWithdraw = false;
+        let withdrawalSource = openWithdraw;
+        let inactiveDuringWithdraw = [];
+        function enterWithdrawal(event) {
+          event.stopPropagation();
+          if (!withdrawal.hidden) return;
+          withdrawalSource = event.currentTarget;
+          resumeAfterWithdraw = stage.dataset.playing === 'true';
+          if (resumeAfterWithdraw) togglePlay();
+          inactiveDuringWithdraw = [...phone.children, document.querySelector('.cc-console')]
+            .filter(node => node && node !== withdrawal && !node.inert &&
+              !node.matches('.cc-status-bar,.cc-dynamic-island,.cc-home-indicator'));
+          inactiveDuringWithdraw.forEach(node => { node.inert = true; });
+          phone.classList.add('is-withdrawing');
+          withdrawal.src = earnPage.hidden ? './withdraw.html?embedded' : './withdraw.html?embedded&earnCoins=' + earn.balance;
+          withdrawal.hidden = false;
+          withdrawal.focus();
+        }
+        openWithdraw.addEventListener('click', enterWithdrawal);
+        earnPage.querySelector('[data-earn="withdraw"]').addEventListener('click', enterWithdrawal);
+        window.addEventListener('message', event => {
+          if (withdrawal.hidden || event.source !== withdrawal.contentWindow ||
+              event.data !== 'cinecoin:close-withdraw') return;
+          withdrawal.hidden = true;
+          phone.classList.remove('is-withdrawing');
+          inactiveDuringWithdraw.forEach(node => { node.inert = false; });
+          inactiveDuringWithdraw = [];
+          if (resumeAfterWithdraw && stage.dataset.playing !== 'true') togglePlay();
+          withdrawalSource.focus();
+        });
+
+        const playSpinCash = setupWelcomeBonus(() => awardCoins(100000, true));
+        setupLuckySpin(awardCoins, playSpinCash);
+        setupRewardMultiplier(amount => awardCoins(amount));
+        renderCollectRing(ringElapsedMs / RING_DURATION_MS);
+        setupRewardMultiplier(amount => awardCoins(amount), 'dramaBonusV2', 'dramaBonusV2Trigger', 1000);
+        const openDramaBonus = setupRewardMultiplier((amount, origin) => {
+          ringElapsedMs = 0;
+          renderCollectRing(0);
+          collectBtn.classList.remove('is-ready');
+          collectBtn.setAttribute('aria-label', 'Collect coins');
+          collectBtn.setAttribute('aria-disabled', 'true');
+          flyDramaCoins(origin);
+          awardCoins(amount);
+        }, 'dramaBonus', 'dramaBonusTrigger', 1000);
+        window.requestAnimationFrame(tickCollectRing);
+
+        syncPlaybackUI();
+      })();
+    </script>
+  </body>
+</html>

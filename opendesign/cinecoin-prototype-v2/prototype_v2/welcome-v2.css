@@ -1,0 +1,110 @@
+/* Welcome reward, floating directly above the drama. */
+#welcomeBonusV2:not(.is-claiming) {
+  background: rgb(4 9 6 / 60%);
+  backdrop-filter: blur(4px);
+}
+.welcome-v2-content {
+  width: min(90%, 315px);
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  text-align: center;
+  color: #fff;
+  font-family: var(--cc-font-display, sans-serif);
+}
+#welcomeBonusV2.is-claiming .welcome-v2-content { visibility: hidden; }
+#welcomeBonusV2.is-claiming .cc-claim-compact,
+#welcomeBonusV2.is-claiming::after,
+.cc-receiving-bonus:has(#welcomeBonusV2.is-paid) .cc-wallet-amount::after { display: none; }
+.welcome-v2-hero {
+  width: min(86%, 30vh, 242px);
+  position: relative;
+  background: radial-gradient(ellipse closest-side, #ffc04a52, #94f56413 68%, transparent);
+}
+.welcome-v2-hero img { display: block; width: 100%; height: auto; }
+.welcome-v2-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 12% 48%, #fff6cf 0 1px, transparent 2.5px),
+              radial-gradient(circle at 86% 33%, #ffdd77 0 1.3px, transparent 3px),
+              radial-gradient(circle at 72% 17%, #fff9bf 0 1px, transparent 2.5px);
+}
+.welcome-v2-content h2 {
+  margin: 0;
+  position: relative;
+  bottom: 16px;
+  font-size: clamp(38px, 6.5vh, 51px);
+  font-weight: 900;
+  letter-spacing: .015em;
+  line-height: .94;
+  color: #ffe392;
+  background: linear-gradient(#fff6c1 5%, #ffd577 31%, #efb642 49%, #ffe599 53%, #f3bf59 85%, #e39830);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 0 #945710) drop-shadow(0 2px 2px #271405);
+}
+.welcome-v2-amount {
+  font-size: clamp(35.7px, 5.95vh, 51.85px);
+  line-height: 1.1;
+  font-weight: 900;
+  letter-spacing: -.035em;
+  color: #72ffa9;
+  text-shadow: 0 0 8px #00ff8799, 0 0 22px #00ff8766, 0 2px 0 #077a41;
+}
+.welcome-v2-currency {
+  font-size: .75em;
+}
+.welcome-v2-content .cc-bonus-claim {
+  position: relative;
+  inset: auto;
+  width: min(86%, 262px);
+  height: 54px;
+  margin: 5px 0 2px;
+  isolation: isolate;
+  overflow: hidden;
+  border: 2px solid #ffdb80;
+  border-radius: 999px;
+  color: #042c15;
+  background: linear-gradient(#c4ffcc, #54ff98 22%, #00ff87 55%, #11c769);
+  box-shadow: inset 0 -3px 1px #119c4f, 0 2px 0 #906013, 0 0 14px #00ff8780;
+  font: 900 23px/1 var(--cc-font-display,sans-serif);
+  letter-spacing: .045em;
+  cursor: pointer;
+}
+.welcome-v2-content .cc-bonus-claim::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 38%, #fff5caa6 48%, #fffbe6b0 50%, transparent 61%);
+  transform: translateX(-110%);
+}
+.welcome-v2-content .cc-bonus-claim::after {
+  content: "✦";
+  position: absolute;
+  right: 7%; bottom: 3px;
+  font-size: 12px; color: #fff6ac; text-shadow: 0 0 5px gold;
+}
+.welcome-v2-content .cc-bonus-close {
+  position: static;
+  width: 44px; height: 44px;
+  padding: 0; border: 0;
+  color: #dce9da;
+  background: radial-gradient(circle, #3e4e40a8 0 49%, #d0dbcc80 50% 53%, transparent 54%);
+  font: 400 21px/1 sans-serif;
+  cursor: pointer;
+}
+.welcome-v2-content button:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .welcome-v2-hero { animation: welcome-v2-float 2.4s ease-in-out infinite; }
+  .welcome-v2-hero::after { animation: welcome-v2-twinkle 1.7s ease-in-out infinite alternate; }
+  .welcome-v2-content .cc-bonus-claim { animation: welcome-v2-pulse 1.6s ease-in-out infinite; }
+  .welcome-v2-content .cc-bonus-claim::before { animation: welcome-v2-sweep 2.5s ease-in-out infinite; }
+}
+.welcome-v2-content .cc-bonus-claim:active { animation: none; transform: translateY(2px) scale(.96); }
+@keyframes welcome-v2-float { 50% { transform: translateY(-6px); } }
+@keyframes welcome-v2-twinkle { from {opacity:.22} to {opacity:1} }
+@keyframes welcome-v2-pulse { 50% {transform:scale(1.05); box-shadow:inset 0 -3px 1px #119c4f,0 2px 0 #906013,0 0 24px #00ff87b0;} }
+@keyframes welcome-v2-sweep { 0% { transform:translateX(-110%); } 36%,100% { transform:translateX(110%); } }

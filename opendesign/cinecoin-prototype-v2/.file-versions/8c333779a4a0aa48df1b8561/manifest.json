@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "fileName": "withdraw.html",
-  "currentVersionId": "1279f98b-1742-45e1-b704-046a5fbe3a76",
+  "currentVersionId": "397ce009-f722-4edf-bae4-ce2d6e9f5cb7",
   "entries": [
     {
       "id": "51f140d6-5b34-45ea-8523-1c9bfcbe6c8c",
@@ -135,7 +135,37 @@
       "mime": "text/html; charset=utf-8",
       "kind": "html",
       "contentPath": "0009-1279f98b-1742-45e1-b704-046a5fbe3a76.html",
-      "contentDigest": "0fa70080b964f9b090567005acb2acb68dcf9a1ae329d352a692fe90911a2a1b",
+      "promptSource": "message",
+      "contentDigest": "0fa70080b964f9b090567005acb2acb68dcf9a1ae329d352a692fe90911a2a1b"
+    },
+    {
+      "id": "67778763-dde5-4900-a89c-9db65c7f902f",
+      "fileName": "withdraw.html",
+      "version": 10,
+      "label": "Version 10",
+      "createdAt": 1796275962752,
+      "source": "ai",
+      "prompt": "现在进入提现页，首先去掉withdraw to 和底下那个弹框",
+      "size": 18138,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0010-67778763-dde5-4900-a89c-9db65c7f902f.html",
+      "promptSource": "message",
+      "contentDigest": "61bc1f21190302604a6e31669b6b1396a6510ce17efcc7f13bc2a4181af645cc"
+    },
+    {
+      "id": "397ce009-f722-4edf-bae4-ce2d6e9f5cb7",
+      "fileName": "withdraw.html",
+      "version": 11,
+      "label": "Version 11",
+      "createdAt": 1796276138647,
+      "source": "ai",
+      "prompt": "统一那几个提现项目里的图标，5块钱就是一捆钞票，10块就是2捆，30块就是一小堆，50块就是一大堆",
+      "size": 19776,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0011-397ce009-f722-4edf-bae4-ce2d6e9f5cb7.html",
+      "contentDigest": "19e32bef8b71dcfb025c72da75345a1d4fa4a58030c5df45df37e6e58cc321b9",
       "promptSource": "message"
     }
   ]

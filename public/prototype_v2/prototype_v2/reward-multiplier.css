@@ -95,34 +95,7 @@
 .multiplier-count { font-size: 15px; }
 .multiplier-ad progress { width: 100%; height: 6px; accent-color: var(--reward-green); }
 
-/* Drama watch bonus */
-.drama-bonus .multiplier-wrap { padding-top: 90px; }
-.drama-bonus .multiplier-card {
-  background: linear-gradient(140deg, #213523ee, #111e19eb 62%, #242c1fef) padding-box,
-              linear-gradient(110deg, #ffd700, #d5b95d 42%, #00ff87 94%) border-box;
-}
-.drama-bonus .multiplier-offer { padding: 16px 17px 12px; }
-.drama-bonus .multiplier-crown { width: 78%; transform: translate(-50%, -87%); }
-.drama-bonus h2 {
-  position: relative; margin: 0; width: 94%; padding: 7px 3px;
-  border: 1px solid #fff0a1; border-radius: 9px; color: #33210c;
-  background: linear-gradient(170deg, #fff2a3, #d7a445 42%, #efcb72 57%, #bf9138);
-  box-shadow: inset 0 2px 1px #ffefa7, 0 3px 0 #76521e, 0 0 15px #e4ae3438;
-  font: 900 clamp(15px, 4.5vw, 21px)/1.1 var(--cc-font-display,sans-serif);
-}
-.drama-watch-meter {
-  display: flex; align-items: center; justify-content: center; gap: 8px; width: 91%;
-  margin: 12px 0 17px; padding: 5px 8px; border: 1px solid #71784c99; border-radius: 16px;
-  background: #0a130f; box-shadow: inset 0 2px 4px #0009; color: #c5cdbf;
-  font: 500 11px/1.2 var(--cc-font-body,sans-serif);
-}
-.drama-watch-meter i { flex: 1; height: 6px; border-radius: 9px; background: linear-gradient(90deg,#06ca71,#86ffa4); box-shadow: 0 0 6px #00ff8788; }
-.drama-bonus .multiplier-offer p { margin: 15px 0 22px; }
-.drama-bonus .multiplier-boost { width: 96%; min-height: 54px; font-size: clamp(15px, 4.4vw, 20px); }
-.drama-bonus .multiplier-close { display: grid; place-items: center; margin-top: 10px; min-height: 36px; min-width: 36px; border-radius: 50%; border: 1px solid #fff4; background: #233028c7; }
-.drama-bonus .multiplier-basic { opacity: .7; }
-.drama-bonus .multiplier-tag { transform: rotate(6deg); }
-.drama-bonus .multiplier-boost:active { scale: .96; }
+/* Collect reward state */
 .cc-collect-widget.is-ready .cc-falling-coin,
 .cc-collect-widget.is-ready .cc-pouch-glint { visibility: hidden; animation: none; }
 .cc-collect-widget.is-ready :is(.cc-pouch-front,.cc-pouch-back) { animation: none; }
@@ -179,15 +152,6 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .cc-collect-widget.is-ready .cc-collect-art { transform-origin: center 82%; animation: drama-ready-wiggle 1.65s ease-in-out infinite; }
-  .drama-bonus[open] .multiplier-boost { animation: drama-claim-pulse 1.6s ease-in-out infinite; }
-  .drama-bonus[open] .multiplier-boost:active { animation: none; }
-  .drama-bonus .multiplier-boost::before {
-    inset: 0; width: auto; height: auto; border-radius: inherit; pointer-events: none;
-    background: linear-gradient(112deg, transparent 42%, #fff8cfa8 49%, transparent 56%) 135% 0 / 280% 100% no-repeat;
-    animation: drama-claim-sweep 2.5s ease-in-out infinite;
-  }
-  .drama-bonus .multiplier-tag { animation: drama-tag-hop 1.6s ease-in-out infinite; }
-  .drama-bonus[open] .multiplier-basic { animation: drama-basic-reveal .32s ease-out 1.5s both; }
 }
 
 /* Daily check-in */
@@ -204,7 +168,7 @@
 }
 .checkin-reward .multiplier-offer { padding: 54px 10px 5px; }
 .checkin-crown {
-  position: absolute; margin: 0; width: 91%; bottom: calc(100% - 49px);
+  position: absolute; margin: 0; width: 91%; bottom: calc(100% - 28px);
   left: 50%; transform: translateX(-50%); isolation: isolate; pointer-events: none;
 }
 .checkin-crown::before {
@@ -220,8 +184,6 @@
   color: #8fff9b; font-size: clamp(30px, 9vw, 38px); text-shadow: 0 1px 0 #134620, 0 0 11px #00ff8759;
 }
 .checkin-reward .multiplier-base img { width: 29px; }
-.checkin-progress { color: #ffe6a0; font-weight: 700; font-size: 15px; }
-.checkin-progress b { color: #fff372; }
 .checkin-reward .checkin-tomorrow {
   width: 98%; padding-top: 12px; margin: 12px 0 7px; border-top: 1px solid #c9b66555;
   color: #e4e8de; font-size: 13px;
@@ -250,9 +212,69 @@
     pointer-events: none; animation: drama-claim-sweep 3s ease-in-out infinite;
   }
   .checkin-crown::after {
-    mask: url('../assets/checkin-calendar.png') center / contain no-repeat;
+    mask: url('../assets/checkin-ribbon-v2.png') center / contain no-repeat;
     animation-duration: 2s; opacity: .6;
   }
   .checkin-reward[open] .multiplier-tag { animation: drama-tag-hop 1.6s ease-in-out infinite; }
   .checkin-reward[open] .multiplier-basic { animation: drama-basic-reveal .35s ease-out 1.5s both; }
 }
+
+/* Center the reward content independently of the corner dismiss control. */
+.drama-bonus-v2.cc-bonus-overlay {
+  background: rgb(0 0 0 / 44%);
+  backdrop-filter: blur(2px);
+  box-shadow: none;
+}
+.drama-bonus-v2[open] { grid-template: minmax(min-content, 1fr) / 1fr; place-items: center; }
+.reward-v2-stack {
+  position: relative;
+  width: min(90%, 310px);
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.reward-v2-offer {
+  width: 100%;
+  padding: 0;
+  gap: 6px;
+  text-align: center;
+}
+.reward-v2-offer .reward-v2-crown {
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
+  width: min(87%, 252px);
+}
+.reward-v2-crown::before { inset: -26% -20% -12%; }
+.reward-v2-offer .multiplier-base { gap: 6px; }
+.reward-v2-offer .multiplier-base img { width: 46px; }
+.reward-v2-offer .multiplier-base strong { font-size: 43px; }
+.reward-v2-offer p {
+  justify-self: stretch;
+  text-align: center;
+  margin: 0;
+  text-shadow: 0 1px 4px #000, 0 1px 8px #000;
+}
+.reward-v2-offer .multiplier-boost {
+  margin-top: 8px;
+  width: min(91%, 254px);
+  min-height: 54px;
+  font-size: clamp(16px, 4.4vw, 20px);
+}
+.reward-v2-stack .multiplier-ad { width: 100%; }
+.reward-v2-stack .multiplier-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  width: 44px;
+  height: 44px;
+  background: radial-gradient(circle, #243629cf 0 49%, #adc4ab7a 50% 52%, transparent 54%);
+  color: #fff;
+  font-size: 20px;
+}
+.reward-v2-stack [hidden] { display: none; }

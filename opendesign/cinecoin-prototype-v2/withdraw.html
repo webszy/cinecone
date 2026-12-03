@@ -7,6 +7,24 @@
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<linearGradient id="note-face" x2="1" y2="1">
+  <stop stop-color="#ddffc2"/><stop offset=".56" stop-color="#83d68a"/><stop offset="1" stop-color="#42a96c"/>
+</linearGradient>
+<linearGradient id="note-band">
+  <stop stop-color="#c69741"/><stop offset=".42" stop-color="#ffedaa"/><stop offset="1" stop-color="#dfb661"/>
+</linearGradient>
+<g id="cash-bundle" stroke="none">
+  <path d="M1 19 24 31 24 41 1 29Z" fill="#317e4f"/>
+  <path d="M24 31 64 13 64 23 24 41Z" fill="#1c6442"/>
+  <path d="m2 22 22 11 39-17m-61 9 22 11 39-17m-61 9 22 11 39-17" fill="none" stroke="#afe69c" stroke-width=".8" opacity=".58"/>
+  <g transform="matrix(1 -.45 .92 .48 1 19)">
+    <rect width="40" height="25" rx="1" fill="url(#note-face)"/>
+    <rect x="2" y="2" width="36" height="21" rx="2" fill="none" stroke="#438955" stroke-width="1"/>
+    <g fill="#418d55"><ellipse cx="20" cy="12.5" rx="7" ry="8"/><circle cx="7" cy="6" r="1.6"/><circle cx="33" cy="19" r="1.6"/></g>
+    <path d="M15 0h10v25H15z" fill="url(#note-band)"/>
+  </g>
+  <path d="m39 24.25 10-4.5v10l-10 4.5z" fill="#c99947"/>
+</g>
 <linearGradient id="speed-play-colors" x2=".88" y2="1">
           <stop stop-color="#48d8fc"/><stop offset=".48" stop-color="#5062e0"/><stop offset="1" stop-color="#c1469a"/></linearGradient>
 <symbol id="queue-play" viewBox="0 0 24 20">
@@ -35,28 +53,35 @@
   <div class="progress"><progress value="4.2" max="50" aria-label="Balance towards R$ 50.00"></progress><b>R$ 50.00</b></div>
   <p class="hint">Earn R$ 45.80 more to withdraw!</p>
 </section>
-<h2>Withdraw to</h2>
-<section class="pix" aria-label="Pix selected">
-  <svg class="pix-mark" viewBox="0 0 44 44" aria-hidden="true"><g fill="currentColor"><path d="m15 7 4-4a4 4 0 0 1 6 0l5 5h-4l-4 4-4-4h-4zM3 18l7-7h7l5 5 5-5h7l7 7a5 5 0 0 1 0 7l-7 7h-7l-5-5-5 5h-7l-7-7a5 5 0 0 1 0-7zM14 35h4l4-4 4 4h4l-5 6a4 4 0 0 1-6 0z"/></g></svg>
-  <div><strong>Pix</strong><p>Instant Transfer to bank accounts</p><small><svg><use href="#lock"/></svg> Pix Key (CPF/E-mail) required</small></div>
-  <span class="check" aria-label="Selected">✓</span>
-</section>
 <h2>Select Amount</h2>
 <div class="tiers">
 <button type="button" class="tier tier-5" data-amount="5" aria-pressed="true">
-    <strong>R$ 5 <sup class="pix-test-tag" lang="zh-CN">测试</sup></strong><img src="./assets/withdraw-5.png" width="148" height="94" alt="">
+    <strong>R$ 5 <sup class="pix-test-tag" lang="zh-CN">测试</sup></strong>
+    <svg class="tier-cash" viewBox="0 0 144 80" aria-hidden="true"><use href="#cash-bundle" x="40" y="23"/></svg>
     <span class="condition"><svg aria-hidden="true"><use href="#lock"/></svg>Need 5 Active Days</span>
 </button>
 <button type="button" class="tier tier-10" data-amount="10" aria-pressed="false">
-    <strong>R$ 10</strong><img src="./assets/withdraw-10.png" width="148" height="100" alt="">
+    <strong>R$ 10</strong>
+    <svg class="tier-cash" viewBox="0 0 144 80" aria-hidden="true">
+      <use href="#cash-bundle" x="23" y="19"/><use href="#cash-bundle" x="57" y="30"/>
+    </svg>
     <span class="condition"><svg aria-hidden="true"><use href="#lock"/></svg>Need 10 Active Days</span>
 </button>
 <button type="button" class="tier tier-30" data-amount="30" aria-pressed="false">
-    <strong>R$ 30</strong><img src="./assets/withdraw-30.png" width="164" height="100" alt="">
+    <strong>R$ 30</strong>
+    <svg class="tier-cash" viewBox="0 0 144 80" aria-hidden="true">
+      <use href="#cash-bundle" x="20" y="23"/><use href="#cash-bundle" x="56" y="34"/>
+      <use href="#cash-bundle" x="38" y="12"/>
+    </svg>
     <span class="condition"><svg aria-hidden="true"><use href="#lock"/></svg>Need 25 Active Days or Watch 50 episodes</span>
 </button>
 <button type="button" class="tier tier-50" data-amount="50" aria-pressed="false">
-    <strong>R$ 50</strong><img src="./assets/withdraw-50.png" width="278" height="142" alt="">
+    <strong>R$ 50</strong>
+    <svg class="tier-cash" viewBox="0 0 144 80" aria-hidden="true">
+      <use href="#cash-bundle" x="2" y="24"/><use href="#cash-bundle" x="76" y="23"/>
+      <use href="#cash-bundle" x="38" y="38"/><use href="#cash-bundle" x="17" y="14"/>
+      <use href="#cash-bundle" x="61" y="20"/><use href="#cash-bundle" x="39" y="2"/>
+    </svg>
     <span class="condition"><svg aria-hidden="true"><use href="#lock"/></svg>Locked</span>
 </button>
 </div>

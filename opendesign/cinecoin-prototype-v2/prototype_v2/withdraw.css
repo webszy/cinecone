@@ -51,11 +51,9 @@ h2 { margin: 12px 0 7px; font-size: 17px; font-weight: 750; letter-spacing: -.01
 .tiers { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px }
 .tier { padding: 7px; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; align-items: center; border-color: #4b5145; background: radial-gradient(ellipse at center,#243a27,#141d17 73%); box-shadow: inset 0 1px #ffffff0c; min-width: 0 }
 .tier strong { color: #e8e7d9; font-size: 21px; line-height: 1.1; font-weight: 850 }
-.tier img { width: auto; height: auto; max-height: 52px; max-width: 98%; object-fit: contain; filter: drop-shadow(0 4px 3px #0009) }
+.tier-cash { width: 100%; height: 58px; filter: drop-shadow(0 3px 2px #0007) }
 .tier-5,.tier[aria-pressed="true"] { border-color: #e7bd5a; background: radial-gradient(ellipse at center,#3e3d20,#25291c 75%); box-shadow: inset 0 0 8px #ffce4c15,0 0 8px #ffcc381c }
 .tier-5 strong,.tier[aria-pressed="true"] strong { color: #ffe6a0 }
-.tier-30 img { filter: brightness(.85) }
-.tier-50 img { filter: brightness(.7) }
 .condition { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 3px 6px; border-radius: 10px; color: #d0d4c9; background: #0d130eb0; border: 1px solid #646958; font-size: 11px; line-height: 1.3; text-wrap: balance }
 .tier-5 .condition { color: #ffe39a; border-color: #a78b44 }
 footer { text-align: center; padding-top: 14px }
@@ -127,7 +125,7 @@ dialog::backdrop { background: #020905ba }
 dialog h2 { margin-top: 0 }
 dialog button { background: #3de58d; border: 0; border-radius: 22px; color: #082c1a; padding: 10px 20px; font-weight: 700; margin-top: 14px }
 @keyframes breathe { to { box-shadow: inset 0 -3px #00924c,0 3px #064f30,0 0 19px #00ff8766 } }
-@media (min-height: 800px) { .tier { min-height: 128px } .tier img { max-height: 63px } h2 { margin-top: 16px } }
+@media (min-height: 800px) { .tier { min-height: 128px } .tier-cash { height: 68px } h2 { margin-top: 16px } }
 @media (prefers-reduced-motion: reduce) { .withdraw { animation: none } }
 
 .pix-test-tag { display: inline-block; vertical-align: top; margin-top: 1px; border: 1px solid #a58b4b; border-radius: 5px; padding: 2px 4px; background: #39321c; color: #ffe39a; font: 700 10px/1.1 system-ui,sans-serif }

@@ -1413,6 +1413,23 @@ button:focus-visible,
   padding-bottom: 3px;
 }
 
+.cc-earn-v2-coin {
+  display: block;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  margin-bottom: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cc-earn-v2-coin { animation: cc-earn-v2-breathe 2.4s ease-in-out infinite; }
+}
+
+@keyframes cc-earn-v2-breathe {
+  0%, 100% { transform: scale(.96); }
+  50% { transform: scale(1.04); }
+}
+
 .cc-ganhar-medallion {
   position: relative;
   width: 82px;

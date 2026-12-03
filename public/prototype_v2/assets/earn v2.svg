@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="34 37 42 42" width="42" height="42" fill="none">
+  <defs>
+    <linearGradient id="heroCoinEdge" x1="38" y1="40" x2="73" y2="76" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DC9218" />
+      <stop offset="38%" stop-color="#8C4802" />
+      <stop offset="72%" stop-color="#BE720B" />
+      <stop offset="100%" stop-color="#4A2200" />
+    </linearGradient>
+    <linearGradient id="heroCoinRim" x1="37" y1="40" x2="72" y2="75" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFCE4" />
+      <stop offset="20%" stop-color="#FFE26B" />
+      <stop offset="48%" stop-color="#E79A12" />
+      <stop offset="74%" stop-color="#8E4A02" />
+      <stop offset="90%" stop-color="#D68C15" />
+      <stop offset="100%" stop-color="#F8CE5C" />
+    </linearGradient>
+    <linearGradient id="heroCoinBevel" x1="40" y1="43" x2="69" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7D3F00" />
+      <stop offset="35%" stop-color="#BC6C06" />
+      <stop offset="72%" stop-color="#F8CB4B" />
+      <stop offset="100%" stop-color="#FFF3AC" />
+    </linearGradient>
+    <radialGradient id="heroCoinFace" cx="36%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#FFF7BE" />
+      <stop offset="28%" stop-color="#FCD249" />
+      <stop offset="68%" stop-color="#DC8D0C" />
+      <stop offset="100%" stop-color="#9A5102" />
+    </radialGradient>
+    <linearGradient id="heroCoinSheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFCE6" stop-opacity="0" />
+      <stop offset="38%" stop-color="#FFFCE6" stop-opacity="0.34" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.54" />
+      <stop offset="62%" stop-color="#FFFCE6" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#FFFCE6" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="heroCoinEmboss" x1="54.4" y1="48" x2="54.4" y2="63" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF5B2" />
+      <stop offset="48%" stop-color="#E89C14" />
+      <stop offset="100%" stop-color="#8F4900" />
+    </linearGradient>
+    <clipPath id="heroCoinFaceClip">
+      <circle cx="54.4" cy="57.2" r="14.3" />
+    </clipPath>
+  </defs>
+  <g>
+    <circle cx="55.6" cy="58.6" r="18.2" fill="url(#heroCoinEdge)" stroke="#4A2200" stroke-opacity="0.68" stroke-width="0.65" />
+    <path d="M 71.2 49.4 A 18.0 18.0 0 0 1 46.8 74.4" stroke="#FFE99B" stroke-opacity="0.36" stroke-width="1.1" stroke-dasharray="1.2 1.2" stroke-linecap="round" />
+    <circle cx="54.4" cy="57.2" r="18.2" fill="url(#heroCoinRim)" stroke="#6B3700" stroke-opacity="0.72" stroke-width="0.7" />
+    <circle cx="54.4" cy="57.2" r="15.4" fill="url(#heroCoinBevel)" />
+    <circle cx="54.4" cy="57.2" r="14.3" fill="url(#heroCoinFace)" />
+    <g clip-path="url(#heroCoinFaceClip)">
+      <rect x="38" y="41" width="33" height="33" transform="rotate(-32 54.4 57.2)" fill="url(#heroCoinSheen)" opacity="0.68" />
+      <g transform="rotate(-32 54.4 57.2)">
+                              </g>
+      <path d="M 65.6 63.2 A 13.6 13.6 0 0 1 48.6 69.3" stroke="#FFE98A" stroke-opacity="0.48" stroke-width="1.7" stroke-linecap="round" />
+    </g>
+    <circle cx="54.1" cy="56.9" r="12.7" stroke="#FFF6BC" stroke-opacity="0.74" stroke-width="0.95" stroke-dasharray="1.0 2.15" stroke-linecap="round" />
+    <circle cx="54.7" cy="57.5" r="12.7" stroke="#7A3D00" stroke-opacity="0.62" stroke-width="0.95" stroke-dasharray="1.0 2.15" stroke-linecap="round" />
+    <path d="M 45.8 61.5 A 10.6 10.6 0 0 0 51.4 67.2 M 63.0 61.5 A 10.6 10.6 0 0 1 57.4 67.2" stroke="#8C4800" stroke-opacity="0.65" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="1.6 1.2" />
+    <path d="M 45.6 61.1 A 10.6 10.6 0 0 0 51.2 66.8 M 62.8 61.1 A 10.6 10.6 0 0 1 57.2 66.8" stroke="#FFF3A8" stroke-opacity="0.88" stroke-width="1.15" stroke-linecap="round" stroke-dasharray="1.6 1.2" />
+    <polygon points="54.4,65.2 55.1,66.6 56.6,66.8 55.5,67.8 55.8,69.3 54.4,68.6 53.0,69.3 53.3,67.8 52.2,66.8 53.7,66.6" fill="#FFF2A0" stroke="#7A3D00" stroke-opacity="0.7" stroke-width="0.45" />
+    <text x="55.0" y="61.2" text-anchor="middle" fill="#5A2900" fill-opacity="0.8" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="13.8" font-weight="900" letter-spacing="-0.4">R$</text>
+    <text x="54.05" y="60.0" text-anchor="middle" fill="#FFF9CC" fill-opacity="0.94" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="13.8" font-weight="900" letter-spacing="-0.4">R$</text>
+    <text x="54.4" y="60.45" text-anchor="middle" fill="url(#heroCoinEmboss)" stroke="#6B3400" stroke-opacity="0.74" stroke-width="0.42" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="13.8" font-weight="900" letter-spacing="-0.4">R$</text>
+    <path d="M 41.2 46.6 A 17.0 17.0 0 0 1 51.8 40.4" stroke="#FFFDF2" stroke-opacity="0.92" stroke-width="1.25" stroke-linecap="round" />
+    <path d="M 67.6 44.8 L 69.2 47.4 M 69.8 45.4 L 67.0 46.8" stroke="#FFFDF4" stroke-opacity="0.9" stroke-width="1.05" stroke-linecap="round" />
+  </g>
+</svg>

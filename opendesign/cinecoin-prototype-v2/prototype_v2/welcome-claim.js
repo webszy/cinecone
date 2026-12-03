@@ -1,7 +1,7 @@
 // Classic script so the prototype can also open directly from disk.
-function setupWelcomeBonus(creditReward) {
-  const trigger = document.getElementById('welcomeBonusTrigger');
-  const dialog = document.getElementById('welcomeBonus');
+function setupWelcomeBonus(creditReward, dialogId = 'welcomeBonus') {
+  const trigger = document.getElementById(dialogId + 'Trigger');
+  const dialog = document.getElementById(dialogId);
   const phone = dialog.parentElement;
   const claim = dialog.querySelector('.cc-bonus-claim');
   const dismiss = dialog.querySelector('.cc-bonus-close');
@@ -53,6 +53,7 @@ function setupWelcomeBonus(creditReward) {
   }
   trigger.addEventListener('click', () => {
     if (dialog.open) return close();
+    if (phone.querySelector('dialog[open]')) return;
     openFor(trigger);
     claim.focus({ preventScroll: true });
   });
@@ -105,6 +106,15 @@ function setupWelcomeBonus(creditReward) {
     canvas.width = Math.ceil(width * density);
     canvas.height = Math.ceil(height * density);
     ctx.setTransform(density, 0, 0, density, 0, 0);
+    if (dialogId === 'welcomeBonusV2') {
+      const button = relative(claim.getBoundingClientRect());
+      const origin = { x: button.x + button.w / 2, y: button.y + button.h / 2 };
+      animateWelcomeNotes(ctx, origin, target, width, height, () => {
+        arrive();
+        setTimeout(fadeOut, 500);
+      });
+      return;
+    }
     const card = relative(compact.getBoundingClientRect());
     animateFlight(ctx, card, target, width, height, arrive, () => setTimeout(fadeOut, 500));
   }
@@ -113,6 +123,35 @@ function setupWelcomeBonus(creditReward) {
     openFor(source);
     playCashClaim('+ ' + label, 'LUCKY SPIN', label, credit);
   };
+}
+
+function animateWelcomeNotes(ctx, origin, target, width, height, finish) {
+  const bill = currencySprite(false);
+  const offsets = [-18, 14, -8, 20];
+  const duration = 760;
+  const stagger = 90;
+  const start = performance.now();
+  function frame(now) {
+    ctx.clearRect(0, 0, width, height);
+    offsets.forEach((offset, index) => {
+      const t = (now - start - index * stagger) / duration;
+      if (t < 0 || t >= 1) return;
+      const progress = t * t * (3 - 2 * t);
+      const arc = Math.sin(progress * Math.PI);
+      const x = origin.x + (target.x - origin.x) * progress + offset * arc;
+      const y = origin.y + (target.y - origin.y) * progress - 14 * arc;
+      const size = 40 - 22 * progress;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(offset * arc / 65);
+      ctx.globalAlpha = Math.min(1, t * 10, (1 - t) * 10);
+      ctx.drawImage(bill, -size / 2, -size / 2, size, size);
+      ctx.restore();
+    });
+    if (now - start < duration + (offsets.length - 1) * stagger) requestAnimationFrame(frame);
+    else finish();
+  }
+  requestAnimationFrame(frame);
 }
 
 function animateFlight(ctx, card, target, width, height, arrive, finish) {
