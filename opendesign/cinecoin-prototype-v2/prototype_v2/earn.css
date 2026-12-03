@@ -74,6 +74,8 @@
 .earn-week img { width: 23px; max-width: 75%; height: auto }
 .earn-week li:last-child img { width: 34px }
 .earn-tick { color: #63ff9b; font-size: 26px; font-weight: 850; line-height: 1; text-shadow: 0 0 8px #00ff8780 }
+.earn-claimed-amount { display: grid; justify-items: center; color: var(--butter); font-size: 10px; font-weight: 700; line-height: 1.05; }
+.earn-claimed-amount > span { color: #63ff9b; font-size: 17px; text-shadow: 0 0 8px #00ff8780; }
 
 .earn-page .earn-week { margin: 0; padding: 5px; }
 .earn-page .earn-week li {

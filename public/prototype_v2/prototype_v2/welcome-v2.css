@@ -45,6 +45,12 @@
   -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 2px 0 #945710) drop-shadow(0 2px 2px #271405);
 }
+.welcome-v2-subtitle {
+  margin: -8px 0 0;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.35;
+}
 .welcome-v2-amount {
   font-size: clamp(29.7px, 4.95vh, 43.2px);
   line-height: 1.1;

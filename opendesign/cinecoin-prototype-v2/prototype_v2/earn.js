@@ -1,4 +1,4 @@
-function setupEarnCenter(stage, togglePlay) {
+function setupEarnCenter(stage, togglePlay, renderPlayerBalance) {
   const page = document.getElementById('earnPage');
   const phone = page.closest('.cc-phone');
   const earnTab = phone.querySelector('[data-tab="ganhar"]');
@@ -12,10 +12,17 @@ function setupEarnCenter(stage, togglePlay) {
   const claimedTasks = new Set();
   let resumeOnReturn = false;
 
-  function credit(amount) {
+  const coinLabels = [document.getElementById('earnCoins'), document.querySelector('[data-widget-coins]')];
+  const cashLabels = [document.getElementById('earnCash'), document.querySelector('[data-widget-cash]')];
+
+  function credit(amount, animate = false) {
+    const previous = balance;
     balance += amount;
-    document.getElementById('earnCoins').textContent = balance.toLocaleString('en-US') + ' Coins';
-    document.getElementById('earnCash').textContent = 'R$ ' + (balance / 10000).toFixed(2);
+    const coins = balance.toLocaleString('en-US') + ' Coins';
+    const cash = 'R$ ' + (balance / 10000).toFixed(2);
+    coinLabels.forEach(label => { label.textContent = coins; });
+    cashLabels.forEach(label => { label.textContent = cash; });
+    renderPlayerBalance(previous, balance, animate);
   }
 
   const checkIn = document.getElementById('earnCheckIn');
@@ -30,7 +37,7 @@ function setupEarnCenter(stage, togglePlay) {
     try { sessionStorage.setItem(checkInKey, checkInState); } catch {}
     credit(amount);
     checkIn.querySelector('b').textContent = 'Claimed';
-    checkIn.setAttribute('aria-label', 'Preview Day 1 claimed reward');
+    checkIn.setAttribute('aria-label', 'Preview Day 1 claimed reward of 100 coins');
     feedback.textContent = '+' + amount + ' Coins';
   }, 'checkInReward', 'checkInPreview', 400, 100);
 
@@ -78,7 +85,7 @@ function setupEarnCenter(stage, togglePlay) {
   const inviteTrigger = page.querySelector('[data-earn="invite"]');
   const invitation = document.getElementById('earnInviteDialog');
   const inviteCode = invitation.querySelector('#inviteCode').textContent;
-  const invitationText = 'Join me on CineCoin! Use my invite code ' + inviteCode + ' to watch short dramas together.';
+  const invitationText = 'Join me on DRAMAPLAY! Use my invite code ' + inviteCode + ' to watch short dramas together.';
   const messageLink = 'https://wa.me/?text=' + encodeURIComponent(invitationText);
   const inviteStatus = invitation.querySelector('.invite-feedback');
   const manualCopy = invitation.querySelector('.invite-manual');

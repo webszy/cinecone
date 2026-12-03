@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "fileName": "prototype_v2/index.html",
-  "currentVersionId": "34518012-5743-4d2f-a60c-2373f978284f",
+  "currentVersionId": "830805d0-c6c8-4698-a9e9-20008400add3",
   "entries": [
     {
       "id": "69e73721-b5f3-4f81-99bc-071b7d3b864d",
@@ -30,7 +30,22 @@
       "mime": "text/html; charset=utf-8",
       "kind": "html",
       "contentPath": "0002-34518012-5743-4d2f-a60c-2373f978284f.html",
-      "contentDigest": "66e815980798fd54eaaf26a3967ccd28d97fcf3478e68941fc3ef6f396f856dd",
+      "promptSource": "message",
+      "contentDigest": "66e815980798fd54eaaf26a3967ccd28d97fcf3478e68941fc3ef6f396f856dd"
+    },
+    {
+      "id": "830805d0-c6c8-4698-a9e9-20008400add3",
+      "fileName": "prototype_v2/index.html",
+      "version": 3,
+      "label": "Version 3",
+      "createdAt": 1796288496667,
+      "source": "ai",
+      "prompt": "请帮我修改 `prototype_v2/index.html` 中的文案、数值与渲染细节，保持现有布局和视觉风格不变，逐项完成以下修正：\n\n1. **统一品牌名与货币符号**\n   - 将全站所有页面、开屏页、通知、桌面小组件、网页标题及右侧调试栏中的品牌名统一为 **【CineCoin / DRAMAPLAY（二选一，删掉另一个）】**，不要混用。\n   - 将播放器界面中飘浮的货币符号 `$` 全部统一修改为 `R$`。\n\n2. **统一金币与现金汇率（严格遵循 10,000 Coins = R$ 1.00）**\n   - **播放器顶部进度条**：将 `4,200` / `50,000` 改为 `42,000` / `50,000`，与 Earn 页面的 `R$ 4.20`（`42,000 Coins`）保持一致。\n   - **桌面小组件（Cash Wallet & Check-in）**：将左侧金额 `R$ 14.50` 和 `+42,000 Coins` 统一修改为 `R$ 4.20` 和 `42,000 Coins`（去掉多余的 `+` 号），与全局资产保持一致。\n\n3. **修正桌面小组件（Widgets）残留文案与规格标注**\n   - 将中号钱包小组件右侧的标题 `Split Daily-streak` 修改为 `Daily Streak`。\n   - 将该小组件底部的按钮文案 `or CLAIM NOW` 修改为 `CLAIM NOW`。\n   - 修正小组件下方的尺寸规格标注：两个横向中组件统一从 `Medium (2x2)` 改为 `Medium (4x2)`；底部的正方形小组件从 `Small (1x1)` 改为 `Small (2x2)`。\n\n4. **统一 7 日签到阶梯数值（体现次日递增）**\n   - 将 **Earn 页面 Daily Check-in** 和 **签到成功弹框 v2** 的 7 天奖励统一为逐日递增：\n     - Day 1: `+100` (Claimed)\n     - Day 2: `+200`\n     - Day 3: `+300`\n     - Day 4: `+400`\n     - Day 5: `+500`\n     - Day 6: `+600`\n     - Day 7: `+5,000`\n   - 将 **签到成功弹框 v2** 中的次日留存引导文案 `Check in tomorrow for +100 Coins!` 修改为 `Check in tomorrow for +200 Coins!`。\n\n5. **修复 Invite & Earn 弹框步骤编号重复**\n   - 去掉三个步骤文案中手写的 `1. `、`2. `、`3. `（只保留 `Share Code`、`Friends Join`、`Get R$ 10 & Speed Up`），或关闭 `<ol>` 的默认列表序号样式，避免出现 `1. 1. Share Code` 的重复渲染。\n\n6. **修复 Welcome Bonus v2 弹框标题粘连与副标题缺失**\n   - 将 `WELCOMEBONUS` 修改为明确分两行居中显示：`WELCOME` / `BONUS`（或保留空格换行，避免字母粘连）。\n   - 在 `WELCOME BONUS` 和 `R$ 10.00` 之间补上白色副标题：`Watch drama and earn cash`。\n\n修改完成后请列出改动清单，确保不破坏现有的弹窗切换、转盘状态调试、通知和小组件预览功能。",
+      "size": 24829,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0003-830805d0-c6c8-4698-a9e9-20008400add3.html",
+      "contentDigest": "6aa2cd28c6dfdee0aadb96491de1b600dfe17819773f014ac2dac1658a23bc2b",
       "promptSource": "message"
     }
   ]
