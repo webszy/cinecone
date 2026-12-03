@@ -46,7 +46,7 @@
   filter: drop-shadow(0 2px 0 #945710) drop-shadow(0 2px 2px #271405);
 }
 .welcome-v2-amount {
-  font-size: clamp(35.7px, 5.95vh, 51.85px);
+  font-size: clamp(29.7px, 4.95vh, 43.2px);
   line-height: 1.1;
   font-weight: 900;
   letter-spacing: -.035em;
