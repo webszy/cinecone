@@ -870,11 +870,52 @@ button:focus-visible,
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: clamp(8px, 1.4vh, 12px);
   z-index: 7;
 }
 
 /* Floating Collect Money-Pouch Orb */
+.cc-series-details {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 20px 40px;
+  color: white;
+  background: linear-gradient(158deg, #19211e, #0c100e 50%);
+}
+.cc-series-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  color: #dbe3de;
+  font-size: 14px;
+}
+.cc-series-header {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  gap: 16px;
+  align-items: end;
+  margin: 20px 0 16px;
+}
+.cc-series-header img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.cc-series-header p { color: #bdcdc3; font-size: 13px; margin: 0 0 8px; }
+.cc-series-header h2 { font: 700 clamp(24px, 7vw, 30px)/1.12 var(--cc-font-display); margin: 0; }
+.cc-series-synopsis { color: #d3dcd6; font-size: 16px; line-height: 1.55; margin: 0; }
+.cc-series-details h3 { margin: 24px 0 12px; border-top: 1px solid #343e37; padding-top: 20px; font-size: 20px; }
+.cc-episode-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.cc-episode-grid button {
+  display: grid;
+  align-content: center;
+  min-height: 56px;
+  border-radius: 8px;
+  background: #202823;
+  color: #eff4f0;
+  font: 600 18px/1.2 var(--cc-font-display);
+}
+.cc-episode-grid button[aria-current="true"] { background: var(--cc-green-tab); color: #082417; }
+.cc-episode-grid button[aria-current="true"]::after { content: 'Playing'; font: 600 11px/1.4 var(--cc-font-sans); }
+
 .cc-collect-widget {
   position: relative;
   display: flex;

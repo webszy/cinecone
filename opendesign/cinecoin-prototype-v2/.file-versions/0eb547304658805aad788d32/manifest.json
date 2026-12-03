@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "fileName": "index.html",
-  "currentVersionId": "8501ec7e-a8c7-471c-9b3b-398343025067",
+  "currentVersionId": "7027d893-cca8-47c9-bb1d-01e17090f3e4",
   "entries": [
     {
       "id": "8744b5e1-9af2-48cd-b897-fa3322a2c7c8",
@@ -975,7 +975,37 @@
       "mime": "text/html; charset=utf-8",
       "kind": "html",
       "contentPath": "0065-8501ec7e-a8c7-471c-9b3b-398343025067.html",
-      "contentDigest": "cfdaaa71ce873a2eae2240c0807e5c5a65c0746db4003737355faa595bb1e011",
+      "promptSource": "message",
+      "contentDigest": "cfdaaa71ce873a2eae2240c0807e5c5a65c0746db4003737355faa595bb1e011"
+    },
+    {
+      "id": "f95809f7-3114-4e46-86a8-7a48b1193719",
+      "fileName": "index.html",
+      "version": 66,
+      "label": "Version 66",
+      "createdAt": 1796280154702,
+      "source": "ai",
+      "prompt": "继续",
+      "size": 93955,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0066-f95809f7-3114-4e46-86a8-7a48b1193719.html",
+      "promptSource": "message",
+      "contentDigest": "a72026ea5d1b2ed5d1902986d1e2d0cae3adf58707e4d6107d41e810fc926fc2"
+    },
+    {
+      "id": "7027d893-cca8-47c9-bb1d-01e17090f3e4",
+      "fileName": "index.html",
+      "version": 67,
+      "label": "Version 67",
+      "createdAt": 1796280595130,
+      "source": "ai",
+      "prompt": "首页金币收集进度条下方那个collect去掉",
+      "size": 93868,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0067-7027d893-cca8-47c9-bb1d-01e17090f3e4.html",
+      "contentDigest": "07053ff7459834f190c7fff21f8105386224c58e4e357ddfe26473074ea986d3",
       "promptSource": "message"
     }
   ]

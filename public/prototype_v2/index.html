@@ -519,7 +519,6 @@
                     </g>
                   </svg>
                 </div>
-                <span class="cc-collect-label" data-slot="collectLabel">Collect</span>
               </button>
 
               <!-- Like -->
@@ -574,6 +573,14 @@
                 </span>
                 <span class="cc-share-label" data-slot="shareLabel">Share</span>
               </button>
+              <button type="button" class="cc-rail-btn" data-action="episodes" aria-controls="seriesDetails" aria-label="View drama details and choose an episode">
+                <svg class="od-icon" style="--od-icon-size: 25px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 3.5h11A3.5 3.5 0 0 1 21.5 7v8"/>
+                  <rect x="2.5" y="7" width="15.5" height="13" rx="3"/>
+                  <path d="m8.5 10.5 4.5 3-4.5 3z" fill="currentColor" stroke="none"/>
+                </svg>
+                <span class="cc-share-label">Episodes</span>
+              </button>
             </aside>
 
             <!-- ==============================================================
@@ -591,7 +598,7 @@
               </div>
 
               <div class="cc-episodes-row">
-                <button type="button" class="cc-episodes-pill" data-action="episodes">
+                <button type="button" class="cc-episodes-pill" data-action="episodes" aria-controls="seriesDetails">
                   <svg class="od-icon" style="--od-icon-size: 13px" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                     <rect x="1.5" y="1.5" width="5.2" height="5.2" rx="1" />
                     <rect x="9.3" y="1.5" width="5.2" height="5.2" rx="1" />
@@ -648,6 +655,19 @@
                4. 5-Tab Bottom Dock with Protruding Center Earn Medallion
                Future Vue SFC: components/layout/BottomTabBar.vue
                ================================================================ -->
+          <section class="cc-series-details" id="seriesDetails" aria-labelledby="seriesTitle" hidden>
+            <button class="cc-series-back" type="button">
+              <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>
+              Back to player
+            </button>
+            <header class="cc-series-header">
+              <img src="./assets/stock/drama-heiress.jpg" width="800" height="1067" alt="">
+              <div><p>Drama</p><h2 id="seriesTitle">The Billionaire Heiress</h2></div>
+            </header>
+            <p class="cc-series-synopsis">A DNA report hidden in a safe could change who inherits the family fortune.</p>
+            <h3>Episodes</h3>
+            <div class="cc-episode-grid" role="group" aria-label="Choose an episode"></div>
+          </section>
           <section class="earn-page" id="earnPage" aria-label="Earn task center" hidden>
             <div class="earn-scroll">
               <header class="earn-wallet">
@@ -1116,6 +1136,7 @@
           '<path d="M4.2 2.6c0-.8.88-1.3 1.58-.9l9.6 5.4a1.05 1.05 0 0 1 0 1.8l-9.6 5.4c-.7.4-1.58-.1-1.58-.9V2.6Z" />';
 
         let currentSec = 52;
+        let currentEpisode = 3;
         let coins = 4200;
         let isDragging = false;
         let lastSubtitle = subtitleEl ? subtitleEl.textContent.trim() : '';
@@ -1168,6 +1189,66 @@
             playToggleBtn.setAttribute('aria-label', next ? 'Pause video' : 'Play video');
           }
         }
+
+        const details = document.getElementById('seriesDetails');
+        const episodeGrid = details.querySelector('.cc-episode-grid');
+        const backToPlayer = details.querySelector('.cc-series-back');
+        const dock = document.querySelector('.cc-bottom-dock');
+        const demoConsole = document.querySelector('.cc-console');
+        let episodeSource;
+        let wasPlaying;
+
+        for (let episode = 1; episode <= 6; episode++) {
+          const choice = document.createElement('button');
+          choice.type = 'button';
+          choice.dataset.episode = String(episode);
+          choice.setAttribute('aria-label', 'Episode ' + episode);
+          choice.textContent = String(episode).padStart(2, '0');
+          episodeGrid.append(choice);
+        }
+
+        document.querySelectorAll('[data-action="episodes"]').forEach(button => {
+          button.addEventListener('click', () => {
+            episodeSource = button;
+            wasPlaying = stage.dataset.playing === 'true';
+            if (wasPlaying) togglePlay();
+            for (const choice of episodeGrid.children) {
+              const current = Number(choice.dataset.episode) === currentEpisode;
+              choice.setAttribute('aria-current', String(current));
+              choice.setAttribute('aria-label', 'Episode ' + choice.dataset.episode + (current ? ', playing' : ''));
+            }
+            stage.hidden = dock.hidden = true;
+            demoConsole.inert = true;
+            details.hidden = false;
+            details.scrollTop = 0;
+            backToPlayer.focus({ preventScroll: true });
+          });
+        });
+
+        function returnToEpisode(play) {
+          details.hidden = true;
+          stage.hidden = dock.hidden = false;
+          demoConsole.inert = false;
+          if (play && stage.dataset.playing !== 'true') togglePlay();
+          episodeSource.focus({ preventScroll: true });
+        }
+
+        backToPlayer.addEventListener('click', () => returnToEpisode(wasPlaying));
+        details.addEventListener('keydown', event => {
+          if (event.key === 'Escape') returnToEpisode(wasPlaying);
+        });
+        episodeGrid.addEventListener('click', event => {
+          const choice = event.target.closest('button[data-episode]');
+          if (!choice) return;
+          const selected = Number(choice.dataset.episode);
+          if (selected !== currentEpisode) {
+            currentEpisode = selected;
+            currentSec = 0;
+            stage.querySelector('[data-slot="episodeMeta"]').textContent = 'Episode ' + selected + ' • Drama';
+            syncPlaybackUI();
+          }
+          returnToEpisode(true);
+        });
 
         function toggleFullscreen() {
           if (!stage) return;
