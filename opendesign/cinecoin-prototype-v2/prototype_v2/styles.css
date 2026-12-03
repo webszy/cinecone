@@ -335,6 +335,41 @@ button:focus-visible,
    Right-Side Review Control Panel (Desktop Prototype Console)
    ========================================================================== */
 
+.cc-global-preview {
+  position: absolute;
+  z-index: 120;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: rgb(4 9 6 / 60%);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.cc-global-preview-card {
+  width: 100%;
+  max-width: 345px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 16px;
+  background: #1a2321f5;
+  color: #fff;
+  box-shadow: 0 4px 20px #0006;
+  font-size: 14px;
+}
+.cc-global-preview p { margin: 4px 0 0; }
+.cc-global-preview button { align-self: start; width: 32px; height: 32px; font-size: 20px; }
+.cc-global-preview[data-kind="widget"] .cc-global-preview-card {
+  max-width: 180px;
+  grid-template-columns: 1fr auto;
+  background: linear-gradient(135deg, #204934, #10241c);
+}
+.cc-global-preview[data-kind="widget"] .cc-global-preview-card > div { grid-column: 1 / -1; grid-row: 2; }
+.cc-global-preview[data-kind="widget"] p { color: #ffe197; font-size: 20px; font-weight: 700; }
+
 .cc-console {
   position: relative;
   z-index: 1;
@@ -408,6 +443,23 @@ button:focus-visible,
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+.cc-console-group[data-group="modals"] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+[data-group="modals"] > .cc-console-label {
+  grid-column: 1 / -1;
+}
+
+[data-group="modals"] .cc-cbtn {
+  min-height: 36px;
+  height: auto;
+  padding: 4px;
+  white-space: normal;
+  line-height: 1.25;
 }
 
 .cc-console-label {
@@ -1445,6 +1497,7 @@ button:focus-visible,
 
 /* Center Protruding Earn Hero Tab & Unified 4.2s Choreographed Animation */
 .cc-tab-ganhar {
+  text-decoration: none;
   position: relative;
   height: 100%;
   display: flex;

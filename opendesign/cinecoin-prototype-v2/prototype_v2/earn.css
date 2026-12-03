@@ -1,5 +1,14 @@
 /* Earn task center, inside the shared phone and five-tab dock. */
 .cc-phone.is-earning { background: #071710; }
+.cc-spin-status { display: none; }
+.cc-stage-shell:has(.cc-phone.is-earning:not(.is-withdrawing)) .cc-spin-status {
+  display: flex;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+}
+.cc-spin-status .cc-console-row { align-items: center; font-size: 13px; color: #d7dbe3; }
+.cc-spin-status [data-spin-preset] { padding-inline: 4px; }
+.cc-spin-status [aria-pressed="true"] { color: #7df7b0; border-color: currentColor; }
 .earn-page {
   --mint: #00ff87;
   --gold: #ffd700;
@@ -77,20 +86,36 @@
 .earn-page .earn-week img { width: 25px; }
 .earn-page .earn-week li:last-child img { width: 38px; }
 #earnCheckIn { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-around; width: 100%; padding: 3px 0; border: 0; background: transparent; color: inherit; border-radius: inherit; }
-.earn-features { display: grid; grid-template-columns: minmax(0,3.15fr) minmax(0,1fr); gap: 8px; margin: 14px 0; }
+.earn-features { container-type: inline-size; display: grid; grid-template-columns: minmax(0,3.15fr) minmax(0,1fr); gap: 8px; margin: 14px 0; }
+.earn-features:has(> .earn-spin-tile[hidden]) { grid-template-columns: minmax(0,1fr); }
 .earn-features button {
   padding: 0; color: inherit; min-width: 0;
   box-shadow: inset 0 0 8px #f7df8e25,0 0 9px #51f79935,0 0 2px #ffe1a9;
 }
+.earn-features > button { height: calc((100cqi - 8px) / 4.15); }
 .earn-invite { display: grid; grid-template-columns: 39% 1fr; align-items: center; gap: 2px; text-align: left; }
 .earn-invite img { width: 100%; height: auto; align-self: end; max-height: 95%; object-fit: contain; object-position: center bottom; }
+.earn-features:has(> .earn-spin-tile[hidden]) .earn-invite {
+  grid-template-columns: 32% minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  padding: 8px 12px;
+  column-gap: 8px;
+}
+.earn-features:has(> .earn-spin-tile[hidden]) .earn-invite img {
+  height: 100%;
+  max-height: none;
+  min-height: 0;
+  align-self: center;
+  object-position: center;
+}
 .earn-invite span { padding: 5px 4px 5px 0; }
 .earn-invite strong,.earn-invite small { display: block; }
 .earn-invite strong { font: 800 clamp(15px,4.4vw,19px)/1.16 var(--cc-font-display,sans-serif); letter-spacing: -.025em; }
 .earn-invite small { color: var(--butter); margin-top: 4px; font: 650 clamp(10px,2.85vw,12px)/1.25 var(--cc-font-body,sans-serif); }
 .earn-invite i { color: var(--gold); font-weight: 900; }
 .earn-spin-tile { aspect-ratio: 1; display: grid; align-content: center; justify-items: center; gap: 1px; }
-.earn-spin-tile img { width: 66%; height: auto; filter: drop-shadow(0 0 2px #f7cd5577); }
+.earn-spin-tile > img { width: 66%; height: auto; filter: drop-shadow(0 0 2px #f7cd5577); }
+.earn-spin-coins { display: inline-flex; align-items: center; gap: 2px; }
 .earn-spin-tile span { padding: 1px 7px; border: 1px solid #ffebad; color: #32250c; font-size: 10px; line-height: 1.25; font-weight: 800; border-radius: 12px; background: linear-gradient(#ffed9a,#edb947); box-shadow: 0 0 6px #ffc83b50; }
 .earn-task-list { padding: 2px 9px; }
 .earn-task {
@@ -105,8 +130,6 @@
 .earn-prize img { width: 16px; height: auto; }
 .earn-track { grid-column: 1 / 3; grid-row: 2; position: relative; height: 11px; border: 1px solid #73857675; border-radius: 10px; background: #09130f; }
 .earn-track i { display: block; height: 100%; width: var(--progress); background: linear-gradient(90deg,#35c776,#a8ffc3); border-radius: inherit; }
-.earn-track[aria-valuenow="0"] small { color: #d5e1d8; }
-.earn-track small { position: absolute; left: 5px; top: 50%; transform: translateY(-50%); font-size: 9px; line-height: 1; color: #092f1c; }
 .earn-quick {
   display: grid; grid-template-columns: 20px 1fr auto 46px; gap: 5px; align-items: center; min-height: 38px; padding: 4px 7px;
   border-radius: 10px; border: 1px solid #75877588; background: linear-gradient(110deg,#202e28,#121b17); box-shadow: inset 0 0 0 2px #07100c;

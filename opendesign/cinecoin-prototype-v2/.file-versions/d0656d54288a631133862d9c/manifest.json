@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "fileName": "prototype_v2/index.html",
-  "currentVersionId": "69e73721-b5f3-4f81-99bc-071b7d3b864d",
+  "currentVersionId": "34518012-5743-4d2f-a60c-2373f978284f",
   "entries": [
     {
       "id": "69e73721-b5f3-4f81-99bc-071b7d3b864d",
@@ -15,8 +15,23 @@
       "mime": "text/html; charset=utf-8",
       "kind": "html",
       "contentPath": "0001-69e73721-b5f3-4f81-99bc-071b7d3b864d.html",
-      "contentDigest": "f0f348812838a5fb1b5c898ae3559e03b2a8f6d14b25b06190d2c1648a65d57a",
-      "promptSource": "manual"
+      "promptSource": "manual",
+      "contentDigest": "f0f348812838a5fb1b5c898ae3559e03b2a8f6d14b25b06190d2c1648a65d57a"
+    },
+    {
+      "id": "34518012-5743-4d2f-a60c-2373f978284f",
+      "fileName": "prototype_v2/index.html",
+      "version": 2,
+      "label": "Version 2",
+      "createdAt": 1796283211524,
+      "source": "ai",
+      "prompt": "把其他页面底部tab的earn都和首页同步，以首页那个earn为准",
+      "size": 24821,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0002-34518012-5743-4d2f-a60c-2373f978284f.html",
+      "contentDigest": "66e815980798fd54eaaf26a3967ccd28d97fcf3478e68941fc3ef6f396f856dd",
+      "promptSource": "message"
     }
   ]
 }

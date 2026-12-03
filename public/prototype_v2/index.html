@@ -10,7 +10,6 @@
     />
     <link rel="preload" as="image" href="./assets/dramaplay-splash.webp" />
     <link rel="stylesheet" href="./prototype_v2/splash.css" />
-    <noscript><style>#launchSplash { display: none; }</style></noscript>
     <meta name="theme-color" content="#070a09" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -254,7 +253,7 @@
                     </g>
       </defs>
     </svg>
-    <section id="launchSplash" class="dp-splash" aria-label="DRAMAPLAY" tabindex="-1">
+    <section id="launchSplash" class="dp-splash" aria-label="DRAMAPLAY" tabindex="-1" hidden>
       <div class="dp-poster">
         <div class="dp-artwork">
           <img class="dp-art" src="./assets/dramaplay-splash.webp" width="768" height="1158" fetchpriority="high"
@@ -695,7 +694,9 @@
                   <span><strong>Invite Friends</strong><small>Up to R$ 10 + Speed Up <i aria-label="lightning">ϟ</i></small></span>
                 </button>
                 <button type="button" class="earn-spin-tile earn-surface" id="earnSpin" aria-controls="luckySpin" aria-haspopup="dialog" aria-expanded="false">
-                  <img src="./assets/earn-mini-wheel.webp" width="88" height="88" alt="Lucky Spin"><span>Free: <b id="earnSpinCount">3</b></span>
+                  <img src="./assets/earn-mini-wheel.webp" width="88" height="88" alt="Lucky Spin">
+                  <span data-spin-free>Free: <b id="earnSpinCount">1</b></span>
+                  <span class="earn-spin-coins" hidden>Win <b>50+</b><img src="./assets/multiplier-coin.png" width="14" height="14" alt="coins"></span>
                 </button>
               </div>
               <section><h2><span>Watch Drama</span> Tasks</h2>
@@ -706,18 +707,18 @@
                   </div>
                   <div class="earn-task">
                     <span>Watch 5 Episodes</span><b class="earn-prize"><img src="./assets/multiplier-coin.png" alt="">+1,500</b>
-                    <button type="button" class="earn-ghost" data-earn="episodes" aria-label="Go — Watch 5 Episodes">GO</button>
-                    <div class="earn-track" id="earn-episodes" role="progressbar" aria-label="Watch 5 Episodes" aria-valuemin="0" aria-valuemax="5" aria-valuenow="2" style="--progress:40%"><i></i><small>(2/5)</small></div>
+                    <button type="button" class="earn-ghost" data-earn="episodes" aria-label="Watch 5 Episodes, 2/5. Continue watching">2/5</button>
+                    <div class="earn-track" id="earn-episodes" role="progressbar" aria-label="Watch 5 Episodes" aria-valuemin="0" aria-valuemax="5" aria-valuenow="2" style="--progress:40%"><i></i></div>
                   </div>
                   <div class="earn-task">
                     <span>Finish 1 Full Drama</span><b class="earn-prize"><img src="./assets/multiplier-coin.png" alt="">+3,000</b>
-                    <button type="button" class="earn-ghost" data-earn="full-drama" aria-label="Go — Finish 1 Full Drama">GO</button>
-                    <div class="earn-track" id="earn-full-drama" role="progressbar" aria-label="Finish 1 Full Drama" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" style="--progress:0%"><i></i><small>(0/1)</small></div>
+                    <button type="button" class="earn-ghost" data-earn="full-drama" aria-label="Finish 1 Full Drama, 0/1. Continue watching">0/1</button>
+                    <div class="earn-track" id="earn-full-drama" role="progressbar" aria-label="Finish 1 Full Drama" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" style="--progress:0%"><i></i></div>
                   </div>
                   <div class="earn-task">
                     <span>Finish 3 Dramas</span><b class="earn-prize"><img src="./assets/multiplier-coin.png" alt="">+10,000</b>
-                    <button type="button" class="earn-ghost" data-earn="three-dramas" aria-label="Go — Finish 3 Dramas">GO</button>
-                    <div class="earn-track" id="earn-three-dramas" role="progressbar" aria-label="Finish 3 Dramas" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" style="--progress:0%"><i></i><small>(0/3)</small></div>
+                    <button type="button" class="earn-ghost" data-earn="three-dramas" aria-label="Finish 3 Dramas, 0/3. Continue watching">0/3</button>
+                    <div class="earn-track" id="earn-three-dramas" role="progressbar" aria-label="Finish 3 Dramas" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" style="--progress:0%"><i></i></div>
                   </div>
                 </div>
               </section>
@@ -914,7 +915,7 @@
             <div class="spin-layout">
               <header class="spin-header">
                 <h2 id="luckySpinTitle"><span>LUCKY SPIN</span></h2>
-                <p>Free Spins: <strong data-spin-count>3</strong></p>
+                <p>Free Spins: <strong data-spin-count>1</strong></p>
               </header>
               <svg class="spin-wheel" viewBox="0 0 340 350" role="img" aria-labelledby="spinWheelDesc">
                 <desc id="spinWheelDesc">Eight prize wedges with a fixed pointer at twelve o’clock.</desc>
@@ -967,6 +968,16 @@
           </dialog>
 
           <!-- Home Indicator Bar -->
+          <section class="cc-global-preview" id="globalPreview" role="dialog" aria-labelledby="globalPreviewTitle" aria-describedby="globalPreviewText" hidden>
+            <div class="cc-global-preview-card">
+              <img src="./assets/earn%20v2.svg" width="32" height="32" alt="">
+              <div>
+                <strong id="globalPreviewTitle"></strong>
+                <p id="globalPreviewText"></p>
+              </div>
+              <button type="button" aria-label="Dismiss preview">×</button>
+            </div>
+          </section>
           <iframe id="withdrawScreen" title="Withdraw" hidden></iframe>
           <div class="cc-home-indicator" aria-hidden="true"></div>
         </div>
@@ -991,6 +1002,14 @@
         <div class="cc-console-row">
           <button type="button" class="cc-cbtn" id="replaySplash" aria-controls="launchSplash">重播开屏页</button>
         </div>
+
+        <section class="cc-console-group" aria-labelledby="globalControlsTitle" lang="zh-CN">
+          <h2 class="cc-console-label" id="globalControlsTitle">全局</h2>
+          <div class="cc-console-row">
+            <button type="button" class="cc-cbtn" data-preview="notification" aria-controls="globalPreview" aria-expanded="false">显示通知</button>
+            <button type="button" class="cc-cbtn" data-preview="widget" aria-controls="globalPreview" aria-expanded="false">显示小组件</button>
+          </div>
+        </section>
 
         <!-- 弹框演示入口 -->
         <section class="cc-console-group" data-group="modals" aria-label="弹框控制区">
@@ -1026,9 +1045,71 @@
             </button>
           </div>
         </section>
+        <section class="cc-console-group cc-spin-status" aria-labelledby="spinStatusTitle" lang="zh-CN">
+          <h2 class="cc-console-label" id="spinStatusTitle">转盘状态</h2>
+          <div class="cc-console-row" role="status" aria-atomic="true">
+            <span class="cc-console-tag" id="spinConsolePhase"></span>
+            <span>剩余免费次数：<b id="spinConsoleCount"></b> 次</span>
+            <span id="spinConsoleReward" hidden>每次抽奖至少赢 50 金币</span>
+          </div>
+          <div class="cc-console-row" role="group" aria-label="切换转盘状态">
+            <button type="button" class="cc-cbtn" data-spin-preset="1" aria-pressed="true">1次</button>
+            <button type="button" class="cc-cbtn" data-spin-preset="0" aria-pressed="false">0次</button>
+            <button type="button" class="cc-cbtn" data-spin-preset="no-reward" aria-pressed="false">无激励次数</button>
+          </div>
+        </section>
       </aside>
     </main>
 
+    <script>
+      (() => {
+        const preview = document.getElementById('globalPreview');
+        const title = document.getElementById('globalPreviewTitle');
+        const description = document.getElementById('globalPreviewText');
+        const dismiss = preview.querySelector('button');
+        const controls = document.querySelectorAll('[data-preview]');
+        let source;
+        let inactive = [];
+        function closePreview() {
+          preview.hidden = true;
+          inactive.forEach(node => { node.inert = false; });
+          inactive = [];
+          source.setAttribute('aria-expanded', 'false');
+        }
+        for (const control of controls) {
+          control.addEventListener('click', () => {
+            const toggleOff = !preview.hidden && source === control;
+            if (!preview.hidden) closePreview();
+            if (toggleOff || document.querySelector('dialog[open]')) return;
+            source = control;
+            preview.dataset.kind = control.dataset.preview;
+            const widget = control.dataset.preview === 'widget';
+            title.textContent = widget ? 'Coin balance' : 'DRAMAPLAY';
+            description.textContent = widget ? document.getElementById('earnCoins').textContent : 'Continue watching your drama.';
+            preview.hidden = false;
+            inactive = [...preview.parentElement.children].filter(node => node !== preview && !node.inert);
+            inactive.forEach(node => { node.inert = true; });
+            control.setAttribute('aria-expanded', 'true');
+            dismiss.focus({preventScroll: true});
+          });
+        }
+        dismiss.addEventListener('click', () => {
+          closePreview();
+          source.focus({preventScroll: true});
+        });
+        document.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && !preview.hidden) dismiss.click();
+        });
+        preview.addEventListener('click', event => {
+          if (event.target === preview) dismiss.click();
+        });
+        function closeWhenOutside(event) {
+          if (!preview.hidden && !preview.contains(event.target) && !event.target.closest('[data-preview]')) closePreview();
+        }
+        document.addEventListener('pointerdown', closeWhenOutside);
+        document.addEventListener('focusin', closeWhenOutside);
+      })();
+    </script>
     <script>
       (() => {
         const splash = document.getElementById('launchSplash');
@@ -1085,7 +1166,17 @@
         replay.addEventListener('click', () => {
           if (splash.hidden) showSplash(true);
         });
-        showSplash(false);
+        const seenKey = 'cinecoin:launchSplash:seen';
+        let firstVisit = false;
+        try {
+          if (localStorage.getItem(seenKey) === null) {
+            localStorage.setItem(seenKey, '1');
+            firstVisit = true;
+          }
+        } catch {
+          // When storage is unavailable, leave playback to the replay button.
+        }
+        if (firstVisit) showSplash(false);
       })();
     </script>
     <script src="./prototype_v2/welcome-claim.js?v=5"></script>
@@ -1416,7 +1507,9 @@
         // Smooth 1s playback clock while playing
         window.setInterval(() => {
           if (!launchSplash.hidden || !stage || stage.dataset.playing !== 'true' || isDragging) return;
-          if (currentSec === DURATION_SEC - 1) earn.finishEpisode();
+          if (currentSec < DURATION_SEC && currentSec + 1 >= DURATION_SEC) {
+            earn.finishEpisode(document.getElementById('seriesTitle').textContent, currentEpisode, episodeGrid.childElementCount);
+          }
           currentSec = currentSec >= DURATION_SEC ? 0 : currentSec + 1;
           syncPlaybackUI();
         }, 1000);

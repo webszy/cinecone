@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "fileName": "dramas.html",
-  "currentVersionId": "a118ca0e-867a-48aa-bec1-8e3be51305d5",
+  "currentVersionId": "b4b9272a-c7e2-4c42-8b34-f8372cbc6366",
   "entries": [
     {
       "id": "615dd96c-e1dc-4476-8259-a4a62d687fa3",
@@ -60,7 +60,22 @@
       "mime": "text/html; charset=utf-8",
       "kind": "html",
       "contentPath": "0004-a118ca0e-867a-48aa-bec1-8e3be51305d5.html",
-      "contentDigest": "0a07f78937dbeec65dadffe5851d4bedab72ea6c3a0986da16d1ea19ecd45af7",
+      "promptSource": "message",
+      "contentDigest": "0a07f78937dbeec65dadffe5851d4bedab72ea6c3a0986da16d1ea19ecd45af7"
+    },
+    {
+      "id": "b4b9272a-c7e2-4c42-8b34-f8372cbc6366",
+      "fileName": "dramas.html",
+      "version": 5,
+      "label": "Version 5",
+      "createdAt": 1796283211523,
+      "source": "ai",
+      "prompt": "把其他页面底部tab的earn都和首页同步，以首页那个earn为准",
+      "size": 7197,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0005-b4b9272a-c7e2-4c42-8b34-f8372cbc6366.html",
+      "contentDigest": "0455e9b64093dad3ceae7c1b2a75e34d14a519b8d8147fb2575b15956dd55c59",
       "promptSource": "message"
     }
   ]

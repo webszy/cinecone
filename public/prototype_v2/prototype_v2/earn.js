@@ -7,6 +7,8 @@ function setupEarnCenter(stage, togglePlay) {
   const resetAt = Date.now() + (10 * 60 + 30) * 60000;
   let balance = 42000;
   let episodes = 2;
+  const watchedByDrama = new Map();
+  const completedDramas = new Set();
   const claimedTasks = new Set();
   let resumeOnReturn = false;
 
@@ -57,7 +59,7 @@ function setupEarnCenter(stage, togglePlay) {
     if (resumeOnReturn && stage.dataset.playing !== 'true') togglePlay();
     homeTab.focus({preventScroll:true});
   }
-  earnTab.addEventListener('click', () => {
+  function openEarn() {
     if (!page.hidden) return;
     resumeOnReturn = stage.dataset.playing === 'true';
     if (resumeOnReturn) togglePlay();
@@ -67,7 +69,9 @@ function setupEarnCenter(stage, togglePlay) {
     homeTab.removeAttribute('aria-current');
     earnTab.setAttribute('aria-current', 'page');
     updateClock();
-  });
+  }
+  earnTab.addEventListener('click', openEarn);
+  if (new URLSearchParams(location.search).get('tab') === 'earn') openEarn();
   homeTab.addEventListener('click', home);
   window.setInterval(updateClock, 60000);
 
@@ -156,11 +160,9 @@ function setupEarnCenter(stage, togglePlay) {
       inviteStatus.append(messenger);
     }
   });
-  const episodeButton = page.querySelector('[data-earn="episodes"]');
-  const episodeTrack = document.getElementById('earn-episodes');
   const quickDialog = document.getElementById('earnQuickDialog');
   const quickConfirm = document.getElementById('earnQuickConfirm');
-  const rewardValues = { 'first-episode': 500, episodes: 1500, widget: 1000, notifications: 500 };
+  const rewardValues = { 'first-episode': 500, episodes: 1500, 'full-drama': 3000, 'three-dramas': 10000, widget: 1000, notifications: 500 };
   let quickSource;
 
   function claim(button) {
@@ -181,13 +183,31 @@ function setupEarnCenter(stage, togglePlay) {
   }
 
   page.querySelector('[data-earn="first-episode"]').addEventListener('click', event => claim(event.currentTarget));
-  episodeButton.addEventListener('click', () => {
-    if (episodes === 5) claim(episodeButton);
-    else watchDrama();
+  const watchTasks = [...page.querySelectorAll('.earn-track')].map(track => {
+    const button = track.closest('.earn-task').querySelector('button');
+    const goal = Number(track.getAttribute('aria-valuemax'));
+    button.addEventListener('click', () => {
+      if (Number(track.getAttribute('aria-valuenow')) === goal) claim(button);
+      else watchDrama();
+    });
+    return {track, button, goal};
   });
-  page.querySelectorAll('[data-earn="full-drama"], [data-earn="three-dramas"]').forEach(button => {
-    button.addEventListener('click', watchDrama);
-  });
+
+  function updateWatchTasks() {
+    for (const {track, button, goal} of watchTasks) {
+      const task = button.dataset.earn;
+      if (claimedTasks.has(task)) continue;
+      const progress = Math.min(task === 'episodes' ? episodes : completedDramas.size, goal);
+      const ready = progress === goal;
+      const title = track.getAttribute('aria-label');
+      track.setAttribute('aria-valuenow', String(progress));
+      track.style.setProperty('--progress', (progress / goal) * 100 + '%');
+      button.className = ready ? 'earn-cta' : 'earn-ghost';
+      button.textContent = ready ? 'CLAIM' : progress + '/' + goal;
+      button.setAttribute('aria-label', ready ? 'Claim reward for ' + title
+        : title + ', ' + button.textContent + '. Continue watching');
+    }
+  }
 
   page.querySelectorAll('[data-earn="widget"], [data-earn="notifications"]').forEach(button => {
     button.addEventListener('click', () => {
@@ -208,17 +228,17 @@ function setupEarnCenter(stage, togglePlay) {
   return {
     credit,
     get balance() { return balance; },
-    finishEpisode() {
-      if (episodes >= 5) return;
-      episodes++;
-      episodeTrack.setAttribute('aria-valuenow', String(episodes));
-      episodeTrack.style.setProperty('--progress', episodes * 20 + '%');
-      episodeTrack.querySelector('small').textContent = '(' + episodes + '/5)';
-      if (episodes === 5) {
-        episodeButton.textContent = 'CLAIM';
-        episodeButton.className = 'earn-cta';
-        episodeButton.setAttribute('aria-label', 'Claim reward for watching 5 episodes');
+    finishEpisode(drama, episode, totalEpisodes) {
+      let watched = watchedByDrama.get(drama);
+      if (!watched) {
+        // The demo opens on episode 3 with the first two episodes completed.
+        watched = new Set(watchedByDrama.size === 0 ? [1, 2] : []);
+        watchedByDrama.set(drama, watched);
       }
+      watched.add(episode);
+      if (watched.size === totalEpisodes) completedDramas.add(drama);
+      episodes = Math.min(episodes + 1, 5);
+      updateWatchTasks();
     }
   };
 }

@@ -50,14 +50,48 @@ function setupLuckySpin(awardCoins, playSpinCash) {
   }
 
   const tileCount = document.getElementById('earnSpinCount');
+  const freeLabel = earnTrigger.querySelector('[data-spin-free]');
+  const coinLabel = earnTrigger.querySelector('.earn-spin-coins');
+  const consoleCount = document.getElementById('spinConsoleCount');
+  const consolePhase = document.getElementById('spinConsolePhase');
+  const consoleReward = document.getElementById('spinConsoleReward');
+  const presets = document.querySelectorAll('[data-spin-preset]');
+  const hint = document.getElementById('spinWatchHint');
+  const watchHint = hint.textContent;
   let remaining = Number(count.textContent);
-  function updateSpinCount() {
+  let noRewardSpins = false;
+  let spinning = false;
+  function updateSpinStatus() {
     count.textContent = String(remaining);
     tileCount.textContent = String(remaining);
-    earnTrigger.setAttribute('aria-label', 'Lucky Spin, free spins: ' + remaining);
+    earnTrigger.hidden = noRewardSpins;
+    freeLabel.hidden = remaining === 0;
+    coinLabel.hidden = remaining > 0;
+    consoleReward.hidden = remaining > 0 || noRewardSpins;
+    consoleCount.textContent = String(remaining);
+    const preset = noRewardSpins ? 'no-reward' : String(remaining);
+    const phase = {'1': '可抽奖', '0': '免费次数已用完', 'no-reward': '无激励次数'};
+    consolePhase.textContent = spinning ? '抽奖中' : phase[preset];
+    for (const button of presets) {
+      button.setAttribute('aria-pressed', String(button.dataset.spinPreset === preset));
+      button.disabled = spinning;
+    }
+    start.disabled = spinning || remaining === 0;
+    start.textContent = spinning ? 'SPINNING…' : remaining ? 'SPIN NOW' : 'NO SPINS LEFT';
+    const rewardHint = 'Win at least 50 coins per spin.';
+    hint.textContent = noRewardSpins ? 'No reward spins available.' : remaining === 0 ? rewardHint + ' ' + watchHint : watchHint;
+    earnTrigger.setAttribute('aria-label', remaining > 0 ? 'Lucky Spin, free spins: ' + remaining : 'Lucky Spin. No free spins left. ' + rewardHint);
   }
-  updateSpinCount();
-  let spinning = false;
+  updateSpinStatus();
+  for (const button of presets) {
+    button.addEventListener('click', () => {
+      if (spinning) return;
+      noRewardSpins = button.dataset.spinPreset === 'no-reward';
+      remaining = button.dataset.spinPreset === '1' ? 1 : 0;
+      result.textContent = '';
+      updateSpinStatus();
+    });
+  }
   let rotation = 0;
   let inactive = [];
   const otherTriggers = document.querySelectorAll('#welcomeBonusTrigger, #multiplierTrigger');
@@ -69,7 +103,7 @@ function setupLuckySpin(awardCoins, playSpinCash) {
     otherTriggers.forEach(el => { el.disabled = false; });
     trigger.setAttribute('aria-expanded', 'false');
     earnTrigger.setAttribute('aria-expanded', 'false');
-    source.focus({preventScroll: true});
+    (source.hidden ? trigger : source).focus({preventScroll: true});
   }
   function openWheel(event) {
     if (dialog.open) return hideWheel();
@@ -103,9 +137,7 @@ function setupLuckySpin(awardCoins, playSpinCash) {
     spinning = true;
     outline.setAttribute('opacity', '0');
     remaining--;
-    updateSpinCount();
-    start.disabled = true;
-    start.textContent = 'SPINNING…';
+    updateSpinStatus();
     result.textContent = '';
     const winner = Math.floor(Math.random() * prizes.length);
     const landing = (360 - winner * sector) % 360;
@@ -115,12 +147,11 @@ function setupLuckySpin(awardCoins, playSpinCash) {
     function settle() {
       if (!spinning) return;
       spinning = false;
+      updateSpinStatus();
       rotation = landing;
       rotor.setAttribute('transform', 'rotate(' + landing + ')');
       const prize = prizes[winner];
       result.textContent = 'You won ' + prize.label + '!';
-      start.textContent = remaining ? 'SPIN NOW' : 'NO SPINS LEFT';
-      start.disabled = remaining === 0;
       const showClaim = dialog.open;
       hideWheel();
       if (showClaim && prize.label.startsWith('R$')) {

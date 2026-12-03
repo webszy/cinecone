@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "fileName": "profile.html",
-  "currentVersionId": "3cacd3de-588c-4432-90e3-9123f24d235e",
+  "currentVersionId": "ff1fbe5c-9e52-4635-a996-66712b9e11be",
   "entries": [
     {
       "id": "9ca4eba0-0ea9-4681-975c-787bcce366e5",
@@ -30,7 +30,22 @@
       "mime": "text/html; charset=utf-8",
       "kind": "html",
       "contentPath": "0002-3cacd3de-588c-4432-90e3-9123f24d235e.html",
-      "contentDigest": "e2f64bb15e5b3ee2c0403550e59adc904cee700ab76c9c7d7443206bc00cfc7f",
+      "promptSource": "message",
+      "contentDigest": "e2f64bb15e5b3ee2c0403550e59adc904cee700ab76c9c7d7443206bc00cfc7f"
+    },
+    {
+      "id": "ff1fbe5c-9e52-4635-a996-66712b9e11be",
+      "fileName": "profile.html",
+      "version": 3,
+      "label": "Version 3",
+      "createdAt": 1796283211523,
+      "source": "ai",
+      "prompt": "把其他页面底部tab的earn都和首页同步，以首页那个earn为准",
+      "size": 9439,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0003-ff1fbe5c-9e52-4635-a996-66712b9e11be.html",
+      "contentDigest": "382ccba3838dbd7f062044d48870447e75fff99269680c91cf70afab80f36258",
       "promptSource": "message"
     }
   ]
