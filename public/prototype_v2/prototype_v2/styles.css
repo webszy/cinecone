@@ -389,7 +389,7 @@ button:focus-visible,
   font-size: 10px; font-weight: 800; color: #ffec97;
   background: linear-gradient(#b84634,#82271f); border-block: 1px solid #dcac54;
 }
-.cc-notice--pix { --notice-edge: #48776a; }
+.cc-notice--pagsmile { --notice-edge: #48776a; }
 .cc-notice header {
   display: flex; align-items: center; gap: 6px; margin-bottom: 8px;
   color: #b8c6c1; font-size: 11px; line-height: 16px;
@@ -400,7 +400,8 @@ button:focus-visible,
   align-items: center; gap: 8px;
 }
 .cc-notice-main > img { display: block; width: 100%; height: auto; }
-.cc-notice:not(.cc-notice--drama) .cc-notice-main > img {
+.cc-notice--pagsmile .cc-notice-main > img { width: 72%; justify-self: center; }
+.cc-notice:not(.cc-notice--drama, .cc-notice--pagsmile) .cc-notice-main > img {
   mask-image: radial-gradient(ellipse, black 58%, transparent 78%);
 }
 .cc-notice--drama img { border-radius: 6px; }

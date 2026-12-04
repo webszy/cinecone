@@ -3,9 +3,9 @@ function populateSplashRain(container) {
   const between = (min, max) => min + Math.random() * (max - min);
   const planes = [
     { name: 'far', count: 68, seconds: [7, 14], sizes: [1.1, 3.3], alpha: .5,
-      kinds: ['ember', 'coin', 'ember', 'trail', 'bill', 'ember', 'pix'] },
+      kinds: ['ember', 'coin', 'ember', 'trail', 'bill', 'ember', 'pagsmile'] },
     { name: 'middle', count: 30, seconds: [3.5, 6.2], sizes: [3.5, 9], alpha: .9,
-      kinds: ['coin', 'bill', 'coin', 'trail', 'pix', 'coin', 'ember'] },
+      kinds: ['coin', 'bill', 'coin', 'trail', 'pagsmile', 'coin', 'ember'] },
     { name: 'near', count: 5, seconds: [1.9, 3], sizes: [15, 25], alpha: .77,
       kinds: ['coin', 'bill', 'coin'] }
   ];

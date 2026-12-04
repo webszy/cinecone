@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "fileName": "index.html",
-  "currentVersionId": "f4cc81bb-015d-432b-8689-96e2a6f84e80",
+  "currentVersionId": "d0b5cb1a-96aa-4089-9da5-cfd8c0d23348",
   "entries": [
     {
       "id": "8744b5e1-9af2-48cd-b897-fa3322a2c7c8",
@@ -1350,7 +1350,22 @@
       "mime": "text/html; charset=utf-8",
       "kind": "html",
       "contentPath": "0090-f4cc81bb-015d-432b-8689-96e2a6f84e80.html",
-      "contentDigest": "a1c3b8253224a41ba2defbda76e113ba5c14774e359509dc6586d39e91a36b96",
+      "promptSource": "message",
+      "contentDigest": "a1c3b8253224a41ba2defbda76e113ba5c14774e359509dc6586d39e91a36b96"
+    },
+    {
+      "id": "d0b5cb1a-96aa-4089-9da5-cfd8c0d23348",
+      "fileName": "index.html",
+      "version": 91,
+      "label": "Version 91",
+      "createdAt": 1796364896987,
+      "source": "ai",
+      "prompt": "项目中还有哪里显示了pix都替换成Pagsmile",
+      "size": 107525,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0091-d0b5cb1a-96aa-4089-9da5-cfd8c0d23348.html",
+      "contentDigest": "8a2303e031b207c31f1fa0cf55df8e9cb9c92afaa935f0236f73aba41d7a35bf",
       "promptSource": "message"
     }
   ]

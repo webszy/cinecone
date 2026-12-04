@@ -1,6 +1,6 @@
 # CineCoin v2 设计规范
 
-CineCoin 是一款以竖屏短剧为主的看剧赚金币原型。用户在 Home 看剧，在 Earn 查看任务和领取奖励，再从余额卡进入 Pix 提现演示。完整交互从[项目首页](../index.html)进入，本目录的 [index.html](index.html) 会转到同一入口。
+CineCoin 是一款以竖屏短剧为主的看剧赚金币原型。用户在 Home 看剧，在 Earn 查看任务和领取奖励，再从余额卡进入 Pagsmile 提现演示。完整交互从[项目首页](../index.html)进入，本目录的 [index.html](index.html) 会转到同一入口。
 
 ## 品牌与界面
 
@@ -14,14 +14,14 @@ CineCoin 是一款以竖屏短剧为主的看剧赚金币原型。用户在 Home
 
 ## 开屏与重播
 
-以 9:16 为设计画幅。上部保留古装海报中的人物面部、王冠和剑；深绿背景压暗海报，留出金色高光。中下部依次放方形 Logo、金属金色 **CineCoin** 和 `WATCH DRAMAS & EARN CASH`。远景金尘缓慢下落，中景金币、钞票和 Pix 菱形翻转，近景大颗粒从两侧模糊掠过。Logo 轻微呼吸，标题和标语每 2.5 秒扫光一次。
+以 9:16 为设计画幅。上部保留古装海报中的人物面部、王冠和剑；深绿背景压暗海报，留出金色高光。中下部依次放方形 Logo、金属金色 **CineCoin** 和 `WATCH DRAMAS & EARN CASH`。远景金尘缓慢下落，中景金币、钞票和 Pagsmile 标志翻转，近景大颗粒从两侧模糊掠过。Logo 轻微呼吸，标题和标语每 2.5 秒扫光一次。
 
 | 触发方式 | 加载表现 | 结束方式 |
 |---|---|---|
 | 首次访问 | 首次记录保存在本地。绿色进度条推进，领跑金币到终点落袋，袋子轻晃。 | 约 3 秒后自动进入首页。 |
 | 控制台「重播开屏页」 | 进度条和领跑金币停在 50%，背景金币雨继续循环，按钮切换为「关闭开屏页」。 | 再次点击按钮或按 Esc 关闭。 |
 
-底部保留 `Loading... Please wait`、`Connecting safely...` 和安全、Pix 标识。系统开启减少动态效果时，粒子静止，Logo 和文字扫光停用。
+底部保留 `Loading... Please wait`、`Connecting safely...` 和安全、Pagsmile 标识。系统开启减少动态效果时，粒子静止，Logo 和文字扫光停用。
 
 ## 页面与主要操作
 
@@ -31,7 +31,7 @@ CineCoin 是一款以竖屏短剧为主的看剧赚金币原型。用户在 Home
 | Dramas | 以主推剧海报、Trending Now 和 New Releases 展示剧库。 |
 | Earn | 顶部余额与提现入口，下接 Daily Check-in、邀请与转盘、Watch Drama Tasks、Quick Tasks。 |
 | History / Profile | History 用卡片展示观看记录与集数；Profile 汇集产品信息、版本号和邀请码兑换入口。 |
-| Withdraw | 同屏显示现金、金币、换算率和提现档位。R$ 5、10、30、50 分别配一捆、两捆、一小堆、一大堆钞票。演示流程包含 Pix 账户信息、提交结果、提现历史及排队加速。提现页余额卡单独展示通往 R$ 50 的进度。 |
+| Withdraw | 同屏显示现金、金币、换算率和提现档位。R$ 5、10、30、50 分别配一捆、两捆、一小堆、一大堆钞票。演示流程包含 Pagsmile 账户信息、提交结果、提现历史及排队加速。提现页余额卡单独展示通往 R$ 50 的进度。 |
 
 ## Earn 状态与奖励
 
@@ -62,7 +62,7 @@ CineCoin 是一款以竖屏短剧为主的看剧赚金币原型。用户在 Home
 
 「全局」中的两个按钮都在手机预览区打开居中的深色遮罩。内容较高时可以滚动，点击关闭键、空白遮罩或按 Esc 返回。
 
-- **显示通知**展示四种英文通知：现金待领取、剧集更新、连续签到、Pix 排队加速。分别以 CLAIM、WATCH、OPEN、BOOST 引导操作。
+- **显示通知**展示四种英文通知：现金待领取、剧集更新、连续签到、Pagsmile 排队加速。分别以 CLAIM、WATCH、OPEN、BOOST 引导操作。
 - **显示小组件**依次展示 Hot Drama、Cash Wallet & Check-in、Quick Reward。前两张横向卡标注 Medium (4x2)，最后一张方卡标注 Small (2x2)。钱包余额随原型资产更新，签到区域标题为 Daily Streak，领取按钮为 CLAIM NOW。
 
 控制台可分别打开新人奖励及 v2、激励翻倍、看剧奖励 v2、签到成功 v2 和幸运转盘。进入 Earn 后可切换转盘剩余次数，核对邀请卡的双列和全宽状态。
@@ -73,4 +73,4 @@ CineCoin 是一款以竖屏短剧为主的看剧赚金币原型。用户在 Home
 - [开屏布局](splash.css) · [金币雨分层](splash-rain.js)
 - [Earn 状态与入账](earn.js) · [签到、任务与邀请卡样式](earn.css)
 - [奖励弹框](reward-multiplier.css) · [新人奖励 v2](welcome-v2.css) · [幸运转盘](lucky-spin.js)
-- [桌面小组件](widget-preview.css) · [Pix 提现流程](../withdraw.html)
+- [桌面小组件](widget-preview.css) · [Pagsmile 提现流程](../withdraw.html)

@@ -72,7 +72,7 @@
 <linearGradient id="paper" x2="1" y2=".45"><stop stop-color="#b3c69b"/><stop offset=".3" stop-color="#758e66"/><stop offset=".65" stop-color="#cccf95"/><stop offset="1" stop-color="#768b62"/></linearGradient>
 <g id="bill"><rect x="-20" y="-11" width="40" height="22" rx="1.6" fill="url(#paper)" stroke="#d0d5a2"/><rect x="-18" y="-9" width="36" height="18" rx="2" fill="none" stroke="#526d4c"/><g fill="none" stroke="#57784d" stroke-opacity=".6"><ellipse rx="12" ry="8"/><ellipse rx="9" ry="7"/><circle cx="-14" r="2"/><circle cx="14" r="2"/></g><text text-anchor="middle" y="4" font-family="Georgia,serif" font-weight="bold" font-size="12" fill="#344f37">R$</text></g>
 <linearGradient id="teal" x2=".75" y2="1"><stop stop-color="#b8ffdf"/><stop offset=".46" stop-color="#47b69d"/><stop offset="1" stop-color="#237966"/></linearGradient>
-<g id="pix" fill="url(#teal)"><path d="M-9 -10 0 -19 9 -10H5L0 -5 -5 -10ZM-9 10H-5L0 5 5 10H9L0 19ZM-19 0 -11 -8H-6L0 -2 6 -8H11L19 0 11 8H6L0 2 -6 8H-11Z"/></g>
+<g id="pagsmile" fill="#fff" transform="scale(.82) translate(-24 -24)"><path d="M47,4.67A8.42,8.42,0,0,0,39.41,0h-31A8.42,8.42,0,0,0,4.65.89,8.42,8.42,0,0,0,0,8.43V11H4.65V8.4A3.73,3.73,0,0,1,8.38,4.67H39.46A3.73,3.73,0,0,1,43.19,8.4V11h4.66V8.43A8.33,8.33,0,0,0,47,4.67ZM43.19,38.28v1.16a3.73,3.73,0,0,1-3.73,3.73H8.38a3.73,3.73,0,0,1-3.73-3.73V38.28L0,33.63v5.78a8.42,8.42,0,0,0,8.43,8.43h31a8.44,8.44,0,0,0,8.44-8.43V33.63Z"/><path d="M33.88,14.61l-4.64,4.67H38c-2.3,4.7-7.86,8.25-14,8.25S12.19,24,9.89,19.28h8.72L14,14.61H0v14l4.65,4.65V23.92h0V22.64C8,28.64,15.1,33.22,23.92,33.22S39.8,28.64,43.19,22.64v1.27h0v9.31l4.66-4.65v-14Z"/></g>
 <radialGradient id="spark"><stop stop-color="#fffacd"/><stop offset=".44" stop-color="#ffe098"/><stop offset="1" stop-color="#ffad47" stop-opacity="0"/></radialGradient><circle id="ember" r="29" fill="url(#spark)"/>
 <linearGradient id="streak" x2="0" y2="1"><stop stop-color="#ffc777" stop-opacity="0"/><stop offset="1" stop-color="#ffdb98"/></linearGradient><path id="trail" d="M5 -20 0 20Q-2 21 -1 17Z" fill="url(#streak)"/>
 <filter id="soft" x="-70%" y="-100%" width="240%" height="300%"><feGaussianBlur stdDeviation="9"/></filter></defs>
@@ -106,7 +106,7 @@
 <animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-1.206s" dur="4.395s" repeatCount="indefinite"/>
 <g>
 <animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="4.395s" begin="-1.206s" repeatCount="indefinite"/>
-<use href="#pix"/></g></g></g></g></g>
+<use href="#pagsmile"/></g></g></g></g></g>
 <g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="151.15 -160;127.28 224;168.82 768" keyTimes="0;.46;1" dur="13.680s" begin="-1.580s" repeatCount="indefinite"/><g><g transform="scale(0.0389)"><g>
 <animate attributeName="opacity" values=".35;1;.35" begin="-1.580s" dur="8.352s" repeatCount="indefinite"/>
 <g>
@@ -137,7 +137,7 @@
 <animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-1.822s" dur="2.037s" repeatCount="indefinite"/>
 <g>
 <animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="2.037s" begin="-1.822s" repeatCount="indefinite"/>
-<use href="#pix"/></g></g></g></g></g>
+<use href="#pagsmile"/></g></g></g></g></g>
 <g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="231.37 -160;253.14 224;206.19 768" keyTimes="0;.46;1" dur="9.140s" begin="-1.925s" repeatCount="indefinite"/><g><g transform="scale(0.0279)"><g>
 <animate attributeName="opacity" values=".35;1;.35" begin="-1.925s" dur="7.972s" repeatCount="indefinite"/>
 <g>
@@ -168,7 +168,7 @@
 <animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-3.496s" dur="3.266s" repeatCount="indefinite"/>
 <g>
 <animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="3.266s" begin="-3.496s" repeatCount="indefinite"/>
-<use href="#pix"/></g></g></g></g></g>
+<use href="#pagsmile"/></g></g></g></g></g>
 <g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="263.67 -160;278.99 224;258.82 768" keyTimes="0;.46;1" dur="7.105s" begin="-2.233s" repeatCount="indefinite"/><g><g transform="scale(0.0628)"><g>
 <animate attributeName="opacity" values=".35;1;.35" begin="-2.233s" dur="5.750s" repeatCount="indefinite"/>
 <g>
@@ -199,7 +199,7 @@
 <animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-5.241s" dur="2.470s" repeatCount="indefinite"/>
 <g>
 <animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="2.470s" begin="-5.241s" repeatCount="indefinite"/>
-<use href="#pix"/></g></g></g></g></g>
+<use href="#pagsmile"/></g></g></g></g></g>
 <g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="194.30 -160;181.01 224;187.26 768" keyTimes="0;.46;1" dur="11.889s" begin="-4.936s" repeatCount="indefinite"/><g><g transform="scale(0.0582)"><g>
 <animate attributeName="opacity" values=".35;1;.35" begin="-4.936s" dur="6.389s" repeatCount="indefinite"/>
 <g>
@@ -230,7 +230,7 @@
 <animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-5.070s" dur="4.306s" repeatCount="indefinite"/>
 <g>
 <animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="4.306s" begin="-5.070s" repeatCount="indefinite"/>
-<use href="#pix"/></g></g></g></g></g>
+<use href="#pagsmile"/></g></g></g></g></g>
 <g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="32.55 -160;30.47 224;15.13 768" keyTimes="0;.46;1" dur="12.211s" begin="-6.446s" repeatCount="indefinite"/><g><g transform="scale(0.0424)"><g>
 <animate attributeName="opacity" values=".35;1;.35" begin="-6.446s" dur="4.201s" repeatCount="indefinite"/>
 <g>
@@ -261,7 +261,7 @@
 <animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-8.405s" dur="4.189s" repeatCount="indefinite"/>
 <g>
 <animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="4.189s" begin="-8.405s" repeatCount="indefinite"/>
-<use href="#pix"/></g></g></g></g></g>
+<use href="#pagsmile"/></g></g></g></g></g>
 <g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="249.88 -160;244.94 224;244.16 768" keyTimes="0;.46;1" dur="9.878s" begin="-6.200s" repeatCount="indefinite"/><g><g transform="scale(0.0365)"><g>
 <animate attributeName="opacity" values=".35;1;.35" begin="-6.200s" dur="6.805s" repeatCount="indefinite"/>
 <g>
@@ -292,7 +292,7 @@
 <animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-8.149s" dur="2.210s" repeatCount="indefinite"/>
 <g>
 <animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="2.210s" begin="-8.149s" repeatCount="indefinite"/>
-<use href="#pix"/></g></g></g></g></g>
+<use href="#pagsmile"/></g></g></g></g></g>
 <g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="3.09 -160;0.01 224;-11.09 768" keyTimes="0;.46;1" dur="13.933s" begin="-10.203s" repeatCount="indefinite"/><g><g transform="scale(0.0321)"><g>
 <animate attributeName="opacity" values=".35;1;.35" begin="-10.203s" dur="7.348s" repeatCount="indefinite"/>
 <g>
@@ -323,7 +323,7 @@
 <animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-7.639s" dur="3.079s" repeatCount="indefinite"/>
 <g>
 <animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="3.079s" begin="-7.639s" repeatCount="indefinite"/>
-<use href="#pix"/></g></g></g></g></g>
+<use href="#pagsmile"/></g></g></g></g></g>
 <g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="161.02 -160;152.87 224;152.39 768" keyTimes="0;.46;1" dur="13.187s" begin="-10.984s" repeatCount="indefinite"/><g><g transform="scale(0.0632)"><g>
 <animate attributeName="opacity" values=".35;1;.35" begin="-10.984s" dur="4.362s" repeatCount="indefinite"/>
 <g>
@@ -354,7 +354,7 @@
 <animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-7.841s" dur="2.862s" repeatCount="indefinite"/>
 <g>
 <animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="2.862s" begin="-7.841s" repeatCount="indefinite"/>
-<use href="#pix"/></g></g></g></g></g>
+<use href="#pagsmile"/></g></g></g></g></g>
 <g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="202.23 -160;180.14 224;176.42 768" keyTimes="0;.46;1" dur="10.517s" begin="-9.745s" repeatCount="indefinite"/><g><g transform="scale(0.0363)"><g>
 <animate attributeName="opacity" values=".35;1;.35" begin="-9.745s" dur="7.988s" repeatCount="indefinite"/>
 <g>
@@ -400,7 +400,7 @@
 <animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-0.658s" dur="2.488s" repeatCount="indefinite"/>
 <g>
 <animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="2.488s" begin="-0.658s" repeatCount="indefinite"/>
-<use href="#pix"/></g></g></g></g></g>
+<use href="#pagsmile"/></g></g></g></g></g>
 <g opacity="0.9"><animateTransform attributeName="transform" type="translate" values="252.70 -160;241.55 224;230.90 768" keyTimes="0;.46;1" dur="4.660s" begin="-0.927s" repeatCount="indefinite"/><g><g transform="scale(0.6063)"><g>
 <animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-0.927s" dur="2.338s" repeatCount="indefinite"/>
 <g>
@@ -433,7 +433,7 @@
 <animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-1.702s" dur="4.365s" repeatCount="indefinite"/>
 <g>
 <animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="4.365s" begin="-1.702s" repeatCount="indefinite"/>
-<use href="#pix"/></g></g></g></g></g>
+<use href="#pagsmile"/></g></g></g></g></g>
 <g opacity="0.9"><animateTransform attributeName="transform" type="translate" values="105.04 -160;83.53 224;122.64 768" keyTimes="0;.46;1" dur="5.639s" begin="-2.269s" repeatCount="indefinite"/><g><g transform="scale(0.4072)"><g>
 <animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-2.269s" dur="2.693s" repeatCount="indefinite"/>
 <g>
@@ -466,7 +466,7 @@
 <animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-2.730s" dur="4.076s" repeatCount="indefinite"/>
 <g>
 <animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="4.076s" begin="-2.730s" repeatCount="indefinite"/>
-<use href="#pix"/></g></g></g></g></g>
+<use href="#pagsmile"/></g></g></g></g></g>
 <g opacity="0.9"><animateTransform attributeName="transform" type="translate" values="39.12 -160;33.28 224;48.14 768" keyTimes="0;.46;1" dur="4.425s" begin="-2.909s" repeatCount="indefinite"/><g><g transform="scale(0.6062)"><g>
 <animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-2.909s" dur="2.496s" repeatCount="indefinite"/>
 <g>
@@ -499,7 +499,7 @@
 <animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-3.440s" dur="2.124s" repeatCount="indefinite"/>
 <g>
 <animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="2.124s" begin="-3.440s" repeatCount="indefinite"/>
-<use href="#pix"/></g></g></g></g></g>
+<use href="#pagsmile"/></g></g></g></g></g>
 <g opacity="0.9"><animateTransform attributeName="transform" type="translate" values="118.52 -160;123.31 224;95.91 768" keyTimes="0;.46;1" dur="5.044s" begin="-4.379s" repeatCount="indefinite"/><g><g transform="scale(0.5303)"><g>
 <animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-4.379s" dur="2.104s" repeatCount="indefinite"/>
 <g>

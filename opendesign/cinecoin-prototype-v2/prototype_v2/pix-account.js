@@ -9,7 +9,7 @@ const keyTypes = {
   CPF: { mode: 'numeric', example: '12345678900', hint: '11 digits, numbers only', valid: value => cpfFormat.test(value) },
   'E-mail': { mode: 'email', example: 'name@email.com', hint: 'Enter a valid email address', valid: value => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) },
   Phone: { mode: 'tel', example: '+5511987654321', hint: 'Brazilian mobile number (+55 optional)', valid: value => /^(?:\+55)?[1-9]\d9\d{8}$/.test(value.replace(/[ ()-]/g, '')) },
-  EVP: { mode: 'text', example: 'Random Pix key', hint: 'Enter your random Pix key', valid: value => /^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(value) }
+  EVP: { mode: 'text', example: 'Random key for Pagsmile', hint: 'Enter your random key for Pagsmile', valid: value => /^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(value) }
 };
 
 function showFieldError(input, message) {

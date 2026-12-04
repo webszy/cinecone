@@ -35,10 +35,6 @@
 <symbol id="clock" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1.5 8M3 4v6h6m3-3v5l4 2"/></symbol>
 <symbol id="back" viewBox="0 0 24 24"><path d="m11 5-7 7 7 7M5 12h15"/></symbol>
 <symbol id="bolt" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M14.8 1 4 14h6.5L9 23l11-14h-7z"/></symbol>
-<symbol id="transfer-mark" viewBox="0 0 40 40" stroke="none" fill="currentColor">
-  <path d="M7.6 11.5 16 3.1a5.7 5.7 0 0 1 8 0l8.4 8.4h-4.1c-1.1 0-2.1.5-2.9 1.2L20 18.1l-5.4-5.4c-.8-.7-1.8-1.2-2.9-1.2zM32.4 28.5 24 36.9a5.7 5.7 0 0 1-8 0l-8.4-8.4h4.1c1.1 0 2.1-.5 2.9-1.2l5.4-5.4 5.4 5.4c.8.7 1.8 1.2 2.9 1.2z"/>
-  <path d="m5.5 13.6-2.4 2.5a5.6 5.6 0 0 0 0 7.8l2.4 2.5h6.2c.6 0 1.1-.2 1.5-.6l5.4-5.4a2 2 0 0 1 2.8 0l5.4 5.4c.4.4.9.6 1.5.6h6.2l2.4-2.5a5.6 5.6 0 0 0 0-7.8l-2.4-2.5h-6.2c-.6 0-1.1.2-1.5.6l-5.4 5.4a2 2 0 0 1-2.8 0l-5.4-5.4a2 2 0 0 0-1.5-.6z"/>
-</symbol>
 </defs></svg>
 <main class="screen">
 <header class="bar">
@@ -86,7 +82,7 @@
 </button>
 </div>
 <footer>
-<button class="withdraw" id="withdrawBtn"><strong>WITHDRAW NOW</strong><span>ENTER PIX KEY TO WITHDRAW</span></button>
+<button class="withdraw" id="withdrawBtn"><strong>WITHDRAW NOW</strong><span>WITHDRAW VIA PAGSMILE</span></button>
 <small><svg class="bolt"><use href="#bolt"/></svg> Pagsmile funds arrive in 1-2 hours • Safe &amp; secure <svg><use href="#lock"/></svg></small>
 </footer>
 </div>
@@ -153,7 +149,7 @@
   </div>
   <article class="queue-card" data-record="processing">
     <div class="record-row">
-      <svg class="transfer-logo" aria-label="Pix" role="img"><use href="#transfer-mark"/></svg>
+      <img class="transfer-logo" src="./assets/pagsmile-mark.svg" width="46" height="46" alt="Pagsmile">
       <div><h2>R$ 5.00</h2><small>Today, 10:24</small></div>
       <span class="record-status pending">Processing</span>
     </div>
@@ -171,12 +167,12 @@
     <p class="daily-count" aria-live="polite">Daily Speed Up: <span id="speedCount">0/5</span></p>
   </article>
   <article class="settled-card record-row" data-record="completed">
-    <svg class="transfer-logo" aria-label="Pix" role="img"><use href="#transfer-mark"/></svg>
+    <img class="transfer-logo" src="./assets/pagsmile-mark.svg" width="46" height="46" alt="Pagsmile">
     <div><h2>R$ 10.00</h2><small>Nov 28, 18:15</small></div>
     <span class="record-status settled">Completed ✓</span>
   </article>
   <article class="settled-card record-row" data-record="completed">
-    <svg class="transfer-logo" aria-label="Pix" role="img"><use href="#transfer-mark"/></svg>
+    <img class="transfer-logo" src="./assets/pagsmile-mark.svg" width="46" height="46" alt="Pagsmile">
     <div><h2>R$ 5.00</h2><small>Nov 20, 09:40</small></div>
     <span class="record-status settled">Completed ✓</span>
   </article>

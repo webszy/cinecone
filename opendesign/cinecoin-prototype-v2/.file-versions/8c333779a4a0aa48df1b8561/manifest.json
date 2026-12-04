@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "fileName": "withdraw.html",
-  "currentVersionId": "5e2ed666-5e65-4920-b52c-d892e0f0be33",
+  "currentVersionId": "54e76f32-9a5f-4bf5-a7c3-1bc21162d18d",
   "entries": [
     {
       "id": "51f140d6-5b34-45ea-8523-1c9bfcbe6c8c",
@@ -225,7 +225,22 @@
       "mime": "text/html; charset=utf-8",
       "kind": "html",
       "contentPath": "0015-5e2ed666-5e65-4920-b52c-d892e0f0be33.html",
-      "contentDigest": "1d4c6e3f5b26bfe88cf7ff66303f3e8a6bc1dde5d4ab73264df30cba644d0afe",
+      "promptSource": "message",
+      "contentDigest": "1d4c6e3f5b26bfe88cf7ff66303f3e8a6bc1dde5d4ab73264df30cba644d0afe"
+    },
+    {
+      "id": "54e76f32-9a5f-4bf5-a7c3-1bc21162d18d",
+      "fileName": "withdraw.html",
+      "version": 16,
+      "label": "Version 16",
+      "createdAt": 1796364896987,
+      "source": "ai",
+      "prompt": "项目中还有哪里显示了pix都替换成Pagsmile",
+      "size": 19628,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0016-54e76f32-9a5f-4bf5-a7c3-1bc21162d18d.html",
+      "contentDigest": "bdf3d77c442581348a2a71f6e71141f64919f86662ff4bb498f17e3623af322e",
       "promptSource": "message"
     }
   ]
