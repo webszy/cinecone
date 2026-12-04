@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "fileName": "index.html",
-  "currentVersionId": "3c69373b-8d3c-45c8-97f8-ca4753284d16",
+  "currentVersionId": "f4cc81bb-015d-432b-8689-96e2a6f84e80",
   "entries": [
     {
       "id": "8744b5e1-9af2-48cd-b897-fa3322a2c7c8",
@@ -1335,7 +1335,22 @@
       "mime": "text/html; charset=utf-8",
       "kind": "html",
       "contentPath": "0089-3c69373b-8d3c-45c8-97f8-ca4753284d16.html",
-      "contentDigest": "0b470670df9b1974a4939714a8001dd7892fa0a8033afbfc1e7674516783a4b6",
+      "promptSource": "message",
+      "contentDigest": "0b470670df9b1974a4939714a8001dd7892fa0a8033afbfc1e7674516783a4b6"
+    },
+    {
+      "id": "f4cc81bb-015d-432b-8689-96e2a6f84e80",
+      "fileName": "index.html",
+      "version": 90,
+      "label": "Version 90",
+      "createdAt": 1796364216979,
+      "source": "ai",
+      "prompt": "把这块也改成Pagsmile，找一下Pagsmile的logo",
+      "size": 107502,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0090-f4cc81bb-015d-432b-8689-96e2a6f84e80.html",
+      "contentDigest": "a1c3b8253224a41ba2defbda76e113ba5c14774e359509dc6586d39e91a36b96",
       "promptSource": "message"
     }
   ]

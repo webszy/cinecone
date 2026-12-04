@@ -1,0 +1,547 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="640" viewBox="0 0 360 640" role="img" aria-labelledby="title">
+<title id="title">开屏金币雨</title>
+<defs>
+<g id="coin" fill="none" transform="translate(-55 -58)">
+  <defs>
+    <linearGradient id="heroCoinEdge" x1="38" y1="40" x2="73" y2="76" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DC9218" />
+      <stop offset="38%" stop-color="#8C4802" />
+      <stop offset="72%" stop-color="#BE720B" />
+      <stop offset="100%" stop-color="#4A2200" />
+    </linearGradient>
+    <linearGradient id="heroCoinRim" x1="37" y1="40" x2="72" y2="75" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFCE4" />
+      <stop offset="20%" stop-color="#FFE26B" />
+      <stop offset="48%" stop-color="#E79A12" />
+      <stop offset="74%" stop-color="#8E4A02" />
+      <stop offset="90%" stop-color="#D68C15" />
+      <stop offset="100%" stop-color="#F8CE5C" />
+    </linearGradient>
+    <linearGradient id="heroCoinBevel" x1="40" y1="43" x2="69" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7D3F00" />
+      <stop offset="35%" stop-color="#BC6C06" />
+      <stop offset="72%" stop-color="#F8CB4B" />
+      <stop offset="100%" stop-color="#FFF3AC" />
+    </linearGradient>
+    <radialGradient id="heroCoinFace" cx="36%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#FFF7BE" />
+      <stop offset="28%" stop-color="#FCD249" />
+      <stop offset="68%" stop-color="#DC8D0C" />
+      <stop offset="100%" stop-color="#9A5102" />
+    </radialGradient>
+    <linearGradient id="heroCoinSheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFCE6" stop-opacity="0" />
+      <stop offset="38%" stop-color="#FFFCE6" stop-opacity="0.34" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.54" />
+      <stop offset="62%" stop-color="#FFFCE6" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#FFFCE6" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="heroCoinEmboss" x1="54.4" y1="48" x2="54.4" y2="63" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF5B2" />
+      <stop offset="48%" stop-color="#E89C14" />
+      <stop offset="100%" stop-color="#8F4900" />
+    </linearGradient>
+    <clipPath id="heroCoinFaceClip">
+      <circle cx="54.4" cy="57.2" r="14.3" />
+    </clipPath>
+  </defs>
+  <g>
+    <circle cx="55.6" cy="58.6" r="18.2" fill="url(#heroCoinEdge)" stroke="#4A2200" stroke-opacity="0.68" stroke-width="0.65" />
+    <path d="M 71.2 49.4 A 18.0 18.0 0 0 1 46.8 74.4" stroke="#FFE99B" stroke-opacity="0.36" stroke-width="1.1" stroke-dasharray="1.2 1.2" stroke-linecap="round" />
+    <circle cx="54.4" cy="57.2" r="18.2" fill="url(#heroCoinRim)" stroke="#6B3700" stroke-opacity="0.72" stroke-width="0.7" />
+    <circle cx="54.4" cy="57.2" r="15.4" fill="url(#heroCoinBevel)" />
+    <circle cx="54.4" cy="57.2" r="14.3" fill="url(#heroCoinFace)" />
+    <g clip-path="url(#heroCoinFaceClip)">
+      <rect x="38" y="41" width="33" height="33" transform="rotate(-32 54.4 57.2)" fill="url(#heroCoinSheen)" opacity="0.68" />
+      <g transform="rotate(-32 54.4 57.2)">
+                              </g>
+      <path d="M 65.6 63.2 A 13.6 13.6 0 0 1 48.6 69.3" stroke="#FFE98A" stroke-opacity="0.48" stroke-width="1.7" stroke-linecap="round" />
+    </g>
+    <circle cx="54.1" cy="56.9" r="12.7" stroke="#FFF6BC" stroke-opacity="0.74" stroke-width="0.95" stroke-dasharray="1.0 2.15" stroke-linecap="round" />
+    <circle cx="54.7" cy="57.5" r="12.7" stroke="#7A3D00" stroke-opacity="0.62" stroke-width="0.95" stroke-dasharray="1.0 2.15" stroke-linecap="round" />
+    <path d="M 45.8 61.5 A 10.6 10.6 0 0 0 51.4 67.2 M 63.0 61.5 A 10.6 10.6 0 0 1 57.4 67.2" stroke="#8C4800" stroke-opacity="0.65" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="1.6 1.2" />
+    <path d="M 45.6 61.1 A 10.6 10.6 0 0 0 51.2 66.8 M 62.8 61.1 A 10.6 10.6 0 0 1 57.2 66.8" stroke="#FFF3A8" stroke-opacity="0.88" stroke-width="1.15" stroke-linecap="round" stroke-dasharray="1.6 1.2" />
+    <polygon points="54.4,65.2 55.1,66.6 56.6,66.8 55.5,67.8 55.8,69.3 54.4,68.6 53.0,69.3 53.3,67.8 52.2,66.8 53.7,66.6" fill="#FFF2A0" stroke="#7A3D00" stroke-opacity="0.7" stroke-width="0.45" />
+    <text x="55.0" y="61.2" text-anchor="middle" fill="#5A2900" fill-opacity="0.8" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="13.8" font-weight="900" letter-spacing="-0.4">R$</text>
+    <text x="54.05" y="60.0" text-anchor="middle" fill="#FFF9CC" fill-opacity="0.94" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="13.8" font-weight="900" letter-spacing="-0.4">R$</text>
+    <text x="54.4" y="60.45" text-anchor="middle" fill="url(#heroCoinEmboss)" stroke="#6B3400" stroke-opacity="0.74" stroke-width="0.42" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="13.8" font-weight="900" letter-spacing="-0.4">R$</text>
+    <path d="M 41.2 46.6 A 17.0 17.0 0 0 1 51.8 40.4" stroke="#FFFDF2" stroke-opacity="0.92" stroke-width="1.25" stroke-linecap="round" />
+    <path d="M 67.6 44.8 L 69.2 47.4 M 69.8 45.4 L 67.0 46.8" stroke="#FFFDF4" stroke-opacity="0.9" stroke-width="1.05" stroke-linecap="round" />
+  </g>
+</g>
+<linearGradient id="paper" x2="1" y2=".45"><stop stop-color="#b3c69b"/><stop offset=".3" stop-color="#758e66"/><stop offset=".65" stop-color="#cccf95"/><stop offset="1" stop-color="#768b62"/></linearGradient>
+<g id="bill"><rect x="-20" y="-11" width="40" height="22" rx="1.6" fill="url(#paper)" stroke="#d0d5a2"/><rect x="-18" y="-9" width="36" height="18" rx="2" fill="none" stroke="#526d4c"/><g fill="none" stroke="#57784d" stroke-opacity=".6"><ellipse rx="12" ry="8"/><ellipse rx="9" ry="7"/><circle cx="-14" r="2"/><circle cx="14" r="2"/></g><text text-anchor="middle" y="4" font-family="Georgia,serif" font-weight="bold" font-size="12" fill="#344f37">R$</text></g>
+<linearGradient id="teal" x2=".75" y2="1"><stop stop-color="#b8ffdf"/><stop offset=".46" stop-color="#47b69d"/><stop offset="1" stop-color="#237966"/></linearGradient>
+<g id="pix" fill="url(#teal)"><path d="M-9 -10 0 -19 9 -10H5L0 -5 -5 -10ZM-9 10H-5L0 5 5 10H9L0 19ZM-19 0 -11 -8H-6L0 -2 6 -8H11L19 0 11 8H6L0 2 -6 8H-11Z"/></g>
+<radialGradient id="spark"><stop stop-color="#fffacd"/><stop offset=".44" stop-color="#ffe098"/><stop offset="1" stop-color="#ffad47" stop-opacity="0"/></radialGradient><circle id="ember" r="29" fill="url(#spark)"/>
+<linearGradient id="streak" x2="0" y2="1"><stop stop-color="#ffc777" stop-opacity="0"/><stop offset="1" stop-color="#ffdb98"/></linearGradient><path id="trail" d="M5 -20 0 20Q-2 21 -1 17Z" fill="url(#streak)"/>
+<filter id="soft" x="-70%" y="-100%" width="240%" height="300%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="237.53 -160;248.91 224;226.00 768" keyTimes="0;.46;1" dur="7.296s" begin="-0.066s" repeatCount="indefinite"/><g><g transform="scale(0.0406)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-0.066s" dur="5.663s" repeatCount="indefinite"/>
+<g>
+<use href="#ember"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="73.01 -160;49.00 224;55.88 768" keyTimes="0;.46;1" dur="12.843s" begin="-0.308s" repeatCount="indefinite"/><g><g transform="scale(0.2015)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-0.308s" dur="1.805s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="1.805s" begin="-0.308s" repeatCount="indefinite"/>
+<use href="#coin"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="188.68 -160;199.96 224;165.51 768" keyTimes="0;.46;1" dur="10.733s" begin="-0.456s" repeatCount="indefinite"/><g><g transform="scale(0.0582)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-0.456s" dur="4.284s" repeatCount="indefinite"/>
+<g>
+<use href="#ember"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="224.30 -160;212.30 224;209.66 768" keyTimes="0;.46;1" dur="12.492s" begin="-0.660s" repeatCount="indefinite"/><g><g transform="scale(0.2812)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-0.660s" dur="7.366s" repeatCount="indefinite"/>
+<g>
+<use href="#trail"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="185.95 -160;173.57 224;202.48 768" keyTimes="0;.46;1" dur="10.787s" begin="-0.680s" repeatCount="indefinite"/><g><g transform="scale(0.2685)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-0.680s" dur="4.379s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="4.379s" begin="-0.680s" repeatCount="indefinite"/>
+<use href="#bill"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="-7.25 -160;-15.20 224;-37.64 768" keyTimes="0;.46;1" dur="13.793s" begin="-1.107s" repeatCount="indefinite"/><g><g transform="scale(0.0543)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-1.107s" dur="7.476s" repeatCount="indefinite"/>
+<g>
+<use href="#ember"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="156.54 -160;143.88 224;162.30 768" keyTimes="0;.46;1" dur="13.411s" begin="-1.206s" repeatCount="indefinite"/><g><g transform="scale(0.2735)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-1.206s" dur="4.395s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="4.395s" begin="-1.206s" repeatCount="indefinite"/>
+<use href="#pix"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="151.15 -160;127.28 224;168.82 768" keyTimes="0;.46;1" dur="13.680s" begin="-1.580s" repeatCount="indefinite"/><g><g transform="scale(0.0389)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-1.580s" dur="8.352s" repeatCount="indefinite"/>
+<g>
+<use href="#ember"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="146.60 -160;135.28 224;152.14 768" keyTimes="0;.46;1" dur="8.780s" begin="-1.116s" repeatCount="indefinite"/><g><g transform="scale(0.1808)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-1.116s" dur="3.605s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="3.605s" begin="-1.116s" repeatCount="indefinite"/>
+<use href="#coin"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="126.90 -160;141.25 224;127.27 768" keyTimes="0;.46;1" dur="12.210s" begin="-1.734s" repeatCount="indefinite"/><g><g transform="scale(0.0587)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-1.734s" dur="4.838s" repeatCount="indefinite"/>
+<g>
+<use href="#ember"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="85.88 -160;103.50 224;101.18 768" keyTimes="0;.46;1" dur="10.782s" begin="-1.728s" repeatCount="indefinite"/><g><g transform="scale(0.2711)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-1.728s" dur="5.172s" repeatCount="indefinite"/>
+<g>
+<use href="#trail"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="237.59 -160;255.58 224;217.82 768" keyTimes="0;.46;1" dur="7.223s" begin="-1.193s" repeatCount="indefinite"/><g><g transform="scale(0.2193)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-1.193s" dur="2.571s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="2.571s" begin="-1.193s" repeatCount="indefinite"/>
+<use href="#bill"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="329.56 -160;326.29 224;329.88 768" keyTimes="0;.46;1" dur="7.983s" begin="-1.486s" repeatCount="indefinite"/><g><g transform="scale(0.0332)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-1.486s" dur="8.440s" repeatCount="indefinite"/>
+<g>
+<use href="#ember"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="30.66 -160;27.50 224;-0.54 768" keyTimes="0;.46;1" dur="9.310s" begin="-1.822s" repeatCount="indefinite"/><g><g transform="scale(0.2384)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-1.822s" dur="2.037s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="2.037s" begin="-1.822s" repeatCount="indefinite"/>
+<use href="#pix"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="231.37 -160;253.14 224;206.19 768" keyTimes="0;.46;1" dur="9.140s" begin="-1.925s" repeatCount="indefinite"/><g><g transform="scale(0.0279)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-1.925s" dur="7.972s" repeatCount="indefinite"/>
+<g>
+<use href="#ember"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="69.44 -160;83.07 224;40.48 768" keyTimes="0;.46;1" dur="13.342s" begin="-3.105s" repeatCount="indefinite"/><g><g transform="scale(0.1577)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-3.105s" dur="2.013s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="2.013s" begin="-3.105s" repeatCount="indefinite"/>
+<use href="#coin"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="55.13 -160;39.28 224;28.38 768" keyTimes="0;.46;1" dur="9.884s" begin="-2.349s" repeatCount="indefinite"/><g><g transform="scale(0.0599)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-2.349s" dur="4.316s" repeatCount="indefinite"/>
+<g>
+<use href="#ember"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="61.68 -160;75.98 224;56.70 768" keyTimes="0;.46;1" dur="13.683s" begin="-3.546s" repeatCount="indefinite"/><g><g transform="scale(0.2598)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-3.546s" dur="4.299s" repeatCount="indefinite"/>
+<g>
+<use href="#trail"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="250.26 -160;241.57 224;226.91 768" keyTimes="0;.46;1" dur="7.082s" begin="-1.927s" repeatCount="indefinite"/><g><g transform="scale(0.1128)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-1.927s" dur="4.489s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="4.489s" begin="-1.927s" repeatCount="indefinite"/>
+<use href="#bill"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="45.29 -160;53.33 224;42.55 768" keyTimes="0;.46;1" dur="8.002s" begin="-2.301s" repeatCount="indefinite"/><g><g transform="scale(0.0233)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-2.301s" dur="6.973s" repeatCount="indefinite"/>
+<g>
+<use href="#ember"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="148.55 -160;170.35 224;150.20 768" keyTimes="0;.46;1" dur="11.599s" begin="-3.496s" repeatCount="indefinite"/><g><g transform="scale(0.2954)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-3.496s" dur="3.266s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="3.266s" begin="-3.496s" repeatCount="indefinite"/>
+<use href="#pix"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="263.67 -160;278.99 224;258.82 768" keyTimes="0;.46;1" dur="7.105s" begin="-2.233s" repeatCount="indefinite"/><g><g transform="scale(0.0628)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-2.233s" dur="5.750s" repeatCount="indefinite"/>
+<g>
+<use href="#ember"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="256.46 -160;273.36 224;256.55 768" keyTimes="0;.46;1" dur="10.973s" begin="-3.596s" repeatCount="indefinite"/><g><g transform="scale(0.1295)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-3.596s" dur="3.389s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="3.389s" begin="-3.596s" repeatCount="indefinite"/>
+<use href="#coin"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="216.88 -160;213.58 224;226.47 768" keyTimes="0;.46;1" dur="11.460s" begin="-3.924s" repeatCount="indefinite"/><g><g transform="scale(0.0278)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-3.924s" dur="8.368s" repeatCount="indefinite"/>
+<g>
+<use href="#ember"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="312.29 -160;301.34 224;289.10 768" keyTimes="0;.46;1" dur="11.693s" begin="-4.232s" repeatCount="indefinite"/><g><g transform="scale(0.2814)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-4.232s" dur="5.374s" repeatCount="indefinite"/>
+<g>
+<use href="#trail"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="12.14 -160;27.21 224;13.55 768" keyTimes="0;.46;1" dur="10.979s" begin="-4.110s" repeatCount="indefinite"/><g><g transform="scale(0.1718)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-4.110s" dur="2.064s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="2.064s" begin="-4.110s" repeatCount="indefinite"/>
+<use href="#bill"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="22.09 -160;-1.87 224;9.31 768" keyTimes="0;.46;1" dur="9.758s" begin="-3.838s" repeatCount="indefinite"/><g><g transform="scale(0.0649)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-3.838s" dur="8.323s" repeatCount="indefinite"/>
+<g>
+<use href="#ember"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="242.94 -160;244.79 224;229.18 768" keyTimes="0;.46;1" dur="13.182s" begin="-5.241s" repeatCount="indefinite"/><g><g transform="scale(0.1593)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-5.241s" dur="2.470s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="2.470s" begin="-5.241s" repeatCount="indefinite"/>
+<use href="#pix"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="194.30 -160;181.01 224;187.26 768" keyTimes="0;.46;1" dur="11.889s" begin="-4.936s" repeatCount="indefinite"/><g><g transform="scale(0.0582)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-4.936s" dur="6.389s" repeatCount="indefinite"/>
+<g>
+<use href="#ember"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="141.92 -160;139.65 224;110.90 768" keyTimes="0;.46;1" dur="13.996s" begin="-5.987s" repeatCount="indefinite"/><g><g transform="scale(0.1941)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-5.987s" dur="2.365s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="2.365s" begin="-5.987s" repeatCount="indefinite"/>
+<use href="#coin"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="44.45 -160;50.53 224;34.24 768" keyTimes="0;.46;1" dur="10.128s" begin="-4.469s" repeatCount="indefinite"/><g><g transform="scale(0.0502)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-4.469s" dur="8.260s" repeatCount="indefinite"/>
+<g>
+<use href="#ember"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="110.48 -160;119.80 224;80.43 768" keyTimes="0;.46;1" dur="12.802s" begin="-5.872s" repeatCount="indefinite"/><g><g transform="scale(0.2025)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-5.872s" dur="8.441s" repeatCount="indefinite"/>
+<g>
+<use href="#trail"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="231.75 -160;238.19 224;246.38 768" keyTimes="0;.46;1" dur="11.077s" begin="-5.240s" repeatCount="indefinite"/><g><g transform="scale(0.1858)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-5.240s" dur="4.300s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="4.300s" begin="-5.240s" repeatCount="indefinite"/>
+<use href="#bill"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="134.55 -160;148.35 224;151.18 768" keyTimes="0;.46;1" dur="11.339s" begin="-5.623s" repeatCount="indefinite"/><g><g transform="scale(0.0305)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-5.623s" dur="6.502s" repeatCount="indefinite"/>
+<g>
+<use href="#ember"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="170.59 -160;150.84 224;159.02 768" keyTimes="0;.46;1" dur="9.977s" begin="-5.070s" repeatCount="indefinite"/><g><g transform="scale(0.2348)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-5.070s" dur="4.306s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="4.306s" begin="-5.070s" repeatCount="indefinite"/>
+<use href="#pix"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="32.55 -160;30.47 224;15.13 768" keyTimes="0;.46;1" dur="12.211s" begin="-6.446s" repeatCount="indefinite"/><g><g transform="scale(0.0424)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-6.446s" dur="4.201s" repeatCount="indefinite"/>
+<g>
+<use href="#ember"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="123.98 -160;129.73 224;116.99 768" keyTimes="0;.46;1" dur="13.598s" begin="-7.288s" repeatCount="indefinite"/><g><g transform="scale(0.1551)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-7.288s" dur="3.479s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="3.479s" begin="-7.288s" repeatCount="indefinite"/>
+<use href="#coin"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="159.90 -160;158.07 224;147.49 768" keyTimes="0;.46;1" dur="8.466s" begin="-4.717s" repeatCount="indefinite"/><g><g transform="scale(0.0201)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-4.717s" dur="5.096s" repeatCount="indefinite"/>
+<g>
+<use href="#ember"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="326.31 -160;308.38 224;308.40 768" keyTimes="0;.46;1" dur="13.820s" begin="-7.849s" repeatCount="indefinite"/><g><g transform="scale(0.1568)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-7.849s" dur="7.759s" repeatCount="indefinite"/>
+<g>
+<use href="#trail"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="360.48 -160;336.30 224;363.25 768" keyTimes="0;.46;1" dur="8.783s" begin="-5.046s" repeatCount="indefinite"/><g><g transform="scale(0.2348)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-5.046s" dur="3.756s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="3.756s" begin="-5.046s" repeatCount="indefinite"/>
+<use href="#bill"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="225.13 -160;205.44 224;195.19 768" keyTimes="0;.46;1" dur="12.547s" begin="-7.447s" repeatCount="indefinite"/><g><g transform="scale(0.0212)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-7.447s" dur="5.209s" repeatCount="indefinite"/>
+<g>
+<use href="#ember"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="351.87 -160;346.11 224;359.34 768" keyTimes="0;.46;1" dur="13.808s" begin="-8.405s" repeatCount="indefinite"/><g><g transform="scale(0.2806)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-8.405s" dur="4.189s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="4.189s" begin="-8.405s" repeatCount="indefinite"/>
+<use href="#pix"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="249.88 -160;244.94 224;244.16 768" keyTimes="0;.46;1" dur="9.878s" begin="-6.200s" repeatCount="indefinite"/><g><g transform="scale(0.0365)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-6.200s" dur="6.805s" repeatCount="indefinite"/>
+<g>
+<use href="#ember"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="187.18 -160;193.35 224;198.60 768" keyTimes="0;.46;1" dur="9.168s" begin="-5.817s" repeatCount="indefinite"/><g><g transform="scale(0.1606)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-5.817s" dur="4.350s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="4.350s" begin="-5.817s" repeatCount="indefinite"/>
+<use href="#coin"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="-3.13 -160;0.45 224;-15.00 768" keyTimes="0;.46;1" dur="9.171s" begin="-6.065s" repeatCount="indefinite"/><g><g transform="scale(0.0526)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-6.065s" dur="7.324s" repeatCount="indefinite"/>
+<g>
+<use href="#ember"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="105.61 -160;82.56 224;108.08 768" keyTimes="0;.46;1" dur="9.975s" begin="-6.671s" repeatCount="indefinite"/><g><g transform="scale(0.1445)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-6.671s" dur="8.406s" repeatCount="indefinite"/>
+<g>
+<use href="#trail"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="306.35 -160;288.25 224;299.96 768" keyTimes="0;.46;1" dur="9.378s" begin="-6.436s" repeatCount="indefinite"/><g><g transform="scale(0.1890)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-6.436s" dur="1.913s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="1.913s" begin="-6.436s" repeatCount="indefinite"/>
+<use href="#bill"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="129.42 -160;131.66 224;97.62 768" keyTimes="0;.46;1" dur="8.024s" begin="-5.594s" repeatCount="indefinite"/><g><g transform="scale(0.0547)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-5.594s" dur="8.193s" repeatCount="indefinite"/>
+<g>
+<use href="#ember"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="285.58 -160;274.61 224;301.46 768" keyTimes="0;.46;1" dur="11.328s" begin="-8.149s" repeatCount="indefinite"/><g><g transform="scale(0.1791)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-8.149s" dur="2.210s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="2.210s" begin="-8.149s" repeatCount="indefinite"/>
+<use href="#pix"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="3.09 -160;0.01 224;-11.09 768" keyTimes="0;.46;1" dur="13.933s" begin="-10.203s" repeatCount="indefinite"/><g><g transform="scale(0.0321)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-10.203s" dur="7.348s" repeatCount="indefinite"/>
+<g>
+<use href="#ember"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="215.78 -160;216.35 224;229.74 768" keyTimes="0;.46;1" dur="11.150s" begin="-8.244s" repeatCount="indefinite"/><g><g transform="scale(0.2622)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-8.244s" dur="4.386s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="4.386s" begin="-8.244s" repeatCount="indefinite"/>
+<use href="#coin"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="139.58 -160;160.53 224;107.73 768" keyTimes="0;.46;1" dur="12.816s" begin="-9.641s" repeatCount="indefinite"/><g><g transform="scale(0.0547)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-9.641s" dur="8.402s" repeatCount="indefinite"/>
+<g>
+<use href="#ember"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="270.10 -160;271.01 224;254.70 768" keyTimes="0;.46;1" dur="11.726s" begin="-9.053s" repeatCount="indefinite"/><g><g transform="scale(0.2468)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-9.053s" dur="8.618s" repeatCount="indefinite"/>
+<g>
+<use href="#trail"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="18.89 -160;24.69 224;25.60 768" keyTimes="0;.46;1" dur="9.801s" begin="-7.665s" repeatCount="indefinite"/><g><g transform="scale(0.2267)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-7.665s" dur="4.485s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="4.485s" begin="-7.665s" repeatCount="indefinite"/>
+<use href="#bill"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="76.48 -160;61.27 224;94.22 768" keyTimes="0;.46;1" dur="7.443s" begin="-5.971s" repeatCount="indefinite"/><g><g transform="scale(0.0587)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-5.971s" dur="3.806s" repeatCount="indefinite"/>
+<g>
+<use href="#ember"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="14.17 -160;-0.32 224;-14.61 768" keyTimes="0;.46;1" dur="9.404s" begin="-7.639s" repeatCount="indefinite"/><g><g transform="scale(0.2839)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-7.639s" dur="3.079s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="3.079s" begin="-7.639s" repeatCount="indefinite"/>
+<use href="#pix"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="161.02 -160;152.87 224;152.39 768" keyTimes="0;.46;1" dur="13.187s" begin="-10.984s" repeatCount="indefinite"/><g><g transform="scale(0.0632)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-10.984s" dur="4.362s" repeatCount="indefinite"/>
+<g>
+<use href="#ember"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="133.10 -160;142.65 224;109.43 768" keyTimes="0;.46;1" dur="10.416s" begin="-8.836s" repeatCount="indefinite"/><g><g transform="scale(0.2161)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-8.836s" dur="2.834s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="2.834s" begin="-8.836s" repeatCount="indefinite"/>
+<use href="#coin"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="96.87 -160;111.02 224;80.12 768" keyTimes="0;.46;1" dur="8.279s" begin="-7.181s" repeatCount="indefinite"/><g><g transform="scale(0.0494)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-7.181s" dur="6.767s" repeatCount="indefinite"/>
+<g>
+<use href="#ember"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="216.08 -160;227.19 224;199.13 768" keyTimes="0;.46;1" dur="8.659s" begin="-7.527s" repeatCount="indefinite"/><g><g transform="scale(0.1271)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-7.527s" dur="7.889s" repeatCount="indefinite"/>
+<g>
+<use href="#trail"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="28.66 -160;23.18 224;20.58 768" keyTimes="0;.46;1" dur="8.828s" begin="-7.914s" repeatCount="indefinite"/><g><g transform="scale(0.2581)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-7.914s" dur="2.563s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="2.563s" begin="-7.914s" repeatCount="indefinite"/>
+<use href="#bill"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="338.31 -160;346.58 224;314.50 768" keyTimes="0;.46;1" dur="9.649s" begin="-8.739s" repeatCount="indefinite"/><g><g transform="scale(0.0388)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-8.739s" dur="6.397s" repeatCount="indefinite"/>
+<g>
+<use href="#ember"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="251.90 -160;265.68 224;268.51 768" keyTimes="0;.46;1" dur="8.551s" begin="-7.841s" repeatCount="indefinite"/><g><g transform="scale(0.2640)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-7.841s" dur="2.862s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="2.862s" begin="-7.841s" repeatCount="indefinite"/>
+<use href="#pix"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="202.23 -160;180.14 224;176.42 768" keyTimes="0;.46;1" dur="10.517s" begin="-9.745s" repeatCount="indefinite"/><g><g transform="scale(0.0363)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-9.745s" dur="7.988s" repeatCount="indefinite"/>
+<g>
+<use href="#ember"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="16.27 -160;21.52 224;-12.91 768" keyTimes="0;.46;1" dur="11.915s" begin="-11.349s" repeatCount="indefinite"/><g><g transform="scale(0.2458)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-11.349s" dur="2.836s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="2.836s" begin="-11.349s" repeatCount="indefinite"/>
+<use href="#coin"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="298.13 -160;305.69 224;274.12 768" keyTimes="0;.46;1" dur="9.607s" begin="-9.292s" repeatCount="indefinite"/><g><g transform="scale(0.0494)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-9.292s" dur="4.500s" repeatCount="indefinite"/>
+<g>
+<use href="#ember"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="32.66 -160;50.38 224;18.45 768" keyTimes="0;.46;1" dur="11.482s" begin="-11.162s" repeatCount="indefinite"/><g><g transform="scale(0.1528)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-11.162s" dur="8.648s" repeatCount="indefinite"/>
+<g>
+<use href="#trail"/></g></g></g></g></g>
+<g opacity="0.5"><animateTransform attributeName="transform" type="translate" values="292.39 -160;285.22 224;302.60 768" keyTimes="0;.46;1" dur="12.233s" begin="-12.130s" repeatCount="indefinite"/><g><g transform="scale(0.1948)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-12.130s" dur="4.496s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="4.496s" begin="-12.130s" repeatCount="indefinite"/>
+<use href="#bill"/></g></g></g></g></g>
+<g opacity="0.9"><animateTransform attributeName="transform" type="translate" values="225.81 -160;217.29 224;211.68 768" keyTimes="0;.46;1" dur="4.314s" begin="-0.017s" repeatCount="indefinite"/><g><g transform="scale(0.3350)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-0.017s" dur="2.611s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="2.611s" begin="-0.017s" repeatCount="indefinite"/>
+<use href="#coin"/></g></g></g></g></g>
+<g opacity="0.9"><animateTransform attributeName="transform" type="translate" values="238.85 -160;235.10 224;212.64 768" keyTimes="0;.46;1" dur="4.098s" begin="-0.204s" repeatCount="indefinite"/><g><g transform="scale(0.7962)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-0.204s" dur="4.366s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="4.366s" begin="-0.204s" repeatCount="indefinite"/>
+<use href="#bill"/></g></g></g></g></g>
+<g opacity="0.9"><animateTransform attributeName="transform" type="translate" values="94.95 -160;106.36 224;80.97 768" keyTimes="0;.46;1" dur="5.615s" begin="-0.449s" repeatCount="indefinite"/><g><g transform="scale(0.3490)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-0.449s" dur="1.969s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="1.969s" begin="-0.449s" repeatCount="indefinite"/>
+<use href="#coin"/></g></g></g></g></g>
+<g opacity="0.9"><animateTransform attributeName="transform" type="translate" values="213.04 -160;216.02 224;213.75 768" keyTimes="0;.46;1" dur="3.925s" begin="-0.446s" repeatCount="indefinite"/><g><g transform="scale(0.7351)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-0.446s" dur="7.075s" repeatCount="indefinite"/>
+<g>
+<use href="#trail"/></g></g></g></g></g>
+<g opacity="0.9"><animateTransform attributeName="transform" type="translate" values="292.02 -160;267.41 224;275.61 768" keyTimes="0;.46;1" dur="4.587s" begin="-0.658s" repeatCount="indefinite"/><g><g transform="scale(0.6302)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-0.658s" dur="2.488s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="2.488s" begin="-0.658s" repeatCount="indefinite"/>
+<use href="#pix"/></g></g></g></g></g>
+<g opacity="0.9"><animateTransform attributeName="transform" type="translate" values="252.70 -160;241.55 224;230.90 768" keyTimes="0;.46;1" dur="4.660s" begin="-0.927s" repeatCount="indefinite"/><g><g transform="scale(0.6063)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-0.927s" dur="2.338s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="2.338s" begin="-0.927s" repeatCount="indefinite"/>
+<use href="#coin"/></g></g></g></g></g>
+<g opacity="0.9"><animateTransform attributeName="transform" type="translate" values="102.67 -160;95.89 224;118.24 768" keyTimes="0;.46;1" dur="5.033s" begin="-1.133s" repeatCount="indefinite"/><g><g transform="scale(0.0537)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-1.133s" dur="7.713s" repeatCount="indefinite"/>
+<g>
+<use href="#ember"/></g></g></g></g></g>
+<g opacity="0.9"><animateTransform attributeName="transform" type="translate" values="319.60 -160;300.46 224;294.59 768" keyTimes="0;.46;1" dur="3.746s" begin="-0.954s" repeatCount="indefinite"/><g><g transform="scale(0.3589)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-0.954s" dur="3.757s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="3.757s" begin="-0.954s" repeatCount="indefinite"/>
+<use href="#coin"/></g></g></g></g></g>
+<g opacity="0.9"><animateTransform attributeName="transform" type="translate" values="327.18 -160;312.32 224;306.60 768" keyTimes="0;.46;1" dur="3.884s" begin="-1.120s" repeatCount="indefinite"/><g><g transform="scale(0.7181)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-1.120s" dur="2.804s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="2.804s" begin="-1.120s" repeatCount="indefinite"/>
+<use href="#bill"/></g></g></g></g></g>
+<g opacity="0.9"><animateTransform attributeName="transform" type="translate" values="150.84 -160;146.98 224;124.79 768" keyTimes="0;.46;1" dur="3.873s" begin="-1.165s" repeatCount="indefinite"/><g><g transform="scale(0.7869)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-1.165s" dur="2.009s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="2.009s" begin="-1.165s" repeatCount="indefinite"/>
+<use href="#coin"/></g></g></g></g></g>
+<g opacity="0.9"><animateTransform attributeName="transform" type="translate" values="347.63 -160;328.89 224;354.23 768" keyTimes="0;.46;1" dur="4.229s" begin="-1.462s" repeatCount="indefinite"/><g><g transform="scale(0.3565)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-1.462s" dur="6.494s" repeatCount="indefinite"/>
+<g>
+<use href="#trail"/></g></g></g></g></g>
+<g opacity="0.9"><animateTransform attributeName="transform" type="translate" values="240.52 -160;235.93 224;221.10 768" keyTimes="0;.46;1" dur="4.594s" begin="-1.702s" repeatCount="indefinite"/><g><g transform="scale(0.5795)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-1.702s" dur="4.365s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="4.365s" begin="-1.702s" repeatCount="indefinite"/>
+<use href="#pix"/></g></g></g></g></g>
+<g opacity="0.9"><animateTransform attributeName="transform" type="translate" values="105.04 -160;83.53 224;122.64 768" keyTimes="0;.46;1" dur="5.639s" begin="-2.269s" repeatCount="indefinite"/><g><g transform="scale(0.4072)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-2.269s" dur="2.693s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="2.693s" begin="-2.269s" repeatCount="indefinite"/>
+<use href="#coin"/></g></g></g></g></g>
+<g opacity="0.9"><animateTransform attributeName="transform" type="translate" values="157.94 -160;134.31 224;163.19 768" keyTimes="0;.46;1" dur="5.474s" begin="-2.479s" repeatCount="indefinite"/><g><g transform="scale(0.0286)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-2.479s" dur="8.922s" repeatCount="indefinite"/>
+<g>
+<use href="#ember"/></g></g></g></g></g>
+<g opacity="0.9"><animateTransform attributeName="transform" type="translate" values="79.54 -160;63.36 224;53.15 768" keyTimes="0;.46;1" dur="4.328s" begin="-2.113s" repeatCount="indefinite"/><g><g transform="scale(0.4140)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-2.113s" dur="2.914s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="2.914s" begin="-2.113s" repeatCount="indefinite"/>
+<use href="#coin"/></g></g></g></g></g>
+<g opacity="0.9"><animateTransform attributeName="transform" type="translate" values="158.30 -160;173.89 224;147.15 768" keyTimes="0;.46;1" dur="5.434s" begin="-2.835s" repeatCount="indefinite"/><g><g transform="scale(0.8023)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-2.835s" dur="3.443s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="3.443s" begin="-2.835s" repeatCount="indefinite"/>
+<use href="#bill"/></g></g></g></g></g>
+<g opacity="0.9"><animateTransform attributeName="transform" type="translate" values="164.78 -160;185.67 224;148.77 768" keyTimes="0;.46;1" dur="5.633s" begin="-3.076s" repeatCount="indefinite"/><g><g transform="scale(0.7297)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-3.076s" dur="3.211s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="3.211s" begin="-3.076s" repeatCount="indefinite"/>
+<use href="#coin"/></g></g></g></g></g>
+<g opacity="0.9"><animateTransform attributeName="transform" type="translate" values="65.48 -160;56.70 224;68.10 768" keyTimes="0;.46;1" dur="3.580s" begin="-2.061s" repeatCount="indefinite"/><g><g transform="scale(0.3746)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-2.061s" dur="6.861s" repeatCount="indefinite"/>
+<g>
+<use href="#trail"/></g></g></g></g></g>
+<g opacity="0.9"><animateTransform attributeName="transform" type="translate" values="339.60 -160;343.46 224;312.73 768" keyTimes="0;.46;1" dur="4.375s" begin="-2.730s" repeatCount="indefinite"/><g><g transform="scale(0.6503)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-2.730s" dur="4.076s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="4.076s" begin="-2.730s" repeatCount="indefinite"/>
+<use href="#pix"/></g></g></g></g></g>
+<g opacity="0.9"><animateTransform attributeName="transform" type="translate" values="39.12 -160;33.28 224;48.14 768" keyTimes="0;.46;1" dur="4.425s" begin="-2.909s" repeatCount="indefinite"/><g><g transform="scale(0.6062)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-2.909s" dur="2.496s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="2.496s" begin="-2.909s" repeatCount="indefinite"/>
+<use href="#coin"/></g></g></g></g></g>
+<g opacity="0.9"><animateTransform attributeName="transform" type="translate" values="185.34 -160;186.54 224;196.80 768" keyTimes="0;.46;1" dur="6.156s" begin="-4.161s" repeatCount="indefinite"/><g><g transform="scale(0.0240)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-4.161s" dur="5.837s" repeatCount="indefinite"/>
+<g>
+<use href="#ember"/></g></g></g></g></g>
+<g opacity="0.9"><animateTransform attributeName="transform" type="translate" values="235.57 -160;218.35 224;206.29 768" keyTimes="0;.46;1" dur="4.010s" begin="-2.934s" repeatCount="indefinite"/><g><g transform="scale(0.6302)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-2.934s" dur="1.956s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="1.956s" begin="-2.934s" repeatCount="indefinite"/>
+<use href="#coin"/></g></g></g></g></g>
+<g opacity="0.9"><animateTransform attributeName="transform" type="translate" values="90.14 -160;85.32 224;59.53 768" keyTimes="0;.46;1" dur="3.697s" begin="-2.717s" repeatCount="indefinite"/><g><g transform="scale(0.5542)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-2.717s" dur="2.742s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="2.742s" begin="-2.717s" repeatCount="indefinite"/>
+<use href="#bill"/></g></g></g></g></g>
+<g opacity="0.9"><animateTransform attributeName="transform" type="translate" values="274.14 -160;279.18 224;267.13 768" keyTimes="0;.46;1" dur="3.824s" begin="-3.004s" repeatCount="indefinite"/><g><g transform="scale(0.5729)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-3.004s" dur="3.870s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="3.870s" begin="-3.004s" repeatCount="indefinite"/>
+<use href="#coin"/></g></g></g></g></g>
+<g opacity="0.9"><animateTransform attributeName="transform" type="translate" values="18.77 -160;1.26 224;24.85 768" keyTimes="0;.46;1" dur="3.544s" begin="-2.911s" repeatCount="indefinite"/><g><g transform="scale(0.3205)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-2.911s" dur="3.615s" repeatCount="indefinite"/>
+<g>
+<use href="#trail"/></g></g></g></g></g>
+<g opacity="0.9"><animateTransform attributeName="transform" type="translate" values="124.50 -160;117.83 224;114.34 768" keyTimes="0;.46;1" dur="4.038s" begin="-3.440s" repeatCount="indefinite"/><g><g transform="scale(0.5826)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-3.440s" dur="2.124s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="2.124s" begin="-3.440s" repeatCount="indefinite"/>
+<use href="#pix"/></g></g></g></g></g>
+<g opacity="0.9"><animateTransform attributeName="transform" type="translate" values="118.52 -160;123.31 224;95.91 768" keyTimes="0;.46;1" dur="5.044s" begin="-4.379s" repeatCount="indefinite"/><g><g transform="scale(0.5303)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-4.379s" dur="2.104s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="2.104s" begin="-4.379s" repeatCount="indefinite"/>
+<use href="#coin"/></g></g></g></g></g>
+<g opacity="0.9"><animateTransform attributeName="transform" type="translate" values="281.45 -160;281.67 224;262.34 768" keyTimes="0;.46;1" dur="4.935s" begin="-4.532s" repeatCount="indefinite"/><g><g transform="scale(0.0455)"><g>
+<animate attributeName="opacity" values=".35;1;.35" begin="-4.532s" dur="5.426s" repeatCount="indefinite"/>
+<g>
+<use href="#ember"/></g></g></g></g></g>
+<g opacity="0.9"><animateTransform attributeName="transform" type="translate" values="74.94 -160;63.04 224;76.05 768" keyTimes="0;.46;1" dur="5.717s" begin="-5.419s" repeatCount="indefinite"/><g><g transform="scale(0.3702)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-5.419s" dur="3.272s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="3.272s" begin="-5.419s" repeatCount="indefinite"/>
+<use href="#coin"/></g></g></g></g></g>
+<g opacity="0.9"><animateTransform attributeName="transform" type="translate" values="278.89 -160;255.07 224;259.48 768" keyTimes="0;.46;1" dur="4.434s" begin="-4.386s" repeatCount="indefinite"/><g><g transform="scale(0.3497)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-4.386s" dur="3.760s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="3.760s" begin="-4.386s" repeatCount="indefinite"/>
+<use href="#bill"/></g></g></g></g></g>
+<g opacity="0.77"><animateTransform attributeName="transform" type="translate" values="3.45 -160;-15.95 224;-26.10 768" keyTimes="0;.46;1" dur="2.567s" begin="-0.158s" repeatCount="indefinite"/><g filter="url(#soft)"><g transform="scale(2.0495)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-0.158s" dur="3.725s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="3.725s" begin="-0.158s" repeatCount="indefinite"/>
+<use href="#coin"/></g></g></g></g></g>
+<g opacity="0.77"><animateTransform attributeName="transform" type="translate" values="371.57 -160;379.72 224;358.25 768" keyTimes="0;.46;1" dur="2.860s" begin="-1.091s" repeatCount="indefinite"/><g filter="url(#soft)"><g transform="scale(2.1934)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-1.091s" dur="1.812s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="1.812s" begin="-1.091s" repeatCount="indefinite"/>
+<use href="#bill"/></g></g></g></g></g>
+<g opacity="0.77"><animateTransform attributeName="transform" type="translate" values="4.56 -160;2.90 224;2.92 768" keyTimes="0;.46;1" dur="2.151s" begin="-1.280s" repeatCount="indefinite"/><g filter="url(#soft)"><g transform="scale(1.7481)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-1.280s" dur="2.485s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="2.485s" begin="-1.280s" repeatCount="indefinite"/>
+<use href="#coin"/></g></g></g></g></g>
+<g opacity="0.77"><animateTransform attributeName="transform" type="translate" values="343.61 -160;332.94 224;343.27 768" keyTimes="0;.46;1" dur="2.308s" begin="-1.521s" repeatCount="indefinite"/><g filter="url(#soft)"><g transform="scale(1.6500)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-1.521s" dur="4.378s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="4.378s" begin="-1.521s" repeatCount="indefinite"/>
+<use href="#coin"/></g></g></g></g></g>
+<g opacity="0.77"><animateTransform attributeName="transform" type="translate" values="-3.85 -160;15.47 224;1.95 768" keyTimes="0;.46;1" dur="2.645s" begin="-2.531s" repeatCount="indefinite"/><g filter="url(#soft)"><g transform="scale(1.4442)"><g>
+<animateTransform attributeName="transform" type="rotate" from="-24" to="336" begin="-2.531s" dur="2.898s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="scale" values="1 1;.14 .78;-1 .95;-.14 .78;1 1" dur="2.898s" begin="-2.531s" repeatCount="indefinite"/>
+<use href="#bill"/></g></g></g></g></g>
+</svg>

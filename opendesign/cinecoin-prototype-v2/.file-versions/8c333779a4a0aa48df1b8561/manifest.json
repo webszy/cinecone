@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "fileName": "withdraw.html",
-  "currentVersionId": "c7d81af5-6ea4-459d-a9d2-f4dd37ba5d3a",
+  "currentVersionId": "5e2ed666-5e65-4920-b52c-d892e0f0be33",
   "entries": [
     {
       "id": "51f140d6-5b34-45ea-8523-1c9bfcbe6c8c",
@@ -195,7 +195,37 @@
       "mime": "text/html; charset=utf-8",
       "kind": "html",
       "contentPath": "0013-c7d81af5-6ea4-459d-a9d2-f4dd37ba5d3a.html",
-      "contentDigest": "19e32bef8b71dcfb025c72da75345a1d4fa4a58030c5df45df37e6e58cc321b9",
+      "promptSource": "message",
+      "contentDigest": "19e32bef8b71dcfb025c72da75345a1d4fa4a58030c5df45df37e6e58cc321b9"
+    },
+    {
+      "id": "f541c4f3-7167-4fa0-9ae3-1ccc27c80d88",
+      "fileName": "withdraw.html",
+      "version": 14,
+      "label": "Version 14",
+      "createdAt": 1796363956370,
+      "source": "ai",
+      "prompt": "现在看提现页输入提现信息页面，参考图片和提示词修改请帮我更新 `prototype_v2/index.html` 中的提现页面（原 ADD PIX ACCOUNT 页面），将其完整改造为 **Pagsmile 巴西 PIX 代付提现页**，保持现有的暗黑磨砂 + 荧光绿（#00FF87）+ 亮金（#FFD700）视觉风格不变，具体修改如下：\n\n1. **顶部标题与底部信任背书**\n   - 将顶部标题 `ADD PIX ACCOUNT` 修改为 `PAGSMILE WITHDRAWAL`。\n   - 保留下方的金额汇总条：`Withdrawing: R$ 5.00` | `50,000 Coins`（支持随选中提现档位动态更新）。\n   - 将页面最底部的 `Demo mode • Pix` 替换为 `🔒 Powered by Pagsmile • Instant BRL Payout`，其中 `Pagsmile` 使用浅青绿/荧光绿高亮显示。\n\n2. **账号类型选择区（Account Type）**\n   - 将标题 `Select Pix Key Type` 修改为 `Account Type`。\n   - 保留 4 个胶囊选项卡：`CPF`（默认选中，荧光绿边框+对勾）、`E-mail`、`Phone`、`EVP`。\n\n3. **收款人信息表单（Beneficiary Details）与智能联动**\n   - 将标题 `Account Information` 修改为 `Beneficiary Details`。\n   - **清理冗余提示**：去掉默认直接展示的黄色报错文案，每个输入框下方默认仅保留 **1 行**简洁的浅灰色辅助说明；仅在用户输入不合法或点击提交校验失败时，才动态显示错误提示。\n   - **输入框 1：收款账号（随 Account Type 动态切换标签、占位符和说明）**\n     - 选中 `CPF`：标签 `Account (CPF)`，占位符 `12345678900`，说明 `11 digits, numbers only`（校验 11 位纯数字）。\n     - 选中 `E-mail`：标签 `Account (E-mail)`，占位符 `name@email.com`，说明 `Enter a valid email address`。\n     - 选中 `Phone`：标签 `Account (Phone)`，占位符 `+5511987654321`，说明 `Brazilian mobile number (+55 optional)`。\n     - 选中 `EVP`：标签 `Account (EVP)`，占位符 `Random Pix key`, 说明 `Enter your random Pix key`。\n   - **输入框 2：收款人姓名（Full Name）**\n     - 标签 `Full Name`，占位符 `Your First and Last Name`，说明 `Letters A-Z and spaces only (no accents)`。\n     - **校验与清洗**：长度需为 5–100 字符；在失焦（blur）或提交时，自动将葡语重音字母归一化为纯英文字母（如 `João` → `Joao`，`Conceição` → `Conceicao`），确保符合 Pagsmile 接口规范。\n   - **输入框 3：税号（CPF Tax ID）—— 智能显隐防重复填写**\n     - 当顶部 `Account Type` 选中 **`CPF`** 时：**隐藏**此输入框，提交时自动将 `Account (CPF)` 的 11 位数字同步作为 `document_id`。\n     - 当顶部 `Account Type` 切换为 **`E-mail` / `Phone` / `EVP`** 时：**展开显示**此输入框，标签为 `CPF (Tax ID)`，占位符 `12345678900`，说明 `11-digit CPF required by Pagsmile`（校验 11 位纯数字）。\n\n4. **风险提示与提交按钮**\n   - 黄色警告框文案更新为：`⚠ Double-check your details. Incorrect info may cause payout failure and cannot be refunded.`\n   - 保留底部的荧光绿主按钮 `CONFIRM & WITHDRAW`。\n\n修改完成后，请确保切换 4 种 Account Type 时表单联动平滑、校验逻辑正常，且不破坏原型中其他弹窗与页面的交互。",
+      "size": 20170,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0014-f541c4f3-7167-4fa0-9ae3-1ccc27c80d88.html",
+      "promptSource": "message",
+      "contentDigest": "4a86a01bf449f1b4073020bb649e6ff302cdfdc108fe1f09bd95097891bca45c"
+    },
+    {
+      "id": "5e2ed666-5e65-4920-b52c-d892e0f0be33",
+      "fileName": "withdraw.html",
+      "version": 15,
+      "label": "Version 15",
+      "createdAt": 1796364032757,
+      "source": "ai",
+      "prompt": "这个下方Pix改成Pagsmile",
+      "size": 20175,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0015-5e2ed666-5e65-4920-b52c-d892e0f0be33.html",
+      "contentDigest": "1d4c6e3f5b26bfe88cf7ff66303f3e8a6bc1dde5d4ab73264df30cba644d0afe",
       "promptSource": "message"
     }
   ]

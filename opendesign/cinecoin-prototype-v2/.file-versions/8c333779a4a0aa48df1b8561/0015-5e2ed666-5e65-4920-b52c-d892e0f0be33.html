@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Withdraw · CineCoin</title>
+<link rel="stylesheet" href="./prototype_v2/withdraw.css">
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<linearGradient id="note-face" x2="1" y2="1">
+  <stop stop-color="#ddffc2"/><stop offset=".56" stop-color="#83d68a"/><stop offset="1" stop-color="#42a96c"/>
+</linearGradient>
+<linearGradient id="note-band">
+  <stop stop-color="#c69741"/><stop offset=".42" stop-color="#ffedaa"/><stop offset="1" stop-color="#dfb661"/>
+</linearGradient>
+<g id="cash-bundle" stroke="none">
+  <path d="M1 19 24 31 24 41 1 29Z" fill="#317e4f"/>
+  <path d="M24 31 64 13 64 23 24 41Z" fill="#1c6442"/>
+  <path d="m2 22 22 11 39-17m-61 9 22 11 39-17m-61 9 22 11 39-17" fill="none" stroke="#afe69c" stroke-width=".8" opacity=".58"/>
+  <g transform="matrix(1 -.45 .92 .48 1 19)">
+    <rect width="40" height="25" rx="1" fill="url(#note-face)"/>
+    <rect x="2" y="2" width="36" height="21" rx="2" fill="none" stroke="#438955" stroke-width="1"/>
+    <g fill="#418d55"><ellipse cx="20" cy="12.5" rx="7" ry="8"/><circle cx="7" cy="6" r="1.6"/><circle cx="33" cy="19" r="1.6"/></g>
+    <path d="M15 0h10v25H15z" fill="url(#note-band)"/>
+  </g>
+  <path d="m39 24.25 10-4.5v10l-10 4.5z" fill="#c99947"/>
+</g>
+<linearGradient id="speed-play-colors" x2=".88" y2="1">
+          <stop stop-color="#48d8fc"/><stop offset=".48" stop-color="#5062e0"/><stop offset="1" stop-color="#c1469a"/></linearGradient>
+<symbol id="queue-play" viewBox="0 0 24 20">
+<rect x="1" y="2" width="22" height="16" rx="5" fill="url(#speed-play-colors)" stroke="#272c63" stroke-width="1.2"/>
+        <path d="m9.5 5.7 7 4.3-7 4.3z" fill="white" stroke="none"/>
+</symbol>
+<symbol id="lock" viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4.5" y="10" width="15" height="11" rx="2.8"/><path d="M12 14v3"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1.5 8M3 4v6h6m3-3v5l4 2"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="m11 5-7 7 7 7M5 12h15"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M14.8 1 4 14h6.5L9 23l11-14h-7z"/></symbol>
+<symbol id="transfer-mark" viewBox="0 0 40 40" stroke="none" fill="currentColor">
+  <path d="M7.6 11.5 16 3.1a5.7 5.7 0 0 1 8 0l8.4 8.4h-4.1c-1.1 0-2.1.5-2.9 1.2L20 18.1l-5.4-5.4c-.8-.7-1.8-1.2-2.9-1.2zM32.4 28.5 24 36.9a5.7 5.7 0 0 1-8 0l-8.4-8.4h4.1c1.1 0 2.1-.5 2.9-1.2l5.4-5.4 5.4 5.4c.8.7 1.8 1.2 2.9 1.2z"/>
+  <path d="m5.5 13.6-2.4 2.5a5.6 5.6 0 0 0 0 7.8l2.4 2.5h6.2c.6 0 1.1-.2 1.5-.6l5.4-5.4a2 2 0 0 1 2.8 0l5.4 5.4c.4.4.9.6 1.5.6h6.2l2.4-2.5a5.6 5.6 0 0 0 0-7.8l-2.4-2.5h-6.2c-.6 0-1.1.2-1.5.6l-5.4 5.4a2 2 0 0 1-2.8 0l-5.4-5.4a2 2 0 0 0-1.5-.6z"/>
+</symbol>
+</defs></svg>
+<main class="screen">
+<header class="bar">
+<button id="backBtn" class="back" aria-label="Back"><svg><use href="#back"/></svg></button>
+<h1 id="pageTitle">WITHDRAW</h1>
+<button id="historyBtn" class="history">Withdrawal<br>History <svg><use href="#clock"/></svg></button>
+</header>
+<div id="list">
+<section class="balance" aria-label="Available balance">
+  <div class="balance-top"><div><span class="label">Available Balance</span><strong class="figure">R$ 4.20</strong><span class="chip">42,000 Coins</span></div>
+  <div class="conversion"><span>Fast conversion</span><b>10,000 Coins = R$ 1.00</b></div></div>
+  <div class="progress"><progress value="4.2" max="50" aria-label="Balance towards R$ 50.00"></progress><b>R$ 50.00</b></div>
+  <p class="hint">Earn R$ 45.80 more to withdraw!</p>
+</section>
+<h2>Select Amount</h2>
+<div class="tiers">
+<button type="button" class="tier tier-5" data-amount="5" aria-pressed="true">
+    <strong>R$ 5 <sup class="pix-test-tag" lang="zh-CN">测试</sup></strong>
+    <svg class="tier-cash" viewBox="0 0 144 80" aria-hidden="true"><use href="#cash-bundle" x="40" y="23"/></svg>
+    <span class="condition"><svg aria-hidden="true"><use href="#lock"/></svg>Need 5 Active Days</span>
+</button>
+<button type="button" class="tier tier-10" data-amount="10" aria-pressed="false">
+    <strong>R$ 10</strong>
+    <svg class="tier-cash" viewBox="0 0 144 80" aria-hidden="true">
+      <use href="#cash-bundle" x="23" y="19"/><use href="#cash-bundle" x="57" y="30"/>
+    </svg>
+    <span class="condition"><svg aria-hidden="true"><use href="#lock"/></svg>Need 10 Active Days</span>
+</button>
+<button type="button" class="tier tier-30" data-amount="30" aria-pressed="false">
+    <strong>R$ 30</strong>
+    <svg class="tier-cash" viewBox="0 0 144 80" aria-hidden="true">
+      <use href="#cash-bundle" x="20" y="23"/><use href="#cash-bundle" x="56" y="34"/>
+      <use href="#cash-bundle" x="38" y="12"/>
+    </svg>
+    <span class="condition"><svg aria-hidden="true"><use href="#lock"/></svg>Need 25 Active Days or Watch 50 episodes</span>
+</button>
+<button type="button" class="tier tier-50" data-amount="50" aria-pressed="false">
+    <strong>R$ 50</strong>
+    <svg class="tier-cash" viewBox="0 0 144 80" aria-hidden="true">
+      <use href="#cash-bundle" x="2" y="24"/><use href="#cash-bundle" x="76" y="23"/>
+      <use href="#cash-bundle" x="38" y="38"/><use href="#cash-bundle" x="17" y="14"/>
+      <use href="#cash-bundle" x="61" y="20"/><use href="#cash-bundle" x="39" y="2"/>
+    </svg>
+    <span class="condition"><svg aria-hidden="true"><use href="#lock"/></svg>Locked</span>
+</button>
+</div>
+<footer>
+<button class="withdraw" id="withdrawBtn"><strong>WITHDRAW NOW</strong><span>ENTER PIX KEY TO WITHDRAW</span></button>
+<small><svg class="bolt"><use href="#bolt"/></svg> Pagsmile funds arrive in 1-2 hours • Safe &amp; secure <svg><use href="#lock"/></svg></small>
+</footer>
+</div>
+<section id="accountPage" hidden aria-label="Pagsmile withdrawal">
+  <div class="pix-summary">
+    <img src="./assets/withdraw-10.png" width="148" height="100" alt="">
+    <strong>Withdrawing: <b id="pixAmount">R$ 5.00</b></strong>
+    <span><img src="./assets/multiplier-coin.png" width="108" height="108" alt=""><output id="pixCoins">50,000 Coins</output></span>
+  </div>
+  <form id="pixForm" autocomplete="off" novalidate>
+    <fieldset class="key-types">
+      <legend>Account Type</legend>
+      <div class="key-switch">
+        <label><input type="radio" name="pixType" value="CPF" checked><span>CPF</span></label>
+        <label><input type="radio" name="pixType" value="E-mail"><span>E-mail</span></label>
+        <label><input type="radio" name="pixType" value="Phone"><span>Phone</span></label>
+        <label><input type="radio" name="pixType" value="EVP"><span>EVP</span></label>
+      </div>
+    </fieldset>
+    <h2>Beneficiary Details</h2>
+    <div class="pix-field">
+      <label><span id="keyLabel">Account (CPF)</span><input id="pixKey" name="account" type="text" inputmode="numeric" placeholder="12345678900" required aria-describedby="keyHelp keyError" spellcheck="false" autocapitalize="none"></label>
+      <small id="keyHelp">11 digits, numbers only</small>
+      <p class="pix-error" id="keyError" hidden></p>
+    </div>
+    <div class="pix-field">
+      <label><span>Full Name</span><input id="pixName" name="full_name" type="text" placeholder="Your First and Last Name" required aria-describedby="nameHelp nameError"></label>
+      <small id="nameHelp">Letters A-Z and spaces only (no accents)</small>
+      <p class="pix-error" id="nameError" hidden></p>
+    </div>
+    <input type="hidden" name="document_id">
+    <div class="pix-field" id="taxField" hidden>
+      <label><span>CPF (Tax ID)</span><input id="pixTax" disabled type="text" inputmode="numeric" placeholder="12345678900" required aria-describedby="taxHelp taxError"></label>
+      <small id="taxHelp">11-digit CPF required by Pagsmile</small>
+      <p class="pix-error" id="taxError" hidden></p>
+    </div>
+    <aside class="pix-warning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3a1.2 1.2 0 0 1 2 0l9 16a1.2 1.2 0 0 1-1 2H3a1.2 1.2 0 0 1-1-2z" fill="currentColor" stroke="none"/><path d="M12 9v5m0 3v.2" stroke="#523511"/></svg><p>Double-check your details. Incorrect info may cause payout failure and cannot be refunded.</p></aside>
+    <footer><button class="withdraw pix-confirm" type="submit"><strong>CONFIRM &amp; WITHDRAW</strong></button>
+      <small><svg aria-hidden="true"><use href="#lock"/></svg> <span>Powered by <b class="pix-brand">Pagsmile</b> • Instant BRL Payout</span></small>
+    </footer>
+  </form>
+  <dialog id="pixResult" aria-labelledby="pixResultTitle">
+    <div class="receipt-card">
+      <img class="receipt-crown" src="./assets/withdrawal-submitted-crown.png" alt="">
+      <h2 id="pixResultTitle" tabindex="-1" autofocus>WITHDRAWAL<br>SUBMITTED!</h2>
+      <div class="receipt-queue">
+        <p aria-live="polite">Your Queue Number: <strong id="receiptRank">#1,420</strong></p>
+        <div class="queue-track" id="receiptTrack" role="progressbar" aria-label="Queue progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68"><i></i></div>
+        <small>Review in progress. Est. arrival: 1-2 hours</small>
+      </div>
+      <h3><span aria-hidden="true">🚀</span> SPEED UP &amp; GET PAID FASTER!</h3>
+      <button class="receipt-action" id="receiptAd" type="button"><svg class="receipt-play" viewBox="0 0 24 20" aria-hidden="true"><use href="#queue-play"/></svg> WATCH AD TO SKIP 50 SPOTS</button>
+      <button class="receipt-action" id="receiptShare" type="button"><svg aria-hidden="true" viewBox="2 2 20 20"><path fill="currentColor" stroke="none" d="M12.04 3.5a8.38 8.38 0 0 0-7.27 12.56L3.6 20.4l4.48-1.17a8.38 8.38 0 1 0 3.96-15.73Zm0 15.22c-1.26 0-2.49-.34-3.56-.98l-.25-.15-2.65.7.71-2.58-.17-.27a6.88 6.88 0 1 1 5.92 3.28Zm3.77-5.15c-.2-.1-1.22-.6-1.4-.67-.19-.07-.33-.1-.47.1-.14.21-.53.67-.65.81-.12.14-.24.16-.45.05-.2-.1-.87-.32-1.65-1.02-.61-.54-1.02-1.22-1.14-1.42-.12-.21-.01-.32.09-.42.1-.1.21-.24.31-.36.1-.12.14-.21.21-.35.07-.14.03-.26-.02-.36-.05-.1-.47-1.13-.64-1.55-.17-.4-.34-.35-.47-.35h-.4c-.14 0-.36.05-.55.26-.19.21-.72.7-.72 1.72 0 1.01.74 1.99.84 2.13.1.14 1.45 2.22 3.52 3.11.49.21.88.34 1.18.43.5.16.95.14 1.31.08.4-.06 1.22-.5 1.39-.98.17-.48.17-.9.12-.98-.05-.09-.19-.14-.4-.24Z"/></svg> SHARE TO SKIP 100 SPOTS <span class="receipt-double">Double Speed</span></button>
+      <p class="receipt-feedback" id="receiptFeedback" role="status"></p>
+    </div>
+    <form method="dialog"><button class="receipt-dismiss">Wait in line (slow)</button></form>
+  </dialog>
+</section>
+<section id="historyPage" hidden aria-label="Withdrawal history">
+  <div class="record-filters" role="group" aria-label="Filter withdrawals">
+    <button type="button" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" data-filter="processing" aria-pressed="false">Processing</button>
+    <button type="button" data-filter="completed" aria-pressed="false">Completed</button>
+  </div>
+  <article class="queue-card" data-record="processing">
+    <div class="record-row">
+      <svg class="transfer-logo" aria-label="Pix" role="img"><use href="#transfer-mark"/></svg>
+      <div><h2>R$ 5.00</h2><small>Today, 10:24</small></div>
+      <span class="record-status pending">Processing</span>
+    </div>
+    <div class="queue-box">
+      <p aria-live="polite">Current Queue: <strong id="queueRank">#1,420</strong></p>
+      <div class="queue-track" id="queueTrack" role="progressbar" aria-label="Queue progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68" aria-valuetext="Queue position 1,420"><i></i></div>
+    </div>
+    <button type="button" id="speedUp">
+      <svg class="speed-play" viewBox="0 0 24 20" aria-hidden="true">
+        <use href="#queue-play"/>
+      </svg>
+      <span>SPEED UP NOW <b>(-50 Queue)</b></span>
+      <svg aria-hidden="true"><use href="#bolt"/></svg>
+    </button>
+    <p class="daily-count" aria-live="polite">Daily Speed Up: <span id="speedCount">0/5</span></p>
+  </article>
+  <article class="settled-card record-row" data-record="completed">
+    <svg class="transfer-logo" aria-label="Pix" role="img"><use href="#transfer-mark"/></svg>
+    <div><h2>R$ 10.00</h2><small>Nov 28, 18:15</small></div>
+    <span class="record-status settled">Completed ✓</span>
+  </article>
+  <article class="settled-card record-row" data-record="completed">
+    <svg class="transfer-logo" aria-label="Pix" role="img"><use href="#transfer-mark"/></svg>
+    <div><h2>R$ 5.00</h2><small>Nov 20, 09:40</small></div>
+    <span class="record-status settled">Completed ✓</span>
+  </article>
+</section>
+<dialog id="details" aria-labelledby="detailTitle"><h2 id="detailTitle"></h2><p id="reason"></p><button id="closeDetails" autofocus>Got it</button></dialog>
+</main>
+<script>
+const embedded = window.parent !== window && new URLSearchParams(location.search).has('embedded');
+const earnBalance = new URLSearchParams(location.search).get('earnCoins');
+if (embedded && earnBalance !== null && /^\d{1,12}$/.test(earnBalance)) {
+  const coins = Number(earnBalance);
+  const cash = coins / 10000;
+  document.querySelector('.figure').textContent = 'R$ ' + cash.toFixed(2);
+  document.querySelector('.chip').textContent = coins.toLocaleString('en-US') + ' Coins';
+  document.querySelector('.progress progress').value = Math.min(50, cash);
+  document.querySelector('.hint').textContent = cash >= 50 ? 'Balance target reached' : 'Earn R$ ' + (50 - cash).toFixed(2) + ' more to withdraw!';
+}
+const list = document.getElementById('list');
+const historyPage = document.getElementById('historyPage');
+const historyBtn = document.getElementById('historyBtn');
+const title = document.getElementById('pageTitle');
+const details = document.getElementById('details');
+const tiers = Array.from(document.querySelectorAll('.tier'));
+let selected = tiers[0];
+const reasons = {
+  10:'Complete 10 active days and reach 100,000 coins to unlock this amount.',
+  30:'Complete 25 active days or watch 50 episodes, and reach 300,000 coins to unlock this amount.',
+  50:'This tier is locked. The balance target for this amount is 500,000 coins.'
+};
+function explain() {
+  document.getElementById('detailTitle').textContent = 'R$ ' + selected.dataset.amount + ' is locked';
+  document.getElementById('reason').textContent = reasons[selected.dataset.amount];
+  details.showModal();
+}
+tiers.forEach(button => button.addEventListener('click', () => {
+  selected.setAttribute('aria-pressed','false');
+  selected = button;
+  selected.setAttribute('aria-pressed','true');
+  const amount = Number(selected.dataset.amount);
+  document.getElementById('pixAmount').textContent = 'R$ ' + amount.toFixed(2);
+  document.getElementById('pixCoins').value = (amount * 10000).toLocaleString('en-US') + ' Coins';
+  if (selected.dataset.amount !== '5') explain();
+}));
+const accountPage = document.getElementById('accountPage');
+const withdrawBtn = document.getElementById('withdrawBtn');
+withdrawBtn.addEventListener('click', () => {
+  if (selected.dataset.amount !== '5') return explain();
+  list.hidden = historyBtn.hidden = true;
+  accountPage.hidden = false;
+  document.querySelector('.screen').classList.add('show-pix');
+  title.textContent = 'PAGSMILE WITHDRAWAL';
+  window.scrollTo(0, 0);
+  document.getElementById('backBtn').focus();
+});
+document.getElementById('closeDetails').addEventListener('click', () => details.close());
+const filters = historyPage.querySelectorAll('[data-filter]');
+function filterRecords(value) {
+  filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === value)));
+  historyPage.querySelectorAll('[data-record]').forEach(record => {
+    record.hidden = value !== 'all' && record.dataset.record !== value;
+  });
+}
+filters.forEach(button => button.addEventListener('click', () => filterRecords(button.dataset.filter)));
+
+const speedButton = document.getElementById('speedUp');
+const receiptAd = document.getElementById('receiptAd');
+const receiptShare = document.getElementById('receiptShare');
+const receiptFeedback = document.getElementById('receiptFeedback');
+const dailyLimit = 5;
+let boosts = 0;
+let queueRank = 1420;
+let sharing = false;
+let activeDay;
+function syncDailyUsage() {
+  const day = new Date().toLocaleDateString('en-CA');
+  if (day === activeDay) return;
+  activeDay = day;
+  boosts = 0;
+  try {
+    const saved = JSON.parse(sessionStorage.getItem('cinecoin:demo-queue'));
+    if (saved?.day === day && Number.isInteger(saved.count)) {
+      boosts = Math.max(0, Math.min(dailyLimit, saved.count));
+    }
+    if (Number.isInteger(saved?.rank)) queueRank = Math.max(1, Math.min(1420, saved.rank));
+    else if (boosts) queueRank = 1420 - boosts * 50;
+  } catch { /* Local-file previews can disable storage. */ }
+}
+function renderQueue() {
+  const percent = Math.round((1 - queueRank / 4400) * 100);
+  const number = queueRank.toLocaleString('en-US');
+  for (const id of ['queueRank', 'receiptRank']) document.getElementById(id).textContent = '#' + number;
+  for (const id of ['queueTrack', 'receiptTrack']) {
+    const track = document.getElementById(id);
+    track.style.setProperty('--advanced', percent + '%');
+    track.setAttribute('aria-valuenow', String(percent));
+    track.setAttribute('aria-valuetext', 'Queue position ' + number);
+  }
+  document.getElementById('speedCount').textContent = boosts + '/' + dailyLimit;
+  speedButton.disabled = receiptAd.disabled = boosts >= dailyLimit || queueRank === 1;
+  receiptShare.disabled = sharing || queueRank === 1;
+}
+function advanceQueue(spots) {
+  queueRank = Math.max(1, queueRank - spots);
+  try {
+    sessionStorage.setItem('cinecoin:demo-queue', JSON.stringify({day: activeDay, count: boosts, rank: queueRank}));
+  } catch { /* Keep the demo functional when storage is disabled. */ }
+  renderQueue();
+}
+function applyAdBoost() {
+  syncDailyUsage();
+  if (boosts < dailyLimit && queueRank > 1) {
+    boosts++;
+    advanceQueue(50);
+  } else renderQueue();
+  receiptFeedback.textContent = queueRank === 1 ? 'You are first in line.' : 'Daily ad speed-ups: ' + boosts + '/' + dailyLimit;
+}
+speedButton.addEventListener('click', applyAdBoost);
+receiptAd.addEventListener('click', applyAdBoost);
+receiptShare.addEventListener('click', async () => {
+  if (sharing || queueRank === 1) return;
+  if (!navigator.share) {
+    receiptFeedback.textContent = 'Sharing is unavailable in this browser.';
+    return;
+  }
+  sharing = true;
+  renderQueue();
+  try {
+    await navigator.share({text: 'Watch short dramas with me on CineCoin!'});
+    syncDailyUsage();
+    advanceQueue(100);
+    receiptFeedback.textContent = 'Share complete. Your queue position has been updated.';
+  } catch (error) {
+    receiptFeedback.textContent = error.name === 'AbortError' ? 'Share canceled.' : 'Sharing is unavailable here.';
+  } finally {
+    sharing = false;
+    renderQueue();
+  }
+});
+historyBtn.addEventListener('click', () => {
+  syncDailyUsage();
+  renderQueue();
+  filterRecords('all');
+  list.hidden = historyBtn.hidden = true;
+  historyPage.hidden = false;
+  document.querySelector('.screen').classList.add('show-history');
+  title.textContent = 'WITHDRAWAL HISTORY';
+  window.scrollTo(0, 0);
+  document.getElementById('backBtn').focus();
+});
+function back() {
+  if (!accountPage.hidden) {
+    accountPage.hidden = true;
+    resetPixForm();
+    list.hidden = historyBtn.hidden = false;
+    document.querySelector('.screen').classList.remove('show-pix');
+    title.textContent = 'WITHDRAW';
+    withdrawBtn.focus();
+  } else if (!historyPage.hidden) {
+    document.querySelector('.screen').classList.remove('show-history');
+    list.hidden = historyBtn.hidden = false;
+    historyPage.hidden = true;
+    title.textContent = 'WITHDRAW';
+    historyBtn.focus();
+  } else if (embedded) parent.postMessage('cinecoin:close-withdraw','*');
+  else location.assign('./index.html');
+}
+document.getElementById('backBtn').addEventListener('click', back);
+document.addEventListener('keydown',event => {
+  if (event.key === 'Escape' && !document.querySelector('dialog[open]')) {event.preventDefault(); back();}
+});
+</script>
+<script src="./prototype_v2/pix-account.js"></script>
+</body></html>

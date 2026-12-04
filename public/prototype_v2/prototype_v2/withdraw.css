@@ -130,6 +130,10 @@ dialog button { background: #3de58d; border: 0; border-radius: 22px; color: #082
 
 .pix-test-tag { display: inline-block; vertical-align: top; margin-top: 1px; border: 1px solid #a58b4b; border-radius: 5px; padding: 2px 4px; background: #39321c; color: #ffe39a; font: 700 10px/1.1 system-ui,sans-serif }
 .show-pix { background: radial-gradient(ellipse at 12% 3%,#193b2d,transparent 32%),linear-gradient(#101d18,#0b1013 72%); padding-inline: 16px }
+.show-pix, #accountPage, #pixForm { display: flex; flex-direction: column }
+#accountPage, #pixForm { flex: 1 }
+#pixForm .pix-warning { margin-top: auto }
+#pixForm .pix-field { margin-bottom: 18px }
 .show-pix .bar { min-height: 64px; grid-template-columns: 44px 1fr 44px }
 .show-pix h1 { text-align: center; font-size: clamp(16px,5vw,22px); color: #f5f8f6; text-shadow: none; letter-spacing: .045em }
 .pix-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; border: 1px solid #6d86725c; border-radius: 16px; padding: 10px 9px; background: linear-gradient(115deg,#243d31,#19251f 72%,#2e3021); box-shadow: inset 0 1px #ffffff10 }
@@ -156,7 +160,11 @@ dialog button { background: #3de58d; border: 0; border-radius: 22px; color: #082
 .pix-field input { flex: 1 1 130px; width: 0; min-width: 0; min-height: 28px; color: white; text-align: right; background: transparent; border: none; outline: none; font: 500 16px/1.4 inherit; font-family: inherit; font-size: 16px }
 .pix-field input::placeholder { color: #9ca8a1; opacity: 1 }
 .pix-field small,.pix-error { display: block; margin: 4px 8px 0; font-size: 12px; line-height: 1.4; color: #afbbb3 }
-#nameHelp { color: #c6ba96 }
+.pix-brand { color: #71e3c9 }
+@media (prefers-reduced-motion: no-preference) {
+  #taxField:not([hidden]) { animation: pix-field-enter .16s ease-out }
+  @keyframes pix-field-enter { from { opacity: 0; transform: translateY(-3px) } to { opacity: 1; transform: translateY(0) } }
+}
 .pix-error { color: #ffc59d }
 .pix-warning { display: flex; align-items: flex-start; gap: 7px; margin-top: 16px; padding: 11px 12px; border: 1px solid #987332; border-radius: 12px; color: #f4dca8; background: linear-gradient(115deg,#3c301c,#2c271b); font-size: 13px; line-height: 1.45 }
 .pix-warning svg { color: #ffcf68; margin-top: 1px; width: 16px; height: 16px }

@@ -87,18 +87,18 @@
 </div>
 <footer>
 <button class="withdraw" id="withdrawBtn"><strong>WITHDRAW NOW</strong><span>ENTER PIX KEY TO WITHDRAW</span></button>
-<small><svg class="bolt"><use href="#bolt"/></svg> Pix funds arrive in 1-2 hours • Safe &amp; secure <svg><use href="#lock"/></svg></small>
+<small><svg class="bolt"><use href="#bolt"/></svg> Pagsmile funds arrive in 1-2 hours • Safe &amp; secure <svg><use href="#lock"/></svg></small>
 </footer>
 </div>
-<section id="accountPage" hidden aria-label="Add Pix account">
+<section id="accountPage" hidden aria-label="Pagsmile withdrawal">
   <div class="pix-summary">
     <img src="./assets/withdraw-10.png" width="148" height="100" alt="">
-    <strong>Withdrawing: <b>R$ 5.00</b></strong>
-    <span><img src="./assets/multiplier-coin.png" width="108" height="108" alt="">50,000 Coins</span>
+    <strong>Withdrawing: <b id="pixAmount">R$ 5.00</b></strong>
+    <span><img src="./assets/multiplier-coin.png" width="108" height="108" alt=""><output id="pixCoins">50,000 Coins</output></span>
   </div>
   <form id="pixForm" autocomplete="off" novalidate>
     <fieldset class="key-types">
-      <legend>Select Pix Key Type</legend>
+      <legend>Account Type</legend>
       <div class="key-switch">
         <label><input type="radio" name="pixType" value="CPF" checked><span>CPF</span></label>
         <label><input type="radio" name="pixType" value="E-mail"><span>E-mail</span></label>
@@ -106,25 +106,26 @@
         <label><input type="radio" name="pixType" value="EVP"><span>EVP</span></label>
       </div>
     </fieldset>
-    <h2>Account Information</h2>
+    <h2>Beneficiary Details</h2>
     <div class="pix-field">
-      <label><span id="keyLabel">Pix Key (CPF)</span><input id="pixKey" type="text" inputmode="numeric" placeholder="123.456.789-00" required aria-describedby="keyHelp keyError" spellcheck="false" autocapitalize="none"></label>
-      <small id="keyHelp">Must match your CPF format</small>
+      <label><span id="keyLabel">Account (CPF)</span><input id="pixKey" name="account" type="text" inputmode="numeric" placeholder="12345678900" required aria-describedby="keyHelp keyError" spellcheck="false" autocapitalize="none"></label>
+      <small id="keyHelp">11 digits, numbers only</small>
       <p class="pix-error" id="keyError" hidden></p>
     </div>
     <div class="pix-field">
-      <label><span>Full Name</span><input id="pixName" type="text" placeholder="Your First and Last Name" required aria-describedby="nameHelp nameError"></label>
-      <small id="nameHelp">Must match your bank account name to avoid rejection</small>
+      <label><span>Full Name</span><input id="pixName" name="full_name" type="text" placeholder="Your First and Last Name" required aria-describedby="nameHelp nameError"></label>
+      <small id="nameHelp">Letters A-Z and spaces only (no accents)</small>
       <p class="pix-error" id="nameError" hidden></p>
     </div>
-    <div class="pix-field">
-      <label><span>CPF (Tax ID)</span><input id="pixTax" type="text" inputmode="numeric" placeholder="12345678900" required aria-describedby="taxHelp taxError"></label>
-      <small id="taxHelp">(Always required by Brazilian gateways for compliance)</small>
+    <input type="hidden" name="document_id">
+    <div class="pix-field" id="taxField" hidden>
+      <label><span>CPF (Tax ID)</span><input id="pixTax" disabled type="text" inputmode="numeric" placeholder="12345678900" required aria-describedby="taxHelp taxError"></label>
+      <small id="taxHelp">11-digit CPF required by Pagsmile</small>
       <p class="pix-error" id="taxError" hidden></p>
     </div>
-    <aside class="pix-warning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3a1.2 1.2 0 0 1 2 0l9 16a1.2 1.2 0 0 1-1 2H3a1.2 1.2 0 0 1-1-2z" fill="currentColor" stroke="none"/><path d="M12 9v5m0 3v.2" stroke="#523511"/></svg><p>Please double-check your Pix Key. Incorrect details will cause transfer failure and cannot be refunded.</p></aside>
+    <aside class="pix-warning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3a1.2 1.2 0 0 1 2 0l9 16a1.2 1.2 0 0 1-1 2H3a1.2 1.2 0 0 1-1-2z" fill="currentColor" stroke="none"/><path d="M12 9v5m0 3v.2" stroke="#523511"/></svg><p>Double-check your details. Incorrect info may cause payout failure and cannot be refunded.</p></aside>
     <footer><button class="withdraw pix-confirm" type="submit"><strong>CONFIRM &amp; WITHDRAW</strong></button>
-      <small><svg aria-hidden="true"><use href="#lock"/></svg> Demo mode • Pix</small>
+      <small><svg aria-hidden="true"><use href="#lock"/></svg> <span>Powered by <b class="pix-brand">Pagsmile</b> • Instant BRL Payout</span></small>
     </footer>
   </form>
   <dialog id="pixResult" aria-labelledby="pixResultTitle">
@@ -214,6 +215,9 @@ tiers.forEach(button => button.addEventListener('click', () => {
   selected.setAttribute('aria-pressed','false');
   selected = button;
   selected.setAttribute('aria-pressed','true');
+  const amount = Number(selected.dataset.amount);
+  document.getElementById('pixAmount').textContent = 'R$ ' + amount.toFixed(2);
+  document.getElementById('pixCoins').value = (amount * 10000).toLocaleString('en-US') + ' Coins';
   if (selected.dataset.amount !== '5') explain();
 }));
 const accountPage = document.getElementById('accountPage');
@@ -223,7 +227,7 @@ withdrawBtn.addEventListener('click', () => {
   list.hidden = historyBtn.hidden = true;
   accountPage.hidden = false;
   document.querySelector('.screen').classList.add('show-pix');
-  title.textContent = 'ADD PIX ACCOUNT';
+  title.textContent = 'PAGSMILE WITHDRAWAL';
   window.scrollTo(0, 0);
   document.getElementById('backBtn').focus();
 });
