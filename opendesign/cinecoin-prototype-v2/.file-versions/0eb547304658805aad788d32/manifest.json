@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "fileName": "index.html",
-  "currentVersionId": "e639a6e3-c3f9-428a-a4b6-378f1827b494",
+  "currentVersionId": "3c69373b-8d3c-45c8-97f8-ca4753284d16",
   "entries": [
     {
       "id": "8744b5e1-9af2-48cd-b897-fa3322a2c7c8",
@@ -1305,7 +1305,37 @@
       "mime": "text/html; charset=utf-8",
       "kind": "html",
       "contentPath": "0087-e639a6e3-c3f9-428a-a4b6-378f1827b494.html",
-      "contentDigest": "292d085a65a4457416f0b58af826b354b00da1dac3aaf97b05d0cd51a123c827",
+      "promptSource": "message",
+      "contentDigest": "292d085a65a4457416f0b58af826b354b00da1dac3aaf97b05d0cd51a123c827"
+    },
+    {
+      "id": "de02f847-4444-44f6-9f6a-c79b5bc3ea04",
+      "fileName": "index.html",
+      "version": 88,
+      "label": "Version 88",
+      "createdAt": 1796356911408,
+      "source": "ai",
+      "prompt": "这个图标能不能做清晰一点",
+      "size": 107620,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0088-de02f847-4444-44f6-9f6a-c79b5bc3ea04.html",
+      "promptSource": "message",
+      "contentDigest": "54817aa52c5be2939c23527518ee1cab4a011b9d09eef14ef91909d481edf71c"
+    },
+    {
+      "id": "3c69373b-8d3c-45c8-97f8-ca4753284d16",
+      "fileName": "index.html",
+      "version": 89,
+      "label": "Version 89",
+      "createdAt": 1796357136320,
+      "source": "ai",
+      "prompt": "这个图标也做清晰一点",
+      "size": 107623,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0089-3c69373b-8d3c-45c8-97f8-ca4753284d16.html",
+      "contentDigest": "0b470670df9b1974a4939714a8001dd7892fa0a8033afbfc1e7674516783a4b6",
       "promptSource": "message"
     }
   ]
