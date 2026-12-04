@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "fileName": "withdraw.html",
-  "currentVersionId": "54e76f32-9a5f-4bf5-a7c3-1bc21162d18d",
+  "currentVersionId": "bea0bf43-1221-4b62-88c1-63c7f47daf71",
   "entries": [
     {
       "id": "51f140d6-5b34-45ea-8523-1c9bfcbe6c8c",
@@ -240,7 +240,37 @@
       "mime": "text/html; charset=utf-8",
       "kind": "html",
       "contentPath": "0016-54e76f32-9a5f-4bf5-a7c3-1bc21162d18d.html",
-      "contentDigest": "bdf3d77c442581348a2a71f6e71141f64919f86662ff4bb498f17e3623af322e",
+      "promptSource": "message",
+      "contentDigest": "bdf3d77c442581348a2a71f6e71141f64919f86662ff4bb498f17e3623af322e"
+    },
+    {
+      "id": "9aa917bb-149b-4ab7-b90c-ebc5ee6147ea",
+      "fileName": "withdraw.html",
+      "version": 17,
+      "label": "Version 17",
+      "createdAt": 1796373878435,
+      "source": "ai",
+      "prompt": "这里去掉文字，放大图标，改成绿色",
+      "size": 19671,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0017-9aa917bb-149b-4ab7-b90c-ebc5ee6147ea.html",
+      "promptSource": "message",
+      "contentDigest": "2da86e87644353d0c920f86eca5c2e40311dfb375f6c15a3f1eff47ee053b507"
+    },
+    {
+      "id": "bea0bf43-1221-4b62-88c1-63c7f47daf71",
+      "fileName": "withdraw.html",
+      "version": 18,
+      "label": "Version 18",
+      "createdAt": 1796375676426,
+      "source": "ai",
+      "prompt": "参考图片和提示词，生成这个弹框。然后把这个弹框按钮加到首页右边控制面板里。在提现页面点击10，30，50都填。 A minimalist, high-converting mobile UI overlay popup dialog for a cash-earning short-drama app (\"CineCoin\") triggered when the user's balance is below the withdrawal threshold. Pure UI overlay isolated on a dark semi-translucent frosted-glass dimmed backdrop, frontal view, no device frame, no perspective distortion.\n\nContainer: Compact, centered dark charcoal glassmorphism rounded card with a sleek glowing neon-green (#00FF87) to metallic gold (#FFD700) gradient border.\n\nContent (top to bottom, tight vertical spacing):\n\nTop Overlapping 3D Icon: A clean, glossy 3D metallic gold \"R$\" coin overlapping a neat stack of green banknotes, radiating a soft warm gold-and-green glow.\n\nTitle: Bold, shiny 3D metallic gold uppercase text \"ALMOST THERE!\".\n\nProgress Indicator: Left-aligned \"R$ 4.20\" and right-aligned \"R$ 5.00\" in crisp muted white above a sleek horizontal glowing neon-green progress bar filled to 84% (with dark bold \"84%\" inside the bar's right end). Directly below: bold glowing neon-green (#00FF87) text \"Only 8,000 Coins (R$ 0.80) to go!\".\n\nSubtitle: Clean centered white text \"Watch dramas or finish quick tasks to unlock your withdrawal.\".\n\nDual Stacked CTA Buttons:\n\nPrimary Button: Full-width chunky, glossy 3D neon-green (#00FF87) pill button with dark bold text \"▶ WATCH DRAMAS\" and subtle pulsing outer glow.\n\nSecondary Button: Directly below, a full-width dark translucent pill button with a crisp metallic gold border and bold gold text \"⚡ DO EARN TASKS\".\n\nDismiss Button: A small semi-translucent circular close button (\"×\") centered directly below the card.\n\nArt Style: Sleek dark fintech-meets-casual-game UI, crisp typography, clean visual hierarchy, high-contrast neon-green and gold accents. English text only.",
+      "size": 22075,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0018-bea0bf43-1221-4b62-88c1-63c7f47daf71.html",
+      "contentDigest": "18fb8c4aafaaf1d42d04eab5008e3c7302c2efc49e79dbbeb50b5af5b4ce5655",
       "promptSource": "message"
     }
   ]

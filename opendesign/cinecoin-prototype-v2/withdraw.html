@@ -40,7 +40,7 @@
 <header class="bar">
 <button id="backBtn" class="back" aria-label="Back"><svg><use href="#back"/></svg></button>
 <h1 id="pageTitle">WITHDRAW</h1>
-<button id="historyBtn" class="history">Withdrawal<br>History <svg><use href="#clock"/></svg></button>
+<button id="historyBtn" class="history" type="button" aria-label="Withdrawal History"><svg aria-hidden="true"><use href="#clock"/></svg></button>
 </header>
 <div id="list">
 <section class="balance" aria-label="Available balance">
@@ -177,13 +177,32 @@
     <span class="record-status settled">Completed ✓</span>
   </article>
 </section>
-<dialog id="details" aria-labelledby="detailTitle"><h2 id="detailTitle"></h2><p id="reason"></p><button id="closeDetails" autofocus>Got it</button></dialog>
+<dialog id="details" class="almost-dialog" aria-labelledby="detailTitle" aria-describedby="coinGap reason">
+  <form method="dialog">
+    <div class="almost-card">
+      <div class="almost-art" aria-hidden="true">
+        <img class="almost-notes" src="./assets/withdraw-10.png" alt="">
+        <img class="almost-coin" src="./assets/multiplier-coin.png" alt="">
+      </div>
+      <h2 id="detailTitle">ALMOST THERE!</h2>
+      <div class="almost-amounts"><span id="almostBalance">R$ 4.20</span><span id="almostTarget">R$ 5.00</span></div>
+      <div class="almost-track" role="progressbar" aria-label="Withdrawal goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="84">
+        <div class="almost-fill"></div><b id="almostPercent">84%</b>
+      </div>
+      <p id="coinGap">Only 8,000 Coins (R$ 0.80) to go!</p>
+      <p id="reason">Watch dramas or finish quick tasks to unlock your withdrawal.</p>
+      <button class="almost-watch" value="watch"><span aria-hidden="true">▶</span> WATCH DRAMAS</button>
+      <button class="almost-earn" value="earn"><span aria-hidden="true">ϟ</span> DO EARN TASKS</button>
+    </div>
+    <button class="almost-close" value="dismiss" aria-label="Close">×</button>
+  </form>
+</dialog>
 </main>
 <script>
 const embedded = window.parent !== window && new URLSearchParams(location.search).has('embedded');
 const earnBalance = new URLSearchParams(location.search).get('earnCoins');
-if (embedded && earnBalance !== null && /^\d{1,12}$/.test(earnBalance)) {
-  const coins = Number(earnBalance);
+const coins = embedded && /^\d{1,12}$/.test(earnBalance) ? Number(earnBalance) : 42000;
+{
   const cash = coins / 10000;
   document.querySelector('.figure').textContent = 'R$ ' + cash.toFixed(2);
   document.querySelector('.chip').textContent = coins.toLocaleString('en-US') + ' Coins';
@@ -202,11 +221,39 @@ const reasons = {
   30:'Complete 25 active days or watch 50 episodes, and reach 300,000 coins to unlock this amount.',
   50:'This tier is locked. The balance target for this amount is 500,000 coins.'
 };
+const previewAlmost = embedded && new URLSearchParams(location.search).has('previewAlmost');
 function explain() {
-  document.getElementById('detailTitle').textContent = 'R$ ' + selected.dataset.amount + ' is locked';
-  document.getElementById('reason').textContent = reasons[selected.dataset.amount];
+  const amount = Number(selected.dataset.amount);
+  const balance = previewAlmost ? 42000 : coins;
+  const target = amount * 10000;
+  const remaining = Math.max(0, target - balance);
+  const percent = Math.min(100, Math.floor(balance * 100 / target));
+  const track = details.querySelector('.almost-track');
+  document.getElementById('almostBalance').textContent = 'R$ ' + (balance / 10000).toFixed(2);
+  document.getElementById('almostTarget').textContent = 'R$ ' + amount.toFixed(2);
+  document.getElementById('almostPercent').textContent = percent + '%';
+  track.style.setProperty('--filled', percent + '%');
+  track.classList.toggle('low-fill', percent < 16);
+  track.setAttribute('aria-valuenow', percent);
+  document.getElementById('coinGap').textContent = remaining
+    ? 'Only ' + remaining.toLocaleString('en-US') + ' Coins (R$ ' + (remaining / 10000).toFixed(2) + ') to go!'
+    : 'Balance goal reached!';
+  document.getElementById('reason').textContent = remaining
+    ? 'Watch dramas or finish quick tasks to unlock your withdrawal.'
+    : reasons[amount];
+  details.returnValue = '';
   details.showModal();
 }
+details.addEventListener('close', () => {
+  const destination = details.returnValue;
+  if (destination === 'watch' || destination === 'earn') {
+    if (embedded) parent.postMessage('cinecoin:withdraw-' + destination, '*');
+    else location.assign(destination === 'earn' ? './index.html?tab=earn' : './index.html');
+  } else if (previewAlmost) {
+    parent.postMessage('cinecoin:close-withdraw', '*');
+  }
+});
+if (previewAlmost) explain();
 tiers.forEach(button => button.addEventListener('click', () => {
   selected.setAttribute('aria-pressed','false');
   selected = button;
@@ -227,7 +274,6 @@ withdrawBtn.addEventListener('click', () => {
   window.scrollTo(0, 0);
   document.getElementById('backBtn').focus();
 });
-document.getElementById('closeDetails').addEventListener('click', () => details.close());
 const filters = historyPage.querySelectorAll('[data-filter]');
 function filterRecords(value) {
   filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === value)));

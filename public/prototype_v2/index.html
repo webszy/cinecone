@@ -1109,6 +1109,10 @@
           </div>
 
           <div class="cc-console-row">
+            <button type="button" class="cc-cbtn" id="almostPreview" aria-controls="withdrawScreen" aria-haspopup="dialog">提现余额不足弹框</button>
+          </div>
+
+          <div class="cc-console-row">
             <button type="button" class="cc-cbtn" id="multiplierTrigger" aria-controls="rewardMultiplier" aria-haspopup="dialog" aria-expanded="false">
               激励领金币(惊喜弹框)
             </button>
@@ -1722,21 +1726,34 @@
               !node.matches('.cc-status-bar,.cc-dynamic-island,.cc-home-indicator'));
           inactiveDuringWithdraw.forEach(node => { node.inert = true; });
           phone.classList.add('is-withdrawing');
-          withdrawal.src = './withdraw.html?embedded&earnCoins=' + earn.balance;
+          const isPreview = withdrawalSource.id === 'almostPreview';
+          withdrawal.src = './withdraw.html?embedded&earnCoins=' + (isPreview ? 42000 : earn.balance) +
+            (isPreview ? '&previewAlmost' : '');
           withdrawal.hidden = false;
           withdrawal.focus();
         }
         openWithdraw.addEventListener('click', enterWithdrawal);
+        document.getElementById('almostPreview').addEventListener('click', enterWithdrawal);
         earnPage.querySelector('[data-earn="withdraw"]').addEventListener('click', enterWithdrawal);
         window.addEventListener('message', event => {
           if (withdrawal.hidden || event.source !== withdrawal.contentWindow ||
-              event.data !== 'cinecoin:close-withdraw') return;
+              !['cinecoin:close-withdraw', 'cinecoin:withdraw-watch', 'cinecoin:withdraw-earn'].includes(event.data)) return;
           withdrawal.hidden = true;
           phone.classList.remove('is-withdrawing');
           inactiveDuringWithdraw.forEach(node => { node.inert = false; });
           inactiveDuringWithdraw = [];
           if (resumeAfterWithdraw && stage.dataset.playing !== 'true') togglePlay();
-          withdrawalSource.focus();
+          if (event.data === 'cinecoin:withdraw-watch') {
+            document.querySelector('[data-tab="inicio"]').click();
+            if (stage.dataset.playing !== 'true') togglePlay();
+            stage.querySelector('[data-action="toggle-play"]').focus({preventScroll: true});
+          } else if (event.data === 'cinecoin:withdraw-earn') {
+            const tab = document.querySelector('[data-tab="ganhar"]');
+            tab.click();
+            tab.focus({preventScroll: true});
+          } else {
+            withdrawalSource.focus();
+          }
         });
 
         const creditWelcomeBonus = () => awardCoins(100000, true);

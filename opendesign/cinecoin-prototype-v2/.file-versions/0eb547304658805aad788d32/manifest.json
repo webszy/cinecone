@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "fileName": "index.html",
-  "currentVersionId": "d0b5cb1a-96aa-4089-9da5-cfd8c0d23348",
+  "currentVersionId": "479a7f2f-bcf7-47eb-9374-41bf2985699d",
   "entries": [
     {
       "id": "8744b5e1-9af2-48cd-b897-fa3322a2c7c8",
@@ -1365,7 +1365,22 @@
       "mime": "text/html; charset=utf-8",
       "kind": "html",
       "contentPath": "0091-d0b5cb1a-96aa-4089-9da5-cfd8c0d23348.html",
-      "contentDigest": "8a2303e031b207c31f1fa0cf55df8e9cb9c92afaa935f0236f73aba41d7a35bf",
+      "promptSource": "message",
+      "contentDigest": "8a2303e031b207c31f1fa0cf55df8e9cb9c92afaa935f0236f73aba41d7a35bf"
+    },
+    {
+      "id": "479a7f2f-bcf7-47eb-9374-41bf2985699d",
+      "fileName": "index.html",
+      "version": 92,
+      "label": "Version 92",
+      "createdAt": 1796375676427,
+      "source": "ai",
+      "prompt": "参考图片和提示词，生成这个弹框。然后把这个弹框按钮加到首页右边控制面板里。在提现页面点击10，30，50都填。 A minimalist, high-converting mobile UI overlay popup dialog for a cash-earning short-drama app (\"CineCoin\") triggered when the user's balance is below the withdrawal threshold. Pure UI overlay isolated on a dark semi-translucent frosted-glass dimmed backdrop, frontal view, no device frame, no perspective distortion.\n\nContainer: Compact, centered dark charcoal glassmorphism rounded card with a sleek glowing neon-green (#00FF87) to metallic gold (#FFD700) gradient border.\n\nContent (top to bottom, tight vertical spacing):\n\nTop Overlapping 3D Icon: A clean, glossy 3D metallic gold \"R$\" coin overlapping a neat stack of green banknotes, radiating a soft warm gold-and-green glow.\n\nTitle: Bold, shiny 3D metallic gold uppercase text \"ALMOST THERE!\".\n\nProgress Indicator: Left-aligned \"R$ 4.20\" and right-aligned \"R$ 5.00\" in crisp muted white above a sleek horizontal glowing neon-green progress bar filled to 84% (with dark bold \"84%\" inside the bar's right end). Directly below: bold glowing neon-green (#00FF87) text \"Only 8,000 Coins (R$ 0.80) to go!\".\n\nSubtitle: Clean centered white text \"Watch dramas or finish quick tasks to unlock your withdrawal.\".\n\nDual Stacked CTA Buttons:\n\nPrimary Button: Full-width chunky, glossy 3D neon-green (#00FF87) pill button with dark bold text \"▶ WATCH DRAMAS\" and subtle pulsing outer glow.\n\nSecondary Button: Directly below, a full-width dark translucent pill button with a crisp metallic gold border and bold gold text \"⚡ DO EARN TASKS\".\n\nDismiss Button: A small semi-translucent circular close button (\"×\") centered directly below the card.\n\nArt Style: Sleek dark fintech-meets-casual-game UI, crisp typography, clean visual hierarchy, high-contrast neon-green and gold accents. English text only.",
+      "size": 108556,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0092-479a7f2f-bcf7-47eb-9374-41bf2985699d.html",
+      "contentDigest": "6382ff8247adfc8e2ed0c065864e8417776f2992023d450f47e238c042b63c5a",
       "promptSource": "message"
     }
   ]

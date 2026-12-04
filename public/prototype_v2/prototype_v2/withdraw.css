@@ -22,8 +22,8 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1
 h1,h2,p { margin: 0 }
 h1 { font-size: clamp(20px,6vw,26px); letter-spacing: .07em; font-weight: 900; color: var(--cream); text-shadow: 0 2px #655020 }
 .back { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid #39463e; border-radius: 50%; background: linear-gradient(#29342e,#111813); font-size: 20px }
-.history { justify-self: end; background: transparent; border: 0; padding: 4px 0 4px 4px; min-height: 44px; text-align: right; font-size: 11px; line-height: 1.3; color: #d3dcd6 }
-.history svg { vertical-align: middle }
+.history { justify-self: end; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; background: transparent; border: 0; color: var(--green) }
+.history svg { width: 28px; height: 28px }
 .balance,.pix,.tier { border-radius: var(--radius); border: 1px solid transparent }
 .balance { padding: 15px; background: radial-gradient(ellipse at 15% 20%,#143f2c,transparent 70%),linear-gradient(115deg,#12251b,#131c16) padding-box,linear-gradient(115deg,var(--green),#497644 60%,var(--gold)) border-box; box-shadow: 0 0 12px #23ed7426,inset 0 0 18px #00ff8712 }
 .balance-top { display: flex; align-items: center; justify-content: space-between; gap: 8px }
@@ -237,4 +237,50 @@ dialog button { background: #3de58d; border: 0; border-radius: 22px; color: #082
     18% { transform: rotate(-2deg) }
   }
   @keyframes receipt-in { from { opacity: 0; transform: translateY(7px) scale(.97) } to { opacity: 1; transform: none } }
+}
+
+/* Balance threshold dialog */
+.almost-dialog {
+  box-sizing: border-box; width: min(332px, calc(100% - 32px));
+  max-width: none; max-height: calc(100% - 16px); margin: auto;
+  padding: 44px 6px 4px; border: 0; background: transparent;
+  box-shadow: none; overflow: auto; scrollbar-width: none; text-align: center;
+}
+.almost-dialog::backdrop { background: rgb(4 8 11 / 73%); backdrop-filter: blur(3px); }
+.almost-card {
+  position: relative; isolation: isolate; padding: 60px 18px 19px;
+  border: 1.5px solid transparent; border-radius: 19px;
+  background: radial-gradient(ellipse at 50% 0%, #3b4030, transparent 43%) padding-box,
+    linear-gradient(154deg,#202927,#181d22 62%,#202226) padding-box,
+    linear-gradient(120deg,#00ff87 0%,#78f2a1 48%,#ffd700 100%) border-box;
+  box-shadow: inset 0 1px 0 #ffffff15, inset 0 -4px 12px #0002;
+}
+.almost-art { position: absolute; left: 50%; top: -42px; transform: translateX(-50%); width: 145px; height: 94px; pointer-events: none; }
+.almost-art::before { content: ''; position: absolute; inset: 6px -4px -2px; background: radial-gradient(ellipse,#ffce5955,transparent 68%); }
+.almost-art img { position: absolute; height: auto; }
+.almost-notes { width: 102px; right: 0; bottom: 6px; transform: rotate(7deg); filter: drop-shadow(0 3px 7px #00ff8740); }
+.almost-coin { width: 76px; left: 5px; top: 3px; transform: rotate(-12deg); filter: drop-shadow(0 3px 5px #593c0e95); }
+.almost-card h2 {
+  margin: 0 0 16px; font-size: clamp(24px,8vw,33px); line-height: 1.05; font-weight: 900; letter-spacing: -.035em;
+  color: #ffe398; background: linear-gradient(#fff6ba 9%,#ffde77 48%,#e8a632 75%,#ffe09c);
+  background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 0 #785424);
+}
+.almost-amounts { display: flex; justify-content: space-between; color: #e1e5df; font-size: 13px; font-weight: 600; }
+.almost-track {
+  --filled: 84%; position: relative; height: 18px; margin: 5px 0 9px;
+  background: #09100e; border-radius: 99px; box-shadow: 0 0 0 1px #91c59c42;
+}
+.almost-fill { height: 100%; width: var(--filled); border-radius: inherit; background: linear-gradient(90deg,#08cf74,#00ff87); box-shadow: 0 0 9px #00ff8747; }
+.almost-track b { position: absolute; right: calc(100% - var(--filled) + 6px); top: 0; color: #062a17; font: 900 12px/18px system-ui,sans-serif; }
+.almost-track.low-fill b { left: calc(var(--filled) + 5px); right: auto; color: #a6ffd4; }
+.almost-card #coinGap { margin: 0; color: #39ffa3; font-size: 15px; line-height: 1.3; font-weight: 800; text-shadow: 0 0 9px #00ff8738; }
+.almost-card #reason { margin: 12px auto 17px; max-width: 29ch; font-size: 14px; line-height: 1.4; color: #f0f2f0; }
+.almost-card button { width: 100%; min-height: 44px; margin: 0; border-radius: 99px; font: 850 16px/1.2 system-ui,sans-serif; cursor: pointer; }
+.almost-card .almost-watch { color: #052812; background: linear-gradient(#a3ffba,#00ff87 52%,#09c96d); border: 1px solid #91ffba; box-shadow: inset 0 -3px 0 #07965269,0 0 10px #00ff873b; }
+.almost-card .almost-earn { margin-top: 9px; color: #ffda68; border: 1px solid #ffd34e; background: linear-gradient(#2d2f28,#1b2021); }
+.almost-earn span { font-size: 1.2em; }
+.almost-dialog .almost-close { display: block; width: 40px; height: 40px; margin: 12px auto 0; padding: 0; background: #374039c9; color: white; border: 1px solid #ffffff35; font: 300 26px/1 system-ui,sans-serif; }
+@media (prefers-reduced-motion: no-preference) {
+  .almost-watch { animation: almost-glow 2.6s ease-in-out infinite; }
+  @keyframes almost-glow { 50% { box-shadow: inset 0 -3px 0 #07965269,0 0 16px #00ff8770; } }
 }
