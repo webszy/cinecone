@@ -849,16 +849,13 @@
                   <div class="multiplier-crown"><img src="./assets/multiplier-crown.png" width="500" height="344" alt="Congratulations!" /></div>
                   <div class="multiplier-base"><img src="./assets/multiplier-coin.png" width="108" height="108" alt="Coins" /><strong>+500</strong></div>
                   <p>Watch a short video to<br />multiply your reward!</p>
-                  <button type="button" class="multiplier-boost" aria-label="Watch an ad and claim 2,000 coins">
-                    <span class="multiplier-play" aria-hidden="true">▶</span> CLAIM +2,000
-                    <b class="multiplier-tag" aria-hidden="true">4X</b>
+                  <button type="button" class="multiplier-boost" aria-busy="false">
+                    <span class="multiplier-sheen" aria-hidden="true"></span>
+                    <span class="multiplier-idle"><span aria-hidden="true">▶</span> CLAIM 2X (+1,000)</span>
+                    <span class="multiplier-unlocking" hidden><span class="reward-unlock-art" aria-hidden="true"></span>Unlocking 2X</span>
+                    <b class="multiplier-tag" aria-hidden="true">2X</b>
                   </button>
                   <button type="button" class="multiplier-basic">Claim +500 only</button>
-                </section>
-                <section class="multiplier-ad" aria-label="Rewarded ad preview" hidden>
-                  <strong>Rewarded ad preview</strong>
-                  <span class="multiplier-count" role="status"></span>
-                  <progress max="5" value="0" aria-label="Ad progress"></progress>
                 </section>
               </div>
               <button type="button" class="multiplier-close" aria-label="Close reward multiplier">×</button>
@@ -871,15 +868,12 @@
                 <div class="multiplier-crown reward-v2-crown"><img src="./assets/drama-bonus-v2-coins.webp" width="640" height="640" alt="" /></div>
                 <div class="multiplier-base"><img src="./assets/multiplier-coin.png" width="108" height="108" alt="Coins" /><strong>+500</strong></div>
                 <p>Watch a short video to<br>double your reward!</p>
-                <button type="button" class="multiplier-boost" aria-label="Watch an ad and claim 1,000 coins">
-                  <span class="multiplier-play" aria-hidden="true">▶</span> CLAIM 2X (+1,000)
+                <button type="button" class="multiplier-boost" aria-busy="false">
+                  <span class="multiplier-sheen" aria-hidden="true"></span>
+                  <span class="multiplier-idle"><span class="multiplier-play" aria-hidden="true">▶</span> CLAIM 2X (+1,000)</span>
+                  <span class="multiplier-unlocking" hidden><span class="reward-unlock-art" aria-hidden="true"></span>Unlocking 2X</span>
                   <b class="multiplier-tag" aria-hidden="true">2X</b>
                 </button>
-              </section>
-              <section class="multiplier-ad" aria-label="Rewarded ad preview" hidden>
-                <strong>Rewarded ad preview</strong>
-                <span class="multiplier-count" role="status"></span>
-                <progress max="5" value="0" aria-label="Ad progress"></progress>
               </section>
               <button type="button" class="multiplier-close" aria-label="Close drama bonus">×</button>
             </div>
@@ -900,16 +894,13 @@
 <li><small>Day 5</small><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false"><b>+500</b></li>
 <li><small>Day 6</small><img class="" src="./assets/multiplier-coin.png" alt="" draggable="false"><b>+600</b></li>
 <li><small>Day 7</small><img class="" src="./assets/withdraw-10.png" alt="" draggable="false"><b>+5,000</b></li></ol>
-                  <button type="button" class="multiplier-boost" aria-label="Watch an ad and claim 400 coins">
-                    <span class="multiplier-play" aria-hidden="true">▶</span> CLAIM 4X (+400)
+                  <button type="button" class="multiplier-boost" aria-busy="false">
+                    <span class="multiplier-sheen" aria-hidden="true"></span>
+                    <span class="multiplier-idle"><span class="multiplier-play" aria-hidden="true">▶</span> CLAIM 4X (+400)</span>
+                    <span class="multiplier-unlocking" hidden><span class="reward-unlock-art" aria-hidden="true"></span>Unlocking 2X</span>
                     <b class="multiplier-tag" aria-hidden="true">4X</b>
                   </button>
                   <button type="button" class="multiplier-basic">Claim +100 only</button>
-                </section>
-                <section class="multiplier-ad" aria-label="Rewarded ad preview" hidden>
-                  <strong>Rewarded ad preview</strong>
-                  <span class="multiplier-count" role="status"></span>
-                  <progress max="5" value="0" aria-label="Ad progress"></progress>
                 </section>
               </div>
               <button type="button" class="multiplier-close" aria-label="Close check-in reward">×</button>
@@ -1333,6 +1324,8 @@
     </script>
     <script src="./prototype_v2/welcome-claim.js?v=5"></script>
 
+    <script src="./prototype_v2/vendor/lottie/lottie_light.min.js"></script>
+    <script src="./assets/reward-unlock-animation.js"></script>
     <script src="./prototype_v2/reward-multiplier.js"></script>
 
     <script src="./prototype_v2/lucky-spin.js?v=7"></script>

@@ -1,22 +1,49 @@
-function setupRewardMultiplier(awardCoins, dialogId = 'rewardMultiplier', triggerId = 'multiplierTrigger', boostedAmount = 2000, basicAmount = 500) {
+function setupRewardMultiplier(awardCoins, dialogId = 'rewardMultiplier', triggerId = 'multiplierTrigger', boostedAmount = 1000, basicAmount = 500) {
   const dialog = document.getElementById(dialogId);
   const trigger = document.getElementById(triggerId);
   const offer = dialog.querySelector('.multiplier-offer');
   const boost = dialog.querySelector('.multiplier-boost');
   const basic = dialog.querySelector('.multiplier-basic');
   const dismiss = dialog.querySelector('.multiplier-close');
-  const ad = dialog.querySelector('.multiplier-ad');
-  const count = ad?.querySelector('.multiplier-count');
-  const progress = ad?.querySelector('progress');
-  let timer;
+  const unlocking = boost?.querySelector('.multiplier-unlocking');
+  const idle = boost?.querySelector('.multiplier-idle');
+  const adDuration = 5000;
+  let animation;
+  let inlineTimer;
   let background = [];
   let blockedTriggers = [];
   let source = trigger;
 
+  function setUnlocking(active) {
+    boost.setAttribute('aria-busy', String(active));
+    boost.setAttribute('aria-disabled', String(active));
+    idle.hidden = active;
+    unlocking.hidden = !active;
+    if (basic) basic.disabled = active;
+    if (active) {
+      animation = lottie.loadAnimation({
+        container: unlocking.querySelector('.reward-unlock-art'),
+        renderer: 'svg',
+        loop: true,
+        autoplay: false,
+        animationData: createRewardUnlockAnimationData()
+      });
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        animation.goToAndStop(Math.floor(animation.totalFrames / 2), true);
+      } else {
+        animation.play();
+      }
+    } else {
+      animation?.destroy();
+      animation = null;
+    }
+  }
+
   function close() {
     if (!dialog.open) return;
-    clearInterval(timer);
+    clearTimeout(inlineTimer);
     dialog.close();
+    setUnlocking(false);
     background.forEach(node => { node.inert = false; });
     background = [];
     blockedTriggers.forEach(button => { button.disabled = false; });
@@ -26,7 +53,7 @@ function setupRewardMultiplier(awardCoins, dialogId = 'rewardMultiplier', trigge
   }
   function collect(amount) {
     if (!dialog.open) return;
-    const origin = (offer.hidden ? ad : (offer.querySelector('.multiplier-base') || basic)).getBoundingClientRect();
+    const origin = offer.querySelector('.multiplier-base').getBoundingClientRect();
     close();
     awardCoins(amount, origin, source);
   }
@@ -34,8 +61,6 @@ function setupRewardMultiplier(awardCoins, dialogId = 'rewardMultiplier', trigge
     if (dialog.open) return close();
     if (dialog.parentElement.querySelector('dialog[open]')) return;
     source = opener;
-    offer.hidden = false;
-    if (ad) ad.hidden = true;
     background = Array.from(dialog.parentElement.children).filter(node => node !== dialog && !node.inert);
     background.forEach(node => { node.inert = true; });
     blockedTriggers = Array.from(document.querySelectorAll('.cc-console [aria-haspopup="dialog"]'))
@@ -48,23 +73,12 @@ function setupRewardMultiplier(awardCoins, dialogId = 'rewardMultiplier', trigge
     return true;
   }
   trigger.addEventListener('click', () => open(trigger));
-  boost?.addEventListener('click', () => {
-    if (!dialog.open || offer.hidden) return;
-    offer.hidden = true;
-    ad.hidden = false;
-    dismiss.focus({preventScroll: true});
-    const start = performance.now();
-    function tick() {
-      const elapsed = (performance.now() - start) / 1000;
-      if (elapsed >= 5) return collect(boostedAmount);
-      progress.value = elapsed;
-      const label = 'Reward in ' + Math.ceil(5 - elapsed) + 's';
-      if (count.textContent !== label) count.textContent = label;
-    }
-    tick();
-    timer = setInterval(tick, 100);
+  boost.addEventListener('click', () => {
+    if (!dialog.open || !unlocking.hidden) return;
+    inlineTimer = setTimeout(() => collect(boostedAmount), adDuration);
+    setUnlocking(true);
   });
-  basic?.addEventListener('click', () => { if (!offer.hidden) collect(basicAmount); });
+  basic?.addEventListener('click', () => { if (unlocking.hidden) collect(basicAmount); });
   dismiss?.addEventListener('click', close);
   dialog.addEventListener('click', event => { if (event.target === dialog) close(); });
   document.addEventListener('keydown', event => {

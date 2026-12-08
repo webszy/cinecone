@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "fileName": "index.html",
-  "currentVersionId": "479a7f2f-bcf7-47eb-9374-41bf2985699d",
+  "currentVersionId": "ef29635e-c050-4e4a-9453-fbb5841cca75",
   "entries": [
     {
       "id": "8744b5e1-9af2-48cd-b897-fa3322a2c7c8",
@@ -1380,7 +1380,67 @@
       "mime": "text/html; charset=utf-8",
       "kind": "html",
       "contentPath": "0092-479a7f2f-bcf7-47eb-9374-41bf2985699d.html",
-      "contentDigest": "6382ff8247adfc8e2ed0c065864e8417776f2992023d450f47e238c042b63c5a",
+      "promptSource": "message",
+      "contentDigest": "6382ff8247adfc8e2ed0c065864e8417776f2992023d450f47e238c042b63c5a"
+    },
+    {
+      "id": "da4c3b8e-1ae4-4ba1-ac43-ad3949e2a994",
+      "fileName": "index.html",
+      "version": 93,
+      "label": "Version 93",
+      "createdAt": 1796720665234,
+      "source": "ai",
+      "prompt": "在激励领金币那个弹框中，点击claim按钮，使用如下提示词，不再显示之前那个loading弹框。A sleek, high-conversion mobile UI component showcase displaying an interactive 3D neon-green reward ad button with a custom 3D Spinning Gold Coin Inline Loading State for the \"CineCoin\" cash-earning short-drama app. Pure UI components isolated on a solid dark charcoal background (#121A16), frontal view, no device frame, no perspective distortion.\n\nComponent Layout (Stacked vertically with small subtle gray labels above each state):\n\nTop State — Labeled \"DEFAULT\":\n\nA chunky, glossy 3D pill-shaped button filled with vibrant glowing neon-green (#00FF87), framed by a crisp metallic gold (#FFD700) bevel border and soft outer green glow.\n\nInside: dark bold play icon and text \"▶ CLAIM 2X (+1,000)\".\n\nTop-right corner: a tilted, shiny 3D metallic gold badge reading \"2X\" with tiny specular sparkles.\n\nBottom State — Labeled \"LOADING (3D COIN SPIN)\":\n\nExact Same Dimensions: Identical pill width, height, gold trim, and corner radius to prevent layout shift.\n\nButton Surface & Shimmer Motion: Slightly darker, muted emerald-neon green fill (brightness: 0.85), pausing the idle pulse, with a smooth diagonal translucent white light-shimmer sweeping continuously from left to right (1.2s linear infinite).\n\n3D Spinning Gold Coin Icon (Centerpiece Animation): Replace the play icon with a compact, glossy 3D metallic gold \"R$\" coin spinning smoothly in place along its vertical Y-axis (rotateY(0deg) to rotateY(360deg), 0.9s linear infinite, with realistic 3D coin thickness/rim visible during the turn and a bright specular glint flashing each time the front face turns forward).\n\nBenefit-Driven Copy: Placed directly to the right of the spinning coin in crisp dark bold typography: \"Unlocking 2X...\".\n\nBadge State: The top-right tilted gold \"2X\" badge remains in place but is subtly dimmed and desaturated (opacity: 0.65) while loading.\n\nArt Style: Rich 3D metallic coin rendering, glossy fintech-meets-casual-game UI, smooth continuous loop animation, high legibility, clean dark-mode contrast. English text only.",
+      "size": 108517,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0093-da4c3b8e-1ae4-4ba1-ac43-ad3949e2a994.html",
+      "promptSource": "message",
+      "contentDigest": "72ad8f73861c0a7424860ab8a4e359b6203f040735e872a7cce947d13f595136"
+    },
+    {
+      "id": "e89c702b-793e-4f71-be76-255e3943e8a2",
+      "fileName": "index.html",
+      "version": 94,
+      "label": "Version 94",
+      "createdAt": 1796720901470,
+      "source": "ai",
+      "prompt": "没改好，金币直接看不见了，能不能直接用earn图标直接在那里翻转",
+      "size": 108542,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0094-e89c702b-793e-4f71-be76-255e3943e8a2.html",
+      "promptSource": "message",
+      "contentDigest": "dfdb1105d04bf86f5fe176e83c6beb1281e43b4c46b1003c6adf018069e2eb46"
+    },
+    {
+      "id": "ba0c8f02-1104-425a-9327-7eb38e2b1767",
+      "fileName": "index.html",
+      "version": 95,
+      "label": "Version 95",
+      "createdAt": 1796721689231,
+      "source": "ai",
+      "prompt": "去掉那个金币loading动画",
+      "size": 108384,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0095-ba0c8f02-1104-425a-9327-7eb38e2b1767.html",
+      "promptSource": "message",
+      "contentDigest": "b5dc521917989a5c1763c79a00fdf8eb4a800451cf37d05294d24a2b72140e66"
+    },
+    {
+      "id": "ef29635e-c050-4e4a-9453-fbb5841cca75",
+      "fileName": "index.html",
+      "version": 96,
+      "label": "Version 96",
+      "createdAt": 1796721997909,
+      "source": "ai",
+      "prompt": "换成这个lottie动画，同时修改看剧奖励弹框、签到奖励弹框这些点击展示激励的按钮，都用这个动画+文案Unlocking 2X",
+      "size": 108392,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0096-ef29635e-c050-4e4a-9453-fbb5841cca75.html",
+      "contentDigest": "2f90dd1693250d2647b844c976558de6901b48e1ad59f7709a64bb4084ad2443",
       "promptSource": "message"
     }
   ]
