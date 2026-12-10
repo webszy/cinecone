@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "fileName": "index.html",
-  "currentVersionId": "ef29635e-c050-4e4a-9453-fbb5841cca75",
+  "currentVersionId": "d8e4b26f-0dd0-4d8d-9737-c278b75c4afb",
   "entries": [
     {
       "id": "8744b5e1-9af2-48cd-b897-fa3322a2c7c8",
@@ -1440,7 +1440,22 @@
       "mime": "text/html; charset=utf-8",
       "kind": "html",
       "contentPath": "0096-ef29635e-c050-4e4a-9453-fbb5841cca75.html",
-      "contentDigest": "2f90dd1693250d2647b844c976558de6901b48e1ad59f7709a64bb4084ad2443",
+      "promptSource": "message",
+      "contentDigest": "2f90dd1693250d2647b844c976558de6901b48e1ad59f7709a64bb4084ad2443"
+    },
+    {
+      "id": "d8e4b26f-0dd0-4d8d-9737-c278b75c4afb",
+      "fileName": "index.html",
+      "version": 97,
+      "label": "Version 97",
+      "createdAt": 1796870961014,
+      "source": "ai",
+      "prompt": "修改看剧弹框v2右上角2x那个标志去掉",
+      "size": 108322,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0097-d8e4b26f-0dd0-4d8d-9737-c278b75c4afb.html",
+      "contentDigest": "5de36029c332c42a8daf2065151a6836d8d7bc3916336343fd5674d7b82295a2",
       "promptSource": "message"
     }
   ]
